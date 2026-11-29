@@ -109,7 +109,7 @@ export function ColorPalette({ locale = 'en' }: { locale?: Locale }) {
                     <div
                       className={cn(
                         'truncate font-mono text-xs',
-                        utility ? 'text-muted-foreground' : 'text-muted-foreground/70 italic',
+                        utility ? 'text-muted-foreground' : 'text-muted-foreground italic',
                       )}
                     >
                       {utility ?? t.cssOnly}

@@ -1,6 +1,8 @@
 import { cn } from '@repo/ui/lib/cn';
-import { Highlight, themes } from 'prism-react-renderer';
+import { Highlight } from 'prism-react-renderer';
 import * as React from 'react';
+
+import { codeTheme } from './code-theme';
 
 interface InlineCodeProps extends React.HTMLAttributes<HTMLElement> {
   language?: string;
@@ -21,7 +23,7 @@ export function InlineCode({ className, children, language = 'tsx', ...props }: 
   const content = extractText(children).trim();
 
   return (
-    <Highlight code={content} language={language} theme={themes.oneDark}>
+    <Highlight code={content} language={language} theme={codeTheme}>
       {({ style, tokens, getTokenProps }) => (
         <code
           className={cn(

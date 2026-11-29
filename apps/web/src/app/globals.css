@@ -75,6 +75,10 @@ body:has([data-chat-launcher]) footer {
   padding-bottom: 7rem;
 }
 
+html:has([data-chat-launcher]) {
+  scroll-padding-bottom: 7rem;
+}
+
 @media (min-width: 80rem) {
   [data-docs-grid] {
     transition: grid-template-columns 300ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -361,7 +365,7 @@ body:has([data-chat-launcher]) footer {
   --island: var(--surface-muted);
   --island-hover: var(--accent);
   --brand: oklch(68% 0.185 42);
-  --brand-text: oklch(54% 0.17 38);
+  --brand-text: oklch(52% 0.17 38);
   --brand-soft: oklch(95.5% 0.03 50);
   --brand-line: oklch(86% 0.07 45);
   --brand-highlight: oklch(80% 0.12 48);

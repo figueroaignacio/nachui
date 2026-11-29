@@ -303,7 +303,7 @@ export function Sidebar({ previews = {} }: SidebarProps) {
                             />
                             <span className="min-w-0 flex-1 truncate">{item.title}</span>
                             {item.badge ? (
-                              <span className="text-brand text-xs font-medium">
+                              <span className="text-brand-text text-xs font-medium">
                                 {tBadges(item.badge)}
                               </span>
                             ) : null}

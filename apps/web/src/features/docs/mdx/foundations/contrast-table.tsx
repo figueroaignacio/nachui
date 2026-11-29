@@ -76,7 +76,13 @@ export function ContrastTable({ locale = 'en' }: { locale?: Locale }) {
   const pairs = measurePairs(lightColors, darkColors);
 
   return (
-    <div className="border-border my-8 overflow-x-auto rounded-lg border">
+    <div
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrollable table must be reachable by keyboard so it can be scrolled (WCAG 2.1.1)
+      tabIndex={0}
+      role="region"
+      aria-label={t.caption}
+      className="border-border focus-visible:ring-ring my-8 overflow-x-auto rounded-lg border focus-visible:ring-2 focus-visible:outline-none"
+    >
       <table className="w-full min-w-[34rem] text-start text-sm">
         <caption className="sr-only">{t.caption}</caption>
         <thead className="bg-surface-muted">

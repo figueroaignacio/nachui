@@ -118,7 +118,7 @@ export function DocActions({
         <Button
           variant="outline"
           size="sm"
-          className="h-8 gap-2 rounded-l-md border-r-0 px-4"
+          className="h-8 gap-2 rounded-s-md border-e-0 px-4"
           onClick={handleExplain}
           leftIcon={<SparklesIcon size={14} aria-hidden="true" />}
         >
@@ -128,7 +128,7 @@ export function DocActions({
       <Button
         variant="outline"
         size="sm"
-        className={cn('h-8 gap-2 border-r-0 px-4', hideExplain && 'rounded-l-md')}
+        className={cn('h-8 gap-2 border-e-0 px-4', hideExplain && 'rounded-s-md')}
         onClick={copyMarkdown}
         leftIcon={isCopied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
       >
@@ -136,8 +136,13 @@ export function DocActions({
       </Button>
       <DropdownMenu>
         <DropdownMenu.Trigger asChild>
-          <Button variant="outline" size="sm" className="h-8 w-8 rounded-r-full p-0">
-            <ChevronDownIcon size={16} />
+          <Button
+            variant="outline"
+            size="sm"
+            aria-label={t('moreActions.label')}
+            className="h-8 w-8 rounded-e-full p-0"
+          >
+            <ChevronDownIcon size={16} aria-hidden="true" />
           </Button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Content align="end" className="w-56">
@@ -275,7 +280,7 @@ function ClaudeIcon() {
 
 function V0Icon() {
   return (
-    <svg role="img" viewBox="0 0 147 70" height={16} width={16}>
+    <svg aria-hidden="true" viewBox="0 0 147 70" height={16} width={16}>
       <path
         d="M56 50.2031V14H70V60.1562C70 65.5928 65.5928 70 60.1562 70C57.5605 70 54.9982 68.9992 53.1562 67.1573L0 14H19.7969L56 50.2031Z"
         fill="currentColor"

@@ -49,7 +49,7 @@ function ResultItem({
         >
           <span className="min-w-0 flex-1 truncate">{title}</span>
           {badge ? (
-            <span className="text-brand shrink-0 text-xs font-medium">{tBadges(badge)}</span>
+            <span className="text-brand-text shrink-0 text-xs font-medium">{tBadges(badge)}</span>
           ) : null}
           {meta && <span className="text-muted-foreground shrink-0 text-[13px]">{meta}</span>}
         </Link>

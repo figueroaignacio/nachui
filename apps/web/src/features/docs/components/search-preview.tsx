@@ -59,7 +59,7 @@ export function SearchPreview({ item, category, preview }: SearchPreviewProps) {
             {preview?.title ?? item.title}
           </span>
           {item.badge ? (
-            <span className="text-brand text-xs font-medium">{tBadges(item.badge)}</span>
+            <span className="text-brand-text text-xs font-medium">{tBadges(item.badge)}</span>
           ) : null}
         </span>
         {preview?.description ? (

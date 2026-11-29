@@ -2,6 +2,8 @@
 
 import type * as React from 'react';
 
+import { useTranslations } from 'next-intl';
+
 import { Accordion } from '@repo/ui/components/accordion';
 import { Tree } from '@repo/ui/components/tree';
 import { Table } from '@repo/ui/components/table';
@@ -18,8 +20,15 @@ export const MdxAccordionItem = Accordion.Item;
 export const MdxAccordionTrigger = Accordion.Trigger;
 export const MdxAccordionContent = Accordion.Content;
 
-export function MdxTable({ className, ...props }: React.ComponentProps<typeof Table>) {
-  return <Table className={cn('text-sm [&_code]:whitespace-nowrap!', className)} {...props} />;
+export function MdxTable({ className, label, ...props }: React.ComponentProps<typeof Table>) {
+  const t = useTranslations('components.tableWrapper');
+  return (
+    <Table
+      label={label ?? t('region')}
+      className={cn('text-sm [&_code]:whitespace-nowrap!', className)}
+      {...props}
+    />
+  );
 }
 export const MdxTableHeader = Table.Header;
 export const MdxTableBody = Table.Body;

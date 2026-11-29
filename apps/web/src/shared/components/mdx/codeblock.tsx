@@ -5,22 +5,7 @@ import { useTranslations } from 'next-intl';
 import { normalizeTokens, Prism } from 'prism-react-renderer';
 import { CodeBlockCollapse } from './code-block-collapse';
 import { CopyButton } from './copy-button';
-
-const TOKEN_COLORS: [types: string[], style: React.CSSProperties][] = [
-  [
-    ['comment', 'prolog', 'doctype', 'cdata'],
-    { color: 'var(--code-comment)', fontStyle: 'italic' },
-  ],
-  [['punctuation', 'operator'], { color: 'var(--code-punctuation)' }],
-  [['keyword', 'builtin', 'important', 'atrule'], { color: 'var(--code-keyword)' }],
-  [['string', 'char', 'attr-value', 'inserted', 'regex'], { color: 'var(--code-string)' }],
-  [['function', 'class-name', 'maybe-class-name'], { color: 'var(--code-function)' }],
-  [
-    ['number', 'boolean', 'constant', 'symbol', 'attr-name', 'property'],
-    { color: 'var(--code-number)' },
-  ],
-  [['tag', 'selector', 'deleted'], { color: 'var(--code-tag)' }],
-];
+import { TOKEN_COLORS } from './code-theme';
 
 const TOKEN_STYLES = new Map(
   TOKEN_COLORS.flatMap(([types, style]) => types.map((type) => [type, style] as const)),
@@ -124,7 +109,7 @@ export function CodeBlock({
         {highlightLines(codeString, language).map((line, i) => (
           <div key={i} className="table-row">
             {showLineNumbers && (
-              <span className="bg-code text-muted-foreground/60 sticky left-0 table-cell w-10 pr-4 text-right tabular-nums select-none">
+              <span className="bg-code text-muted-foreground sticky left-0 table-cell w-10 pr-4 text-right tabular-nums select-none">
                 {i + 1}
               </span>
             )}
