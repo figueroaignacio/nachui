@@ -1,6 +1,11 @@
 'use client';
 
 import * as React from 'react';
+import { CheckIcon } from '../icons/check';
+import { ChevronLeftIcon } from '../icons/chevron-left';
+import { ChevronRightIcon } from '../icons/chevron-right';
+import { CopyIcon } from '../icons/copy';
+import { PencilIcon } from '../icons/pencil';
 import { cn } from '../lib/cn';
 import { useControllableState } from '../lib/use-controllable-state';
 
@@ -25,23 +30,6 @@ function Icon({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
     >
       {children}
     </svg>
-  );
-}
-
-function CopyIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-    </Icon>
-  );
-}
-
-function CheckIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M20 6 9 17l-5-5" />
-    </Icon>
   );
 }
 
@@ -82,31 +70,6 @@ function ShareIcon(props: IconProps) {
   );
 }
 
-function EditIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M4 20h4L19 9l-4-4L4 16z" />
-      <path d="m14 6 4 4" />
-    </Icon>
-  );
-}
-
-function ChevronLeftIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="m15 6-6 6 6 6" />
-    </Icon>
-  );
-}
-
-function ChevronRightIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="m9 6 6 6-6 6" />
-    </Icon>
-  );
-}
-
 const ActionsIcons = {
   copy: CopyIcon,
   check: CheckIcon,
@@ -114,7 +77,7 @@ const ActionsIcons = {
   thumbsUp: ThumbsUpIcon,
   thumbsDown: ThumbsDownIcon,
   share: ShareIcon,
-  edit: EditIcon,
+  edit: PencilIcon,
 };
 
 interface ActionsProps extends React.HTMLAttributes<HTMLDivElement> {

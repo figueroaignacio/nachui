@@ -361,6 +361,8 @@ If a file you paste imports `../lib/use-controllable-state`, `../lib/overlay` or
 
 The AI elements share one more file, [`arrival.ts`](https://github.com/figueroaignacio/nachui/blob/main/packages/ui/src/lib/arrival.ts). It is what makes a new message, a finished step or a counter animate when it changes, and stay still when the page first loads. Its four animations (`arrive`, `token`, `status` and `roll`) are plain keyframes: copy them from [`globals.css`](https://github.com/figueroaignacio/nachui/blob/main/packages/ui/src/css/globals.css) together with their `--animate-*` lines in `@theme`.
 
+They also draw their icons from the [NachUI icon set](/docs/elements/icons): a file that imports `../icons/check` needs `check.tsx` in `src/icons/`. Each icon is one small file with no imports besides React. The CLI copies the ones an element uses.
+
 #### Add the theme tokens
 
 Replace the contents of your main stylesheet (the one you noted in the first step) with the following. If your file already has its own `@import 'tailwindcss'` line, keep yours and paste everything below it.
@@ -656,6 +658,10 @@ Components import each other and the helpers through relative paths, like `../li
         <TreeItem value="src/hybrids/chat.tsx" label="chat.tsx" />
         <TreeItem value="src/hybrids/more" label="..." />
       </TreeItem>
+      <TreeItem value="src/icons" label="icons">
+        <TreeItem value="src/icons/check.tsx" label="check.tsx" />
+        <TreeItem value="src/icons/more" label="..." />
+      </TreeItem>
       <TreeItem value="src/lib" label="lib">
         <TreeItem value="src/lib/cn.ts" label="cn.ts" />
         <TreeItem value="src/lib/motion.ts" label="motion.ts" />
@@ -670,6 +676,7 @@ Components import each other and the helpers through relative paths, like `../li
 - `components/`: UI and layout elements
 - `ai/`: AI elements
 - `hybrids/`: hybrids, which combine UI and AI elements
+- `icons/`: the icons the AI elements use, one file each
 - `lib/`: the `cn` helper, the motion tokens and the shared helpers
 
 If you prefer another layout, like `components/ui/`, that works too. Just update the imports at the top of each file you paste to point at your folders, for example `@/lib/cn` in Next.js or `~/lib/cn` in React Router.

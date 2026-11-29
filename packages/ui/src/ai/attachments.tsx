@@ -2,54 +2,10 @@
 
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
+import { FileIcon } from '../icons/file';
+import { XIcon } from '../icons/x';
 import { cn } from '../lib/cn';
 import { ARRIVE, Arrivals, useArrival } from '../lib/arrival';
-
-type IconProps = React.SVGProps<SVGSVGElement> & {
-  size?: number | string;
-};
-
-function FileIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
-      <path d="M14 3v5h5" />
-    </svg>
-  );
-}
-
-function XIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
-    </svg>
-  );
-}
 
 interface AttachmentData {
   id: string;

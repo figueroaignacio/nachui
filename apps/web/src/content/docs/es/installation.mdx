@@ -361,6 +361,8 @@ Si un archivo que pegas importa `../lib/use-controllable-state`, `../lib/overlay
 
 Los elementos AI comparten un archivo más, [`arrival.ts`](https://github.com/figueroaignacio/nachui/blob/main/packages/ui/src/lib/arrival.ts). Es lo que hace que un mensaje nuevo, un paso terminado o un contador se animen cuando cambian, y se queden quietos cuando la página carga. Sus cuatro animaciones (`arrive`, `token`, `status` y `roll`) son keyframes comunes: cópialas de [`globals.css`](https://github.com/figueroaignacio/nachui/blob/main/packages/ui/src/css/globals.css) junto con sus líneas `--animate-*` de `@theme`.
 
+También toman sus íconos del [set de íconos de NachUI](/docs/elements/icons): un archivo que importa `../icons/check` necesita `check.tsx` en `src/icons/`. Cada ícono es un archivo chico sin más imports que React. El CLI copia los que usa cada elemento.
+
 #### Agrega los tokens del tema
 
 Reemplaza el contenido de tu hoja de estilos principal (la que anotaste en el primer paso) por lo siguiente. Si tu archivo ya tiene su propia línea `@import 'tailwindcss'`, conserva la tuya y pega todo lo demás debajo.
@@ -656,6 +658,10 @@ Los componentes se importan entre sí y a los helpers con rutas relativas, como 
         <TreeItem value="src/hybrids/chat.tsx" label="chat.tsx" />
         <TreeItem value="src/hybrids/more" label="..." />
       </TreeItem>
+      <TreeItem value="src/icons" label="icons">
+        <TreeItem value="src/icons/check.tsx" label="check.tsx" />
+        <TreeItem value="src/icons/more" label="..." />
+      </TreeItem>
       <TreeItem value="src/lib" label="lib">
         <TreeItem value="src/lib/cn.ts" label="cn.ts" />
         <TreeItem value="src/lib/motion.ts" label="motion.ts" />
@@ -670,6 +676,7 @@ Los componentes se importan entre sí y a los helpers con rutas relativas, como 
 - `components/`: elementos de UI y de layout
 - `ai/`: elementos de IA
 - `hybrids/`: híbridos, que combinan elementos de UI y de IA
+- `icons/`: los íconos que usan los elementos de IA, un archivo cada uno
 - `lib/`: el helper `cn`, los tokens de movimiento y los helpers compartidos
 
 Si prefieres otra estructura, como `components/ui/`, también funciona. Solo actualiza los imports al principio de cada archivo que pegues para que apunten a tus carpetas, por ejemplo `@/lib/cn` en Next.js o `~/lib/cn` en React Router.

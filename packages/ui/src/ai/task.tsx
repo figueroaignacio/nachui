@@ -2,6 +2,10 @@
 
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import * as React from 'react';
+import { AlertCircleIcon } from '../icons/alert-circle';
+import { CheckIcon } from '../icons/check';
+import { ChevronDownIcon } from '../icons/chevron-down';
+import { LoaderIcon } from '../icons/loader';
 import { cn } from '../lib/cn';
 import {
   ARRIVE,
@@ -23,88 +27,6 @@ const INSTANT_COLLAPSE: Variants = {
 type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
-
-function ChevronDownIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
-
-function CheckIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  );
-}
-
-function LoaderIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M12 3a9 9 0 1 0 9 9" />
-    </svg>
-  );
-}
-
-function AlertIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 8v4" />
-      <path d="M12 16h.01" />
-    </svg>
-  );
-}
 
 function DotIcon({ size = 24, ...props }: IconProps) {
   return (
@@ -169,7 +91,7 @@ const STATUS_ICON: Record<TaskStatus, React.ComponentType<IconProps>> = {
   pending: DotIcon,
   active: LoaderIcon,
   complete: CheckIcon,
-  error: AlertIcon,
+  error: AlertCircleIcon,
 };
 
 const STATUS_TONE: Record<TaskStatus, string> = {

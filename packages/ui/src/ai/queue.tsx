@@ -2,50 +2,12 @@
 
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import * as React from 'react';
+import { CheckIcon } from '../icons/check';
+import { ChevronDownIcon } from '../icons/chevron-down';
 import { cn } from '../lib/cn';
 import { ARRIVE, AUTO_HEIGHT, Arrivals, Roll, useArrival, useAutoHeight } from '../lib/arrival';
 import { collapse, springs, still } from '../lib/motion';
 import { useControllableState } from '../lib/use-controllable-state';
-
-type IconProps = React.SVGProps<SVGSVGElement> & {
-  size?: number | string;
-};
-
-function Svg({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      {children}
-    </svg>
-  );
-}
-
-function ChevronDownIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="m6 9 6 6 6-6" />
-    </Svg>
-  );
-}
-
-function CheckIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="M20 6 9 17l-5-5" />
-    </Svg>
-  );
-}
 
 const INSTANT_COLLAPSE: Variants = {
   closed: { height: 0, opacity: 0, transition: still },

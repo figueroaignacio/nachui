@@ -2,55 +2,12 @@
 
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import * as React from 'react';
+import { BookIcon } from '../icons/book';
+import { ChevronDownIcon } from '../icons/chevron-down';
 import { cn } from '../lib/cn';
 import { ARRIVE, AUTO_HEIGHT, Arrivals, useArrival, useAutoHeight } from '../lib/arrival';
 import { collapse, springs, still } from '../lib/motion';
 import { useControllableState } from '../lib/use-controllable-state';
-
-type IconProps = React.SVGProps<SVGSVGElement> & {
-  size?: number | string;
-};
-
-function ChevronDownIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
-
-function BookIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-    </svg>
-  );
-}
 
 const INSTANT_COLLAPSE: Variants = {
   closed: { height: 0, opacity: 0, transition: still },

@@ -1,53 +1,17 @@
 'use client';
 
 import * as React from 'react';
+import { AlertCircleIcon } from '../icons/alert-circle';
+import { ArrowRightIcon } from '../icons/arrow-right';
+import { LoaderIcon } from '../icons/loader';
+import { PaperclipIcon } from '../icons/paperclip';
+import { XIcon } from '../icons/x';
 import { cn } from '../lib/cn';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
-
-function PaperclipIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M20 11.5 12.5 19a4.5 4.5 0 0 1-6.4-6.4l7.6-7.6a3 3 0 0 1 4.3 4.3l-7.6 7.6a1.5 1.5 0 0 1-2.1-2.1l7-7" />
-    </svg>
-  );
-}
-
-function SendIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M4 12h15" />
-      <path d="m13 6 6 6-6 6" />
-    </svg>
-  );
-}
 
 function SquareIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
   return (
@@ -65,69 +29,6 @@ function SquareIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       {...props}
     >
       <rect x="7" y="7" width="10" height="10" rx="2" />
-    </svg>
-  );
-}
-
-function LoaderIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M12 3a9 9 0 1 0 9 9" />
-    </svg>
-  );
-}
-
-function AlertIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 8v4" />
-      <path d="M12 16h.01" />
-    </svg>
-  );
-}
-
-function XIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
     </svg>
   );
 }
@@ -755,9 +656,9 @@ const PromptInputSubmit = ({
 
   const icon = () => {
     if (status === 'streaming') return <SquareIcon />;
-    if (status === 'error') return <AlertIcon />;
+    if (status === 'error') return <AlertCircleIcon />;
     if (status === 'submitted') return <LoaderIcon className="motion-safe:animate-spin" />;
-    return <SendIcon />;
+    return <ArrowRightIcon />;
   };
 
   const defaultDisabled = busy

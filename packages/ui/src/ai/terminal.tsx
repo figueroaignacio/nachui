@@ -1,6 +1,9 @@
 'use client';
 
 import * as React from 'react';
+import { CheckIcon } from '../icons/check';
+import { CopyIcon } from '../icons/copy';
+import { LoaderIcon } from '../icons/loader';
 import { cn } from '../lib/cn';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -24,31 +27,6 @@ function Svg({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
     >
       {children}
     </svg>
-  );
-}
-
-function CopyIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-    </Svg>
-  );
-}
-
-function CheckIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="M20 6 9 17l-5-5" />
-    </Svg>
-  );
-}
-
-function LoaderIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="M12 3a9 9 0 1 0 9 9" />
-    </Svg>
   );
 }
 

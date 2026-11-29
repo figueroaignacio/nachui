@@ -2,6 +2,8 @@
 
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import * as React from 'react';
+import { ChevronDownIcon } from '../icons/chevron-down';
+import { RouteIcon } from '../icons/route';
 import { cn } from '../lib/cn';
 import {
   ARRIVE,
@@ -23,48 +25,6 @@ const INSTANT_COLLAPSE: Variants = {
 type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
-
-function ChevronDownIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
-
-function RouteIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <circle cx="6" cy="19" r="3" />
-      <circle cx="18" cy="5" r="3" />
-      <path d="M9 19h5a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h5" />
-    </svg>
-  );
-}
 
 function DotIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
   return (

@@ -2,6 +2,10 @@
 
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import * as React from 'react';
+import { CheckIcon } from '../icons/check';
+import { ChevronDownIcon } from '../icons/chevron-down';
+import { LoaderIcon } from '../icons/loader';
+import { XIcon } from '../icons/x';
 import { cn } from '../lib/cn';
 import { AUTO_HEIGHT, Roll, STATUS_IN, useAutoHeight, useChanged } from '../lib/arrival';
 import { collapse, springs, still } from '../lib/motion';
@@ -31,43 +35,10 @@ function Svg({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
   );
 }
 
-function ChevronDownIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="m6 9 6 6 6-6" />
-    </Svg>
-  );
-}
-
-function CheckIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="M20 6 9 17l-5-5" />
-    </Svg>
-  );
-}
-
-function XIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
-    </Svg>
-  );
-}
-
 function SkipIcon(props: IconProps) {
   return (
     <Svg {...props}>
       <path d="M6 12h12" />
-    </Svg>
-  );
-}
-
-function LoaderIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="M12 3a9 9 0 1 0 9 9" />
     </Svg>
   );
 }

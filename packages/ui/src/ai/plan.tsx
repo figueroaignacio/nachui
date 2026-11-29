@@ -2,6 +2,10 @@
 
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import * as React from 'react';
+import { AlertCircleIcon } from '../icons/alert-circle';
+import { CheckIcon } from '../icons/check';
+import { ChevronDownIcon } from '../icons/chevron-down';
+import { LoaderIcon } from '../icons/loader';
 import { cn } from '../lib/cn';
 import { AUTO_HEIGHT, Roll, STATUS_IN, useAutoHeight, useChanged } from '../lib/arrival';
 import { collapse, springs, still } from '../lib/motion';
@@ -28,40 +32,6 @@ function Svg({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
     >
       {children}
     </svg>
-  );
-}
-
-function ChevronDownIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="m6 9 6 6 6-6" />
-    </Svg>
-  );
-}
-
-function CheckIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="M20 6 9 17l-5-5" />
-    </Svg>
-  );
-}
-
-function LoaderIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="M12 3a9 9 0 1 0 9 9" />
-    </Svg>
-  );
-}
-
-function AlertIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 8v4" />
-      <path d="M12 16h.01" />
-    </Svg>
   );
 }
 
@@ -104,7 +74,7 @@ const STATUS_ICON: Record<PlanStepStatus, React.ComponentType<IconProps>> = {
   active: LoaderIcon,
   complete: CheckIcon,
   skipped: SkipIcon,
-  error: AlertIcon,
+  error: AlertCircleIcon,
 };
 
 const STATUS_TONE: Record<PlanStepStatus, string> = {

@@ -1,58 +1,10 @@
 'use client';
 
 import * as React from 'react';
+import { AlertTriangleIcon } from '../icons/alert-triangle';
+import { CheckIcon } from '../icons/check';
+import { CopyIcon } from '../icons/copy';
 import { cn } from '../lib/cn';
-
-type IconProps = React.SVGProps<SVGSVGElement> & {
-  size?: number | string;
-};
-
-function Svg({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      {children}
-    </svg>
-  );
-}
-
-function CopyIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-    </Svg>
-  );
-}
-
-function CheckIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="M20 6 9 17l-5-5" />
-    </Svg>
-  );
-}
-
-function AlertIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0" />
-      <path d="M12 9v4" />
-      <path d="M12 17h.01" />
-    </Svg>
-  );
-}
 
 const COPIED_TIMEOUT = 1500;
 
@@ -226,7 +178,7 @@ const StackTraceHeader = ({
       {...props}
     >
       <span aria-hidden="true" className="text-destructive-text mt-0.5 flex shrink-0">
-        <AlertIcon size={14} />
+        <AlertTriangleIcon size={14} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-destructive-text font-mono text-xs font-medium">{name}</span>

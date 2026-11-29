@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import * as React from 'react';
+import { ChevronDownIcon } from '../icons/chevron-down';
 import { cn } from '../lib/cn';
 import { AUTO_HEIGHT, useAutoHeight } from '../lib/arrival';
 import { collapse, springs, still } from '../lib/motion';
@@ -29,26 +30,6 @@ function BrainIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       <path d="M12 5a3 3 0 0 0-6 0 3 3 0 0 0-2 5.2A3 3 0 0 0 6 16a3 3 0 0 0 6 0Z" />
       <path d="M12 5a3 3 0 0 1 6 0 3 3 0 0 1 2 5.2A3 3 0 0 1 18 16a3 3 0 0 1-6 0Z" />
       <path d="M12 5v11" />
-    </svg>
-  );
-}
-
-function ChevronDownIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="m6 9 6 6 6-6" />
     </svg>
   );
 }
