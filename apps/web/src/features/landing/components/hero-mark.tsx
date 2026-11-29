@@ -2,7 +2,7 @@ import { SYMBOL_BLOCK, SYMBOL_PIECE } from '@/components/common/logo';
 
 /**
  * The Lift mark as the backdrop of the hero: the block in gray with the edge
- * light, the piece in persimmon. Its size and place come from `--hero-mark`.
+ * light, the piece in lemon. Its size and place come from `--hero-mark`.
  */
 export function HeroMark() {
   return (

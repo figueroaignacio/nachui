@@ -193,7 +193,7 @@ function Blockquote({ className, children, ...props }: React.HTMLAttributes<HTML
       {...props}
     >
       <div className="bg-background mt-0.5 shrink-0 rounded-md p-1.5">
-        <AlertTriangleIcon className="stroke-primary size-4" />
+        <AlertTriangleIcon className="stroke-warning-text size-4" />
       </div>
       <div className="text-[15px] leading-[1.7] [&>div]:mt-0 [&>p]:mt-0">{children}</div>
     </blockquote>
