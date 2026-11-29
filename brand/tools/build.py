@@ -10,9 +10,9 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.p
 INK = '#141414'
 NIGHT = '#070707'
 PAPER = '#ffffff'
-ACCENT = '#f26829'
-ACCENT_DARK = '#f8894b'
-ACCENT_DEEP = '#451a0b'
+ACCENT = '#f2ed2b'
+ACCENT_DARK = '#eae14a'
+ACCENT_DEEP = '#2c2b00'
 
 K = 100 / B
 GAP = 30
