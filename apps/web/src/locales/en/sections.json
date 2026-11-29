@@ -45,7 +45,11 @@
   },
   "footer": {
     "builtBy": "Built by",
-    "source": "The source code is available on"
+    "source": "Source on GitHub",
+    "headline": "Take the piece.",
+    "nav": "Footer",
+    "github": "NachUI on GitHub",
+    "reportIssue": "Report an issue"
   },
   "faq": {
     "title": "Ownership, Control, and Transparent Code",

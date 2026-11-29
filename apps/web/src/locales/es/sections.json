@@ -45,7 +45,11 @@
   },
   "footer": {
     "builtBy": "Hecho por",
-    "source": "El código fuente está disponible en"
+    "source": "Código en GitHub",
+    "headline": "Llevate la pieza.",
+    "nav": "Pie de página",
+    "github": "NachUI en GitHub",
+    "reportIssue": "Reportar un problema"
   },
   "faq": {
     "title": "Propiedad, Control y Código Transparente",
