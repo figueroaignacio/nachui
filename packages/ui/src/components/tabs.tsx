@@ -245,7 +245,7 @@ const TabsTrigger = ({
   const finalSize = size || contextSize;
   const shouldReduceMotion = useReducedMotion();
   const domValue = toDomId(value);
-  const hasPanel = isActive || mountedPanels.has(value);
+  const hasPanel = mountedPanels.has(value);
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     onClick?.(e);
@@ -340,10 +340,12 @@ const TabsContent = ({
   const isActive = activeTab === value;
   const domValue = toDomId(value);
 
+  const isRendered = isActive || forceMount;
+
   React.useLayoutEffect(() => {
-    if (!forceMount) return;
+    if (!isRendered) return;
     return registerPanel(value);
-  }, [forceMount, registerPanel, value]);
+  }, [isRendered, registerPanel, value]);
 
   if (!isActive && !forceMount) return null;
 

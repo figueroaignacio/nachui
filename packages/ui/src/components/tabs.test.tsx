@@ -210,6 +210,40 @@ describe('Tabs accessibility fixes', () => {
     expect(screen.getByRole('tab', { name: 'Team' })).not.toHaveAttribute('aria-controls');
   });
 
+  it('leaves aria-controls off when no panel is mounted', () => {
+    render(
+      <Tabs defaultValue="preview">
+        <Tabs.List>
+          <Tabs.Trigger value="preview">Preview</Tabs.Trigger>
+          <Tabs.Trigger value="code">Code</Tabs.Trigger>
+        </Tabs.List>
+      </Tabs>,
+    );
+    expect(screen.getByRole('tab', { name: 'Preview' })).not.toHaveAttribute('aria-controls');
+    expect(screen.getByRole('tab', { name: 'Code' })).not.toHaveAttribute('aria-controls');
+  });
+
+  it('points aria-controls at the active panel once it mounts', async () => {
+    const user = userEvent.setup();
+    render(
+      <Tabs defaultValue="a">
+        <Tabs.List>
+          <Tabs.Trigger value="a">A</Tabs.Trigger>
+          <Tabs.Trigger value="b">B</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="b">Panel B</Tabs.Content>
+      </Tabs>,
+    );
+    expect(screen.getByRole('tab', { name: 'A' })).not.toHaveAttribute('aria-controls');
+    expect(screen.getByRole('tab', { name: 'B' })).not.toHaveAttribute('aria-controls');
+    await user.click(screen.getByRole('tab', { name: 'B' }));
+    expect(screen.getByRole('tab', { name: 'B' })).toHaveAttribute(
+      'aria-controls',
+      screen.getByRole('tabpanel', { name: 'B' }).id,
+    );
+    expect(screen.getByRole('tab', { name: 'A' })).not.toHaveAttribute('aria-controls');
+  });
+
   it('keeps force mounted panels in the DOM, hidden, with their state', async () => {
     const user = userEvent.setup();
     render(
