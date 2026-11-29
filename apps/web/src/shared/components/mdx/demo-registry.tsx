@@ -285,6 +285,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   plan: {
     default: () => import('@repo/ui/src/demos/plan/default').then((m) => m.Default),
     live: () => import('@repo/ui/src/demos/plan/live').then((m) => m.Live),
+    statuses: () => import('@repo/ui/src/demos/plan/statuses').then((m) => m.Statuses),
   },
   popover: {
     default: () => import('@repo/ui/src/demos/popover/default').then((m) => m.Default),
@@ -407,6 +408,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   subagent: {
     default: () => import('@repo/ui/src/demos/subagent/default').then((m) => m.Default),
+    statuses: () => import('@repo/ui/src/demos/subagent/statuses').then((m) => m.Statuses),
   },
   suggestion: {
     default: () => import('@repo/ui/src/demos/suggestion/default').then((m) => m.Default),

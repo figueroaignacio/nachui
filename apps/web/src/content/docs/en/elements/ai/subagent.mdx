@@ -54,6 +54,8 @@ Subagent
 
 `status` goes on the root: `pending` is queued, `running` spins, `complete` checks off, `error` flags it and `stopped` covers a run the reader cancelled. `meta` is free text for the numbers you have, like tools used or time; it hides below 640px so the task keeps its room.
 
+<ComponentPreview component="subagent" demo="statuses" />
+
 ## Accessibility
 
 - The header is a button with `aria-expanded` that controls the content, which is a region named after it.

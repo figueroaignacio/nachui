@@ -510,6 +510,7 @@ export const DEMO_REGISTRY = {
   plan: {
     default: 'packages/ui/src/demos/plan/default.tsx',
     live: 'packages/ui/src/demos/plan/live.tsx',
+    statuses: 'packages/ui/src/demos/plan/statuses.tsx',
   },
   popover: {
     default: 'packages/ui/src/demos/popover/default.tsx',
@@ -632,6 +633,7 @@ export const DEMO_REGISTRY = {
   },
   subagent: {
     default: 'packages/ui/src/demos/subagent/default.tsx',
+    statuses: 'packages/ui/src/demos/subagent/statuses.tsx',
   },
   suggestion: {
     default: 'packages/ui/src/demos/suggestion/default.tsx',
