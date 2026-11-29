@@ -15,7 +15,7 @@ export function Attachments() {
         <PromptInput.Footer>
           <PromptInput.Tools>
             <PromptInput.AddAttachments />
-            <PromptInput.Button label="Model">gpt-5</PromptInput.Button>
+            <PromptInput.Button label="Model: gpt-5">gpt-5</PromptInput.Button>
           </PromptInput.Tools>
           <PromptInput.Submit />
         </PromptInput.Footer>
