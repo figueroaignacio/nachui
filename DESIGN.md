@@ -2,11 +2,11 @@
 
 ## 1. Visual Theme & Atmosphere
 
-NachUI is a **quiet, soft minimalist** system. Persimmon, a warm orange, carries the actions and the brand; the neutrals are pure gray, and hierarchy comes from contrast, type and spacing.
+NachUI is a **quiet, soft minimalist** system. Limón, a bright lemon yellow, carries the actions; the neutrals are pure gray, and hierarchy comes from contrast, type and spacing.
 
 - **Pure light grays** in light mode: a white page (zero chroma) with light gray islands on it and white cards on the islands
 - **Pure neutral grays** in dark mode (zero chroma), stepped so islands, cards and popovers stack clearly on a near-black page
-- **Persimmon primary**: a bright persimmon with ink text in light mode and a softer persimmon with deep brown text in dark mode, like a highlighter on paper. Everything around it stays pure gray, so persimmon is the only brand color. In light mode it is a fill, never text on white (3.1:1): links and labels stay `foreground`, with a persimmon underline or chip when they need the accent
+- **Limón primary**: a bright lemon with ink text in light mode and a slightly softer lemon with deep olive text in dark mode, like a highlighter on paper. Everything around it stays pure gray, so lemon is the only accent color. In light mode it is a fill, never text, icon or stroke on white (1.2:1): links and labels stay `foreground`, with a lemon underline or chip when they need the accent, and the focus ring uses a deep olive that clears 3:1. Unchecked checkboxes and radios take `border-interactive`, not `primary`
 - **Soft, device-like corners** (base 1.125rem): controls read as pills and surfaces curve generously, with a small fixed scale described in section 4
 - **Relief on every edge**: raised surfaces carry a thin light just inside their edge, sunk ones an inner shadow, so nothing reads as a flat cutout (section 4)
 - **Soft, tokenized elevation** in both modes. Shadows are gentle in light mode and deeper in dark mode, where they do more of the work of separating surfaces
@@ -35,25 +35,25 @@ Each surface has a matching `*-foreground` token for text on it. In dark mode th
 
 ### Interactive Colors
 
-| Token                  | Light Mode            | Dark Mode             | Role                                       |
-| ---------------------- | --------------------- | --------------------- | ------------------------------------------ |
-| **Primary**            | `oklch(68% 0.185 42)` | `oklch(74% 0.155 48)` | Main buttons, checked controls             |
-| **Primary Foreground** | `oklch(19% 0 0)`      | `oklch(28% 0.07 40)`  | Text on primary                            |
-| **Secondary**          | `oklch(92.5% 0 0)`    | `oklch(30.5% 0 0)`    | Secondary buttons, chips                   |
-| **Accent**             | `oklch(94% 0 0)`      | `oklch(30.5% 0 0)`    | Subtle hover and selected backgrounds      |
-| **Muted**              | `oklch(91.5% 0 0)`    | `oklch(30.5% 0 0)`    | Item highlight in menus, tracks, skeletons |
-| **Muted Foreground**   | `oklch(46% 0 0)`      | `oklch(76% 0 0)`      | Captions, placeholders, secondary text     |
-| **Muted Strong**       | `oklch(36% 0 0)`      | `oklch(87% 0 0)`      | Long-form reading text                     |
+| Token                  | Light Mode            | Dark Mode              | Role                                       |
+| ---------------------- | --------------------- | ---------------------- | ------------------------------------------ |
+| **Primary**            | `oklch(92% 0.19 108)` | `oklch(89% 0.165 106)` | Main buttons, checked controls             |
+| **Primary Foreground** | `oklch(19% 0 0)`      | `oklch(28% 0.06 108)`  | Text on primary                            |
+| **Secondary**          | `oklch(92.5% 0 0)`    | `oklch(30.5% 0 0)`     | Secondary buttons, chips                   |
+| **Accent**             | `oklch(94% 0 0)`      | `oklch(30.5% 0 0)`     | Subtle hover and selected backgrounds      |
+| **Muted**              | `oklch(91.5% 0 0)`    | `oklch(30.5% 0 0)`     | Item highlight in menus, tracks, skeletons |
+| **Muted Foreground**   | `oklch(46% 0 0)`      | `oklch(76% 0 0)`       | Captions, placeholders, secondary text     |
+| **Muted Strong**       | `oklch(36% 0 0)`      | `oklch(87% 0 0)`       | Long-form reading text                     |
 
 ### Lines and Focus
 
-| Token                  | Light Mode            | Dark Mode             | Role                                                               |
-| ---------------------- | --------------------- | --------------------- | ------------------------------------------------------------------ |
-| **Border**             | `oklch(88.5% 0 0)`    | `oklch(33.5% 0 0)`    | Default stroke on surfaces and dividers                            |
-| **Border Interactive** | `oklch(60% 0 0)`      | `oklch(55% 0 0)`      | Hover and focus-within stroke on fields, scrollbar thumb           |
-| **Input**              | `oklch(82% 0 0)`      | `oklch(37% 0 0)`      | Strokes of the few controls that keep one, active tab in dark mode |
-| **Ring**               | `oklch(68% 0.185 42)` | `oklch(74% 0.155 48)` | Focus rings                                                        |
-| **Rule**               | `oklch(88.5% 0 0)`    | `oklch(33.5% 0 0)`    | Editorial hairlines (`section-rule`, `rule-bleed`)                 |
+| Token                  | Light Mode             | Dark Mode              | Role                                                               |
+| ---------------------- | ---------------------- | ---------------------- | ------------------------------------------------------------------ |
+| **Border**             | `oklch(88.5% 0 0)`     | `oklch(33.5% 0 0)`     | Default stroke on surfaces and dividers                            |
+| **Border Interactive** | `oklch(60% 0 0)`       | `oklch(55% 0 0)`       | Hover and focus-within stroke on fields, scrollbar thumb           |
+| **Input**              | `oklch(82% 0 0)`       | `oklch(37% 0 0)`       | Strokes of the few controls that keep one, active tab in dark mode |
+| **Ring**               | `oklch(52% 0.112 108)` | `oklch(89% 0.165 106)` | Focus rings                                                        |
+| **Rule**               | `oklch(88.5% 0 0)`     | `oklch(33.5% 0 0)`     | Editorial hairlines (`section-rule`, `rule-bleed`)                 |
 
 ### Feedback Colors
 

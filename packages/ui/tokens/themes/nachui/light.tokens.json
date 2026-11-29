@@ -96,8 +96,8 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.68, 0.185, 42],
-          "hex": "#f26829"
+          "components": [0.92, 0.19, 108],
+          "hex": "#f2ed2b"
         }
       },
       "primary-foreground": {
@@ -194,8 +194,8 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.68, 0.185, 42],
-          "hex": "#f26829"
+          "components": [0.52, 0.112, 108],
+          "hex": "#706d00"
         }
       },
       "rule": {
