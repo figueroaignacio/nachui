@@ -7,7 +7,7 @@ import { Table } from '../../../../components/table';
 
 function Included() {
   return (
-    <span aria-label="Included" className="text-primary inline-flex items-center">
+    <span aria-label="Included" className="text-foreground inline-flex items-center">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="16"

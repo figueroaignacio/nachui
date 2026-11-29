@@ -17,7 +17,7 @@ function CheckIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="text-primary mt-0.5"
+      className="text-foreground mt-0.5"
     >
       <path d="M20 6 9 17l-5-5" />
     </svg>
