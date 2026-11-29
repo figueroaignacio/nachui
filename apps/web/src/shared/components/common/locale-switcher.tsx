@@ -6,6 +6,7 @@ import { Button } from '@repo/ui/components/button';
 import { DropdownMenu } from '@repo/ui/components/dropdown-menu';
 import { CheckIcon } from '@repo/ui/icons/check';
 import { LanguagesIcon } from '@repo/ui/icons/languages';
+import { cn } from '@repo/ui/lib/cn';
 import type { Locale } from 'next-intl';
 import { useLocale, useTranslations } from 'next-intl';
 import { useTransition } from 'react';
@@ -15,7 +16,7 @@ const LOCALE_NAMES: Record<string, string> = {
   es: 'Español',
 };
 
-export function LocaleSwitcher() {
+export function LocaleSwitcher({ className }: { className?: string }) {
   const router = useRouter();
   const pathname = usePathname();
   const locale = useLocale();
@@ -38,7 +39,7 @@ export function LocaleSwitcher() {
           size="icon"
           title={t('label')}
           aria-label={`${t('label')}: ${localeName(locale)}`}
-          className="text-muted-foreground hover:text-foreground size-8"
+          className={cn('text-muted-foreground hover:text-foreground size-8', className)}
         >
           <LanguagesIcon size={16} aria-hidden="true" />
         </Button>
