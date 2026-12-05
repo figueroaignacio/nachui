@@ -252,11 +252,7 @@ const SidebarProvider = ({
         data-slot="sidebar-wrapper"
         data-state={state}
         style={vars}
-        className={cn(
-          'group/sidebar-wrapper flex min-h-svh w-full overflow-x-clip',
-          'has-[>[data-slot=sidebar][data-variant=inset]]:bg-surface-muted',
-          className,
-        )}
+        className={cn('group/sidebar-wrapper flex min-h-svh w-full overflow-x-clip', className)}
         {...props}
       >
         {children}
@@ -763,7 +759,7 @@ const SidebarInset = ({
     data-slot="sidebar-inset"
     className={cn(
       'bg-background relative flex min-w-0 flex-1 flex-col',
-      'group-has-[>[data-slot=sidebar][data-variant=inset]]/sidebar-wrapper:ring-border group-has-[>[data-slot=sidebar][data-variant=inset]]/sidebar-wrapper:m-2 group-has-[>[data-slot=sidebar][data-variant=inset]]/sidebar-wrapper:rounded-lg group-has-[>[data-slot=sidebar][data-variant=inset]]/sidebar-wrapper:border group-has-[>[data-slot=sidebar][data-variant=inset]]/sidebar-wrapper:ring-2',
+      'group-has-[>[data-slot=sidebar][data-variant=inset]]/sidebar-wrapper:bg-surface-muted group-has-[>[data-slot=sidebar][data-variant=inset]]/sidebar-wrapper:m-2 group-has-[>[data-slot=sidebar][data-variant=inset]]/sidebar-wrapper:rounded-lg group-has-[>[data-slot=sidebar][data-variant=inset]]/sidebar-wrapper:shadow-xs',
       className,
     )}
     {...props}

@@ -100,14 +100,16 @@ describe('Sidebar in a real browser', () => {
     expect(tooltip.element().getBoundingClientRect().left).toBeGreaterThanOrEqual(item.right);
   });
 
-  it('frames the inset as a card in the inset variant', async () => {
+  it('draws the inset as an island in the inset variant', async () => {
     await render(<Shell variant="inset" />);
     const inset = document.querySelector('[data-slot="sidebar-inset"]') as HTMLElement;
     const style = getComputedStyle(inset);
     expect(style.marginTop).toBe('8px');
-    expect(style.borderTopWidth).toBe('1px');
+    expect(style.borderTopWidth).toBe('0px');
+    expect(style.boxShadow).not.toBe('none');
+    expect(style.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
     const wrapper = document.querySelector('[data-slot="sidebar-wrapper"]') as HTMLElement;
-    expect(getComputedStyle(wrapper).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+    expect(getComputedStyle(wrapper).backgroundColor).toBe('rgba(0, 0, 0, 0)');
     expect(
       rect('[data-slot="sidebar-inset"]').left - rect('[data-slot="sidebar-inner"]').right,
     ).toBe(8);
