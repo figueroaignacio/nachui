@@ -253,6 +253,7 @@ Every animation in NachUI is made of the same material: springy, a little playfu
 - **Three springs, no more**: `snappy` (550 / 22 / 0.6) for hover, press and toggles; `smooth` (380 / 24 / 0.8) for panels, menus and collapsibles; `gentle` (200 / 20 / 1) for large surfaces like dialogs and drawers. All three are underdamped on purpose: things overshoot their target a touch and settle back, which is what reads as friendly. The overshoot is small and quick, one visible bounce and done.
 - **State changes use springs, never durations.** Springs are interruptible: opening and closing mid flight continues from the current position with its velocity. Fixed durations are reserved for opacity and for loops.
 - **Nothing longer than 0.3s** on anything the user is waiting for.
+- **CSS transitions borrow the snappy spring.** A hover or press written in CSS, where motion would be overkill, uses `ease-snappy` with `duration-360`: `--ease-snappy` in `globals.css` is `springs.snappy` sampled into `linear()`, and `motion.test.ts` keeps the two in step. Never write a `cubic-bezier` of your own.
 
 ### Depth of field
 

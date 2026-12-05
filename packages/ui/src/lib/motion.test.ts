@@ -1,3 +1,6 @@
+// @vitest-environment node
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   backdrop,
@@ -91,5 +94,53 @@ describe('motion presets', () => {
     for (const state of Object.values(collapse)) {
       expect(Object.keys(state).sort()).toEqual(['height', 'opacity', 'transition']);
     }
+  });
+});
+
+function simulateSnappy() {
+  const { stiffness, damping, mass } = springs.snappy as {
+    stiffness: number;
+    damping: number;
+    mass: number;
+  };
+  const dt = 1 / 6000;
+  const samples: number[] = [];
+  let position = 0;
+  let velocity = 0;
+  let settledAt = 0;
+  for (let step = 0; step < 6000; step += 1) {
+    const acceleration = (-stiffness * (position - 1) - damping * velocity) / mass;
+    velocity += acceleration * dt;
+    position += velocity * dt;
+    samples.push(position);
+    if (Math.abs(position - 1) > 0.001 || Math.abs(velocity) > 0.05) settledAt = (step + 1) * dt;
+  }
+  const at = (seconds: number) =>
+    samples[Math.min(Math.round(seconds / dt), samples.length - 1)] ?? 1;
+  return { at, settledAt };
+}
+
+describe('the CSS snappy easing', () => {
+  const css = readFileSync(fileURLToPath(new URL('../css/globals.css', import.meta.url)), 'utf8');
+  const match = /--ease-snappy:\s*linear\(([^)]*)\)/.exec(css);
+  const { at, settledAt } = simulateSnappy();
+  const duration = 0.36;
+
+  it('settles in the duration DESIGN.md pairs it with', () => {
+    expect(Math.abs(settledAt - duration)).toBeLessThan(0.01);
+  });
+
+  it('follows springs.snappy at every stop', () => {
+    expect(match).not.toBeNull();
+    const stops = (match?.[1] ?? '').split(',').map((stop) => stop.trim().split(/\s+/));
+    expect(stops.length).toBeGreaterThan(10);
+    stops.forEach((stop, index) => {
+      const value = Number(stop[0]);
+      const percent =
+        stop[1] !== undefined
+          ? Number(stop[1].replace('%', ''))
+          : (index / (stops.length - 1)) * 100;
+      expect(Math.abs(value - at((percent / 100) * duration))).toBeLessThan(0.02);
+    });
   });
 });
