@@ -119,6 +119,9 @@ interface NumberFieldContextValue {
   onInputKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 
+const REPEAT_DELAY_MS = 400;
+const REPEAT_EVERY_MS = 100;
+
 const NumberFieldContext = React.createContext<NumberFieldContextValue | null>(null);
 
 function useNumberFieldContext(): NumberFieldContextValue {
@@ -497,17 +500,14 @@ function useRepeatPress(action: () => boolean) {
     const start = () => {
       stop();
       if (!actionRef.current()) return;
-      let delay = 400;
       const tick = () => {
         if (!actionRef.current()) {
           stop();
           return;
         }
-        delay = Math.max(40, delay * 0.75);
-        timer = setTimeout(tick, delay);
+        timer = setTimeout(tick, REPEAT_EVERY_MS);
       };
-      timer = setTimeout(tick, delay);
-      delay = 160;
+      timer = setTimeout(tick, REPEAT_DELAY_MS);
       window.addEventListener('pointerup', stop);
       window.addEventListener('pointercancel', stop);
     };

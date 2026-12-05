@@ -58,6 +58,19 @@ describe('NumberField in a real browser', () => {
     await expect.element(screen.getByRole('button', { name: 'Increase' })).toBeDisabled();
   });
 
+  it('waits 400ms after the first step, then repeats every 100ms', async () => {
+    const screen = await render(<Quantity defaultValue={1} />);
+    const increase = screen.getByRole('button', { name: 'Increase' }).element();
+    const input = screen.getByRole('spinbutton').element() as HTMLInputElement;
+    pointer('pointerdown', increase);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    expect(input.value).toBe('2');
+    await new Promise((resolve) => setTimeout(resolve, 450));
+    pointer('pointerup', window);
+    expect(Number(input.value)).toBeGreaterThanOrEqual(5);
+    expect(Number(input.value)).toBeLessThanOrEqual(6);
+  });
+
   it('stops repeating when the pointer is released', async () => {
     const screen = await render(<Quantity defaultValue={1} />);
     const increase = screen.getByRole('button', { name: 'Increase' }).element();

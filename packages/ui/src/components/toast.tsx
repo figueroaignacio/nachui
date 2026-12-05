@@ -1,10 +1,11 @@
 'use client';
 
 import { cva, type VariantProps } from 'class-variance-authority';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useDragControls, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../lib/cn';
+import { buzz, GESTURE_EDGE, isFinger, shouldCommit } from '../lib/gesture';
 import { springs } from '../lib/motion';
 import { useIsClient } from '../lib/overlay';
 
@@ -157,8 +158,6 @@ const REDUCED_MOTION_PROPS = {
 
 const DEFAULT_DURATION = 5000;
 const DEFAULT_ACTION_DURATION = 10000;
-const SWIPE_DISTANCE = 80;
-const SWIPE_VELOCITY = 500;
 
 const toastVariants = cva(
   'pointer-events-auto relative flex w-full items-center gap-3 overflow-hidden rounded-md p-3.5 bg-popover shadow-md touch-pan-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
@@ -233,6 +232,8 @@ function ToastItem({ toast: t, onDismiss, position, dismissLabel, regionPaused }
   const [hovered, setHovered] = React.useState(false);
   const [pressed, setPressed] = React.useState(false);
   const [dragging, setDragging] = React.useState(false);
+  const dragControls = useDragControls();
+  const itemRef = React.useRef<HTMLDivElement>(null);
   const paused = hovered || pressed || dragging || regionPaused;
   const shouldReduceMotion = useReducedMotion();
   const duration = t.duration ?? (t.action ? DEFAULT_ACTION_DURATION : DEFAULT_DURATION);
@@ -272,16 +273,24 @@ function ToastItem({ toast: t, onDismiss, position, dismissLabel, regionPaused }
           : { ...TOAST_EXIT_BY_POSITION[position], transition: TOAST_EXIT_TRANSITION }
       }
       transition={shouldReduceMotion ? REDUCED_MOTION_PROPS.transition : TOAST_TRANSITION}
+      ref={itemRef}
       drag="x"
+      dragListener={false}
+      dragControls={dragControls}
       dragSnapToOrigin
-      dragElastic={0.6}
       onDragStart={() => setDragging(true)}
       onDragEnd={(_, info) => {
         setDragging(false);
+        const sign = info.offset.x > 0 ? 1 : -1;
         if (
-          Math.abs(info.offset.x) > SWIPE_DISTANCE ||
-          Math.abs(info.velocity.x) > SWIPE_VELOCITY
+          shouldCommit({
+            offset: info.offset.x * sign,
+            velocity: (info.velocity.x * sign) / 1000,
+            size: itemRef.current?.offsetWidth ?? 0,
+            share: 0.5,
+          })
         ) {
+          buzz();
           onDismiss(t.id);
         }
       }}
@@ -297,7 +306,11 @@ function ToastItem({ toast: t, onDismiss, position, dismissLabel, regionPaused }
         else setPressed(false);
       }}
       onPointerDown={(event) => {
-        if (event.pointerType !== 'mouse') setPressed(true);
+        if (!isFinger(event)) return;
+        setPressed(true);
+        if (event.clientX < GESTURE_EDGE || event.clientX > window.innerWidth - GESTURE_EDGE)
+          return;
+        dragControls.start(event);
       }}
       onPointerUp={() => setPressed(false)}
       onPointerCancel={() => setPressed(false)}

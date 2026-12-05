@@ -228,17 +228,19 @@ describe('Toast focus and dismissal', () => {
     expect(screen.getByRole('group', { name: 'Hello' })).toHaveFocus();
   });
 
-  async function swipe(distance: number) {
+  async function swipe(distance: number, pointerType = 'touch') {
     const toast = screen.getByRole('group', { name: 'Swipe me' });
+    Object.defineProperty(toast, 'offsetWidth', { configurable: true, value: 300 });
+    const start = 200;
     const nextFrame = () => act(() => new Promise((resolve) => setTimeout(resolve, 120)));
     const at = (x: number) => ({
       pointerId: 1,
       isPrimary: true,
       button: 0,
-      pointerType: 'touch',
-      clientX: x,
+      pointerType,
+      clientX: start + x,
       clientY: 0,
-      pageX: x,
+      pageX: start + x,
       pageY: 0,
     });
     fireEvent.pointerDown(toast, at(0));
@@ -265,6 +267,13 @@ describe('Toast focus and dismissal', () => {
     await waitFor(() => {
       expect(liveRegion('polite')).toBeEmptyDOMElement();
     });
+  });
+
+  it('ignores a mouse drag', async () => {
+    renderSwipeable();
+    await swipe(200, 'mouse');
+    await act(() => new Promise((resolve) => setTimeout(resolve, 100)));
+    expect(liveRegion('polite')).toHaveTextContent('Swipe me');
   });
 
   it('keeps a toast that was only nudged', async () => {
