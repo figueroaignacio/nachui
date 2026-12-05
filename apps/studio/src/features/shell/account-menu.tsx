@@ -27,13 +27,13 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
       <DropdownMenu.Trigger asChild>
         <button
           type="button"
-          aria-label={`Account, ${label}`}
+          aria-label={compact ? `${initials(label)}, ${label}, account menu` : undefined}
           className={cn(
             'hover:bg-muted focus-visible:ring-ring flex w-full min-w-0 items-center gap-2.5 rounded-sm text-start transition-colors focus-visible:ring-2 focus-visible:outline-none',
             compact ? 'size-8 justify-center rounded-full' : 'p-1.5',
           )}
         >
-          <Avatar size="sm" className="shrink-0">
+          <Avatar size="sm" aria-hidden="true" className="shrink-0">
             {user.avatarUrl ? <Avatar.Image src={user.avatarUrl} alt="" /> : null}
             <Avatar.Fallback>{initials(label)}</Avatar.Fallback>
           </Avatar>
@@ -45,6 +45,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
                   @{user.login}
                 </span>
               </span>
+              <span className="sr-only">, account menu</span>
               <ChevronsUpDownIcon size={14} className="text-muted-foreground shrink-0" />
             </>
           )}
