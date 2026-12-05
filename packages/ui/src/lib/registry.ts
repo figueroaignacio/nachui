@@ -101,6 +101,7 @@ export const COMPONENT_REGISTRY = {
   steps: 'packages/ui/src/components/steps.tsx',
   subagent: 'packages/ui/src/ai/subagent.tsx',
   suggestion: 'packages/ui/src/ai/suggestion.tsx',
+  'swipe-item': 'packages/ui/src/components/swipe-item.tsx',
   switch: 'packages/ui/src/components/switch.tsx',
   table: 'packages/ui/src/components/table.tsx',
   tabs: 'packages/ui/src/components/tabs.tsx',
@@ -211,6 +212,7 @@ export const COMPONENT_FAMILY = {
   steps: 'ui',
   subagent: 'ai',
   suggestion: 'ai',
+  'swipe-item': 'ui',
   switch: 'ui',
   table: 'ui',
   tabs: 'ui',
@@ -638,6 +640,9 @@ export const DEMO_REGISTRY = {
   suggestion: {
     default: 'packages/ui/src/demos/suggestion/default.tsx',
     variants: 'packages/ui/src/demos/suggestion/variants.tsx',
+  },
+  'swipe-item': {
+    default: 'packages/ui/src/demos/swipe-item/default.tsx',
   },
   switch: {
     default: 'packages/ui/src/demos/switch/default.tsx',

@@ -1,0 +1,109 @@
+---
+title: Swipe Item
+description: A row a finger swipes to archive or delete, with the same action on a visible button.
+published: true
+date: 2026-12-05
+locale: en
+toc:
+  visible: true
+---
+
+<ComponentPreview component="swipe-item" demo="default" />
+
+## Installation
+
+<ComponentInstallTabs component="swipe-item" />
+
+## Anatomy
+
+```tsx
+import { SwipeItem } from '@/components/swipe-item';
+```
+
+```tsx
+<SwipeItem>
+  <SwipeItem.Action side="start" label="Archive" onAction={archive} />
+  <SwipeItem.Action side="end" tone="destructive" label="Delete" onAction={remove} />
+  <SwipeItem.Content>Row content, with a button for each action</SwipeItem.Content>
+</SwipeItem>
+```
+
+## Composition
+
+Use the following composition to build a `SwipeItem`:
+
+```tree
+SwipeItem
+├── SwipeItem.Action (side="start")
+├── SwipeItem.Action (side="end")
+└── SwipeItem.Content
+```
+
+Each side holds one action. Leave a side out and the row resists when someone swipes toward it.
+
+## How the gesture behaves
+
+- **Only a finger or a pen swipes.** A mouse never drags the row, so text inside stays selectable and a click is a click.
+- **Nothing moves for the first 8px.** Then the longer axis wins for the whole gesture: a vertical move scrolls the page as always.
+- **It follows the finger 1:1** while it moves, and the action shows behind the row as it opens.
+- **Past half the row's width the label changes** to `releaseLabel` and the icon grows, so the person knows what letting go will do.
+- **It commits past half the width, or on a quick flick** (0.4 px/ms over at least 48px). The row finishes leaving, the phone vibrates for 10ms where the browser allows it, and `onAction` runs. Short of that, it springs back and nothing happens.
+- **A swipe is never a tap.** The click that follows a swipe is cancelled, so links and buttons in the row do not fire.
+- **Touches within 24px of the screen edge are ignored.** That space belongs to the phone's back gesture.
+- **Reduced motion** keeps the row under the finger and lands the release without sliding.
+
+## Guidelines
+
+- **Every swipe repeats a visible control.** Put a button for each action in the row, or in its menu. A gesture cannot be seen, and some people cannot make it.
+- **One direction, one action, the same on every screen.** Start archives everywhere; it never deletes on another list.
+- **Undo instead of confirm.** Act at once and leave a [Toast](/docs/elements/ui/toast) with an Undo action. Only allow deleting by swipe when it can be undone; otherwise open the row's menu.
+- **Swipe only when there is nothing to choose.** Archive acts; Move to opens where to.
+
+## Keyboard
+
+The row has no keyboard gesture: the buttons inside `SwipeItem.Content` are the keyboard path, in the normal Tab order.
+
+## Accessibility
+
+- The action layers are `aria-hidden`. Assistive technology reaches the actions through the buttons in the row, which need an accessible name such as "Archive Budget for March".
+- The content keeps `touch-action: pan-y`, so screen readers and the browser keep vertical scrolling and zoom.
+- Give the buttons a 44px target on touch screens (`pointer-coarse:size-11`), as the demo does.
+
+## API Reference
+
+### SwipeItem
+
+| Prop        | Type             | Default | Description                                               |
+| ----------- | ---------------- | ------- | --------------------------------------------------------- |
+| `disabled`  | `boolean`        | `false` | Turns the gesture off. The buttons in the row still work  |
+| `dir`       | `'ltr' \| 'rtl'` | -       | Direction. By default it is read from the page            |
+| `className` | `string`         | -       | Additional CSS classes, usually the radius and the shadow |
+
+### SwipeItem.Action
+
+| Prop           | Type                                      | Default     | Description                                                   |
+| -------------- | ----------------------------------------- | ----------- | ------------------------------------------------------------- |
+| `side`         | `'start' \| 'end'`                        | -           | The edge the action shows from. In RTL `start` is the right   |
+| `label`        | `ReactNode`                               | -           | What the action says while the row opens                      |
+| `releaseLabel` | `ReactNode`                               | `label`     | What it says past half the width, such as "Release to delete" |
+| `icon`         | `ReactNode`                               | -           | Icon next to the label                                        |
+| `tone`         | `'primary' \| 'destructive' \| 'neutral'` | `'primary'` | Background and text color                                     |
+| `onAction`     | `() => void`                              | -           | Runs once the row has left                                    |
+
+### SwipeItem.Content
+
+The part that moves. It takes any `div` prop and needs its own background, which defaults to `bg-card`.
+
+| Prop        | Type        | Default | Description               |
+| ----------- | ----------- | ------- | ------------------------- |
+| `children`  | `ReactNode` | -       | The row, with its buttons |
+| `className` | `string`    | -       | Additional CSS classes    |
+
+### Data attributes
+
+| Attribute    | On                 | Values                        |
+| ------------ | ------------------ | ----------------------------- |
+| `data-state` | `SwipeItem`        | `idle`, `swiping`, `settling` |
+| `data-state` | `SwipeItem.Action` | `active`, `inactive`          |
+| `data-armed` | `SwipeItem.Action` | Present past half the width   |
+| `data-side`  | `SwipeItem.Action` | `start`, `end`                |

@@ -1,0 +1,109 @@
+---
+title: Swipe Item
+description: Una fila que se desliza con el dedo para archivar o eliminar, con la misma acción en un botón visible.
+published: true
+date: 2026-12-05
+locale: es
+toc:
+  visible: true
+---
+
+<ComponentPreview component="swipe-item" demo="default" />
+
+## Instalación
+
+<ComponentInstallTabs component="swipe-item" />
+
+## Anatomía
+
+```tsx
+import { SwipeItem } from '@/components/swipe-item';
+```
+
+```tsx
+<SwipeItem>
+  <SwipeItem.Action side="start" label="Archivar" onAction={archive} />
+  <SwipeItem.Action side="end" tone="destructive" label="Eliminar" onAction={remove} />
+  <SwipeItem.Content>Contenido de la fila, con un botón para cada acción</SwipeItem.Content>
+</SwipeItem>
+```
+
+## Composición
+
+Usá la siguiente composición para armar un `SwipeItem`:
+
+```tree
+SwipeItem
+├── SwipeItem.Action (side="start")
+├── SwipeItem.Action (side="end")
+└── SwipeItem.Content
+```
+
+Cada lado tiene una acción. Si dejás un lado sin acción, la fila resiste cuando alguien la desliza hacia ahí.
+
+## Cómo se comporta el gesto
+
+- **Solo el dedo o el lápiz la deslizan.** El mouse nunca arrastra la fila, así el texto de adentro se puede seleccionar y un clic es un clic.
+- **Nada se mueve en los primeros 8px.** Después gana el eje más largo durante todo el gesto: un movimiento vertical scrollea la página como siempre.
+- **Sigue al dedo 1:1** mientras se mueve, y la acción aparece detrás de la fila a medida que se abre.
+- **Pasada la mitad del ancho, el texto cambia** a `releaseLabel` y el ícono crece, para que se sepa qué pasa al soltar.
+- **Confirma pasada la mitad del ancho, o con un gesto rápido** (0,4 px/ms en al menos 48px). La fila termina de salir, el teléfono vibra 10ms donde el navegador lo permite y corre `onAction`. Si no llega, vuelve a su lugar y no pasa nada.
+- **Deslizar nunca es tocar.** El clic que sigue a un deslizamiento se cancela, así los links y botones de la fila no se activan.
+- **Los toques a menos de 24px del borde de la pantalla se ignoran.** Ese espacio es del gesto de volver del teléfono.
+- **Con movimiento reducido** la fila sigue al dedo igual y, al soltar, llega sin deslizarse.
+
+## Pautas
+
+- **Cada deslizamiento repite un control visible.** Poné un botón para cada acción en la fila, o en su menú. Un gesto no se ve, y hay gente que no puede hacerlo.
+- **Una dirección, una acción, igual en todas las pantallas.** El inicio archiva en todos lados; nunca elimina en otra lista.
+- **Deshacer en vez de confirmar.** Actuá al instante y dejá un [Toast](/docs/elements/ui/toast) con la acción Deshacer. Permití eliminar deslizando solo si se puede deshacer; si no, abrí el menú de la fila.
+- **Deslizar solo cuando no hay nada que elegir.** Archivar actúa; Mover a abre adónde.
+
+## Teclado
+
+La fila no tiene gesto de teclado: los botones dentro de `SwipeItem.Content` son el camino con teclado, en el orden normal de Tab.
+
+## Accesibilidad
+
+- Las capas de acción son `aria-hidden`. La tecnología asistiva llega a las acciones por los botones de la fila, que necesitan un nombre accesible como "Archivar Presupuesto de marzo".
+- El contenido mantiene `touch-action: pan-y`, así los lectores de pantalla y el navegador conservan el scroll vertical y el zoom.
+- Dale a los botones un área de 44px en pantallas táctiles (`pointer-coarse:size-11`), como hace el demo.
+
+## Referencia de API
+
+### SwipeItem
+
+| Prop        | Tipo             | Por defecto | Descripción                                               |
+| ----------- | ---------------- | ----------- | --------------------------------------------------------- |
+| `disabled`  | `boolean`        | `false`     | Apaga el gesto. Los botones de la fila siguen funcionando |
+| `dir`       | `'ltr' \| 'rtl'` | -           | Dirección. Por defecto se lee de la página                |
+| `className` | `string`         | -           | Clases CSS adicionales, en general el radio y la sombra   |
+
+### SwipeItem.Action
+
+| Prop           | Tipo                                      | Por defecto | Descripción                                                           |
+| -------------- | ----------------------------------------- | ----------- | --------------------------------------------------------------------- |
+| `side`         | `'start' \| 'end'`                        | -           | El borde desde el que aparece la acción. En RTL `start` es la derecha |
+| `label`        | `ReactNode`                               | -           | Lo que dice la acción mientras la fila se abre                        |
+| `releaseLabel` | `ReactNode`                               | `label`     | Lo que dice pasada la mitad del ancho, como "Soltá para eliminar"     |
+| `icon`         | `ReactNode`                               | -           | Ícono al lado del texto                                               |
+| `tone`         | `'primary' \| 'destructive' \| 'neutral'` | `'primary'` | Color de fondo y de texto                                             |
+| `onAction`     | `() => void`                              | -           | Corre cuando la fila terminó de salir                                 |
+
+### SwipeItem.Content
+
+La parte que se mueve. Acepta cualquier prop de `div` y necesita fondo propio, que por defecto es `bg-card`.
+
+| Prop        | Tipo        | Por defecto | Descripción              |
+| ----------- | ----------- | ----------- | ------------------------ |
+| `children`  | `ReactNode` | -           | La fila, con sus botones |
+| `className` | `string`    | -           | Clases CSS adicionales   |
+
+### Atributos de datos
+
+| Atributo     | En                 | Valores                            |
+| ------------ | ------------------ | ---------------------------------- |
+| `data-state` | `SwipeItem`        | `idle`, `swiping`, `settling`      |
+| `data-state` | `SwipeItem.Action` | `active`, `inactive`               |
+| `data-armed` | `SwipeItem.Action` | Presente pasada la mitad del ancho |
+| `data-side`  | `SwipeItem.Action` | `start`, `end`                     |

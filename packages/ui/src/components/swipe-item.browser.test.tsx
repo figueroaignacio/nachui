@@ -1,0 +1,69 @@
+import { describe, expect, it, vi } from 'vitest';
+import { render } from 'vitest-browser-react';
+import { SwipeItem } from './swipe-item';
+
+function Row({ onArchive }: { onArchive: () => void }) {
+  return (
+    <div style={{ width: 320, padding: 40 }}>
+      <SwipeItem>
+        <SwipeItem.Action side="start" label="Archive" onAction={onArchive} />
+        <SwipeItem.Content>
+          <p style={{ margin: 0, padding: 16 }}>Budget for March</p>
+        </SwipeItem.Content>
+      </SwipeItem>
+    </div>
+  );
+}
+
+function touch(type: string, target: EventTarget, x: number, y = 60) {
+  target.dispatchEvent(
+    new PointerEvent(type, {
+      bubbles: true,
+      cancelable: true,
+      button: 0,
+      pointerId: 7,
+      pointerType: 'touch',
+      isPrimary: true,
+      clientX: x,
+      clientY: y,
+    }),
+  );
+}
+
+const frame = () => new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+
+describe('SwipeItem in a real browser', () => {
+  it('follows the finger 1:1 after the slop and commits past half the width', async () => {
+    const onArchive = vi.fn();
+    const screen = await render(<Row onArchive={onArchive} />);
+    const content = screen.container.querySelector('[data-slot="swipe-item-content"]')!;
+
+    touch('pointerdown', content, 100);
+    touch('pointermove', content, 105);
+    await frame();
+    expect((content as HTMLElement).style.transform).toBe('');
+
+    touch('pointermove', content, 200);
+    await frame();
+    expect((content as HTMLElement).style.transform).toBe('translateX(100px)');
+
+    touch('pointermove', content, 300);
+    touch('pointerup', content, 300);
+    await expect.poll(() => onArchive.mock.calls.length, { timeout: 2000 }).toBe(1);
+  });
+
+  it('leaves a vertical move to the page', async () => {
+    const onArchive = vi.fn();
+    const screen = await render(<Row onArchive={onArchive} />);
+    const content = screen.container.querySelector('[data-slot="swipe-item-content"]')!;
+
+    touch('pointerdown', content, 100, 60);
+    touch('pointermove', content, 104, 90);
+    touch('pointermove', content, 300, 200);
+    await frame();
+    expect((content as HTMLElement).style.transform).toBe('');
+    touch('pointerup', content, 300, 200);
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    expect(onArchive).not.toHaveBeenCalled();
+  });
+});

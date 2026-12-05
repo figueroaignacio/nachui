@@ -414,6 +414,9 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     default: () => import('@repo/ui/src/demos/suggestion/default').then((m) => m.Default),
     variants: () => import('@repo/ui/src/demos/suggestion/variants').then((m) => m.Variants),
   },
+  'swipe-item': {
+    default: () => import('@repo/ui/src/demos/swipe-item/default').then((m) => m.Default),
+  },
   switch: {
     default: () => import('@repo/ui/src/demos/switch/default').then((m) => m.Default),
     disabled: () => import('@repo/ui/src/demos/switch/disabled').then((m) => m.Disabled),
