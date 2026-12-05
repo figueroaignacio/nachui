@@ -50,12 +50,16 @@ Drawer
 
 ## Características
 
-- **Múltiples lados** - Desliza desde abajo, arriba, izquierda o derecha
-- **Arrastrar para cerrar** - Desliza para descartar en cualquier dirección
-- **Responsivo** - Se adapta a diferentes tamaños de pantalla
-- **Animaciones suaves** - Transiciones de deslizamiento basadas en resorte
-- **Trampa de foco** - La navegación por teclado se mantiene dentro del drawer
-- **Bloqueo de scroll** - Evita el desplazamiento del fondo cuando está abierto
+- **Varios lados**: entra desde abajo, arriba, la izquierda o la derecha.
+- **Se cierra arrastrando con el dedo**: el toque y el lápiz lo arrastran; el mouse no, así el texto de adentro se puede seleccionar. Se cierra al pasar un cuarto de su tamaño o con un gesto rápido, y si no, vuelve a su lugar.
+- **Dos alturas**: en un drawer de abajo o de arriba el asa es un botón. Tocala para pasar de ajustarse al contenido a ocupar toda la pantalla.
+- **Página de fondo**: envolvé tu app en `Drawer.Indent` y la página se achica detrás de un drawer de abajo, oscurecida pero sin desenfoque, para que sigas viendo dónde estás.
+- **A medida del pulgar**: en pantallas táctiles el botón de cierre crece a 44px y el asa se toca en un área de 48px.
+- **Pie fijo**: `Drawer.Footer` queda abajo mientras el cuerpo scrollea.
+- **Sombras de scroll**: una sombra suave aparece arriba y sobre el pie solo mientras hay más contenido de ese lado.
+- **Trampa de foco**: el teclado no sale del drawer y vuelve al activador al cerrarse.
+- **Bloqueo de scroll**: la página de atrás no se mueve mientras está abierto.
+- **Movimiento reducido**: el drawer aparece con un fundido en vez de deslizarse y la página no se achica.
 
 ## Variantes
 
@@ -89,13 +93,14 @@ Drawer
 
 ### Drawer.Content
 
-| Prop             | Tipo                                     | Por defecto | Descripción                          |
-| ---------------- | ---------------------------------------- | ----------- | ------------------------------------ |
-| `side`           | `'bottom' \| 'top' \| 'left' \| 'right'` | `'bottom'`  | Lado desde el que deslizar           |
-| `showDragHandle` | `boolean`                                | `true`      | Mostrar asa de arrastre para cerrar  |
-| `showClose`      | `boolean`                                | `true`      | Muestra el botón de cierre           |
-| `closeLabel`     | `string`                                 | `'Close'`   | Nombre accesible del botón de cierre |
-| `className`      | `string`                                 | -           | Clases CSS adicionales               |
+| Prop             | Tipo                                     | Por defecto | Descripción                                                  |
+| ---------------- | ---------------------------------------- | ----------- | ------------------------------------------------------------ |
+| `side`           | `'bottom' \| 'top' \| 'left' \| 'right'` | `'bottom'`  | Lado desde el que deslizar                                   |
+| `showDragHandle` | `boolean`                                | `true`      | Muestra el asa. En `bottom` y `top` cambia entre dos alturas |
+| `handleLabel`    | `string`                                 | `'Resize'`  | Nombre accesible del asa                                     |
+| `showClose`      | `boolean`                                | `true`      | Muestra el botón de cierre                                   |
+| `closeLabel`     | `string`                                 | `'Close'`   | Nombre accesible del botón de cierre                         |
+| `className`      | `string`                                 | -           | Clases CSS adicionales                                       |
 
 ### Drawer.Header
 
@@ -120,3 +125,19 @@ Drawer
 | Prop       | Tipo        | Por defecto | Descripción        |
 | ---------- | ----------- | ----------- | ------------------ |
 | `children` | `ReactNode` | -           | Contenido clicable |
+
+### Drawer.Footer
+
+| Prop        | Tipo        | Por defecto | Descripción                           |
+| ----------- | ----------- | ----------- | ------------------------------------- |
+| `children`  | `ReactNode` | -           | Acciones que quedan al pie del drawer |
+| `className` | `string`    | -           | Clases CSS adicionales                |
+
+### Drawer.Indent
+
+Envolvé una vez la raíz de tu app. Mientras haya un drawer de abajo abierto, la página de adentro se achica al 92% sobre un fondo negro, con las esquinas redondeadas. Acepta cualquier prop de `div`.
+
+| Prop        | Tipo        | Por defecto | Descripción                                              |
+| ----------- | ----------- | ----------- | -------------------------------------------------------- |
+| `children`  | `ReactNode` | -           | Tu app                                                   |
+| `className` | `string`    | -           | Clases CSS adicionales, en general el fondo de la página |

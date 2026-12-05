@@ -23,7 +23,7 @@ function isReachable(element: HTMLElement) {
 
 export function getFocusable(container: HTMLElement) {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
-    isReachable,
+    (element) => element.getAttribute('tabindex') !== '-1' && isReachable(element),
   );
 }
 

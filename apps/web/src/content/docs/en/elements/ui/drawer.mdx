@@ -50,12 +50,16 @@ Drawer
 
 ## Features
 
-- **Multiple sides** - Slide from bottom, top, left, or right
-- **Drag to close** - Swipe to dismiss in any direction
-- **Responsive** - Adapts to different screen sizes
-- **Smooth animations** - Spring-based slide transitions
-- **Focus trap** - Keyboard navigation stays within the drawer
-- **Body scroll lock** - Prevents background scrolling when open
+- **Multiple sides**: slides in from the bottom, top, left or right.
+- **Drag to close, by finger**: touch and pen drag it; a mouse never does, so text inside stays selectable. It closes past a quarter of its size or on a quick flick, and springs back otherwise.
+- **Two heights**: on a bottom or top drawer the handle is a button. Tap it to switch between fitting the content and the full screen.
+- **Page set back**: wrap your app in `Drawer.Indent` and the page shrinks behind a bottom drawer, dimmed but not blurred, so you can still read where you are.
+- **Thumb sized**: on touch screens the close button grows to 44px, and the handle's tap area is 48px.
+- **Sticky footer**: `Drawer.Footer` stays at the foot while the body scrolls.
+- **Scroll shadows**: a soft shadow shows under the top and above the footer only while there is more content that way.
+- **Focus trap**: keyboard navigation stays inside the drawer and returns to the trigger on close.
+- **Body scroll lock**: the page behind does not scroll while it is open.
+- **Reduced motion**: the drawer fades instead of sliding and the page is not set back.
 
 ## Variants
 
@@ -89,13 +93,14 @@ Drawer
 
 ### Drawer.Content
 
-| Prop             | Type                                     | Default    | Description                         |
-| ---------------- | ---------------------------------------- | ---------- | ----------------------------------- |
-| `side`           | `'bottom' \| 'top' \| 'left' \| 'right'` | `'bottom'` | Side to slide from                  |
-| `showDragHandle` | `boolean`                                | `true`     | Show drag handle for closing        |
-| `showClose`      | `boolean`                                | `true`     | Shows the close button              |
-| `closeLabel`     | `string`                                 | `'Close'`  | Accessible name of the close button |
-| `className`      | `string`                                 | -          | Additional CSS classes              |
+| Prop             | Type                                     | Default    | Description                                                             |
+| ---------------- | ---------------------------------------- | ---------- | ----------------------------------------------------------------------- |
+| `side`           | `'bottom' \| 'top' \| 'left' \| 'right'` | `'bottom'` | Side to slide from                                                      |
+| `showDragHandle` | `boolean`                                | `true`     | Shows the handle. On `bottom` and `top` it switches between two heights |
+| `handleLabel`    | `string`                                 | `'Resize'` | Accessible name of the handle                                           |
+| `showClose`      | `boolean`                                | `true`     | Shows the close button                                                  |
+| `closeLabel`     | `string`                                 | `'Close'`  | Accessible name of the close button                                     |
+| `className`      | `string`                                 | -          | Additional CSS classes                                                  |
 
 ### Drawer.Header
 
@@ -120,3 +125,19 @@ Drawer
 | Prop       | Type        | Default | Description       |
 | ---------- | ----------- | ------- | ----------------- |
 | `children` | `ReactNode` | -       | Clickable content |
+
+### Drawer.Footer
+
+| Prop        | Type        | Default | Description                                 |
+| ----------- | ----------- | ------- | ------------------------------------------- |
+| `children`  | `ReactNode` | -       | Actions that stay at the foot of the drawer |
+| `className` | `string`    | -       | Additional CSS classes                      |
+
+### Drawer.Indent
+
+Wrap the root of your app once. While a bottom drawer is open, the page inside shrinks to 92% over a black backdrop with rounded corners. It takes any `div` prop.
+
+| Prop        | Type        | Default | Description                                         |
+| ----------- | ----------- | ------- | --------------------------------------------------- |
+| `children`  | `ReactNode` | -       | Your app                                            |
+| `className` | `string`    | -       | Additional CSS classes, usually the page background |

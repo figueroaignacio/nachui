@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -120,5 +120,127 @@ describe('Drawer safe areas', () => {
     expect(dialog).toHaveClass(inset);
     expect(dialog).not.toHaveClass('top-3');
     expect(dialog).not.toHaveClass('bottom-3');
+  });
+});
+
+describe('Drawer on a phone', () => {
+  it('switches between its two heights from the handle, out of the Tab order', async () => {
+    const user = userEvent.setup();
+    render(<Example handleLabel="Cambiar altura" />);
+    await user.click(screen.getByRole('button', { name: 'Share' }));
+
+    const dialog = await screen.findByRole('dialog', { name: 'Share link' });
+    const handle = screen.getByRole('button', { name: 'Cambiar altura' });
+    expect(handle).toHaveAttribute('tabindex', '-1');
+    expect(handle).toHaveAttribute('aria-expanded', 'false');
+    expect(dialog.className).not.toMatch(/(^|\s)h-\[calc/);
+
+    await user.click(handle);
+    expect(handle).toHaveAttribute('aria-expanded', 'true');
+    expect(dialog.className).toMatch(/(^|\s)h-\[calc\(100dvh/);
+  });
+
+  it('gives a side drawer no handle', async () => {
+    const user = userEvent.setup();
+    render(<Example side="right" />);
+    await user.click(screen.getByRole('button', { name: 'Share' }));
+    await screen.findByRole('dialog');
+    expect(screen.queryByRole('button', { name: 'Resize' })).not.toBeInTheDocument();
+  });
+
+  it('dims the page without blurring it', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await user.click(screen.getByRole('button', { name: 'Share' }));
+    await screen.findByRole('dialog');
+    const overlay = document.querySelector('.bg-overlay');
+    expect(overlay).not.toBeNull();
+    expect(overlay?.className).not.toMatch(/backdrop-blur/);
+  });
+
+  it('sets the page in Drawer.Indent back while a bottom drawer is open', async () => {
+    const user = userEvent.setup();
+    render(
+      <Drawer.Indent data-testid="app">
+        <Example />
+      </Drawer.Indent>,
+    );
+    const app = screen.getByTestId('app');
+    expect(app).not.toHaveAttribute('data-active');
+
+    await user.click(screen.getByRole('button', { name: 'Share' }));
+    await screen.findByRole('dialog');
+    await waitFor(() => expect(app).toHaveAttribute('data-active'));
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(app).not.toHaveAttribute('data-active'));
+  });
+
+  it('leaves the page in place for a side drawer', async () => {
+    const user = userEvent.setup();
+    render(
+      <Drawer.Indent data-testid="app">
+        <Example side="right" />
+      </Drawer.Indent>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Share' }));
+    await screen.findByRole('dialog');
+    expect(screen.getByTestId('app')).not.toHaveAttribute('data-active');
+  });
+
+  it('keeps its footer at the foot of the drawer', async () => {
+    render(
+      <Drawer defaultOpen>
+        <Drawer.Content>
+          <Drawer.Title>Edit</Drawer.Title>
+          <Drawer.Footer>
+            <button type="button">Save</button>
+          </Drawer.Footer>
+        </Drawer.Content>
+      </Drawer>,
+    );
+    const save = await screen.findByRole('button', { name: 'Save' });
+    expect(save.parentElement).toHaveClass('sticky', 'bottom-0');
+  });
+
+  it('shades the edges of a long body only where more content remains', async () => {
+    render(
+      <Drawer defaultOpen>
+        <Drawer.Content>
+          <Drawer.Title>Sections</Drawer.Title>
+          <p>Long list</p>
+          <Drawer.Footer>
+            <button type="button">Done</button>
+          </Drawer.Footer>
+        </Drawer.Content>
+      </Drawer>,
+    );
+    await screen.findByRole('dialog');
+    const body = document.querySelector<HTMLElement>('[data-drawer-body]')!;
+    const footer = document.querySelector<HTMLElement>('[data-slot="drawer-footer"]')!;
+    const topShadow = body.parentElement!.querySelector<HTMLElement>(
+      ':scope > [aria-hidden="true"]',
+    )!;
+    const footerShadow = footer.querySelector<HTMLElement>(':scope > [aria-hidden="true"]')!;
+    Object.defineProperties(body, {
+      clientHeight: { configurable: true, value: 200 },
+      scrollHeight: { configurable: true, value: 800 },
+      scrollTop: { configurable: true, writable: true, value: 0 },
+    });
+    const scrollTo = async (offset: number) => {
+      await act(async () => {
+        body.scrollTop = offset;
+        fireEvent.scroll(body);
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      });
+    };
+
+    await scrollTo(0);
+    expect(topShadow).toHaveClass('opacity-0');
+    expect(footerShadow).toHaveClass('opacity-100');
+
+    await scrollTo(600);
+    expect(topShadow).toHaveClass('opacity-100');
+    expect(footerShadow).toHaveClass('opacity-0');
   });
 });
