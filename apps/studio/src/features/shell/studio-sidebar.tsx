@@ -20,7 +20,7 @@ function UsageCard() {
   if (!usage || usage.limit === 0) return null;
   const left = Math.max(usage.limit - usage.used, 0);
   return (
-    <div className="border-border bg-card flex flex-col gap-2 rounded-md border px-3 py-2.5">
+    <div className="bg-card flex flex-col gap-2 rounded-md px-3 py-2.5 shadow-sm">
       <div className="flex items-center justify-between text-xs">
         <span className="text-muted-foreground">Generations today</span>
         <span className="font-mono tabular-nums">

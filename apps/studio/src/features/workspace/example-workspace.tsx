@@ -46,7 +46,7 @@ export function ExampleWorkspace() {
               running={false}
               waiting={false}
             />
-            <div className="border-border bg-surface-muted m-3 mt-0 flex flex-col gap-3 rounded-xl border p-4">
+            <div className="bg-surface-muted m-3 mt-0 flex flex-col gap-3 rounded-lg p-4 shadow-xs">
               <p className="text-muted-strong text-sm">
                 This is an example project. Sign in with GitHub to describe your own screens.
               </p>

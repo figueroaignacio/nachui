@@ -32,14 +32,17 @@ export function ProjectCard({ project }: { project: ProjectSummary }) {
   return (
     <Link
       href={`/p/${project.id}`}
-      className="group border-border bg-card hover:border-border-interactive focus-visible:ring-ring flex h-full flex-col overflow-hidden rounded-lg border transition-[border-color,translate] duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="group bg-card focus-visible:ring-ring ease-snappy flex h-full flex-col overflow-hidden rounded-lg shadow-sm transition-[translate] duration-360 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      <span aria-hidden="true" className="bg-surface-muted block aspect-[16/10] px-4 pt-4">
-        <span className="border-border bg-background block size-full origin-bottom overflow-hidden rounded-t-md border border-b-0 transition-transform duration-500 ease-[cubic-bezier(.34,1.3,.64,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+      <span
+        aria-hidden="true"
+        className="bg-well/60 block aspect-[16/10] px-4 pt-4 inset-shadow-sm"
+      >
+        <span className="bg-background ease-snappy block size-full origin-bottom overflow-hidden rounded-t-md shadow-xs transition-transform duration-360 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
           <TemplateThumb kind={thumbFor(project.id)} />
         </span>
       </span>
-      <span className="border-border flex flex-col gap-1.5 border-t px-4 py-3">
+      <span className="flex flex-col gap-1.5 px-4 py-3">
         <span className="flex items-center gap-2">
           <span className="min-w-0 flex-1 truncate text-sm font-medium">{project.name}</span>
           {project.version > 0 ? (

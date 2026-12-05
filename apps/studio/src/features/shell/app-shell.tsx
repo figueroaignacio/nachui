@@ -22,14 +22,14 @@ export function AppShell({
   fixed?: boolean;
 }) {
   return (
-    <SessionProvider fallback={<PageSkeleton />}>
+    <SessionProvider fallback={<PageSkeleton sidebarOpen={sidebarOpen} />}>
       <ProjectsProvider>
         <Sidebar.Provider defaultOpen={sidebarOpen} shortcut="mod+b" className="h-dvh min-h-0">
           <StudioSidebar />
           <Sidebar.Inset
             as="div"
             className={cn(
-              'min-h-0 max-md:m-0 max-md:rounded-none max-md:border-0',
+              'max-md:bg-background min-h-0 max-md:m-0 max-md:rounded-none max-md:shadow-none',
               fixed ? 'overflow-hidden' : 'overflow-y-auto',
             )}
           >

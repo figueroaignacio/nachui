@@ -43,7 +43,7 @@ function Settings() {
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-7 px-4 py-10 sm:px-8">
       <h1 className="font-heading text-3xl font-semibold tracking-tight">Settings</h1>
 
-      <section aria-label="Account" className="border-border bg-card rounded-lg border">
+      <section aria-label="Account" className="bg-card rounded-lg shadow-sm">
         <div className="flex items-center gap-4 px-5 py-4">
           <Avatar size="lg">
             {user.avatarUrl ? <Avatar.Image src={user.avatarUrl} alt="" /> : null}
@@ -61,7 +61,7 @@ function Settings() {
         </div>
       </section>
 
-      <section aria-labelledby="usage" className="border-border bg-card rounded-lg border">
+      <section aria-labelledby="usage" className="bg-card rounded-lg shadow-sm">
         <Row title="Usage today" description="Resets at midnight UTC.">
           <div className="flex w-full flex-col gap-2 sm:w-72">
             <div className="flex justify-between text-sm">
@@ -93,7 +93,7 @@ function Settings() {
         </Row>
       </section>
 
-      <section aria-label="GitHub" className="border-border bg-card rounded-lg border">
+      <section aria-label="GitHub" className="bg-card rounded-lg shadow-sm">
         <Row
           title="Repository access"
           description={
@@ -123,10 +123,7 @@ function Settings() {
         </Row>
       </section>
 
-      <section
-        aria-label="Delete account"
-        className="border-destructive-border bg-card rounded-lg border"
-      >
+      <section aria-label="Delete account" className="bg-card rounded-lg shadow-sm">
         <Row
           title="Delete account"
           description="Removes your projects, versions and chats. This cannot be undone."

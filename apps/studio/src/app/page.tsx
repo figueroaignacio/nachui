@@ -75,7 +75,7 @@ function Home() {
             variants={entrance}
             custom={0}
             href="https://nachui.tech/docs"
-            className="border-border bg-card text-muted-strong hover:text-foreground focus-visible:ring-ring inline-flex h-7 items-center gap-2 rounded-full border ps-1 pe-3 text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            className="bg-card text-muted-strong hover:text-foreground focus-visible:ring-ring inline-flex h-7 items-center gap-2 rounded-full ps-1 pe-3 text-xs shadow-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
           >
             <span className="bg-primary text-primary-foreground rounded-full px-2 py-0.5 font-medium">
               New
@@ -111,7 +111,7 @@ function Home() {
               onSubmit={(message) => start(message.text)}
               status={creating ? 'submitted' : 'ready'}
               disabled={outOfGenerations}
-              className="bg-card relative shadow-lg"
+              className="bg-card relative shadow-sm"
             >
               <PromptInput.Body>
                 <PromptInput.Textarea
@@ -184,7 +184,7 @@ function Home() {
                 >
                   <span
                     aria-hidden="true"
-                    className="border-border bg-card group-hover:border-border-interactive block aspect-[16/10] overflow-hidden rounded-lg border transition-[border-color,translate,scale] duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover:-translate-y-1 group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100"
+                    className="bg-card ease-snappy block aspect-[16/10] overflow-hidden rounded-lg shadow-sm transition-[translate,scale] duration-360 group-hover:-translate-y-1 group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:scale-100"
                   >
                     <TemplateThumb kind={template.kind} />
                   </span>

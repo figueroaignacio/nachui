@@ -47,7 +47,7 @@ export default async function LoginPage({
           {error ? (
             <p
               role="alert"
-              className="border-destructive-border bg-destructive-surface text-destructive-text rounded-lg border px-3 py-2 text-sm"
+              className="bg-destructive-surface text-destructive-text rounded-md px-3 py-2 text-sm"
             >
               {error}
             </p>
@@ -84,7 +84,7 @@ export default async function LoginPage({
       </main>
       <aside
         aria-label="Product preview"
-        className="bg-surface-muted border-border studio-dots m-3 hidden items-center justify-center rounded-2xl border p-12 lg:flex"
+        className="bg-surface-muted studio-dots m-3 hidden items-center justify-center rounded-xl p-12 shadow-xs lg:flex"
       >
         <LoginPreview />
       </aside>
