@@ -74,24 +74,36 @@
 }
 
 .studio-type {
-  width: 0;
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
   overflow: hidden;
   white-space: nowrap;
-  border-inline-end: 2px solid currentColor;
+  padding-inline-end: 2px;
+  vertical-align: top;
+}
+
+.studio-type::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-muted);
+  border-inline-start: 2px solid currentColor;
   animation: studio-type 9s steps(36) infinite both;
+  animation-delay: inherit;
 }
 
 @keyframes studio-type {
   0% {
-    width: 0;
+    transform: translateX(0);
   }
   12%,
   30% {
-    width: 100%;
+    transform: translateX(calc(100% - 2px));
   }
   33%,
   100% {
-    width: 0;
+    transform: translateX(0);
   }
 }
 
@@ -107,8 +119,7 @@
   .studio-cycle:first-child {
     opacity: 1;
   }
-  .studio-type {
-    width: auto;
-    border: 0;
+  .studio-type::after {
+    display: none;
   }
 }

@@ -17,7 +17,7 @@ export function LoginPreview() {
             className="studio-cycle absolute inset-x-4 top-3"
             style={{ animationDelay: `${index * 3}s` }}
           >
-            <span className="studio-type block" style={{ animationDelay: `${index * 3}s` }}>
+            <span className="studio-type" style={{ animationDelay: `${index * 3}s` }}>
               {scene.prompt}
             </span>
           </span>
@@ -27,7 +27,7 @@ export function LoginPreview() {
         {SCENES.map((scene, index) => (
           <span
             key={scene.kind}
-            className="studio-cycle border-border bg-card absolute inset-0 overflow-hidden rounded-lg border shadow-xl"
+            className="studio-cycle bg-card absolute inset-0 overflow-hidden rounded-lg shadow-sm"
             style={{ animationDelay: `${index * 3 + 0.6}s` }}
           >
             <span className="block h-1/2 w-1/2 origin-top-left scale-200">

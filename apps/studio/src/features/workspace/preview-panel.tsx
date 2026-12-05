@@ -6,7 +6,8 @@ import { Button } from '@repo/ui/components/button';
 import { Skeleton } from '@repo/ui/components/skeleton';
 import { ToggleGroup } from '@repo/ui/components/toggle-group';
 import { RefreshIcon } from '@repo/ui/icons/refresh';
-import { AnimatePresence, motion } from 'motion/react';
+import { springs } from '@repo/ui/lib/motion';
+import { AnimatePresence, motion, useAnimate, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { landIn, useEntrance } from '@/features/shell/motion';
 import { usePreviewFrame, type PreviewError } from '../preview/use-preview-frame';
@@ -57,6 +58,24 @@ export function PreviewPanel({
   const land = useEntrance(landIn);
   const [landed, setLanded] = React.useState(false);
   if (status === 'rendered' && !landed) setLanded(true);
+  const [frame, animateFrame] = useAnimate<HTMLDivElement>();
+  const reduced = useReducedMotion();
+
+  const switchDevice = (next: Device) => {
+    if (next === device) return;
+    setDevice(next);
+    if (!landed || !frame.current) return;
+    if (reduced) {
+      animateFrame(frame.current, { opacity: [0, 1] }, { duration: 0.12 });
+      return;
+    }
+    animateFrame(frame.current, { scale: [0.96, 1] }, springs.gentle);
+    animateFrame(
+      frame.current,
+      { opacity: [0, 1], filter: ['blur(6px)', 'blur(0px)'] },
+      { duration: 0.22 },
+    );
+  };
 
   const working = busy || status === 'building' || status === 'loading';
   const waitingForFirst = !landed && status !== 'empty' && status !== 'error';
@@ -70,7 +89,7 @@ export function PreviewPanel({
           required
           size="sm"
           value={device}
-          onValueChange={(value) => setDevice((value || 'desktop') as Device)}
+          onValueChange={(value) => switchDevice((value || 'desktop') as Device)}
           aria-label="Preview width"
           className="ms-1 hidden rounded-full md:flex"
         >
@@ -104,10 +123,11 @@ export function PreviewPanel({
       </div>
       <div className="bg-surface-muted studio-dots relative min-h-0 flex-1 overflow-auto p-3 sm:p-5">
         <motion.div
+          ref={frame}
           initial={false}
           animate={landed ? 'visible' : 'hidden'}
           variants={land}
-          className="border-border bg-background mx-auto h-full min-h-[480px] overflow-hidden rounded-lg border shadow-lg transition-[max-width] duration-300 motion-reduce:transition-none"
+          className="bg-background mx-auto h-full min-h-[480px] overflow-hidden rounded-lg shadow-sm"
           style={{ maxWidth: WIDTHS[device] }}
         >
           {srcDoc ? (
@@ -130,7 +150,7 @@ export function PreviewPanel({
               className="absolute inset-3 sm:inset-5"
             >
               <div
-                className="border-border bg-background mx-auto h-full overflow-hidden rounded-lg border"
+                className="bg-background mx-auto h-full overflow-hidden rounded-lg shadow-sm"
                 style={{ maxWidth: WIDTHS[device] }}
               >
                 <BuildingSkeleton
