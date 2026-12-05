@@ -15,9 +15,10 @@ const TableRoot = ({
     role={label ? 'region' : undefined}
     aria-label={label}
     tabIndex={label ? 0 : undefined}
-    className="bg-card focus-visible:ring-ring ring-offset-background relative w-full overflow-auto rounded-md shadow-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+    data-slot="table-container"
+    className="bg-card focus-visible:ring-ring ring-offset-background scroll-shadow-x relative w-full overflow-auto rounded-md shadow-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
   >
-    <table ref={ref} className={cn('w-full text-xs', className)} {...props} />
+    <table ref={ref} className={cn('w-full shrink-0 text-xs', className)} {...props} />
   </div>
 );
 TableRoot.displayName = 'Table';

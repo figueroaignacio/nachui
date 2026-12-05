@@ -4,6 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
+import { scrollFadeStyle, useScrollEdges } from '../lib/scroll-hint';
 import { springs, still } from '../lib/motion';
 import { useControllableState } from '../lib/use-controllable-state';
 
@@ -180,13 +181,17 @@ const TabsList = ({
     setFallbackTab(hasActive ? null : (enabled[0]?.dataset.value ?? null));
   }, [activeTab, children]);
 
+  const fadeAxis = orientation === 'vertical' ? 'y' : 'x';
+  const scrollEdges = useScrollEdges<HTMLDivElement>(fadeAxis);
+  const trackEdges = scrollEdges.track;
   const mergedRef = React.useCallback(
     (node: HTMLDivElement | null) => {
       listRef.current = node;
+      trackEdges(node);
       if (typeof ref === 'function') ref(node);
       else if (ref) ref.current = node;
     },
-    [ref],
+    [ref, trackEdges],
   );
 
   const listContext = React.useMemo(
@@ -206,6 +211,10 @@ const TabsList = ({
           className,
         )}
         {...props}
+        style={{
+          ...scrollFadeStyle(fadeAxis, scrollEdges.edges, scrollEdges.dir, '1.5rem'),
+          ...props.style,
+        }}
       >
         {children}
       </motion.div>

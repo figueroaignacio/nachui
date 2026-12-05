@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '../lib/cn';
+import { scrollFadeStyle, useScrollEdges } from '../lib/scroll-hint';
 
 type ScrollAreaType = 'auto' | 'always' | 'hover' | 'scroll';
 type ScrollAreaOrientation = 'vertical' | 'horizontal' | 'both';
@@ -30,6 +31,7 @@ interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {
   viewportRef?: React.Ref<HTMLDivElement>;
   viewportClassName?: string;
   label?: string;
+  fade?: boolean;
 }
 
 const MIN_THUMB_SIZE = 18;
@@ -46,6 +48,7 @@ const ScrollAreaRoot = ({
   viewportRef: externalViewportRef,
   viewportClassName,
   label,
+  fade = true,
   className,
   children,
   onPointerEnter,
@@ -58,12 +61,16 @@ const ScrollAreaRoot = ({
   const [scrolling, setScrolling] = React.useState(false);
   const hideTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const fadeAxis = orientation === 'horizontal' ? 'x' : 'y';
+  const scrollEdges = useScrollEdges<HTMLDivElement>(fadeAxis);
+  const trackEdges = scrollEdges.track;
   const mergedViewportRef = React.useCallback(
     (node: HTMLDivElement | null) => {
       viewportRef.current = node;
+      trackEdges(node);
       assignRef(externalViewportRef, node);
     },
-    [externalViewportRef],
+    [externalViewportRef, trackEdges],
   );
 
   const handleScroll = React.useCallback(() => {
@@ -110,6 +117,11 @@ const ScrollAreaRoot = ({
           role={label ? 'region' : undefined}
           aria-label={label}
           onScroll={handleScroll}
+          style={
+            fade && orientation !== 'both'
+              ? scrollFadeStyle(fadeAxis, scrollEdges.edges, scrollEdges.dir)
+              : undefined
+          }
           className={cn(
             'focus-visible:ring-ring size-full [scrollbar-width:none] rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-inset [&::-webkit-scrollbar]:hidden',
             showVertical ? 'overflow-y-auto' : 'overflow-y-hidden',

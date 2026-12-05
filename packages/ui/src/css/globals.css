@@ -425,6 +425,57 @@
   @apply mx-auto min-h-0 max-w-3xl;
 }
 
+@utility scroll-shadow-x {
+  --scroll-shadow: oklch(0% 0 0 / 0.14);
+  display: flex;
+
+  @variant dark {
+    --scroll-shadow: oklch(0% 0 0 / 0.5);
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: sticky;
+    z-index: 1;
+    flex: none;
+    inline-size: 0.75rem;
+    pointer-events: none;
+    opacity: 0;
+    animation: scroll-shadow-show linear both;
+    animation-timeline: scroll(nearest inline);
+  }
+
+  &::before {
+    inset-inline-start: 0;
+    margin-inline-end: -0.75rem;
+    background: radial-gradient(farthest-side at 0 50%, var(--scroll-shadow), transparent);
+    animation-range: 0 2rem;
+  }
+
+  &::after {
+    inset-inline-end: 0;
+    margin-inline-start: -0.75rem;
+    background: radial-gradient(farthest-side at 100% 50%, var(--scroll-shadow), transparent);
+    animation-direction: reverse;
+    animation-range: calc(100% - 2rem) 100%;
+  }
+
+  &:dir(rtl)::before {
+    background: radial-gradient(farthest-side at 100% 50%, var(--scroll-shadow), transparent);
+  }
+
+  &:dir(rtl)::after {
+    background: radial-gradient(farthest-side at 0 50%, var(--scroll-shadow), transparent);
+  }
+}
+
+@keyframes scroll-shadow-show {
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes arrive {
   0% {
     opacity: 0;

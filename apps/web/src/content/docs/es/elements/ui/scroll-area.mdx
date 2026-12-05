@@ -28,6 +28,8 @@ import { ScrollArea } from '@/components/scroll-area';
 
 La raíz envuelve tu contenido en un viewport que hace scroll nativo con la barra del navegador oculta, y dibuja su propio pulgar encima. Rueda, touch, teclado y arrastre siguen funcionando porque el viewport es un elemento normal con overflow. El pulgar se arrastra con el puntero y la pista salta al hacer click. El viewport recibe foco con `Tab`, así que las flechas lo desplazan aunque adentro no haya nada enfocable. Si le pasás `label` se vuelve una `region` con nombre.
 
+El borde que todavía tiene contenido se desvanece, y el fade se va cuando llegás a ese extremo, así que una lista se lee como scrolleable aunque la barra esté oculta. Sigue la dirección de escritura y no se aplica con `orientation="both"`. Apagalo con `fade={false}`.
+
 ## Composición
 
 ```tree
@@ -69,6 +71,7 @@ Scroll vertical. Con `type="hover"` (el valor por defecto) la barra aparece mien
 | `viewportRef`       | `React.Ref<HTMLDivElement>`                       | -            | Ref al elemento que hace scroll, para `scrollTo` y similares |
 | `viewportClassName` | `string`                                          | -            | Clases para el viewport                                      |
 | `label`             | `string`                                          | -            | Le da nombre al viewport y `role="region"`                   |
+| `fade`              | `boolean`                                         | `true`       | Desvanece los bordes que tienen más contenido                |
 | `className`         | `string`                                          | -            | Clases para la raíz. Dale una altura o un ancho              |
 
 ### ScrollArea.Bar
