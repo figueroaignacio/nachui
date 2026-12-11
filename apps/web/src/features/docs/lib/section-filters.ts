@@ -1,4 +1,4 @@
-import type { DocSection } from '@/lib/definitions';
+import type { DocItem, DocSection } from '@/lib/definitions';
 import { BookIcon } from '@repo/ui/icons/book';
 import { GridIcon } from '@repo/ui/icons/grid';
 import { ImageIcon } from '@repo/ui/icons/image';
@@ -47,6 +47,52 @@ export function sectionOf(sections: DocSection[], pathname: string): string {
     section.items.some((item) => item.href !== '/docs' && pathname.startsWith(`${item.href}/`)),
   );
   return byPrefix?.id ?? ALL_SECTIONS;
+}
+
+export interface SidebarGroup {
+  id: string;
+  label?: string;
+  items: DocItem[];
+}
+
+const LETTER_GROUPS_FROM = 12;
+
+function initialOf(title: string, locale: string): string {
+  return title.normalize('NFD').replace(/\p{M}/gu, '').charAt(0).toLocaleUpperCase(locale);
+}
+
+function isAlphabetical(items: DocItem[], locale: string): boolean {
+  return items.every((item, index) => {
+    const previous = items[index - 1];
+    return !previous || previous.title.localeCompare(item.title, locale) <= 0;
+  });
+}
+
+export function sidebarGroups(
+  sections: DocSection[],
+  filter: string,
+  locale: string,
+): SidebarGroup[] {
+  if (filter === ALL_SECTIONS) {
+    return sections.map((section) => ({
+      id: section.id,
+      label: section.title,
+      items: section.items,
+    }));
+  }
+  const section = sections.find((candidate) => candidate.id === filter);
+  if (!section) return [];
+  if (section.items.length < LETTER_GROUPS_FROM || !isAlphabetical(section.items, locale)) {
+    return [{ id: section.id, items: section.items }];
+  }
+  const groups: SidebarGroup[] = [];
+  for (const item of section.items) {
+    const letter = initialOf(item.title, locale);
+    const last = groups[groups.length - 1];
+    if (last?.label === letter) last.items.push(item);
+    else groups.push({ id: `${section.id}-${letter}`, label: letter, items: [item] });
+  }
+  return groups;
 }
 
 export function buildSectionFilters(sections: DocSection[], allLabel: string): SectionFilter[] {
