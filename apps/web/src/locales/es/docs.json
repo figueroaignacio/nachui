@@ -292,6 +292,7 @@
         {
           "title": "Drawer",
           "href": "/docs/elements/ui/drawer",
+          "badge": "updated",
           "description": "Un panel que se desliza desde el borde de la pantalla para mostrar contenido complementario."
         },
         {
@@ -375,6 +376,7 @@
         {
           "title": "Number Field",
           "href": "/docs/elements/ui/number-field",
+          "badge": "updated",
           "description": "Escribí un número o movelo de a pasos. Formato según el idioma, límites y soporte para formularios.",
           "badge": "new"
         },
@@ -411,7 +413,8 @@
         {
           "title": "Scroll Area",
           "href": "/docs/elements/ui/scroll-area",
-          "description": "Una región con scroll y una barra propia acorde al tema."
+          "description": "Una región con scroll y una barra propia acorde al tema.",
+          "badge": "updated"
         },
         {
           "title": "Select",
@@ -456,6 +459,12 @@
           "description": "Un personaje pixel armado con partes intercambiables, que camina, se sienta y programa."
         },
         {
+          "title": "Swipe Item",
+          "href": "/docs/elements/ui/swipe-item",
+          "badge": "new",
+          "description": "Una fila que se desliza con el dedo para archivar o eliminar, con la misma acción en un botón visible."
+        },
+        {
           "title": "Switch",
           "href": "/docs/elements/ui/switch",
           "description": "Un control que permite al usuario alternar entre encendido y apagado."
@@ -463,12 +472,14 @@
         {
           "title": "Table",
           "href": "/docs/elements/ui/table",
-          "description": "Un componente de tabla para mostrar datos tabulares."
+          "description": "Un componente de tabla para mostrar datos tabulares.",
+          "badge": "updated"
         },
         {
           "title": "Tabs",
           "href": "/docs/elements/ui/tabs",
-          "description": "Organiza contenido en pestañas intercambiables."
+          "description": "Organiza contenido en pestañas intercambiables.",
+          "badge": "updated"
         },
         {
           "title": "Textarea",
@@ -483,6 +494,7 @@
         {
           "title": "Toast",
           "href": "/docs/elements/ui/toast",
+          "badge": "updated",
           "description": "Un sistema de notificaciones apilables con variantes y auto-dismiss."
         },
         {

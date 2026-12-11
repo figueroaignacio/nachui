@@ -292,6 +292,7 @@
         {
           "title": "Drawer",
           "href": "/docs/elements/ui/drawer",
+          "badge": "updated",
           "description": "A panel that slides in from the edge of the screen to display supplementary content."
         },
         {
@@ -375,6 +376,7 @@
         {
           "title": "Number Field",
           "href": "/docs/elements/ui/number-field",
+          "badge": "updated",
           "description": "Type or step through a number. Locale aware formatting, limits and form support.",
           "badge": "new"
         },
@@ -411,7 +413,8 @@
         {
           "title": "Scroll Area",
           "href": "/docs/elements/ui/scroll-area",
-          "description": "A scrollable region with a custom, theme-aware scrollbar."
+          "description": "A scrollable region with a custom, theme-aware scrollbar.",
+          "badge": "updated"
         },
         {
           "title": "Select",
@@ -456,6 +459,12 @@
           "description": "A pixel character built from swappable parts, that walks, sits and works."
         },
         {
+          "title": "Swipe Item",
+          "href": "/docs/elements/ui/swipe-item",
+          "badge": "new",
+          "description": "A row a finger swipes to archive or delete, with the same action on a visible button."
+        },
+        {
           "title": "Switch",
           "href": "/docs/elements/ui/switch",
           "description": "A control that allows the user to toggle between checked and not checked."
@@ -463,12 +472,14 @@
         {
           "title": "Table",
           "href": "/docs/elements/ui/table",
-          "description": "A table component to display tabular data."
+          "description": "A table component to display tabular data.",
+          "badge": "updated"
         },
         {
           "title": "Tabs",
           "href": "/docs/elements/ui/tabs",
-          "description": "Switch between different content panels easily."
+          "description": "Switch between different content panels easily.",
+          "badge": "updated"
         },
         {
           "title": "Textarea",
@@ -483,6 +494,7 @@
         {
           "title": "Toast",
           "href": "/docs/elements/ui/toast",
+          "badge": "updated",
           "description": "A notification system with stackable toasts, variants, and auto-dismiss."
         },
         {
