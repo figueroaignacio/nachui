@@ -804,12 +804,12 @@ body:has(.hero-stage) .site-header {
 
 /*
  * Below desktop the docs keep the same idea with less room: no header, the page
- * as one island, and the sidebar as a drawer. Its button sits in the corner of
- * the first screen and never moves; the panel slides in behind it from the
- * edge, over a dimmed page, and its contents arrive the way they do on desktop.
+ * as one island, and the way around at the bottom, in the docs island. The
+ * sidebar and the inline assistant launcher step aside for it.
  */
 @media (max-width: 63.99rem) {
-  body:has([data-stage-shell]) [data-chat-launcher] {
+  body:has([data-stage-shell]) [data-chat-launcher],
+  body:has([data-docs-grid]) [data-chat-launcher] {
     display: none;
   }
 
@@ -819,126 +819,13 @@ body:has(.hero-stage) .site-header {
     --frame-pad: 0.5rem;
   }
 
-  body:has([data-docs-grid]) .site-header {
+  body:has([data-docs-grid]) .site-header,
+  body:has([data-docs-grid]) [data-docs-grid] > aside {
     display: none;
   }
 
   body:has([data-docs-grid]) [data-docs-grid] {
     padding-block-start: 0.5rem;
-  }
-
-  body[data-docs-drawer='open'] {
-    overflow: hidden;
-  }
-
-  body:has([data-docs-grid]) [data-docs-grid] > aside {
-    position: fixed;
-    inset-block: 0;
-    inset-inline-start: 0;
-    z-index: 45;
-    display: block;
-    width: 0;
-  }
-
-  body:has([data-docs-grid]) [data-sidebar-rail] {
-    position: relative;
-    /* Keeps the panel's surface, at z-index -1, above the backdrop. */
-    isolation: isolate;
-    top: 0;
-    width: min(20rem, 88vw);
-    height: 100dvh;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    padding: 1rem 0.75rem 0.75rem;
-    pointer-events: none;
-  }
-
-  body:has([data-docs-grid]) [data-sidebar-rail] button[aria-expanded] {
-    pointer-events: auto;
-  }
-
-  body:has([data-docs-grid]) [data-sidebar-rail]::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-color: var(--island);
-    box-shadow: none;
-    transform: translateX(-102%);
-    transition: transform 240ms ease-in;
-  }
-
-  [dir='rtl'] body:has([data-docs-grid]) [data-sidebar-rail]::before {
-    transform: translateX(102%);
-  }
-
-  body:has([data-docs-grid]) [data-sidebar-nav],
-  body:has([data-docs-grid]) [data-sidebar-extra] {
-    visibility: hidden;
-    opacity: 0;
-    filter: blur(6px);
-    transform: translateX(-1.25rem) scale(0.96);
-    transition:
-      opacity 160ms ease-in,
-      transform 200ms ease-in,
-      filter 160ms ease-in,
-      visibility 0s 200ms;
-  }
-
-  body:has([data-docs-grid]) [data-sidebar-backdrop] {
-    position: fixed;
-    inset: 0;
-    background-color: var(--overlay);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 200ms ease-out;
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
-  }
-
-  body[data-docs-drawer='open'] [data-sidebar-backdrop] {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  body[data-docs-drawer='open'] [data-sidebar-rail] {
-    pointer-events: auto;
-  }
-
-  body[data-docs-drawer='open'] [data-sidebar-rail]::before {
-    box-shadow: var(--elevation-lg);
-    transform: none;
-    transition: transform 420ms cubic-bezier(0.22, 1.12, 0.36, 1);
-  }
-
-  body[data-docs-drawer='open'] [data-sidebar-nav],
-  body[data-docs-drawer='open'] [data-sidebar-extra] {
-    visibility: visible;
-    opacity: 1;
-    filter: none;
-    transform: none;
-    transition:
-      opacity 320ms ease-out 90ms,
-      transform 460ms cubic-bezier(0.22, 1.2, 0.36, 1) 90ms,
-      filter 320ms ease-out 90ms,
-      visibility 0s;
-  }
-
-  body[data-docs-drawer='open'] [data-sidebar-nav] {
-    transition-delay: 150ms;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    body:has([data-docs-grid]) [data-sidebar-rail]::before {
-      transition: none;
-    }
-
-    body:has([data-docs-grid]) [data-sidebar-nav],
-    body:has([data-docs-grid]) [data-sidebar-extra] {
-      filter: none !important;
-      transform: none !important;
-      transition: opacity 150ms linear;
-    }
   }
 }
 

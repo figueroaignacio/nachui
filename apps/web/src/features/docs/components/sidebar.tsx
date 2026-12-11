@@ -13,6 +13,7 @@ import { LayoutGridIcon } from '@repo/ui/icons/layout-grid';
 import { SearchIcon } from '@repo/ui/icons/search';
 import { SparklesIcon } from '@repo/ui/icons/sparkles';
 import { cn } from '@repo/ui/lib/cn';
+import { scrollFadeStyle, useScrollEdges } from '@repo/ui/lib/scroll-hint';
 import { AnimatePresence } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
@@ -45,6 +46,14 @@ export function Sidebar({ previews = {} }: SidebarProps) {
   const previewTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const isPreviewOpen = React.useRef(false);
   const navRef = React.useRef<HTMLElement>(null);
+  const { track: trackNav, edges: navEdges } = useScrollEdges<HTMLElement>('y');
+  const setNav = React.useCallback(
+    (node: HTMLElement | null) => {
+      navRef.current = node;
+      trackNav(node);
+    },
+    [trackNav],
+  );
 
   React.useEffect(() => {
     isPreviewOpen.current = hovered !== null;
@@ -95,41 +104,7 @@ export function Sidebar({ previews = {} }: SidebarProps) {
     };
   }, [collapsed]);
 
-  const [drawer, setDrawer] = React.useState(false);
-  const [isDesktop, setIsDesktop] = React.useState(true);
-
-  React.useEffect(() => {
-    const query = window.matchMedia('(min-width: 64rem)');
-    const sync = () => {
-      setIsDesktop(query.matches);
-      if (query.matches) setDrawer(false);
-    };
-    sync();
-    query.addEventListener('change', sync);
-    return () => query.removeEventListener('change', sync);
-  }, []);
-
-  React.useEffect(() => {
-    if (drawer) document.body.dataset.docsDrawer = 'open';
-    else delete document.body.dataset.docsDrawer;
-    return () => {
-      delete document.body.dataset.docsDrawer;
-    };
-  }, [drawer]);
-
-  React.useEffect(() => {
-    if (!drawer) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setDrawer(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [drawer]);
-
-  const toggleSidebar = () => {
-    if (window.matchMedia('(min-width: 64rem)').matches) setCollapsed((current) => !current);
-    else setDrawer((current) => !current);
-  };
+  const toggleSidebar = () => setCollapsed((current) => !current);
   const docsNavigation = getDocsSections(t);
 
   const current = React.useMemo(
@@ -143,7 +118,6 @@ export function Sidebar({ previews = {} }: SidebarProps) {
     setRenderedPath(pathname);
     setOpenSection(current);
     setHovered(null);
-    setDrawer(false);
   }
   React.useEffect(() => {
     const nav = navRef.current;
@@ -163,7 +137,6 @@ export function Sidebar({ previews = {} }: SidebarProps) {
 
   return (
     <aside className="hidden lg:block">
-      <div data-sidebar-backdrop aria-hidden="true" onClick={() => setDrawer(false)} />
       <div
         data-sidebar-rail
         className="sticky top-[calc(var(--site-header-height)+2.5rem)] grid h-[calc(100vh-var(--site-header-height)-4.5rem)] gap-3"
@@ -172,7 +145,7 @@ export function Sidebar({ previews = {} }: SidebarProps) {
           <button
             type="button"
             aria-label={t('sidebar.toggle')}
-            aria-expanded={isDesktop ? !collapsed : drawer}
+            aria-expanded={!collapsed}
             onClick={toggleSidebar}
             className="bg-secondary text-muted-strong hover:text-foreground focus-visible:ring-ring inline-flex size-9.5 shrink-0 items-center justify-center rounded-md shadow-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
           >
@@ -188,17 +161,11 @@ export function Sidebar({ previews = {} }: SidebarProps) {
               aria-hidden="true"
             >
               <rect x="3" y="4" width="18" height="16" rx="2" />
-              <line
-                x1="9"
-                y1="4"
-                x2="9"
-                y2="20"
-                className={cn(!collapsed && 'lg:hidden', drawer && 'max-lg:hidden')}
-              />
+              <line x1="9" y1="4" x2="9" y2="20" className={cn(!collapsed && 'hidden')} />
               <path
                 d="M5 4h4v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
                 fill="currentColor"
-                className={cn(collapsed && 'lg:hidden', !drawer && 'max-lg:hidden')}
+                className={cn(collapsed && 'hidden')}
               />
             </svg>
           </button>
@@ -223,9 +190,10 @@ export function Sidebar({ previews = {} }: SidebarProps) {
         </div>
 
         <nav
-          ref={navRef}
+          ref={setNav}
           data-sidebar-nav
-          className="hide-scrollbar relative flex min-h-0 flex-col gap-1 overflow-y-scroll mask-[linear-gradient(180deg,black_94%,transparent)] pb-6"
+          style={scrollFadeStyle('y', navEdges)}
+          className="hide-scrollbar relative flex min-h-0 flex-col gap-1 overflow-y-scroll pb-6"
         >
           <Link
             href="/components"
@@ -325,10 +293,7 @@ export function Sidebar({ previews = {} }: SidebarProps) {
         >
           <button
             type="button"
-            onClick={() => {
-              setDrawer(false);
-              openChat();
-            }}
+            onClick={openChat}
             className="text-foreground hover:bg-muted focus-visible:ring-ring flex h-9.5 min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-[15px] transition-colors focus-visible:ring-2 focus-visible:outline-none"
           >
             <SparklesIcon size={17} aria-hidden="true" />

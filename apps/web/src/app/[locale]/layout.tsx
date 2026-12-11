@@ -4,6 +4,7 @@ import { ThemeInitScript } from '@/components/common/theme-init-script';
 import { AiChat } from '@/features/chat/containers/ai-chat';
 import { Footer } from '@/components/layout/footer';
 import { PageFrame } from '@/components/layout/page-frame';
+import { AppIndent } from '@/features/shell/components/app-indent';
 import { SiteHeader } from '@/features/shell/components/site-header';
 import { Providers } from '@/components/providers';
 import { routing } from '@/i18n/routing';
@@ -14,7 +15,7 @@ import { getSidebarPreviews } from '@/features/docs/lib/sidebar-previews';
 import { ContentRepository } from '@/lib/content-repository';
 import { fontCode, fontHeading, fontSans, fontSerif } from '@/lib/font';
 import { Analytics } from '@vercel/analytics/next';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -28,9 +29,11 @@ interface LocaleLayoutProps {
   }>;
 }
 
-export const viewport = {
+export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
+  interactiveWidget: 'resizes-content',
 };
 
 export function generateStaticParams() {
@@ -83,11 +86,13 @@ export default async function RootLayout({ children, params }: LocaleLayoutProps
         <SkipLink />
         <NextIntlClientProvider>
           <Providers>
-            <SiteHeader previews={getSidebarPreviews(ContentRepository.getDocs(), locale)} />
-            <PageFrame>
-              <main id="main-content">{children}</main>
-            </PageFrame>
-            <Footer />
+            <AppIndent className="bg-(--page)">
+              <SiteHeader previews={getSidebarPreviews(ContentRepository.getDocs(), locale)} />
+              <PageFrame>
+                <main id="main-content">{children}</main>
+              </PageFrame>
+              <Footer />
+            </AppIndent>
             {/* Mounted app-wide: the landing section and the docs pages share
                 the same assistant. Only the launcher is eager; the engine and
                 window load on first use. */}

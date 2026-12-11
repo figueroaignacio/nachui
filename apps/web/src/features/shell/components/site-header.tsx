@@ -20,6 +20,8 @@ import { SparklesIcon } from '@repo/ui/icons/sparkles';
 import { cn } from '@repo/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 
+import { useMenuStore } from '../store/menu-store';
+
 type NavItem = { title: string; href: string };
 
 /**
@@ -70,9 +72,11 @@ export function SiteHeader({ previews }: SiteHeaderProps) {
   const modKey = useModKeyLabel();
   const openChat = useChatStore((state) => state.openChat);
 
-  const [menuOpen, setMenuOpen] = useState(false);
+  const menuOpen = useMenuStore((state) => state.isOpen);
+  const toggleMenu = useMenuStore((state) => state.toggle);
+  const setMenuOpen = useMenuStore((state) => state.setIsOpen);
+  const closeMenu = useCallback(() => setMenuOpen(false), [setMenuOpen]);
   const [searchOpen, setSearchOpen] = useState(false);
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useEffect(() => {
     const open = () => setSearchOpen(true);
@@ -199,7 +203,7 @@ export function SiteHeader({ previews }: SiteHeaderProps) {
                   aria-haspopup="dialog"
                   aria-expanded={menuOpen}
                   aria-controls="mobile-menu"
-                  onClick={() => setMenuOpen((previous) => !previous)}
+                  onClick={toggleMenu}
                   className={cn(roundButton, 'text-foreground size-11')}
                 >
                   <MenuIcon size={19} aria-hidden="true" />

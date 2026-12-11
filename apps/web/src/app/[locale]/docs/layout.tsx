@@ -1,4 +1,5 @@
 import { ChatLauncher } from '@/features/chat/ui/chat-launcher';
+import { DocsIsland } from '@/features/docs/components/docs-island';
 import { Sidebar } from '@/features/docs/components/sidebar';
 import { getSidebarPreviews } from '@/features/docs/lib/sidebar-previews';
 import { ContentRepository } from '@/lib/content-repository';
@@ -25,6 +26,7 @@ export default async function DocsLayout({ children, params }: DocsLayoutProps) 
         {children}
       </Grid>
       <ChatLauncher />
+      <DocsIsland />
     </>
   );
 }
