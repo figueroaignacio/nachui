@@ -1,3 +1,4 @@
+import { ScrollFade } from '@/shared/components/scroll-fade';
 import { fontCode } from '@/lib/font';
 import { Frame } from '@repo/ui/components/frame';
 import { cn } from '@repo/ui/lib/cn';
@@ -95,11 +96,11 @@ export function CodeBlock({
   const codeString = code.trim();
 
   const highlighted = (
-    <div
-      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrollable code region must be reachable by keyboard so it can be scrolled (WCAG 2.1.1)
+    <ScrollFade
       tabIndex={0}
       role="region"
       aria-label={t('region')}
+      fadeStart={!showLineNumbers}
       className="hide-scrollbar focus-visible:ring-ring overflow-x-auto rounded-md focus-visible:ring-2 focus-visible:outline-none"
     >
       <pre
@@ -131,7 +132,7 @@ export function CodeBlock({
           </div>
         ))}
       </pre>
-    </div>
+    </ScrollFade>
   );
 
   const block = (

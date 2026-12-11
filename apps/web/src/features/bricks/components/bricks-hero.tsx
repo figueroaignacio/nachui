@@ -1,3 +1,4 @@
+import { ScrollFade } from '@/shared/components/scroll-fade';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { BRICK_CATEGORIES } from '../lib/bricks-registry';
@@ -22,7 +23,7 @@ export function BricksHero({ activeSlug }: BricksHeroProps) {
 
       <nav aria-label="Brick categories" className="border-border bleed-x border-b">
         <div className="flex items-center justify-between">
-          <div className="hide-scrollbar flex items-center gap-0 overflow-x-auto">
+          <ScrollFade className="hide-scrollbar flex items-center gap-0 overflow-x-auto">
             {BRICK_CATEGORIES.map((category) => (
               <Link
                 key={category.slug}
@@ -37,7 +38,7 @@ export function BricksHero({ activeSlug }: BricksHeroProps) {
                 {category.name}
               </Link>
             ))}
-          </div>
+          </ScrollFade>
 
           <Link
             href="/bricks/login"

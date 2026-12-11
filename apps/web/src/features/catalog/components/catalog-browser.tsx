@@ -1,5 +1,6 @@
 'use client';
 
+import { ScrollFade } from '@/shared/components/scroll-fade';
 import { Input } from '@repo/ui/components/input';
 import { SearchIcon } from '@repo/ui/icons/search';
 import { cn } from '@repo/ui/lib/cn';
@@ -69,7 +70,7 @@ export function CatalogBrowser({ groups, iconCount }: CatalogBrowserProps) {
             leftIcon={<SearchIcon size={15} />}
           />
         </div>
-        <div
+        <ScrollFade
           role="group"
           aria-label={t('filterLabel')}
           className="hide-scrollbar -mx-(--frame-pad) flex gap-2 overflow-x-auto px-(--frame-pad) py-1 sm:mx-0 sm:px-0"
@@ -101,7 +102,7 @@ export function CatalogBrowser({ groups, iconCount }: CatalogBrowserProps) {
               </button>
             );
           })}
-        </div>
+        </ScrollFade>
       </div>
 
       {visibleGroups.map((group) => (

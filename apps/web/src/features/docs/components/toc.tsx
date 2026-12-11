@@ -3,6 +3,7 @@
 import { useMounted } from '@/hooks/use-mounted';
 import { Separator } from '@repo/ui/components/separator';
 import { Skeleton } from '@repo/ui/components/skeleton';
+import { scrollFadeStyle, useScrollEdges } from '@repo/ui/lib/scroll-hint';
 import { motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
@@ -71,6 +72,7 @@ export function Toc({ toc, footer }: TocPanelProps) {
   const activeHeading = useActiveItem(itemIds);
   const mounted = useMounted();
   const t = useTranslations('components.toc');
+  const { track: trackToc, edges: tocEdges } = useScrollEdges<HTMLDivElement>('y');
 
   if (!toc || toc.length === 0) {
     return footer ? (
@@ -86,6 +88,8 @@ export function Toc({ toc, footer }: TocPanelProps) {
 
   return (
     <motion.div
+      ref={trackToc}
+      style={scrollFadeStyle('y', tocEdges)}
       className="hide-scrollbar sticky top-[calc(var(--site-header-height)+2.5rem)] h-[calc(100vh-var(--site-header-height)-4.5rem)] overflow-y-auto transition-[top] duration-300 motion-reduce:transition-none"
       initial={{ opacity: 0, x: 8 }}
       animate={{ opacity: 1, x: 0 }}

@@ -5,6 +5,7 @@ import { Link, usePathname } from '@/i18n/navigation';
 import { Input } from '@repo/ui/components/input';
 import { SearchIcon } from '@repo/ui/icons/search';
 import { cn } from '@repo/ui/lib/cn';
+import { scrollFadeStyle, useScrollEdges } from '@repo/ui/lib/scroll-hint';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { countGalleryExamples, getGalleryComponents, humanize } from '../lib/gallery-registry';
@@ -38,11 +39,15 @@ export function GallerySidebar() {
 
   const isIndex = pathname === '/components';
 
+  const { track: trackNav, edges: navEdges } = useScrollEdges<HTMLElement>('y');
+
   return (
     <aside className="lg:border-r lg:pr-8">
       <nav
+        ref={trackNav}
+        style={scrollFadeStyle('y', navEdges)}
         aria-label={t('eyebrow')}
-        className="hide-scrollbar sticky top-[calc(var(--site-header-height)+2.5rem)] hidden h-[calc(100vh-var(--site-header-height)-4.5rem)] shrink-0 overflow-y-scroll mask-[linear-gradient(180deg,black_90%,transparent)] pb-20 transition-[top] duration-300 motion-reduce:transition-none lg:block"
+        className="hide-scrollbar sticky top-[calc(var(--site-header-height)+2.5rem)] hidden h-[calc(100vh-var(--site-header-height)-4.5rem)] shrink-0 overflow-y-scroll pb-20 transition-[top] duration-300 motion-reduce:transition-none lg:block"
       >
         <div className="mb-3">
           <Input

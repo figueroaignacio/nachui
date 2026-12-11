@@ -1,4 +1,5 @@
 import type { Message } from '@/lib/definitions';
+import { ScrollShadow } from '@/shared/components/scroll-fade';
 import { Button } from '@repo/ui/components/button';
 import { RefreshIcon } from '@repo/ui/icons/refresh';
 import { SquareIcon } from '@repo/ui/icons/square';
@@ -59,9 +60,10 @@ export function ChatMessages({
   }, [errorCode, messages.length, onRetry]);
 
   return (
-    <div
-      className={cn(
-        'flex-1 space-y-6 overflow-x-hidden overflow-y-auto px-5 py-6',
+    <ScrollShadow
+      className="flex-1"
+      scrollerClassName={cn(
+        'space-y-6 overflow-x-hidden overflow-y-auto px-5 py-6',
         messages.length === 0 && 'flex flex-col justify-end',
       )}
     >
@@ -109,6 +111,6 @@ export function ChatMessages({
       {showSuggestions && <ChatSuggestions onSuggestionClick={onSuggestionClick} />}
 
       <div ref={endRef} />
-    </div>
+    </ScrollShadow>
   );
 }

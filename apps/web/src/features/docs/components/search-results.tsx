@@ -1,4 +1,5 @@
 import { Link } from '@/i18n/navigation';
+import { ScrollShadow } from '@/shared/components/scroll-fade';
 import type { DocBadge, DocSection, SearchResultItem } from '@/lib/definitions';
 import { Dialog } from '@repo/ui/components/dialog';
 import { Empty } from '@repo/ui/components/empty';
@@ -101,12 +102,12 @@ export function SearchResults({
 
   if (results.length > 0) {
     return (
-      <div
-        ref={containerRef}
+      <ScrollShadow
+        scrollerRef={containerRef}
         id={listboxId}
         role="listbox"
         aria-label={t('results')}
-        className="hide-scrollbar min-h-0 overflow-y-auto"
+        scrollerClassName="hide-scrollbar overflow-y-auto"
       >
         <ul role="presentation" className="flex flex-col gap-0.5">
           {results.map((item, index) => (
@@ -122,19 +123,19 @@ export function SearchResults({
             />
           ))}
         </ul>
-      </div>
+      </ScrollShadow>
     );
   }
 
   let globalIndex = 0;
 
   return (
-    <div
-      ref={containerRef}
+    <ScrollShadow
+      scrollerRef={containerRef}
       id={listboxId}
       role="listbox"
       aria-label={t('results')}
-      className="hide-scrollbar min-h-0 overflow-y-auto"
+      scrollerClassName="hide-scrollbar overflow-y-auto"
     >
       {navigation.map((section) => (
         <div key={section.id} role="group" aria-label={section.title}>
@@ -159,6 +160,6 @@ export function SearchResults({
           </ul>
         </div>
       ))}
-    </div>
+    </ScrollShadow>
   );
 }
