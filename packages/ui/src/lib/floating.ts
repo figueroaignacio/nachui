@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import type { FloatingSide } from './motion';
-import { useIsClient } from './overlay';
+import { containsFixed, useIsClient, usePortalContainer } from './overlay';
 
 export type FloatingAlign = 'start' | 'center' | 'end';
 
@@ -65,6 +65,19 @@ function viewportSize() {
     width: root.clientWidth || window.innerWidth,
     height: root.clientHeight || window.innerHeight,
   };
+}
+
+function toFrame(
+  rect: Pick<DOMRect, 'top' | 'left' | 'right' | 'bottom' | 'width' | 'height'>,
+  frame: HTMLElement,
+) {
+  const box = frame.getBoundingClientRect();
+  const scale = frame.offsetWidth > 0 ? box.width / frame.offsetWidth : 1;
+  const top = (rect.top - box.top) / scale - frame.clientTop;
+  const left = (rect.left - box.left) / scale - frame.clientLeft;
+  const width = rect.width / scale;
+  const height = rect.height / scale;
+  return { top, left, width, height, right: left + width, bottom: top + height };
 }
 
 export function computeFloatingPosition(
@@ -139,6 +152,7 @@ export function useFloating({
   padding = 8,
 }: UseFloatingOptions) {
   const [position, setPosition] = React.useState<MeasuredPosition | null>(null);
+  const container = usePortalContainer();
   const pointX = point?.x;
   const pointY = point?.y;
 
@@ -151,12 +165,14 @@ export function useFloating({
       frame = 0;
       const floating = floatingRef.current;
       if (!floating) return;
-      const anchor =
+      const screen =
         pointX !== undefined && pointY !== undefined
           ? { top: pointY, bottom: pointY, left: pointX, right: pointX, width: 0, height: 0 }
           : anchorRef?.current?.getBoundingClientRect();
-      if (!anchor) return;
-      const viewport = viewportSize();
+      if (!screen) return;
+      const box = container && containsFixed(container) ? container : null;
+      const anchor = box ? toFrame(screen, box) : screen;
+      const viewport = box ? { width: box.clientWidth, height: box.clientHeight } : viewportSize();
       const next: MeasuredPosition = {
         ...computeFloatingPosition(
           anchor,
@@ -201,7 +217,19 @@ export function useFloating({
       window.removeEventListener('resize', schedule);
       observer?.disconnect();
     };
-  }, [open, anchorRef, floatingRef, pointX, pointY, side, align, sideOffset, alignOffset, padding]);
+  }, [
+    open,
+    anchorRef,
+    floatingRef,
+    container,
+    pointX,
+    pointY,
+    side,
+    align,
+    sideOffset,
+    alignOffset,
+    padding,
+  ]);
 
   const style = React.useMemo(
     () =>
@@ -228,6 +256,7 @@ export function useFloating({
 
 export function FloatingPortal({ children }: { children: React.ReactNode }) {
   const isClient = useIsClient();
+  const container = usePortalContainer();
   if (!isClient) return null;
-  return createPortal(children, document.body);
+  return createPortal(children, container ?? document.body);
 }

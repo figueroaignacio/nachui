@@ -13,6 +13,7 @@ import {
   trapFocus,
   useIsClient,
   useLayer,
+  usePortalContainer,
 } from '../lib/overlay';
 import { useControllableState } from '../lib/use-controllable-state';
 import { Button, type ButtonProps } from './button';
@@ -221,8 +222,9 @@ AlertDialogTrigger.displayName = 'AlertDialogTrigger';
 
 const AlertDialogPortal = ({ children }: { children: React.ReactNode }) => {
   const mounted = useIsClient();
+  const container = usePortalContainer();
   if (!mounted) return null;
-  return createPortal(children, document.body);
+  return createPortal(children, container ?? document.body);
 };
 
 interface AlertDialogContentProps extends HTMLMotionProps<'div'> {

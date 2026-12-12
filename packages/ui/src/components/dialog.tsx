@@ -12,6 +12,7 @@ import {
   trapFocus,
   useIsClient,
   useLayer,
+  usePortalContainer,
 } from '../lib/overlay';
 import { backdrop, reveal, surface } from '../lib/motion';
 import { useControllableState } from '../lib/use-controllable-state';
@@ -186,10 +187,11 @@ interface DialogPortalProps {
 
 const DialogPortal = ({ children }: DialogPortalProps) => {
   const mounted = useIsClient();
+  const container = usePortalContainer();
 
   if (!mounted) return null;
 
-  return createPortal(children, document.body);
+  return createPortal(children, container ?? document.body);
 };
 
 interface DialogCloseProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

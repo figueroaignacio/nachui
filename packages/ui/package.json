@@ -10,6 +10,7 @@
     "./components/*": "./src/components/*.tsx",
     "./layout/*": "./src/layout/*.tsx",
     "./ai/*": "./src/ai/*.tsx",
+    "./hybrids/*": "./src/hybrids/*.tsx",
     "./icons/*": "./src/icons/*.tsx",
     "./hooks/*": "./src/hooks/*.ts",
     "./registry": "./src/lib/registry.ts",
