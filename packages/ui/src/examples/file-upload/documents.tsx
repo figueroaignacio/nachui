@@ -20,7 +20,7 @@ export function Documents() {
         </p>
       </div>
       <FileUpload.Dropzone className="min-h-28">
-        <FileUpIcon strokeWidth={1.5} />
+        <FileUpIcon />
         <p className="text-foreground text-sm font-medium">Drop your documents</p>
         <p className="text-xs">PDF, PNG or JPG, up to 10 MB each</p>
       </FileUpload.Dropzone>

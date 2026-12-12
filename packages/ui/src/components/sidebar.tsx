@@ -16,7 +16,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function PanelStartIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function PanelStartIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -31,8 +31,8 @@ function PanelStartIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="3.5" width="19" height="17" rx="3.5" />
-      <path d="M9.5 3.5v17" />
+      <rect x="4" y="4" width="16" height="16" rx="4.5" />
+      <path d="M9.5 4v16" />
     </svg>
   );
 }

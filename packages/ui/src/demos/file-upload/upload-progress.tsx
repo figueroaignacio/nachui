@@ -42,7 +42,7 @@ export function UploadProgress() {
   return (
     <FileUpload className="max-w-md" multiple maxFiles={4}>
       <FileUpload.Dropzone>
-        <CloudUploadIcon strokeWidth={1.5} />
+        <CloudUploadIcon />
         <p className="text-foreground font-medium">Drop files to start uploading</p>
         <p className="text-xs">Progress is simulated in this demo</p>
       </FileUpload.Dropzone>

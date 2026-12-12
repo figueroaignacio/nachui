@@ -19,7 +19,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function XIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function XIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -34,8 +34,8 @@ function XIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
+      <path d="M6.5 6.5l11 11" />
+      <path d="M17.5 6.5l-11 11" />
     </svg>
   );
 }

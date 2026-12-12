@@ -8,7 +8,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function CheckCircleIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function CheckCircleIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -23,13 +23,13 @@ function CheckCircleIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) 
       aria-hidden="true"
       {...props}
     >
-      <circle cx="12" cy="12" r="9.5" />
-      <path d="m8 12 2.7 2.7L16 9.3" />
+      <circle cx="12" cy="12" r="8" />
+      <path d="M8.8 12.3l2.1 2.1 4.3-4.4" />
     </svg>
   );
 }
 
-function CopyIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function CopyIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -44,8 +44,8 @@ function CopyIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <rect x="8.5" y="8.5" width="12.5" height="12.5" rx="3" />
-      <path d="M5.5 15.5h-.5a2.5 2.5 0 0 1-2.5-2.5V5.5A2.5 2.5 0 0 1 5 3h7.5A2.5 2.5 0 0 1 15 5.5V6" />
+      <rect x="8" y="8" width="12" height="12" rx="3" />
+      <path d="M16 8V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h1" />
     </svg>
   );
 }

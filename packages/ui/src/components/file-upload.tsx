@@ -7,7 +7,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function FileIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function FileIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -22,13 +22,13 @@ function FileIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M13.5 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8.5L13.5 3Z" />
-      <path d="M13.5 3v3.5a2 2 0 0 0 2 2H19" />
+      <path d="M13 3H9a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4V9Z" />
+      <path d="M13 3v3.5a2.5 2.5 0 0 0 2.5 2.5H19" />
     </svg>
   );
 }
 
-function XIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function XIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -43,8 +43,8 @@ function XIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
+      <path d="M6.5 6.5l11 11" />
+      <path d="M17.5 6.5l-11 11" />
     </svg>
   );
 }
@@ -692,7 +692,7 @@ const FileUploadItemPreview = ({
       {preview ? (
         <img src={preview} alt="" className="size-full object-cover" />
       ) : (
-        (children ?? <FileIcon strokeWidth={1.5} />)
+        (children ?? <FileIcon />)
       )}
     </div>
   );

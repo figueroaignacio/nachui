@@ -26,7 +26,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function DotIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function DotIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

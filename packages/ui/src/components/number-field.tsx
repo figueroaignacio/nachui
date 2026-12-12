@@ -11,7 +11,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function PlusIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function PlusIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -26,13 +26,13 @@ function PlusIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M5 12h14" />
       <path d="M12 5v14" />
+      <path d="M5 12h14" />
     </svg>
   );
 }
 
-function MinusIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function MinusIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

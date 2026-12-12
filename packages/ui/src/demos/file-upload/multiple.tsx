@@ -13,7 +13,7 @@ export function Multiple() {
       accept=".pdf,.docx,image/*"
     >
       <FileUpload.Dropzone>
-        <CloudUploadIcon strokeWidth={1.5} />
+        <CloudUploadIcon />
         <p className="text-foreground font-medium">Drop up to 3 files</p>
         <p className="text-xs">PDF, Word or images, 2 MB each</p>
       </FileUpload.Dropzone>

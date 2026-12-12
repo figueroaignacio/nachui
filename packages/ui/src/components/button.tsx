@@ -10,7 +10,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function LoaderIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function LoaderIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -25,7 +25,7 @@ function LoaderIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M21.5 12A9.5 9.5 0 1 1 12 2.5" />
+      <path d="M20 12a8 8 0 1 1-8-8" />
     </svg>
   );
 }

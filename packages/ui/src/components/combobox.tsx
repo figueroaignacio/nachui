@@ -15,7 +15,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function Icon({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
+function Icon({ size = 24, strokeWidth = 2, children, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -38,7 +38,7 @@ function Icon({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
 function CheckIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="m4 12.5 5 5L20 6.5" />
+      <path d="M5 12.5l4.5 4.5 9.5-9.5" />
     </Icon>
   );
 }
@@ -46,7 +46,7 @@ function CheckIcon(props: IconProps) {
 function ChevronDownIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="m6 9 6 6 6-6" />
+      <path d="M7 10l5 5 5-5" />
     </Icon>
   );
 }
@@ -54,8 +54,8 @@ function ChevronDownIcon(props: IconProps) {
 function XIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
+      <path d="M6.5 6.5l11 11" />
+      <path d="M17.5 6.5l-11 11" />
     </Icon>
   );
 }
@@ -72,7 +72,7 @@ function PlusIcon(props: IconProps) {
 function LoaderIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M21.5 12A9.5 9.5 0 1 1 12 2.5" />
+      <path d="M20 12a8 8 0 1 1-8-8" />
     </Icon>
   );
 }

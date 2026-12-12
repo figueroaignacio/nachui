@@ -9,7 +9,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function Svg({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
+function Svg({ size = 24, strokeWidth = 2, children, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -32,7 +32,7 @@ function Svg({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
 function FolderIcon(props: IconProps) {
   return (
     <Svg {...props}>
-      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <path d="M3.5 8.5a3 3 0 0 1 3-3h2.8a2 2 0 0 1 1.5.7l1.1 1.3a2 2 0 0 0 1.5.7h4.1a3 3 0 0 1 3 3v5.3a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3Z" />
     </Svg>
   );
 }

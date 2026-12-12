@@ -14,7 +14,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function CheckIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function CheckIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -29,7 +29,7 @@ function CheckIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M20 6 9 17l-5-5" />
+      <path d="M5 12.5l4.5 4.5 9.5-9.5" />
     </svg>
   );
 }
@@ -50,7 +50,7 @@ function DotIcon({ size = 24, ...props }: IconProps) {
   );
 }
 
-function ChevronRightIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function ChevronRightIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -65,7 +65,7 @@ function ChevronRightIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps)
       aria-hidden="true"
       {...props}
     >
-      <path d="m9 18 6-6-6-6" />
+      <path d="M10 7l5 5-5 5" />
     </svg>
   );
 }

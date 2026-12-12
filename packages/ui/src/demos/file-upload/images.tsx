@@ -7,7 +7,7 @@ export function Images() {
   return (
     <FileUpload className="max-w-md" multiple accept="image/*" maxFiles={6}>
       <FileUpload.Dropzone className="min-h-32">
-        <ImagePlusIcon strokeWidth={1.5} />
+        <ImagePlusIcon />
         <p className="text-foreground font-medium">Drop images here</p>
         <p className="text-xs">Up to 6 images</p>
       </FileUpload.Dropzone>

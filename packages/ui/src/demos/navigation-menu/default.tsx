@@ -38,7 +38,7 @@ export function Default() {
               href={product.href}
               title={product.title}
               description={product.description}
-              icon={<product.icon size={16} strokeWidth={1.6} />}
+              icon={<product.icon size={16} />}
             />
           ))}
         </NavigationMenu.Content>

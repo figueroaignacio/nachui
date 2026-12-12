@@ -2,33 +2,13 @@
 
 import { useState } from 'react';
 import { SearchCommand, type SearchItem } from '../../hybrids/search-command';
-
-function Glyph({ d }: { d: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d={d} />
-    </svg>
-  );
-}
-
-const ICONS = {
-  home: 'M3 11 12 3l9 8v10H3z',
-  file: 'M6 3h8l4 4v14H6z M14 3v4h4',
-  box: 'M4 7l8-4 8 4v10l-8 4-8-4z M4 7l8 4 8-4 M12 11v10',
-  moon: 'M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z',
-  user: 'M20 21a8 8 0 0 0-16 0 M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
-};
+import { FileTextIcon } from '../../icons/file-text';
+import { HomeIcon } from '../../icons/home';
+import { LogOutIcon } from '../../icons/log-out';
+import { MoonIcon } from '../../icons/moon';
+import { PackageIcon } from '../../icons/package';
+import { SparklesIcon } from '../../icons/sparkles';
+import { UserIcon } from '../../icons/user';
 
 export function Default() {
   const [last, setLast] = useState<string | null>(null);
@@ -38,21 +18,21 @@ export function Default() {
       id: 'home',
       label: 'Home',
       group: 'Pages',
-      icon: <Glyph d={ICONS.home} />,
+      icon: <HomeIcon size={16} />,
       shortcut: ['G', 'H'],
     },
     {
       id: 'docs',
       label: 'Documentation',
       group: 'Pages',
-      icon: <Glyph d={ICONS.file} />,
+      icon: <FileTextIcon size={16} />,
       shortcut: ['G', 'D'],
     },
     {
       id: 'icons',
       label: 'Icons',
       group: 'Pages',
-      icon: <Glyph d={ICONS.box} />,
+      icon: <SparklesIcon size={16} />,
       keywords: ['svg', 'glyph'],
     },
     {
@@ -60,36 +40,36 @@ export function Default() {
       label: 'Button',
       group: 'Components',
       description: 'Actions, in five variants',
-      icon: <Glyph d={ICONS.box} />,
+      icon: <PackageIcon size={16} />,
     },
     {
       id: 'dialog',
       label: 'Dialog',
       group: 'Components',
       description: 'A modal with focus trapped',
-      icon: <Glyph d={ICONS.box} />,
+      icon: <PackageIcon size={16} />,
     },
     {
       id: 'chat',
       label: 'Chat',
       group: 'Components',
       description: 'The whole thread in one piece',
-      icon: <Glyph d={ICONS.box} />,
+      icon: <PackageIcon size={16} />,
       keywords: ['ai', 'hybrid'],
     },
     {
       id: 'theme',
       label: 'Toggle theme',
       group: 'Actions',
-      icon: <Glyph d={ICONS.moon} />,
+      icon: <MoonIcon size={16} />,
       shortcut: ['T'],
     },
-    { id: 'profile', label: 'Open profile', group: 'Actions', icon: <Glyph d={ICONS.user} /> },
+    { id: 'profile', label: 'Open profile', group: 'Actions', icon: <UserIcon size={16} /> },
     {
       id: 'signout',
       label: 'Sign out',
       group: 'Actions',
-      icon: <Glyph d={ICONS.user} />,
+      icon: <LogOutIcon size={16} />,
       disabled: true,
     },
   ];

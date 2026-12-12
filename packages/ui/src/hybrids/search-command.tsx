@@ -10,7 +10,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function SearchIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function SearchIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -25,13 +25,13 @@ function SearchIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-3.5-3.5" />
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M16 16l4 4" />
     </svg>
   );
 }
 
-function CornerDownLeftIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function CornerDownLeftIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -46,8 +46,8 @@ function CornerDownLeftIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProp
       aria-hidden="true"
       {...props}
     >
-      <path d="M20 4v7a4 4 0 0 1-4 4H4" />
-      <path d="m9 10-5 5 5 5" />
+      <path d="M19 4.5v5.5a4.5 4.5 0 0 1-4.5 4.5H5" />
+      <path d="M10 9.5l-5 5 5 5" />
     </svg>
   );
 }

@@ -7,7 +7,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function ArchiveIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function ArchiveIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -22,14 +22,14 @@ function ArchiveIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="3.5" width="19" height="5.5" rx="2" />
-      <path d="M4 9v8.5a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V9" />
-      <path d="M10 13.5h4" />
+      <rect x="3.5" y="4" width="17" height="5" rx="2.5" />
+      <path d="M5 9v7.5a3.5 3.5 0 0 0 3.5 3.5h7a3.5 3.5 0 0 0 3.5-3.5V9" />
+      <path d="M10 13h4" />
     </svg>
   );
 }
 
-function DownloadIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function DownloadIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -44,14 +44,14 @@ function DownloadIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M12 3v11" />
-      <path d="m8 10.5 4 4 4-4" />
-      <path d="M3.5 15v1.5A3.5 3.5 0 0 0 7 20h10a3.5 3.5 0 0 0 3.5-3.5V15" />
+      <path d="M12 4.5v10" />
+      <path d="M8 11l4 4 4-4" />
+      <path d="M5 19.5h14" />
     </svg>
   );
 }
 
-function FileIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function FileIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -66,13 +66,13 @@ function FileIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M13.5 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8.5L13.5 3Z" />
-      <path d="M13.5 3v3.5a2 2 0 0 0 2 2H19" />
+      <path d="M13 3H9a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4V9Z" />
+      <path d="M13 3v3.5a2.5 2.5 0 0 0 2.5 2.5H19" />
     </svg>
   );
 }
 
-function FileTextIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function FileTextIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -87,15 +87,15 @@ function FileTextIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M13.5 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8.5L13.5 3Z" />
-      <path d="M13.5 3v3.5a2 2 0 0 0 2 2H19" />
-      <path d="M8.5 13h7" />
-      <path d="M8.5 17h4" />
+      <path d="M13 3H9a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4V9Z" />
+      <path d="M13 3v3.5a2.5 2.5 0 0 0 2.5 2.5H19" />
+      <path d="M9 13h6" />
+      <path d="M9 17h4" />
     </svg>
   );
 }
 
-function ImageIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function ImageIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -110,14 +110,14 @@ function ImageIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="3.5" width="19" height="17" rx="3.5" />
-      <circle cx="8.5" cy="9" r="2" />
-      <path d="m21.5 14.5-3.4-3.4a2 2 0 0 0-2.8 0L7 19.4" />
+      <rect x="3.5" y="4.5" width="17" height="15" rx="4.5" />
+      <circle cx="9" cy="10" r="1.5" />
+      <path d="M4 16.5l3.6-3a2 2 0 0 1 2.6 0l5.3 4.8" />
     </svg>
   );
 }
 
-function MusicIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function MusicIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -132,14 +132,14 @@ function MusicIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <circle cx="6.5" cy="17.5" r="3" />
-      <circle cx="17.5" cy="15.5" r="3" />
-      <path d="M9.5 17.5V7.2a2 2 0 0 1 1.5-1.9l8-2a2 2 0 0 1 1.5 1.9v10.3" />
+      <circle cx="6" cy="18" r="2.5" />
+      <circle cx="17" cy="16" r="2.5" />
+      <path d="M8.5 18V7.7a2 2 0 0 1 1.5-1.9l7-1.9a2 2 0 0 1 2.5 1.9V16" />
     </svg>
   );
 }
 
-function VideoIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function VideoIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -154,13 +154,13 @@ function VideoIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="5.5" width="13" height="13" rx="3" />
-      <path d="m15.5 10 4.4-2.6a1 1 0 0 1 1.6.9v7.4a1 1 0 0 1-1.6.9L15.5 14" />
+      <rect x="3" y="6" width="12" height="12" rx="3" />
+      <path d="M15 10.5l4.4-2.7a1 1 0 0 1 1.6.8v6.8a1 1 0 0 1-1.6.8L15 13.5" />
     </svg>
   );
 }
 
-function XIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function XIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -175,8 +175,8 @@ function XIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
+      <path d="M6.5 6.5l11 11" />
+      <path d="M17.5 6.5l-11 11" />
     </svg>
   );
 }

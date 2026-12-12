@@ -5,7 +5,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function FlagIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function FlagIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -20,8 +20,7 @@ function FlagIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M5 21V4" />
-      <path d="M5 4h11l-2 4 2 4H5" />
+      <path d="M5.5 20.5v-16h10.3a1.2 1.2 0 0 1 1.1 1.8l-1.6 2.5a1 1 0 0 0 0 1l1.5 2.4a1.2 1.2 0 0 1-1 1.8H5.5" />
     </svg>
   );
 }

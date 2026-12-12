@@ -13,7 +13,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function Icon({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
+function Icon({ size = 24, strokeWidth = 2, children, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -36,8 +36,8 @@ function Icon({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
 function RetryIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-      <path d="M3 3v5h5" />
+      <path d="M4 12a8 8 0 1 0 2.3-5.7L4.5 8" />
+      <path d="M4.5 3.5V8H9" />
     </Icon>
   );
 }
@@ -45,8 +45,8 @@ function RetryIcon(props: IconProps) {
 function ThumbsUpIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M7 10v12" />
-      <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
+      <path d="M8 10.5V20" />
+      <path d="M8 10.5l2.2-4.5a2.1 2.1 0 0 1 3.8 1.4l-.3 1.4a1 1 0 0 0 1 1.2H17a2.2 2.2 0 0 1 2.2 2.5l-.9 5.8a2 2 0 0 1-2 1.7H5.5A1.5 1.5 0 0 1 4 18.5V12a1.5 1.5 0 0 1 1.5-1.5Z" />
     </Icon>
   );
 }
@@ -54,8 +54,8 @@ function ThumbsUpIcon(props: IconProps) {
 function ThumbsDownIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M17 14V2" />
-      <path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" />
+      <path d="M8 13.5V4" />
+      <path d="M8 13.5l2.2 4.5a2.1 2.1 0 0 0 3.8-1.4l-.3-1.4a1 1 0 0 1 1-1.2H17a2.2 2.2 0 0 0 2.2-2.5l-.9-5.8a2 2 0 0 0-2-1.7H5.5A1.5 1.5 0 0 0 4 5.5V12a1.5 1.5 0 0 0 1.5 1.5Z" />
     </Icon>
   );
 }
@@ -63,9 +63,11 @@ function ThumbsDownIcon(props: IconProps) {
 function ShareIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-      <path d="m16 6-4-4-4 4" />
-      <path d="M12 2v13" />
+      <circle cx="17" cy="6" r="2.5" />
+      <circle cx="7" cy="12" r="2.5" />
+      <circle cx="17" cy="18" r="2.5" />
+      <path d="M9.1 10.7l5.8-3.4" />
+      <path d="M9.1 13.3l5.8 3.4" />
     </Icon>
   );
 }

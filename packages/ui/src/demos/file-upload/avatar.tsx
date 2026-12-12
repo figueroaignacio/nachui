@@ -12,11 +12,7 @@ function AvatarDropzone() {
       aria-label="Upload avatar"
       className="size-24 min-h-0 overflow-hidden rounded-full p-0"
     >
-      {preview ? (
-        <img src={preview} alt="" className="size-full object-cover" />
-      ) : (
-        <CameraIcon strokeWidth={1.5} />
-      )}
+      {preview ? <img src={preview} alt="" className="size-full object-cover" /> : <CameraIcon />}
     </FileUpload.Dropzone>
   );
 }

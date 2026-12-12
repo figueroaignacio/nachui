@@ -12,7 +12,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function BrainIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function BrainIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -27,9 +27,10 @@ function BrainIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M12 5a3 3 0 0 0-6 0 3 3 0 0 0-2 5.2A3 3 0 0 0 6 16a3 3 0 0 0 6 0Z" />
-      <path d="M12 5a3 3 0 0 1 6 0 3 3 0 0 1 2 5.2A3 3 0 0 1 18 16a3 3 0 0 1-6 0Z" />
-      <path d="M12 5v11" />
+      <path d="M12 5.5a3 3 0 0 0-5.3 1.9A3.4 3.4 0 0 0 5.6 14a4 4 0 0 0 6.4 4.5Z" />
+      <path d="M12 5.5a3 3 0 0 1 5.3 1.9 3.4 3.4 0 0 1 1.1 6.6A4 4 0 0 1 12 18.5Z" />
+      <path d="M6.8 7.6a3 3 0 0 0 2.7 3.4" />
+      <path d="M17.2 7.6a3 3 0 0 1-2.7 3.4" />
     </svg>
   );
 }

@@ -10,7 +10,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function Svg({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
+function Svg({ size = 24, strokeWidth = 2, children, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -33,8 +33,8 @@ function Svg({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
 function PromptIcon(props: IconProps) {
   return (
     <Svg {...props}>
-      <path d="m5 7 5 5-5 5" />
-      <path d="M12 19h7" />
+      <path d="M5 7l5 5-5 5" />
+      <path d="M13 17h6" />
     </Svg>
   );
 }

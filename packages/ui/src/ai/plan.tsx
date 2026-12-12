@@ -15,7 +15,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function Svg({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
+function Svg({ size = 24, strokeWidth = 2, children, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -47,7 +47,7 @@ function SkipIcon(props: IconProps) {
   return (
     <Svg {...props}>
       <circle cx="12" cy="12" r="8" />
-      <path d="M8 12h8" />
+      <path d="M8.5 12h7" />
     </Svg>
   );
 }

@@ -44,7 +44,7 @@ export function Positions() {
               aria-label={action.label}
               className="text-muted-foreground hover:bg-muted hover:text-foreground flex size-9 items-center justify-center rounded-md transition-colors"
             >
-              <action.icon size={18} strokeWidth={1.6} />
+              <action.icon size={18} />
             </button>
           </Tooltip.Trigger>
           <Tooltip.Content side={action.side}>{action.hint}</Tooltip.Content>

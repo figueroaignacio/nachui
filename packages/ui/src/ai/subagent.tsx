@@ -23,7 +23,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function Svg({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
+function Svg({ size = 24, strokeWidth = 2, children, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -46,11 +46,10 @@ function Svg({ size = 24, strokeWidth = 1.5, children, ...props }: IconProps) {
 function BranchIcon(props: IconProps) {
   return (
     <Svg {...props}>
-      <circle cx="6" cy="5" r="2" />
-      <circle cx="18" cy="12" r="2" />
-      <path d="M6 7v12" />
-      <path d="M6 12h4a4 4 0 0 0 4-4V7" />
-      <path d="M14 12h2" />
+      <circle cx="7" cy="6.5" r="2.5" />
+      <circle cx="17" cy="6.5" r="2.5" />
+      <path d="M7 9v11" />
+      <path d="M17 9v1.5a5 5 0 0 1-5 5H7" />
     </Svg>
   );
 }
@@ -74,8 +73,8 @@ function DotIcon({ size = 24, ...props }: IconProps) {
 function StopIcon(props: IconProps) {
   return (
     <Svg {...props}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M9 9h6v6H9z" />
+      <circle cx="12" cy="12" r="8" />
+      <rect x="9" y="9" width="6" height="6" rx="1.5" />
     </Svg>
   );
 }

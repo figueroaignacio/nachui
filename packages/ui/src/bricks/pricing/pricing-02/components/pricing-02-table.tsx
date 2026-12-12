@@ -20,7 +20,7 @@ function Included() {
         strokeLinejoin="round"
         aria-hidden="true"
       >
-        <path d="M20 6 9 17l-5-5" />
+        <path d="M5 12.5l4.5 4.5 9.5-9.5" />
       </svg>
     </span>
   );
@@ -41,8 +41,8 @@ function NotIncluded() {
         strokeLinejoin="round"
         aria-hidden="true"
       >
-        <path d="M18 6 6 18" />
-        <path d="m6 6 12 12" />
+        <path d="M6.5 6.5l11 11" />
+        <path d="M17.5 6.5l-11 11" />
       </svg>
     </span>
   );

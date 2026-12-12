@@ -13,7 +13,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function SquareIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function SquareIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -28,7 +28,7 @@ function SquareIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <rect x="7" y="7" width="10" height="10" rx="2" />
+      <rect x="7" y="7" width="10" height="10" rx="3" />
     </svg>
   );
 }

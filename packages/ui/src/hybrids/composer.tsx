@@ -19,7 +19,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function ChevronDownIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function ChevronDownIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -34,12 +34,12 @@ function ChevronDownIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) 
       aria-hidden="true"
       {...props}
     >
-      <path d="m6 9 6 6 6-6" />
+      <path d="M7 10l5 5 5-5" />
     </svg>
   );
 }
 
-function SquareIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function SquareIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -54,12 +54,12 @@ function SquareIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <rect x="7" y="7" width="10" height="10" rx="2" />
+      <rect x="7" y="7" width="10" height="10" rx="3" />
     </svg>
   );
 }
 
-function CheckIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function CheckIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -74,7 +74,7 @@ function CheckIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M20 6 9 17l-5-5" />
+      <path d="M5 12.5l4.5 4.5 9.5-9.5" />
     </svg>
   );
 }

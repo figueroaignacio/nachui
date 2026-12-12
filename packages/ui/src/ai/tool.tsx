@@ -23,7 +23,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function WrenchIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function WrenchIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -38,7 +38,7 @@ function WrenchIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+      <path d="M9.6 11.9L5.3 16.3A1.8 1.8 0 0 0 7.7 18.7L12.1 14.4A5.5 5.5 0 0 0 19.5 7.3L17 9.9A2 2 0 0 1 14.1 7L16.7 4.5A5.5 5.5 0 0 0 9.6 11.9Z" />
     </svg>
   );
 }
@@ -59,7 +59,7 @@ function DotIcon({ size = 24, ...props }: IconProps) {
   );
 }
 
-function ShieldIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function ShieldIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -74,14 +74,14 @@ function ShieldIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" />
-      <path d="M12 9v3" />
-      <path d="M12 15h.01" />
+      <path d="M5 7.6a1.5 1.5 0 0 1 1-1.4l5.2-2.4a2 2 0 0 1 1.6 0l5.2 2.4a1.5 1.5 0 0 1 1 1.4V12c0 4.3-3.2 7.3-6.4 8.4a2 2 0 0 1-1.2 0C8.2 19.3 5 16.3 5 12Z" />
+      <path d="M12 9v3.5" />
+      <path d="M12 16h.01" />
     </svg>
   );
 }
 
-function BanIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function BanIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -96,8 +96,8 @@ function BanIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <circle cx="12" cy="12" r="9" />
-      <path d="m5.6 5.6 12.8 12.8" />
+      <circle cx="12" cy="12" r="8" />
+      <path d="M6.3 6.3l11.4 11.4" />
     </svg>
   );
 }

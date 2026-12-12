@@ -12,7 +12,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function AlertCircleIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function AlertCircleIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -27,14 +27,14 @@ function AlertCircleIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) 
       aria-hidden="true"
       {...props}
     >
-      <circle cx="12" cy="12" r="9.5" />
-      <path d="M12 7.5V13" />
-      <path d="M12 16.5h.01" />
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 8v4.5" />
+      <path d="M12 16h.01" />
     </svg>
   );
 }
 
-function AlertTriangleIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function AlertTriangleIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -49,14 +49,14 @@ function AlertTriangleIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps
       aria-hidden="true"
       {...props}
     >
-      <path d="M10.3 4.2 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z" />
-      <path d="M12 9v4.5" />
-      <path d="M12 16.5h.01" />
+      <path d="M10.3 5.2a2 2 0 0 1 3.4 0l6.6 11.5a2 2 0 0 1-1.7 3H5.4a2 2 0 0 1-1.7-3Z" />
+      <path d="M12 9.5v3" />
+      <path d="M12 16h.01" />
     </svg>
   );
 }
 
-function CheckCircleIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function CheckCircleIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -71,13 +71,13 @@ function CheckCircleIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) 
       aria-hidden="true"
       {...props}
     >
-      <circle cx="12" cy="12" r="9.5" />
-      <path d="m8 12 2.7 2.7L16 9.3" />
+      <circle cx="12" cy="12" r="8" />
+      <path d="M8.8 12.3l2.1 2.1 4.3-4.4" />
     </svg>
   );
 }
 
-function InfoIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function InfoIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -92,14 +92,14 @@ function InfoIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <circle cx="12" cy="12" r="9.5" />
-      <path d="M12 11v5.5" />
-      <path d="M12 7.5h.01" />
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 11.5V16" />
+      <path d="M12 8h.01" />
     </svg>
   );
 }
 
-function XIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function XIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -114,8 +114,8 @@ function XIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
+      <path d="M6.5 6.5l11 11" />
+      <path d="M17.5 6.5l-11 11" />
     </svg>
   );
 }

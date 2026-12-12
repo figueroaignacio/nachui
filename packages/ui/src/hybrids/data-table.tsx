@@ -15,7 +15,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function SearchIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function SearchIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -30,13 +30,13 @@ function SearchIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-3.5-3.5" />
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M16 16l4 4" />
     </svg>
   );
 }
 
-function ColumnsIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function ColumnsIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -51,14 +51,14 @@ function ColumnsIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="M9 4v16" />
-      <path d="M15 4v16" />
+      <rect x="3" y="5" width="18" height="14" rx="4.5" />
+      <path d="M9 5v14" />
+      <path d="M15 5v14" />
     </svg>
   );
 }
 
-function CheckIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function CheckIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -73,12 +73,12 @@ function CheckIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M20 6 9 17l-5-5" />
+      <path d="M5 12.5l4.5 4.5 9.5-9.5" />
     </svg>
   );
 }
 
-function ArrowUpIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function ArrowUpIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -94,12 +94,12 @@ function ArrowUpIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
       {...props}
     >
       <path d="M12 19V5" />
-      <path d="m5 12 7-7 7 7" />
+      <path d="M7 10l5-5 5 5" />
     </svg>
   );
 }
 
-function ArrowUpDownIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function ArrowUpDownIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -114,8 +114,8 @@ function ArrowUpDownIcon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) 
       aria-hidden="true"
       {...props}
     >
-      <path d="m7 15 5 5 5-5" />
-      <path d="m7 9 5-5 5 5" />
+      <path d="M7 9l5-5 5 5" />
+      <path d="M7 15l5 5 5-5" />
     </svg>
   );
 }

@@ -40,7 +40,7 @@ export function Badges() {
               title={resource.title}
               description={resource.description}
               badge={<Badge variant={resource.badge.variant}>{resource.badge.label}</Badge>}
-              icon={<resource.icon size={16} strokeWidth={1.6} />}
+              icon={<resource.icon size={16} />}
             />
           ))}
         </NavigationMenu.Content>

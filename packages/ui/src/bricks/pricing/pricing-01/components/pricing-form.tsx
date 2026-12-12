@@ -19,7 +19,7 @@ function CheckIcon() {
       aria-hidden="true"
       className="text-foreground mt-0.5"
     >
-      <path d="M20 6 9 17l-5-5" />
+      <path d="M5 12.5l4.5 4.5 9.5-9.5" />
     </svg>
   );
 }

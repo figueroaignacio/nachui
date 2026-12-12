@@ -13,7 +13,7 @@ type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function Icon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
+function Icon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -34,8 +34,8 @@ function Icon({ size = 24, strokeWidth = 1.5, ...props }: IconProps) {
 function CopyIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      <rect x="8" y="8" width="12" height="12" rx="3" />
+      <path d="M16 8V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h1" />
     </Icon>
   );
 }
@@ -43,7 +43,7 @@ function CopyIcon(props: IconProps) {
 function CheckIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M20 6 9 17l-5-5" />
+      <path d="M5 12.5l4.5 4.5 9.5-9.5" />
     </Icon>
   );
 }
