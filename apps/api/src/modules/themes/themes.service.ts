@@ -3,7 +3,15 @@ import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const THEMES_DIR = path.resolve(__dirname, 'css');
+/**
+ * Next to this file when running from source (ts-jest, ts-node). The webpack
+ * build bundles everything into `dist/main.js` while Nest copies the assets to
+ * `dist/modules/themes/css`, so `__dirname` is `dist` there.
+ */
+const THEMES_DIR =
+  [path.resolve(__dirname, 'css'), path.resolve(__dirname, 'modules/themes/css')].find((dir) =>
+    existsSync(dir),
+  ) ?? path.resolve(__dirname, 'css');
 
 /** Theme names are file stems, so anything else could escape the css directory. */
 export const THEME_NAME_PATTERN = /^[a-z0-9-]+$/;
