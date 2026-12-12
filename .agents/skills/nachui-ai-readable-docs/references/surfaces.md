@@ -9,7 +9,7 @@ All of them read the `docs` collection built by content-collections from `apps/w
 | Index for agents | `/llms.txt` | `src/app/llms.txt/route.ts` | one `section(title, prefix)` per docs area, plus the icon catalog |
 | JSON catalog | `/api/docs` | `src/app/api/docs/route.ts` | slug, locale, title, description, raw |
 | Docs assistant | chat in the site | `packages/ai` ingest into Postgres, answered by `apps/api` (`chat`, `rag`) | `/api/docs` at ingest time |
-| MCP server | `npx -y nachui-mcp` | published separately, documented in `concepts/mcp.mdx` | the registry and the docs |
+| MCP server | `npx -y nachui-mcp`, or `/api/v1/mcp` on the API | `packages/mcp` (`createNachuiServer`), remote endpoint in `apps/api/src/modules/mcp`, documented in `concepts/mcp.mdx` | the registry, the themes and `/api/docs` (cached 10 minutes; `search_docs` is keyword search over its sections, so a new heading is searchable as soon as the site serves it) |
 | Skills | `/docs/concepts/skills` | `.agents/skills/nachui-*/SKILL.md` (frontmatter only) | the repo itself, installed with `npx skills add figueroaignacio/nachui --skill <name>` |
 
 ## Writing for both readers

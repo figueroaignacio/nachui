@@ -10,7 +10,7 @@ locale: en
 
 An assistant that guesses what a component looks like will invent one that does not exist. The MCP server closes that gap: it exposes the same registry the docs and the CLI use, so the agent reads the actual file before it writes anything.
 
-Nothing is installed and nothing runs in the background. It is four read-only tools over the registry.
+Nothing is installed in your project and nothing runs in the background. It is six read-only tools over the registry, the docs and the themes.
 
 ## Setup
 
@@ -27,22 +27,84 @@ Add the server to your MCP client. For Claude Code, Cursor and most others, that
 }
 ```
 
-The package is fetched on first use and cached by `npx`. Restart the client and the tools show up.
+The package is fetched on first use and cached by `npx`. Restart the client and the tools show up. In Claude Code the same thing is one command:
+
+```bash
+claude mcp add nachui -- npx -y nachui-mcp
+```
+
+### Remote server
+
+Some clients take a URL instead of a command. The NachUI API serves the same tools over Streamable HTTP, so there is nothing to run locally:
+
+```json title="mcp.json"
+{
+  "mcpServers": {
+    "nachui": {
+      "url": "https://api-nach-ui.vercel.app/api/v1/mcp"
+    }
+  }
+}
+```
+
+In Claude Code: `claude mcp add --transport http nachui https://api-nach-ui.vercel.app/api/v1/mcp`.
 
 ## Tools
 
-| Tool              | What it returns                                                    |
-| ----------------- | ------------------------------------------------------------------ |
-| `list_components` | Every component in the registry, with the npm packages it needs.   |
-| `get_component`   | The source of one component, the same file you would copy by hand. |
-| `search_docs`     | Semantic search across the documentation, in English or Spanish.   |
-| `get_doc`         | A full docs page as markdown, for when a snippet is not enough.    |
+| Tool              | What it returns                                                                               |
+| ----------------- | --------------------------------------------------------------------------------------------- |
+| `list_components` | Every component in the registry, grouped by family, with the npm packages it needs.           |
+| `get_component`   | The source of a component plus every registry file it imports, each with the path it goes to. |
+| `search_docs`     | The docs sections that best match a query, in English or Spanish, with a snippet and a link.  |
+| `get_doc`         | A full docs page as markdown, or a single section of it when you pass `section`.              |
+| `list_docs`       | Every docs page with its slug and description, filterable by a prefix such as `concepts`.     |
+| `get_theme`       | The theme stylesheet with every design token, the `cn` helper and a starting `nachui.json`.   |
 
-A typical turn: the agent calls `list_components` to see what exists, `search_docs` to find how a pattern is meant to be used, and `get_component` to pull the file it is about to adapt. You get the same copy and paste as always, done by the agent, from the real source.
+A typical turn: the agent calls `list_components` to see what exists, `search_docs` to find how a pattern is meant to be used, and `get_component` to pull the files it is about to adapt. You get the same copy and paste as always, done by the agent, from the real source.
+
+`get_component` returns more than one file when the component imports others: `ai/prompt-input` comes with the icons it draws and the shared `lib/cn` and `lib/use-controllable-state` helpers, each one with its path under `src/`. Pass `baseDir` if your project uses a different folder, the same value as `baseDir` in `nachui.json`.
 
 ## Slugs
 
-Components are addressed by family and name, the same slugs the CLI takes: `ui/button`, `layout/stack`, `ai/prompt-input`, `hybrids/chat`, `icons/search`. A bare name like `button` works when it is unique across families.
+Components are addressed by family and name, the same slugs the CLI takes: `ui/button`, `layout/stack`, `ai/prompt-input`, `hybrids/chat`, `icons/search`. A bare name like `button` works when it is unique across families; when it is not, the tool answers with the candidates.
+
+Docs pages use the path after `/docs`: `concepts/theming`, `elements/ui/dialog`, `foundations/color`. `get_doc` also accepts a bare name (`dialog`), a full docs URL or its `.md` version.
+
+## Search
+
+`search_docs` is keyword search over every section of every page. It ignores case and accents, matches singular and plural, and ranks a match in a title or heading above one in the body. Each result points at a section, so the agent can read just that part with `get_doc` and its `section` argument instead of the whole page.
+
+The search runs inside the server. The docs catalog is downloaded once from the site and kept for ten minutes, so repeated searches cost nothing.
+
+## Resources and prompts
+
+Clients that browse MCP resources get every docs page as `nachui://docs/{locale}/{slug}` and every component as `nachui://components/{family}/{name}`.
+
+There are two prompts as well. `build-with-nachui` takes a task and walks the agent through picking components, reading their docs and installing them before it writes the feature. `add-component` adds one component and everything it imports to the current project.
+
+## Configuration
+
+The server reads two optional variables, useful to point it at a local checkout or a self-hosted registry:
+
+| Variable          | Default                                 | What it points at |
+| ----------------- | --------------------------------------- | ----------------- |
+| `NACHUI_API_URL`  | `https://api-nach-ui.vercel.app/api/v1` | The registry API  |
+| `NACHUI_SITE_URL` | `https://nachui.tech`                   | The docs site     |
+
+```json title="mcp.json"
+{
+  "mcpServers": {
+    "nachui": {
+      "command": "npx",
+      "args": ["-y", "nachui-mcp"],
+      "env": {
+        "NACHUI_API_URL": "http://localhost:3001/api/v1",
+        "NACHUI_SITE_URL": "http://localhost:3000"
+      }
+    }
+  }
+}
+```
 
 <Callout variant="info" className="mt-4">
   <Callout.Title>Three ways to hand an agent the library</Callout.Title>

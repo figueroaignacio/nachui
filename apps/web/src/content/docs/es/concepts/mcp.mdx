@@ -10,7 +10,7 @@ locale: es
 
 Un asistente que adivina cómo es un componente inventa uno que no existe. El servidor MCP cierra esa brecha: expone el mismo registro que usan la documentación y el CLI, así el agente lee el archivo de verdad antes de escribir nada.
 
-No instala nada ni deja nada corriendo. Son cuatro herramientas de solo lectura sobre el registro.
+No instala nada en tu proyecto ni deja nada corriendo. Son seis herramientas de solo lectura sobre el registro, la documentación y los temas.
 
 ## Configuración
 
@@ -27,22 +27,84 @@ Agregá el servidor a tu cliente MCP. Para Claude Code, Cursor y la mayoría, es
 }
 ```
 
-El paquete se descarga en el primer uso y `npx` lo cachea. Reiniciás el cliente y aparecen las herramientas.
+El paquete se descarga en el primer uso y `npx` lo cachea. Reiniciás el cliente y aparecen las herramientas. En Claude Code es un solo comando:
+
+```bash
+claude mcp add nachui -- npx -y nachui-mcp
+```
+
+### Servidor remoto
+
+Algunos clientes piden una URL en lugar de un comando. La API de NachUI sirve las mismas herramientas por Streamable HTTP, así que no hay nada que correr en tu máquina:
+
+```json title="mcp.json"
+{
+  "mcpServers": {
+    "nachui": {
+      "url": "https://api-nach-ui.vercel.app/api/v1/mcp"
+    }
+  }
+}
+```
+
+En Claude Code: `claude mcp add --transport http nachui https://api-nach-ui.vercel.app/api/v1/mcp`.
 
 ## Herramientas
 
-| Herramienta       | Qué devuelve                                                                       |
-| ----------------- | ---------------------------------------------------------------------------------- |
-| `list_components` | Todos los componentes del registro, con los paquetes npm que necesitan.            |
-| `get_component`   | El código de un componente, el mismo archivo que copiarías a mano.                 |
-| `search_docs`     | Búsqueda semántica sobre la documentación, en inglés o español.                    |
-| `get_doc`         | Una página entera de la documentación en markdown, cuando un fragmento no alcanza. |
+| Herramienta       | Qué devuelve                                                                                         |
+| ----------------- | ---------------------------------------------------------------------------------------------------- |
+| `list_components` | Todos los componentes del registro, agrupados por familia, con los paquetes npm que necesitan.       |
+| `get_component`   | El código de un componente y cada archivo del registro que importa, con la ruta donde va cada uno.   |
+| `search_docs`     | Las secciones de la documentación que mejor responden una búsqueda, en inglés o español, con enlace. |
+| `get_doc`         | Una página entera de la documentación en markdown, o una sola sección si pasás `section`.            |
+| `list_docs`       | Todas las páginas de la documentación con su slug y descripción, filtrables por un prefijo.          |
+| `get_theme`       | La hoja de estilos del tema con todos los tokens, el helper `cn` y un `nachui.json` inicial.         |
 
-Un turno típico: el agente llama a `list_components` para ver qué existe, a `search_docs` para encontrar cómo se usa un patrón, y a `get_component` para traer el archivo que va a adaptar. El mismo copiar y pegar de siempre, hecho por el agente, desde el código real.
+Un turno típico: el agente llama a `list_components` para ver qué existe, a `search_docs` para encontrar cómo se usa un patrón, y a `get_component` para traer los archivos que va a adaptar. El mismo copiar y pegar de siempre, hecho por el agente, desde el código real.
+
+`get_component` devuelve más de un archivo cuando el componente importa otros: `ai/prompt-input` viene con los íconos que dibuja y los helpers compartidos `lib/cn` y `lib/use-controllable-state`, cada uno con su ruta bajo `src/`. Pasá `baseDir` si tu proyecto usa otra carpeta, el mismo valor que `baseDir` en `nachui.json`.
 
 ## Slugs
 
-Los componentes se piden por familia y nombre, los mismos slugs que toma el CLI: `ui/button`, `layout/stack`, `ai/prompt-input`, `hybrids/chat`, `icons/search`. Un nombre pelado como `button` funciona cuando es único entre familias.
+Los componentes se piden por familia y nombre, los mismos slugs que toma el CLI: `ui/button`, `layout/stack`, `ai/prompt-input`, `hybrids/chat`, `icons/search`. Un nombre pelado como `button` funciona cuando es único entre familias; si no lo es, la herramienta responde con las opciones.
+
+Las páginas de la documentación usan la ruta después de `/docs`: `concepts/theming`, `elements/ui/dialog`, `foundations/color`. `get_doc` también acepta un nombre pelado (`dialog`), una URL completa de la documentación o su versión `.md`.
+
+## Búsqueda
+
+`search_docs` busca por palabras clave en cada sección de cada página. No distingue mayúsculas ni acentos, encuentra singular y plural, y pone una coincidencia en un título o encabezado por encima de una en el cuerpo. Cada resultado apunta a una sección, así el agente lee solo esa parte con `get_doc` y su argumento `section` en lugar de la página entera.
+
+La búsqueda corre dentro del servidor. El catálogo de la documentación se descarga una vez del sitio y se guarda diez minutos, así que buscar de nuevo no cuesta nada.
+
+## Recursos y prompts
+
+Los clientes que navegan recursos MCP ven cada página de la documentación como `nachui://docs/{locale}/{slug}` y cada componente como `nachui://components/{family}/{name}`.
+
+También hay dos prompts. `build-with-nachui` recibe una tarea y guía al agente para elegir componentes, leer su documentación e instalarlos antes de escribir la funcionalidad. `add-component` agrega un componente y todo lo que importa al proyecto actual.
+
+## Variables de entorno
+
+El servidor lee dos variables opcionales, útiles para apuntarlo a tu copia local o a un registro propio:
+
+| Variable          | Por defecto                             | A qué apunta                 |
+| ----------------- | --------------------------------------- | ---------------------------- |
+| `NACHUI_API_URL`  | `https://api-nach-ui.vercel.app/api/v1` | La API del registro          |
+| `NACHUI_SITE_URL` | `https://nachui.tech`                   | El sitio de la documentación |
+
+```json title="mcp.json"
+{
+  "mcpServers": {
+    "nachui": {
+      "command": "npx",
+      "args": ["-y", "nachui-mcp"],
+      "env": {
+        "NACHUI_API_URL": "http://localhost:3001/api/v1",
+        "NACHUI_SITE_URL": "http://localhost:3000"
+      }
+    }
+  }
+}
+```
 
 <Callout variant="info" className="mt-4">
   <Callout.Title>Tres formas de darle la librería a un agente</Callout.Title>

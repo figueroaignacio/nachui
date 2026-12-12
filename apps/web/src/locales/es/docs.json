@@ -658,7 +658,8 @@
         },
         {
           "title": "MCP Server",
-          "href": "/docs/concepts/mcp"
+          "href": "/docs/concepts/mcp",
+          "badge": "updated"
         },
         {
           "title": "llms.txt",
