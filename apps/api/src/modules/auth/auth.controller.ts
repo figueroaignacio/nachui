@@ -14,6 +14,7 @@ import type { Request, Response } from 'express';
 import { GithubError } from '../github/github.client';
 import {
   AuthService,
+  type CallbackFailure,
   OAuthError,
   SESSION_TTL_MS,
   STATE_TTL_MS,
@@ -61,14 +62,14 @@ export class AuthController {
   ) {
     const cookies = parseCookies(req.headers.cookie);
     this.setCookie(res, OAUTH_COOKIE, '', 0);
+    const currentUser = await this.auth.userFromSession(cookies[SESSION_COOKIE]).catch(() => null);
 
     if (typeof error === 'string') {
-      res.redirect(this.auth.studioUrl(`/login?error=${encodeURIComponent('denied')}`));
+      res.redirect(this.auth.failureRedirect(state, 'denied', currentUser !== null));
       return;
     }
 
     try {
-      const currentUser = await this.auth.userFromSession(cookies[SESSION_COOKIE]);
       const result = await this.auth.handleCallback({
         code,
         state,
@@ -80,9 +81,9 @@ export class AuthController {
       }
       res.redirect(result.redirect);
     } catch (err) {
-      const reason =
+      const reason: CallbackFailure =
         err instanceof OAuthError ? 'expired' : err instanceof GithubError ? 'github' : 'failed';
-      res.redirect(this.auth.studioUrl(`/login?error=${reason}`));
+      res.redirect(this.auth.failureRedirect(state, reason, currentUser !== null));
     }
   }
 

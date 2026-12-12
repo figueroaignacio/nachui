@@ -1,25 +1,56 @@
-export type ChatFailure = { kind: 'limit' | 'auth' | 'other'; message: string };
+import { COPY, limitBody, limitTitle } from '@/lib/copy';
+
+export type ChatFailure = {
+  kind: 'limit' | 'auth' | 'busy' | 'invalid' | 'stopped';
+  title: string;
+  message: string;
+  retry: boolean;
+};
+
+type ErrorBody = {
+  statusCode?: number;
+  error?: string;
+  message?: unknown;
+  limit?: unknown;
+  resetsAt?: unknown;
+};
+
+function stopped(): ChatFailure {
+  return {
+    kind: 'stopped',
+    title: COPY.chat.stoppedTitle,
+    message: COPY.chat.stoppedBody,
+    retry: true,
+  };
+}
 
 /** The transport puts the response body in the error message; read it back. */
 export function readChatError(error: Error | undefined): ChatFailure | null {
   if (!error) return null;
+  let data: ErrorBody;
   try {
-    const data = JSON.parse(error.message) as {
-      statusCode?: number;
-      error?: string;
-      message?: unknown;
-    };
-    const message = typeof data.message === 'string' ? data.message : 'Something went wrong.';
-    if (data.statusCode === 429 && data.error === 'limit') {
-      return { kind: 'limit', message: `${message} They reset at midnight UTC.` };
-    }
-    if (data.statusCode === 429)
-      return { kind: 'other', message: 'Too many messages in a row. Wait a minute.' };
-    if (data.statusCode === 401)
-      return { kind: 'auth', message: 'Your session ended. Sign in again.' };
-    return { kind: 'other', message };
+    data = JSON.parse(error.message) as ErrorBody;
   } catch {
-    const tagged = /^\[nachui:[a-z_]+\]\s*(.*)$/s.exec(error.message);
-    return { kind: 'other', message: tagged?.[1] ?? 'The Studio could not answer. Try again.' };
+    return stopped();
   }
+  if (typeof data !== 'object' || data === null) return stopped();
+
+  if (data.statusCode === 429 && data.error === 'limit') {
+    return {
+      kind: 'limit',
+      title: limitTitle(typeof data.limit === 'number' ? data.limit : undefined),
+      message: limitBody(typeof data.resetsAt === 'string' ? data.resetsAt : undefined),
+      retry: false,
+    };
+  }
+  if (data.statusCode === 429) {
+    return { kind: 'busy', title: COPY.chat.busyTitle, message: COPY.chat.busyBody, retry: true };
+  }
+  if (data.statusCode === 401) {
+    return { kind: 'auth', title: '', message: '', retry: false };
+  }
+  if (data.statusCode === 400 && typeof data.message === 'string') {
+    return { kind: 'invalid', title: COPY.chat.notSentTitle, message: data.message, retry: false };
+  }
+  return stopped();
 }

@@ -13,8 +13,9 @@ import { springs } from '@repo/ui/lib/motion';
 import { AnimatePresence, motion, useAnimate, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { landIn, useEntrance } from '@/features/shell/motion';
-import { usePreviewFrame, type PreviewError } from '../preview/use-preview-frame';
+import { COPY } from '@/lib/copy';
 import type { ProjectFiles } from '@/lib/types';
+import { usePreviewFrame, type PreviewError } from '../preview/use-preview-frame';
 
 const WIDTHS = { desktop: '100%', tablet: '768px', phone: '390px' } as const;
 type Device = keyof typeof WIDTHS;
@@ -43,6 +44,7 @@ export function PreviewPanel({
   files,
   busy,
   onFix,
+  fixUnavailable,
   hidden,
   toolbarStart,
   actions,
@@ -50,11 +52,13 @@ export function PreviewPanel({
   files: ProjectFiles;
   busy: boolean;
   onFix?: (report: string) => void;
+  fixUnavailable?: string;
   hidden?: boolean;
   toolbarStart?: React.ReactNode;
   actions?: React.ReactNode;
 }) {
   const [device, setDevice] = React.useState<Device>('desktop');
+  const [details, setDetails] = React.useState(false);
   const { frameRef, srcDoc, frameKey, status, error, reload, dismissError } =
     usePreviewFrame(files);
   const land = useEntrance(landIn);
@@ -108,7 +112,7 @@ export function PreviewPanel({
         <span aria-live="polite" className="flex min-w-0 flex-1 justify-center text-xs">
           {working && landed ? (
             <Shimmer className="truncate">
-              {busy ? 'Updating as the agent writes' : 'Building the preview'}
+              {busy ? COPY.loading.updatingPreview : COPY.loading.buildingPreview}
             </Shimmer>
           ) : null}
         </span>
@@ -156,7 +160,7 @@ export function PreviewPanel({
                 style={{ maxWidth: WIDTHS[device] }}
               >
                 <BuildingSkeleton
-                  label={busy ? 'Waiting for the first file' : 'Building preview'}
+                  label={busy ? COPY.loading.waitingForFile : COPY.loading.buildingPreview}
                 />
               </div>
             </motion.div>
@@ -165,33 +169,55 @@ export function PreviewPanel({
         {status === 'empty' && !busy ? (
           <div className="absolute inset-0 flex items-center justify-center p-6">
             <p className="text-muted-foreground max-w-xs text-center text-sm">
-              The screen shows up here as soon as the first file is written.
+              {COPY.preview.empty}
             </p>
           </div>
         ) : null}
         {error && !busy ? (
           <div className="bg-background/70 absolute inset-0 flex items-center justify-center p-4 backdrop-blur-sm sm:p-10">
-            <div role="alert" className="flex w-full max-w-xl flex-col gap-3">
-              <StackTrace
-                stack={
-                  error.stack && error.stack.includes(error.message)
-                    ? error.stack
-                    : errorReport(error)
-                }
-                className="shadow-lg"
-              >
-                <StackTrace.Header>
-                  <StackTrace.CopyButton />
-                </StackTrace.Header>
-                <StackTrace.Frames />
-              </StackTrace>
-              <div className="flex items-center justify-end gap-2">
+            <div
+              role="alert"
+              aria-labelledby="preview-error-title"
+              className="bg-card flex w-full max-w-xl flex-col gap-3 rounded-lg p-4 shadow-lg"
+            >
+              <div className="flex flex-col gap-1">
+                <h2 id="preview-error-title" className="text-sm font-medium">
+                  {COPY.preview.errorTitle}
+                </h2>
+                <p className="text-muted-strong text-sm">
+                  {onFix ? COPY.preview.errorBody : (fixUnavailable ?? COPY.preview.errorBody)}
+                </p>
+              </div>
+              {details ? (
+                <StackTrace
+                  stack={
+                    error.stack && error.stack.includes(error.message)
+                      ? error.stack
+                      : errorReport(error)
+                  }
+                >
+                  <StackTrace.Header>
+                    <StackTrace.CopyButton />
+                  </StackTrace.Header>
+                  <StackTrace.Frames />
+                </StackTrace>
+              ) : null}
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-expanded={details}
+                  onClick={() => setDetails((value) => !value)}
+                  className="me-auto"
+                >
+                  {details ? COPY.preview.hideDetails : COPY.preview.showDetails}
+                </Button>
                 <Button variant="outline" size="sm" onClick={dismissError}>
-                  Dismiss
+                  {COPY.preview.hide}
                 </Button>
                 {onFix ? (
                   <Button size="sm" onClick={() => onFix(errorReport(error))}>
-                    Fix it
+                    {COPY.preview.fix}
                   </Button>
                 ) : null}
               </div>

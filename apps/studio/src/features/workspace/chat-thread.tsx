@@ -7,6 +7,7 @@ import type { UIMessage } from 'ai';
 import { motion } from 'motion/react';
 import * as React from 'react';
 import { useEntrance } from '@/features/shell/motion';
+import { COPY } from '@/lib/copy';
 import type { VersionSummary } from '@/lib/types';
 import { AssistantMessage, UserMessage } from './message-parts';
 
@@ -41,11 +42,11 @@ export function ChatThread({
   });
 
   return (
-    <Conversation className="min-h-0 flex-1" label="Chat with the Studio">
+    <Conversation className="min-h-0 flex-1" label="Chat with Studio">
       <Conversation.Content className="gap-4 px-4 py-5">
         {messages.length === 0 && !waiting ? (
           <p className="text-muted-foreground py-10 text-center text-sm">
-            Describe the screen you want and the Studio builds it with NachUI.
+            Describe the screen you want and Studio builds it with NachUI.
           </p>
         ) : null}
         {messages.map((message) => {
@@ -78,7 +79,7 @@ export function ChatThread({
         })}
         {waiting ? (
           <motion.div initial="hidden" animate="visible" variants={entrance}>
-            <Shimmer className="text-sm font-medium">Thinking</Shimmer>
+            <Shimmer className="text-sm font-medium">{COPY.loading.thinking}</Shimmer>
           </motion.div>
         ) : null}
         {footer}

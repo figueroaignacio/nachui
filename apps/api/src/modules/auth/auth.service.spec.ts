@@ -128,6 +128,33 @@ describe('AuthService', () => {
     ).rejects.toBeInstanceOf(OAuthError);
   });
 
+  it('sends a failed repository connect back to where it started', () => {
+    const { service } = setup();
+    const fromExport = stateFrom(service.authorizeUrl('repo', '/p/1?export=pr').url);
+    expect(service.failureRedirect(fromExport, 'expired', true)).toBe(
+      'http://localhost:3002/p/1?export=pr&repos=expired',
+    );
+    const fromHome = stateFrom(service.authorizeUrl('repo', '/').url);
+    expect(service.failureRedirect(fromHome, 'denied', true)).toBe(
+      'http://localhost:3002/settings?repos=denied',
+    );
+  });
+
+  it('sends sign in failures, and connects without a session, to the sign in page', () => {
+    const { service } = setup();
+    const login = stateFrom(service.authorizeUrl('login', '/projects').url);
+    expect(service.failureRedirect(login, 'github', false)).toBe(
+      'http://localhost:3002/login?error=github',
+    );
+    const repo = stateFrom(service.authorizeUrl('repo', '/settings').url);
+    expect(service.failureRedirect(repo, 'expired', false)).toBe(
+      'http://localhost:3002/login?error=expired',
+    );
+    expect(service.failureRedirect('forged.state', 'failed', true)).toBe(
+      'http://localhost:3002/login?error=failed',
+    );
+  });
+
   it('is off without config', async () => {
     const service = new AuthService(null, {} as AuthRepository, {} as GithubClient);
     expect(service.enabled).toBe(false);

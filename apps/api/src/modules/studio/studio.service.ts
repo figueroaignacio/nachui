@@ -16,6 +16,7 @@ import {
   parseStudioUserMessage,
   projectCatalogImports,
   projectNameFromPrompt,
+  STUDIO_MESSAGE_LIMITS,
   StudioWorkspace,
   type StudioDiagnostic,
 } from '@repo/ai/studio-core';
@@ -48,6 +49,21 @@ export type ExportPlan = {
 function describeDiagnostic(diagnostic: StudioDiagnostic | undefined): string | null {
   if (!diagnostic) return null;
   return `${diagnostic.file}${diagnostic.line ? `:${diagnostic.line}` : ''} ${diagnostic.message}`;
+}
+
+export const MESSAGE_TOO_LONG = `Messages can be up to ${STUDIO_MESSAGE_LIMITS.maxChars.toLocaleString('en-US')} characters. Shorten yours and send it again.`;
+export const MESSAGE_UNREADABLE =
+  "Studio couldn't read that message. Reload the page and send it again.";
+
+/** The saved thread up to a message sent again, so a retry replaces the failed turn. */
+export function threadBefore<T>(thread: T[], messageId: string): T[] {
+  const index = thread.findIndex(
+    (message) =>
+      typeof message === 'object' &&
+      message !== null &&
+      (message as { id?: unknown }).id === messageId,
+  );
+  return index === -1 ? thread : thread.slice(0, index);
 }
 
 function promptText(message: { parts: Array<{ text: string }> }): string {
@@ -106,7 +122,7 @@ export class StudioService {
 
   private async requireProject(user: StudioUser, id: string): Promise<StudioProject> {
     const project = isUuid(id) ? await this.repository.findProject(user.id, id) : null;
-    if (!project) throw new NotFoundException('That project does not exist.');
+    if (!project) throw new NotFoundException('Project not found.');
     return project;
   }
 
@@ -140,7 +156,7 @@ export class StudioService {
     const project = await this.requireProject(user, id);
     const value = typeof name === 'string' ? name.replace(/\s+/g, ' ').trim() : '';
     if (value.length === 0 || value.length > 80) {
-      throw new BadRequestException('Names need 1 to 80 characters.');
+      throw new BadRequestException('Enter a name of 1 to 80 characters.');
     }
     await this.repository.renameProject(project.id, value);
     return { id: project.id, name: value };
@@ -158,7 +174,7 @@ export class StudioService {
     const version = Number.isInteger(value)
       ? await this.repository.findVersion(project.id, value)
       : null;
-    if (!version) throw new NotFoundException('That version does not exist.');
+    if (!version) throw new NotFoundException("That version wasn't found.");
 
     const check = await checkProject(version.files, this.deps.getCatalogSource);
     const created = await this.repository.addVersion({
@@ -184,7 +200,11 @@ export class StudioService {
       unknown
     >;
     const parsed = parseStudioUserMessage(input.message);
-    if (!parsed.success) throw new BadRequestException(parsed.error);
+    if (!parsed.success) {
+      throw new BadRequestException(
+        parsed.reason === 'too_long' ? MESSAGE_TOO_LONG : MESSAGE_UNREADABLE,
+      );
+    }
 
     const day = utcDay();
     const { generations } = await this.repository.usage(user.id, day);
@@ -193,7 +213,8 @@ export class StudioService {
         {
           statusCode: HttpStatus.TOO_MANY_REQUESTS,
           error: 'limit',
-          message: `You used all ${this.dailyLimit} generations for today.`,
+          message: `You've used all ${this.dailyLimit} generations for today.`,
+          limit: this.dailyLimit,
           resetsAt: nextUtcMidnight().toISOString(),
         },
         HttpStatus.TOO_MANY_REQUESTS,
@@ -210,7 +231,10 @@ export class StudioService {
       workspace,
       model: input.model === 'pro' ? 'pro' : 'flash',
     });
-    const uiMessages = [...thread, parsed.message] as StudioAgentUIMessage[];
+    const uiMessages = [
+      ...threadBefore(thread, parsed.message.id),
+      parsed.message,
+    ] as StudioAgentUIMessage[];
     let tokens = 0;
 
     await this.repository.addGeneration(user.id, day);
@@ -257,7 +281,7 @@ export class StudioService {
 
   async exportPlan(user: StudioUser, id: string, baseDirInput: unknown): Promise<ExportPlan> {
     const baseDir = normalizeBaseDir(baseDirInput);
-    if (baseDir === null) throw new BadRequestException('Use a folder like src or app/src.');
+    if (baseDir === null) throw new BadRequestException('Enter a folder like src or app/src.');
     const project = await this.requireProject(user, id);
     const files = await this.currentFiles(project);
     return this.planFor(files, baseDir);
@@ -286,7 +310,7 @@ export class StudioService {
     if (!token)
       throw new ConflictException({
         error: 'repo_access',
-        message: 'Connect GitHub to pick a repository.',
+        message: 'Connect repositories to choose one.',
       });
     try {
       return await this.github.listRepos(token);
@@ -303,27 +327,27 @@ export class StudioService {
     const repo = typeof input.repo === 'string' ? input.repo.trim() : '';
     const base = typeof input.base === 'string' ? input.base.trim() : '';
     const baseDir = normalizeBaseDir(input.baseDir);
-    if (!isRepoName(repo)) throw new BadRequestException('Pick a repository like owner/name.');
-    if (!isBranchName(base)) throw new BadRequestException('Pick the branch to merge into.');
-    if (baseDir === null) throw new BadRequestException('Use a folder like src or app/src.');
+    if (!isRepoName(repo)) throw new BadRequestException('Choose a repository like owner/name.');
+    if (!isBranchName(base)) throw new BadRequestException('Enter the branch to merge into.');
+    if (baseDir === null) throw new BadRequestException('Enter a folder like src or app/src.');
 
     const project = await this.requireProject(user, id);
     if (project.lastError) {
       throw new ConflictException({
         error: 'broken',
-        message: 'Fix the errors in this version before exporting it.',
+        message: 'This version has errors. Fix them before opening a pull request.',
       });
     }
     const token = this.auth.repoToken(user);
     if (!token)
       throw new ConflictException({
         error: 'repo_access',
-        message: 'Connect GitHub to open a pull request.',
+        message: 'Connect repositories to open a pull request.',
       });
 
     const files = await this.currentFiles(project);
     if (Object.keys(files).length === 0)
-      throw new ConflictException('There is nothing to export yet.');
+      throw new ConflictException('This project has no files to export yet.');
     const plan = await this.planFor(files, baseDir);
 
     try {
@@ -351,7 +375,7 @@ export class StudioService {
         ...(skipped.length > 0
           ? [
               '',
-              'Already in the repo, left as they are:',
+              'Already in the repository, left as they are:',
               ...skipped.map((path) => `- \`${path}\``),
             ]
           : []),
@@ -376,16 +400,25 @@ export class StudioService {
       if (error.status === 401 || error.status === 403) {
         return new ConflictException({
           error: 'repo_access',
-          message: 'GitHub refused the request. Connect it again.',
+          message: "GitHub didn't accept the request. Connect repositories again.",
         });
       }
       if (error.status === 404) {
-        return new BadRequestException('That repository or branch was not found.');
+        return new BadRequestException(
+          "That repository or branch wasn't found. Check the names and try again.",
+        );
       }
-      return new HttpException(`GitHub: ${error.message}`, HttpStatus.BAD_GATEWAY);
+      this.logger.error(`GitHub answered ${error.status}: ${error.message}`);
+      return new HttpException(
+        "GitHub didn't answer. Your settings are kept. Try again in a few minutes.",
+        HttpStatus.BAD_GATEWAY,
+      );
     }
     if (error instanceof HttpException) return error;
     this.logger.error('GitHub export failed', error as Error);
-    return new HttpException('The export failed. Try again.', HttpStatus.BAD_GATEWAY);
+    return new HttpException(
+      "The pull request wasn't opened. Your settings are kept. Try again in a few minutes.",
+      HttpStatus.BAD_GATEWAY,
+    );
   }
 }

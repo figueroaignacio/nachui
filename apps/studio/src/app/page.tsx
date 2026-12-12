@@ -14,16 +14,27 @@ import { useEntrance } from '@/features/shell/motion';
 import { savePendingPrompt } from '@/features/shell/pending-prompt';
 import { useSession } from '@/features/shell/session';
 import { studioApi } from '@/lib/api';
+import { COPY, generationsLeft, limitBody, limitTitle } from '@/lib/copy';
 import type { StudioModel } from '@/lib/types';
 
-const IDEAS = [
-  'A billing page with the current plan, seats and invoices',
-  'An inbox with filters and a reading pane',
-  'An onboarding checklist for a new workspace',
-  'A team members table with roles and invites',
+const SUGGESTIONS = [
+  { label: 'Billing page', prompt: 'A billing page with the current plan, seats and invoices' },
+  {
+    label: 'Kanban board',
+    prompt: 'A kanban board with columns for each status and cards you can assign',
+  },
+  {
+    label: 'Chat with sources',
+    prompt: 'A chat that answers with cited sources and a panel to read each one',
+  },
+  { label: 'Team members', prompt: 'A team members table with roles and invites' },
 ] as const;
 
-const SUGGESTIONS = ['Billing page', 'Kanban board', 'Chat with sources', 'Team members'] as const;
+const IDEAS = [
+  ...SUGGESTIONS.map((suggestion) => suggestion.prompt),
+  'An inbox with filters and a reading pane',
+  'An onboarding checklist for a new workspace',
+] as const;
 
 function Home() {
   const router = useRouter();
@@ -49,7 +60,7 @@ function Home() {
       router.push(`/p/${project.id}`);
       return true;
     } catch {
-      setError('Could not create the project. Try again.');
+      setError("The project wasn't created. Your description is still here. Try again.");
       setCreating(false);
       return false;
     }
@@ -127,7 +138,7 @@ function Home() {
                 <span className="flex items-center gap-3">
                   {left !== null ? (
                     <span className="text-muted-foreground hidden font-mono text-xs sm:inline">
-                      {left} left today
+                      {generationsLeft(left)}
                     </span>
                   ) : null}
                   <PromptInput.Submit />
@@ -138,7 +149,12 @@ function Home() {
 
           {outOfGenerations ? (
             <p role="status" className="text-muted-foreground text-center text-sm">
-              You used all {usage?.limit} generations for today. They reset at midnight UTC.
+              {limitTitle(usage?.limit)}. {limitBody(usage?.resetsAt)}
+            </p>
+          ) : null}
+          {creating ? (
+            <p role="status" className="text-muted-foreground text-center text-sm">
+              {COPY.loading.creatingProject}
             </p>
           ) : null}
           {error ? (
@@ -149,11 +165,11 @@ function Home() {
 
           <motion.div variants={entrance} custom={4} className="w-full">
             <Suggestion.Group className="justify-center">
-              {SUGGESTIONS.map((label, index) => (
+              {SUGGESTIONS.map((suggestion) => (
                 <Suggestion
-                  key={label}
-                  suggestion={label}
-                  onClick={() => fill(IDEAS[index] ?? label)}
+                  key={suggestion.label}
+                  suggestion={suggestion.label}
+                  onClick={() => fill(suggestion.prompt)}
                 />
               ))}
             </Suggestion.Group>
@@ -165,8 +181,8 @@ function Home() {
             <h2 id="templates" className="font-heading text-lg font-normal">
               Start from a screen
             </h2>
-            <span className="text-muted-foreground text-xs">
-              Fills the prompt, nothing runs yet
+            <span id="templates-hint" className="text-muted-foreground text-xs">
+              Fills in the description. Nothing is built until you send it.
             </span>
           </div>
           <motion.ul
@@ -180,6 +196,7 @@ function Home() {
                 <button
                   type="button"
                   onClick={() => fill(template.prompt)}
+                  aria-describedby="templates-hint"
                   className="group focus-visible:ring-ring flex w-full flex-col gap-2.5 rounded-lg text-start focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none"
                 >
                   <span

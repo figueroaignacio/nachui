@@ -24,7 +24,7 @@ export class SessionGuard implements CanActivate {
     const request = context.switchToHttp().getRequest<StudioRequest>();
     const token = parseCookies(request.headers.cookie)[SESSION_COOKIE];
     const user = await this.auth.userFromSession(token);
-    if (!user) throw new UnauthorizedException('Sign in with GitHub to use the Studio.');
+    if (!user) throw new UnauthorizedException('Sign in with GitHub to use Studio.');
     request.studioUser = user;
     request.sessionToken = token;
     return true;

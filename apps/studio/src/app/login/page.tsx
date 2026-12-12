@@ -9,10 +9,11 @@ import { signInUrl } from '@/lib/api';
 export const metadata: Metadata = { title: 'Sign in' };
 
 const ERRORS: Record<string, string> = {
-  denied: 'GitHub sign in was cancelled. Try again when you are ready.',
-  expired: 'That sign in link expired. Start again from here.',
-  github: 'GitHub did not answer. Try again in a moment.',
-  failed: 'Something went wrong signing you in. Try again.',
+  denied: 'Sign in was cancelled on GitHub. Select Continue with GitHub when you are ready.',
+  expired:
+    'Your sign in timed out or started in another browser. Select Continue with GitHub to start again.',
+  github: "GitHub didn't answer. Select Continue with GitHub to try again in a few minutes.",
+  failed: "We couldn't sign you in. Select Continue with GitHub to try again.",
 };
 
 function safeNext(value: string | string[] | undefined): string {
@@ -28,7 +29,8 @@ export default async function LoginPage({
 }) {
   const params = await searchParams;
   const next = safeNext(params.next);
-  const error = typeof params.error === 'string' ? ERRORS[params.error] : undefined;
+  const error =
+    typeof params.error === 'string' ? (ERRORS[params.error] ?? ERRORS.failed) : undefined;
 
   return (
     <div className="grid min-h-dvh lg:grid-cols-2">
@@ -61,7 +63,7 @@ export default async function LoginPage({
             time you open a pull request.
           </p>
         </div>
-        <nav aria-label="Legal" className="text-muted-strong flex gap-5 text-sm">
+        <nav aria-label="More about Studio" className="text-muted-strong flex gap-5 text-sm">
           <Link
             href="/example"
             className="hover:text-foreground underline-offset-4 hover:underline"

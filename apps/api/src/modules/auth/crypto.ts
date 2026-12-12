@@ -65,6 +65,7 @@ export function signState(payload: Record<string, unknown>, secret: string, ttlM
 export function verifyState<T extends Record<string, unknown>>(
   value: string,
   secret: string,
+  options: { allowExpired?: boolean } = {},
 ): T | null {
   const [body, signature] = value.split('.');
   if (!body || !signature) return null;
@@ -77,7 +78,8 @@ export function verifyState<T extends Record<string, unknown>>(
     const payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')) as T & {
       exp?: number;
     };
-    if (typeof payload.exp !== 'number' || payload.exp < Date.now()) return null;
+    if (typeof payload.exp !== 'number') return null;
+    if (!options.allowExpired && payload.exp < Date.now()) return null;
     return payload;
   } catch {
     return null;

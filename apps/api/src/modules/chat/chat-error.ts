@@ -14,12 +14,12 @@ export function formatChatError(code: ChatErrorCode, message: string): string {
 }
 
 const MESSAGES: Record<ChatErrorCode, string> = {
-  aborted: 'The request was cancelled.',
-  rate_limit: 'The assistant is over its request budget. Try again in a minute.',
-  auth: 'The assistant is not configured correctly on the server.',
-  timeout: 'The model took too long to answer. Try again.',
-  upstream: 'The model provider is unreachable right now. Try again shortly.',
-  unknown: 'Something went wrong generating the response. Try again.',
+  aborted: 'The answer was stopped.',
+  rate_limit: 'The model has too many requests right now. Wait a minute and send it again.',
+  auth: "The assistant isn't set up on the server. Try again later.",
+  timeout: 'The answer took too long. Send your message again.',
+  upstream: "The model can't be reached right now. Try again in a few minutes.",
+  unknown: 'The answer stopped before finishing. Send your message again.',
 };
 
 export function chatErrorMessage(code: ChatErrorCode): string {

@@ -37,7 +37,7 @@ describe('isAbortError', () => {
 describe('formatChatError', () => {
   it('prefixes the code so the web client can classify it', () => {
     expect(formatChatError('auth', chatErrorMessage('auth'))).toBe(
-      '[nachui:auth] The assistant is not configured correctly on the server.',
+      "[nachui:auth] The assistant isn't set up on the server. Try again later.",
     );
   });
 });

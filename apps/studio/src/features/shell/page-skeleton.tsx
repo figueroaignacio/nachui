@@ -1,10 +1,11 @@
 import { Skeleton } from '@repo/ui/components/skeleton';
 import { cn } from '@repo/ui/lib/cn';
+import { COPY } from '@/lib/copy';
 
 export function PageSkeleton({ sidebarOpen = true }: { sidebarOpen?: boolean }) {
   return (
     <div role="status" aria-busy="true" className="flex min-h-dvh">
-      <span className="sr-only">Loading Studio</span>
+      <span className="sr-only">{COPY.loading.studio}</span>
       <div
         aria-hidden="true"
         className={cn(

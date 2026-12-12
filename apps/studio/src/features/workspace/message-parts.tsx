@@ -10,6 +10,7 @@ import { Bubble } from '@repo/ui/components/bubble';
 import { Message } from '@repo/ui/components/message';
 import type { UIMessage } from 'ai';
 import * as React from 'react';
+import { COPY, count, toolLabel } from '@/lib/copy';
 
 type ToolPart = {
   type: `tool-${string}`;
@@ -83,7 +84,11 @@ function PlanView({ input, streaming }: { input: PlanInput; streaming: boolean }
   const completed = steps.filter((step) => statusOf(step.status) === 'complete').length;
   return (
     <Plan defaultOpen={streaming}>
-      <Plan.Header title={input.title ?? 'Plan'} completed={completed} total={steps.length} />
+      <Plan.Header
+        title={input.title ?? toolLabel('setPlan')}
+        completed={completed}
+        total={steps.length}
+      />
       <Plan.Content>
         {steps.map((step, index) => (
           <Plan.Step key={index} status={statusOf(step.status)}>
@@ -116,12 +121,12 @@ function WriteFileView({ part }: { part: ToolPart }) {
   return (
     <Tool status={status} open={open} onOpenChange={setOpen}>
       <Tool.Header
-        name="writeFile"
-        description={status === 'complete' ? `${path} · ${lines} lines` : path}
+        name={toolLabel('writeFile')}
+        description={status === 'complete' ? `${path} · ${count(lines, 'line', 'lines')}` : path}
       />
       <Tool.Content>
         {status === 'error' && typeof output.message === 'string' ? (
-          <Tool.Output error label="Refused" value={output.message} />
+          <Tool.Output error label={COPY.tool.notWritten} value={output.message} />
         ) : null}
         {content ? (
           <CodeBlock code={content} language="tsx" collapsible maxLines={14}>
@@ -139,7 +144,7 @@ function ChecksView({ part }: { part: ToolPart }) {
   if (part.state !== 'output-available') {
     return (
       <Tool status={toolStatus(part)}>
-        <Tool.Header name="runChecks" description="Types, imports and exports" />
+        <Tool.Header name={toolLabel('runChecks')} description="Types, imports and exports" />
       </Tool>
     );
   }
@@ -148,8 +153,8 @@ function ChecksView({ part }: { part: ToolPart }) {
     return (
       <Tool status="complete">
         <Tool.Header
-          name="runChecks"
-          description={`${output.checked} ${output.checked === 1 ? 'file' : 'files'}, no problems`}
+          name={toolLabel('runChecks')}
+          description={`${count(output.checked, 'file', 'files')}, no problems`}
         />
       </Tool>
     );
@@ -158,9 +163,11 @@ function ChecksView({ part }: { part: ToolPart }) {
     .map((d) => `${d.file}${d.line ? `:${d.line}` : ''}  ${d.rule}  ${d.message}`)
     .join('\n');
   return (
-    <Terminal command="runChecks" output={lines} exitCode={1}>
-      <Terminal.Header exitLabel={() => `${output.diagnostics.length} to fix`} />
-      <Terminal.Content label="Problems found by runChecks" />
+    <Terminal command={toolLabel('runChecks')} output={lines} exitCode={1}>
+      <Terminal.Header
+        exitLabel={() => `${count(output.diagnostics.length, 'problem', 'problems')} to fix`}
+      />
+      <Terminal.Content label="Problems found by Run checks" />
     </Terminal>
   );
 }
@@ -169,7 +176,7 @@ function describeTool(name: string, part: ToolPart): string | undefined {
   const input = record(part.input);
   const output = record(part.output);
   if (name === 'listComponents' && Array.isArray(output.components)) {
-    return `${output.components.length} components in the catalog`;
+    return `${count(output.components.length, 'component', 'components')} in the catalog`;
   }
   if (name === 'getComponentCode' && typeof input.componentName === 'string')
     return input.componentName;
@@ -181,11 +188,14 @@ function describeTool(name: string, part: ToolPart): string | undefined {
 function GenericToolView({ name, part }: { name: string; part: ToolPart }) {
   return (
     <Tool status={toolStatus(part)}>
-      <Tool.Header name={name} description={describeTool(name, part)} />
+      <Tool.Header name={toolLabel(name)} description={describeTool(name, part)} />
       <Tool.Content>
         <Tool.Input value={part.input} />
         {part.state === 'output-error' ? (
-          <Tool.Output error value={part.errorText ?? 'The tool failed.'} />
+          <>
+            <p className="text-muted-strong text-sm">{COPY.tool.failed}</p>
+            {part.errorText ? <Tool.Output error label="Details" value={part.errorText} /> : null}
+          </>
         ) : part.state === 'output-available' && name !== 'getComponentCode' ? (
           <Tool.Output value={part.output} />
         ) : null}

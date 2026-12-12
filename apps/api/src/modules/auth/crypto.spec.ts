@@ -34,5 +34,8 @@ describe('studio crypto', () => {
     expect(verifyState(`${body}.${signature}x`, SECRET)).toBeNull();
     expect(verifyState(state, 'x'.repeat(32))).toBeNull();
     expect(verifyState(signState({ nonce: 'n' }, SECRET, -1), SECRET)).toBeNull();
+    expect(
+      verifyState(signState({ nonce: 'n' }, SECRET, -1), SECRET, { allowExpired: true }),
+    ).toMatchObject({ nonce: 'n' });
   });
 });

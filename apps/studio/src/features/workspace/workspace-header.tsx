@@ -8,6 +8,7 @@ import { UploadIcon } from '@repo/ui/icons/upload';
 import Link from 'next/link';
 import * as React from 'react';
 import { LogoMark } from '@/features/shell/logo';
+import { COPY } from '@/lib/copy';
 import type { VersionSummary } from '@/lib/types';
 
 function ProjectName({ name, onRename }: { name: string; onRename?: (name: string) => void }) {
@@ -54,7 +55,8 @@ function ProjectName({ name, onRename }: { name: string; onRename?: (name: strin
         setDraft(name);
         setEditing(true);
       }}
-      title="Rename"
+      aria-label={COPY.workspace.renameLabel(name)}
+      title={COPY.workspace.renameLabel(name)}
       className="hover:bg-muted focus-visible:ring-ring max-w-56 min-w-0 truncate rounded-full px-2.5 py-1 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none"
     >
       {name}
@@ -68,6 +70,7 @@ export function WorkspaceHeader({
   versions,
   onRename,
   onRestore,
+  restoreLocked,
   sidebar = true,
   end,
 }: {
@@ -76,6 +79,7 @@ export function WorkspaceHeader({
   versions: VersionSummary[];
   onRename?: (name: string) => void;
   onRestore?: (version: number) => void;
+  restoreLocked?: string;
   sidebar?: boolean;
   end?: React.ReactNode;
 }) {
@@ -101,12 +105,16 @@ export function WorkspaceHeader({
               size="sm"
               className="h-6 shrink-0 gap-1 rounded-full px-2 font-mono text-[11px]"
               rightIcon={<ChevronDownIcon size={11} />}
+              aria-label={`Versions, v${version} is current`}
             >
               v{version}
             </Button>
           </DropdownMenu.Trigger>
           <DropdownMenu.Content align="start" className="w-72">
             <DropdownMenu.Label>Versions</DropdownMenu.Label>
+            {restoreLocked ? (
+              <p className="text-muted-foreground px-2 pb-1.5 text-xs">{restoreLocked}</p>
+            ) : null}
             {[...versions].reverse().map((item) => (
               <DropdownMenu.Item
                 key={item.number}
@@ -134,9 +142,23 @@ export function WorkspaceHeader({
   );
 }
 
-export function ExportButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
+export function ExportButton({
+  onClick,
+  disabled,
+  disabledReason,
+}: {
+  onClick: () => void;
+  disabled?: boolean;
+  disabledReason?: string;
+}) {
   return (
-    <Button size="sm" onClick={onClick} disabled={disabled} leftIcon={<UploadIcon size={14} />}>
+    <Button
+      size="sm"
+      onClick={onClick}
+      disabled={disabled}
+      title={disabled ? disabledReason : undefined}
+      leftIcon={<UploadIcon size={14} />}
+    >
       Export
     </Button>
   );

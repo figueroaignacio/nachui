@@ -11,26 +11,31 @@ import { DownloadIcon } from '@repo/ui/icons/download';
 import * as React from 'react';
 import { GithubMark } from '@/features/shell/github-mark';
 import { pill } from '@/features/shell/pill';
-import { ApiError, connectReposUrl, studioApi } from '@/lib/api';
+import { ApiError, connectReposUrl, signInUrl, studioApi } from '@/lib/api';
+import { COPY, count } from '@/lib/copy';
 import type { ProjectFiles, Repo } from '@/lib/types';
+import { ErrorDetails } from './error-details';
 import { installCommand } from './install-command';
 
 type PullRequestState =
   | { status: 'idle' }
   | { status: 'sending' }
-  | { status: 'done'; url: string; skipped: string[] }
+  | { status: 'done'; url: string; repo: string; skipped: string[] }
   | { status: 'error'; message: string };
 
 function PullRequestTab({
   projectId,
   hasRepoAccess,
   broken,
+  connectFailed,
 }: {
   projectId: string;
   hasRepoAccess: boolean;
   broken: string | null;
+  connectFailed: boolean;
 }) {
   const [repos, setRepos] = React.useState<Repo[] | null>(null);
+  const [reposFailed, setReposFailed] = React.useState(false);
   const [needsAccess, setNeedsAccess] = React.useState(!hasRepoAccess);
   const [repo, setRepo] = React.useState('');
   const [base, setBase] = React.useState('');
@@ -50,7 +55,10 @@ function PullRequestTab({
       },
       (error: unknown) => {
         if (error instanceof ApiError && error.code === 'repo_access') setNeedsAccess(true);
-        else setRepos([]);
+        else {
+          setRepos([]);
+          setReposFailed(true);
+        }
       },
     );
   }, [hasRepoAccess]);
@@ -59,15 +67,20 @@ function PullRequestTab({
     return (
       <div className="flex flex-col items-start gap-3 py-2">
         <p className="text-muted-strong text-sm leading-relaxed">
-          To open a pull request, the Studio needs access to your repositories. GitHub asks once,
-          and you can revoke it from Settings.
+          To open a pull request, Studio needs access to your repositories. GitHub asks once, and
+          you can revoke it from Settings.
         </p>
+        {connectFailed ? (
+          <p role="alert" className="text-destructive-text text-sm">
+            {COPY.repos.notConnectedHere}
+          </p>
+        ) : null}
         <a
           href={connectReposUrl(`/p/${projectId}?export=pr`)}
           className={pill({ variant: 'outline' })}
         >
           <GithubMark size={16} />
-          Connect GitHub
+          {COPY.repos.connect}
         </a>
       </div>
     );
@@ -76,13 +89,15 @@ function PullRequestTab({
   if (state.status === 'done') {
     return (
       <div className="flex flex-col gap-3 py-2">
-        <p className="text-sm">The pull request is open.</p>
+        <p role="status" className="text-sm">
+          Pull request opened in {state.repo}.
+        </p>
         <a href={state.url} target="_blank" rel="noreferrer" className={pill()}>
-          Open on GitHub
+          View pull request on GitHub
         </a>
         {state.skipped.length > 0 ? (
           <p className="text-muted-foreground text-xs leading-relaxed">
-            Left as they are, because the repo already has them: {state.skipped.join(', ')}.
+            Left as they are, because the repository already has them: {state.skipped.join(', ')}.
           </p>
         ) : null}
       </div>
@@ -99,12 +114,15 @@ function PullRequestTab({
         setState({ status: 'sending' });
         try {
           const result = await studioApi.pullRequest(projectId, { repo, base, baseDir });
-          setState({ status: 'done', url: result.url, skipped: result.skipped });
+          setState({ status: 'done', url: result.url, repo, skipped: result.skipped });
         } catch (error) {
           if (error instanceof ApiError && error.code === 'repo_access') setNeedsAccess(true);
           setState({
             status: 'error',
-            message: error instanceof Error ? error.message : 'The export failed.',
+            message:
+              error instanceof ApiError && error.status < 500 && error.status !== 429
+                ? error.message
+                : COPY.exportDialog.failed,
           });
         }
       }}
@@ -121,7 +139,16 @@ function PullRequestTab({
             }}
             disabled={!repos || repos.length === 0}
           >
-            <Select.Trigger id="export-repo" placeholder={repos ? 'No repositories' : 'Loading…'} />
+            <Select.Trigger
+              id="export-repo"
+              placeholder={
+                repos === null
+                  ? COPY.loading.repositories
+                  : reposFailed
+                    ? COPY.exportDialog.reposFailed
+                    : COPY.exportDialog.noRepos
+              }
+            />
             <Select.Content>
               {(repos ?? []).map((item) => (
                 <Select.Item key={item.fullName} value={item.fullName}>
@@ -143,14 +170,20 @@ function PullRequestTab({
       <Input
         id="export-dir"
         label="Source folder"
-        description="Where components/, lib/ and screens/ go. Use the same folder the NachUI CLI uses."
+        description="Where components/, lib/ and screens/ go. Use the same folder as the NachUI CLI."
         value={baseDir}
         onChange={(event) => setBaseDir(event.target.value)}
         className="font-mono"
       />
       {broken ? (
+        <div role="alert" className="flex flex-col gap-2">
+          <p className="text-destructive-text text-sm">{COPY.exportDialog.broken}</p>
+          <ErrorDetails details={broken} />
+        </div>
+      ) : null}
+      {reposFailed ? (
         <p role="alert" className="text-destructive-text text-sm">
-          This version has an error, so it cannot be exported yet: {broken}
+          {COPY.exportDialog.reposFailed}
         </p>
       ) : null}
       {state.status === 'error' ? (
@@ -165,7 +198,7 @@ function PullRequestTab({
           disabled={!repo || !base || Boolean(broken)}
         >
           <GithubMark size={15} />
-          Open pull request
+          {state.status === 'sending' ? COPY.loading.openingPullRequest : 'Open pull request'}
         </Button>
       </div>
     </form>
@@ -188,6 +221,7 @@ export function ExportDialog({
   files,
   hasRepoAccess,
   broken,
+  connectFailed = false,
   open,
   onOpenChange,
   defaultTab = 'cli',
@@ -199,6 +233,7 @@ export function ExportDialog({
   files: ProjectFiles;
   hasRepoAccess: boolean;
   broken: string | null;
+  connectFailed?: boolean;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   defaultTab?: 'cli' | 'files' | 'pr';
@@ -213,7 +248,7 @@ export function ExportDialog({
         <Dialog.Header>
           <Dialog.Title>Export {projectName}</Dialog.Title>
           <Dialog.Description>
-            Version {version} · {paths.length} {paths.length === 1 ? 'file' : 'files'} of yours
+            Version {version} · {count(paths.length, 'file', 'files')} of yours
           </Dialog.Description>
         </Dialog.Header>
         <Tabs defaultValue={defaultTab} size="sm" className="min-w-0">
@@ -233,7 +268,7 @@ export function ExportDialog({
               </CodeBlock>
             ) : (
               <p className="text-muted-foreground text-sm">
-                It does not use any NachUI component yet.
+                This project doesn't use any NachUI components yet.
               </p>
             )}
             <p className="text-muted-strong text-sm">
@@ -263,11 +298,22 @@ export function ExportDialog({
           </Tabs.Content>
           <Tabs.Content value="pr" className="pt-3">
             {signedIn ? (
-              <PullRequestTab projectId={projectId} hasRepoAccess={hasRepoAccess} broken={broken} />
+              <PullRequestTab
+                projectId={projectId}
+                hasRepoAccess={hasRepoAccess}
+                broken={broken}
+                connectFailed={connectFailed}
+              />
             ) : (
-              <p className="text-muted-strong py-2 text-sm leading-relaxed">
-                Sign in with GitHub to send your own screens to a repository as a pull request.
-              </p>
+              <div className="flex flex-col items-start gap-3 py-2">
+                <p className="text-muted-strong text-sm leading-relaxed">
+                  Sign in with GitHub to open pull requests with your own projects.
+                </p>
+                <a href={signInUrl('/')} className={pill({ variant: 'outline' })}>
+                  <GithubMark size={16} />
+                  Continue with GitHub
+                </a>
+              </div>
             )}
           </Tabs.Content>
         </Tabs>

@@ -11,6 +11,7 @@ import { AppShell, MobileBar } from '@/features/shell/app-shell';
 import { pill } from '@/features/shell/pill';
 import { useSession } from '@/features/shell/session';
 import { connectReposUrl, studioApi } from '@/lib/api';
+import { COPY, resetsLabel } from '@/lib/copy';
 
 function Row({
   title,
@@ -36,6 +37,14 @@ function Settings() {
   const { user, usage, signOut, refreshUser } = useSession();
   const router = useRouter();
   const [busy, setBusy] = React.useState(false);
+  const [repoError, setRepoError] = React.useState<string | null>(() =>
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('repos')
+      ? COPY.repos.notConnectedHere
+      : null,
+  );
+  const [deleting, setDeleting] = React.useState(false);
+  const [deleteError, setDeleteError] = React.useState<string | null>(null);
+
   const label = user.name ?? user.login;
   const ratio = usage && usage.limit > 0 ? Math.min(usage.used / usage.limit, 1) : 0;
 
@@ -62,7 +71,7 @@ function Settings() {
       </section>
 
       <section aria-labelledby="usage" className="bg-card rounded-lg shadow-sm">
-        <Row title="Usage today" description="Resets at midnight UTC.">
+        <Row title="Usage today" description={resetsLabel(usage?.resetsAt)}>
           <div className="flex w-full flex-col gap-2 sm:w-72">
             <div className="flex justify-between text-sm">
               <span id="usage">Generations</span>
@@ -97,9 +106,16 @@ function Settings() {
         <Row
           title="Repository access"
           description={
-            user.hasRepoAccess
-              ? 'Connected. The Studio can open pull requests in repositories you can push to.'
-              : 'Not connected. You are asked the first time you open a pull request.'
+            <>
+              {user.hasRepoAccess
+                ? 'Connected. Studio can open pull requests in repositories you can push to.'
+                : 'Not connected. Studio asks for access the first time you open a pull request.'}
+              {repoError ? (
+                <span role="alert" className="text-destructive-text mt-1 block">
+                  {repoError}
+                </span>
+              ) : null}
+            </>
           }
         >
           {user.hasRepoAccess ? (
@@ -108,16 +124,22 @@ function Settings() {
               loading={busy}
               onClick={async () => {
                 setBusy(true);
-                await studioApi.disconnectRepos().catch(() => undefined);
-                setBusy(false);
-                refreshUser();
+                setRepoError(null);
+                try {
+                  await studioApi.disconnectRepos();
+                  refreshUser();
+                } catch {
+                  setRepoError(COPY.repos.disconnectFailed);
+                } finally {
+                  setBusy(false);
+                }
               }}
             >
-              Disconnect
+              {busy ? COPY.loading.disconnecting : COPY.repos.disconnect}
             </Button>
           ) : (
             <a href={connectReposUrl('/settings')} className={pill({ variant: 'outline' })}>
-              Connect GitHub
+              {COPY.repos.connect}
             </a>
           )}
         </Row>
@@ -126,9 +148,9 @@ function Settings() {
       <section aria-label="Delete account" className="bg-card rounded-lg shadow-sm">
         <Row
           title="Delete account"
-          description="Removes your projects, versions and chats. This cannot be undone."
+          description="Deletes your projects, versions and chats. You can't undo this."
         >
-          <AlertDialog>
+          <AlertDialog onOpenChange={() => setDeleteError(null)}>
             <AlertDialog.Trigger asChild>
               <Button
                 variant="outline"
@@ -145,16 +167,29 @@ function Settings() {
                   GitHub.
                 </AlertDialog.Description>
               </AlertDialog.Header>
+              {deleteError ? (
+                <p role="alert" className="text-destructive-text text-sm">
+                  {deleteError}
+                </p>
+              ) : null}
               <AlertDialog.Footer>
-                <AlertDialog.Cancel>Keep it</AlertDialog.Cancel>
+                <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
                 <AlertDialog.Action
                   variant="destructive"
                   onClick={async () => {
-                    await studioApi.deleteAccount();
+                    setDeleting(true);
+                    setDeleteError(null);
+                    try {
+                      await studioApi.deleteAccount();
+                    } catch (error) {
+                      setDeleting(false);
+                      setDeleteError(COPY.account.deleteFailed);
+                      throw error;
+                    }
                     router.replace('/login');
                   }}
                 >
-                  Delete account
+                  {deleting ? COPY.loading.deletingAccount : 'Delete account'}
                 </AlertDialog.Action>
               </AlertDialog.Footer>
             </AlertDialog.Content>

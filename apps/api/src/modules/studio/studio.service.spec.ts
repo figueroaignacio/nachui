@@ -15,7 +15,7 @@ import type { RagService } from '../rag/rag.service';
 import type { RegistryRepository } from '../registry/registry.repository';
 import type { CatalogService } from './catalog.service';
 import type { StudioRepository } from './studio.repository';
-import { StudioService } from './studio.service';
+import { MESSAGE_TOO_LONG, StudioService, threadBefore } from './studio.service';
 
 const config: StudioConfig = {
   apiUrl: 'http://localhost:3001',
@@ -142,6 +142,27 @@ describe('StudioService.streamChat', () => {
     });
   });
 
+  it('answers a message over the limit in plain words', async () => {
+    const { service } = setup();
+    const long = { ...message, parts: [{ type: 'text', text: 'x'.repeat(8_001) }] };
+    await expect(
+      service.streamChat(user, PROJECT_ID, { message: long }, res, signal),
+    ).rejects.toMatchObject({ status: 400, message: MESSAGE_TOO_LONG });
+    expect(MESSAGE_TOO_LONG).toBe(
+      'Messages can be up to 8,000 characters. Shorten yours and send it again.',
+    );
+  });
+
+  it('puts the daily limit and its reset in the error body', async () => {
+    const { service } = setup({ generations: 3 });
+    const error = (await service
+      .streamChat(user, PROJECT_ID, { message }, res, signal)
+      .catch((e: unknown) => e)) as HttpException;
+    const body = error.getResponse() as Record<string, unknown>;
+    expect(body).toMatchObject({ error: 'limit', limit: 3 });
+    expect(typeof body.resetsAt).toBe('string');
+  });
+
   it('runs the agent on the saved thread and saves a version when files changed', async () => {
     const { service, repository } = setup();
     await service.streamChat(user, PROJECT_ID, { message, model: 'pro' }, res, signal);
@@ -254,5 +275,13 @@ describe('StudioService exports', () => {
     expect(repository.addVersion).toHaveBeenCalledWith(
       expect.objectContaining({ summary: 'Restored v1', messageId: null, lastError: null }),
     );
+  });
+});
+
+describe('threadBefore', () => {
+  it('drops a message sent again and everything after it', () => {
+    const thread = [{ id: 'm0' }, { id: 'a0' }, { id: 'm1' }, { id: 'a1' }];
+    expect(threadBefore(thread, 'm1').map((m) => m.id)).toEqual(['m0', 'a0']);
+    expect(threadBefore(thread, 'm2')).toBe(thread);
   });
 });

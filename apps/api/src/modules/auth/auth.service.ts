@@ -31,6 +31,8 @@ export function toPublicUser(user: StudioUser): PublicUser {
   };
 }
 
+export type CallbackFailure = 'denied' | 'expired' | 'github' | 'failed';
+
 export type CallbackResult =
   | { kind: 'login'; sessionToken: string; redirect: string }
   | { kind: 'repo'; redirect: string };
@@ -123,6 +125,24 @@ export class AuthService {
     );
     this.logger.log(`Signed in ${user.login}`);
     return { kind: 'login', sessionToken, redirect: this.studioUrl(state.next) };
+  }
+
+  /**
+   * Where a failed callback sends the browser. A failed repository connect goes back to the page
+   * that asked for it, with `repos=<reason>`, since the person is still signed in. Anything else
+   * goes to the sign in page.
+   */
+  failureRedirect(state: unknown, reason: CallbackFailure, signedIn: boolean): string {
+    const parsed =
+      this.enabled && typeof state === 'string'
+        ? verifyState<OAuthState>(state, this.settings.secret, { allowExpired: true })
+        : null;
+    if (parsed?.purpose === 'repo' && signedIn) {
+      const next = safeNextPath(parsed.next);
+      const target = next === '/' ? '/settings' : next;
+      return this.studioUrl(`${target}${target.includes('?') ? '&' : '?'}repos=${reason}`);
+    }
+    return this.studioUrl(`/login?error=${reason}`);
   }
 
   async userFromSession(token: string | undefined): Promise<StudioUser | null> {

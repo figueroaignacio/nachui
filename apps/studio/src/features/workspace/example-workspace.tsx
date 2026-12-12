@@ -10,7 +10,7 @@ import { ExportDialog } from './export-dialog';
 import { ExportButton, WorkspaceHeader } from './workspace-header';
 import { WorkspaceLayout } from './workspace-layout';
 
-/** A finished project anyone can open without signing in, to see what the Studio makes. */
+/** A finished project anyone can open without signing in, to see what Studio makes. */
 export function ExampleWorkspace() {
   const [exportOpen, setExportOpen] = React.useState(false);
   const project = EXAMPLE_PROJECT;
@@ -31,7 +31,7 @@ export function ExampleWorkspace() {
               end ?? (
                 <a href={signInUrl('/')} className={pill({ variant: 'outline', size: 'sm' })}>
                   <GithubMark size={14} />
-                  Sign in
+                  Continue with GitHub
                 </a>
               )
             }

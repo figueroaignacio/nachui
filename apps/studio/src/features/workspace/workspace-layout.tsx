@@ -31,6 +31,7 @@ export function WorkspaceLayout({
   files,
   busy,
   onFix,
+  fixUnavailable,
   actions,
 }: {
   header: (end: React.ReactNode) => React.ReactNode;
@@ -38,6 +39,7 @@ export function WorkspaceLayout({
   files: ProjectFiles;
   busy: boolean;
   onFix?: (report: string) => void;
+  fixUnavailable?: string;
   actions?: React.ReactNode;
 }) {
   const [panel, setPanel] = React.useState<Panel>('preview');
@@ -89,6 +91,7 @@ export function WorkspaceLayout({
           files={files}
           busy={busy}
           onFix={onFix}
+          fixUnavailable={fixUnavailable}
           hidden={panel !== 'preview'}
           toolbarStart={desktopSwitch}
           actions={actions}

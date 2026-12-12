@@ -1,19 +1,7 @@
 import Link from 'next/link';
 import { TemplateThumb } from '@/features/home/templates';
+import { relativeTime } from '@/lib/copy';
 import type { ProjectSummary } from '@/lib/types';
-
-export function relativeTime(iso: string, now = Date.now()): string {
-  const seconds = Math.round((now - new Date(iso).getTime()) / 1000);
-  if (seconds < 60) return 'just now';
-  const minutes = Math.round(seconds / 60);
-  if (minutes < 60) return `${minutes} min ago`;
-  const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
-  const days = Math.round(hours / 24);
-  if (days === 1) return 'yesterday';
-  if (days < 7) return `${days} days ago`;
-  return new Date(iso).toLocaleDateString([], { month: 'short', day: 'numeric' });
-}
 
 const THUMBS = ['dashboard', 'pricing', 'settings', 'auth'] as const;
 
@@ -55,11 +43,11 @@ export function ProjectCard({ project }: { project: ProjectSummary }) {
               className="border-destructive-border text-destructive-text rounded-full border px-2 py-0.5"
               title={project.lastError}
             >
-              Preview error
+              Has errors
             </span>
           ) : pr ? (
             <span className="border-success-border text-success-text rounded-full border px-2 py-0.5">
-              PR #{pr}
+              Pull request #{pr}
             </span>
           ) : null}
           Edited {relativeTime(project.updatedAt)}

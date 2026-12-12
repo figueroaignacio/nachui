@@ -23,7 +23,7 @@ export type StudioUserMessage = z.infer<typeof userMessageSchema>;
 
 export type StudioMessageResult =
   | { success: true; message: StudioUserMessage }
-  | { success: false; error: string };
+  | { success: false; reason: 'too_long' | 'invalid'; error: string };
 
 /**
  * The Studio keeps the thread in the database, so a client only ever sends the
@@ -32,7 +32,14 @@ export type StudioMessageResult =
 export function parseStudioUserMessage(input: unknown): StudioMessageResult {
   const result = userMessageSchema.safeParse(input);
   if (!result.success) {
-    return { success: false, error: z.prettifyError(result.error) };
+    const tooLong = result.error.issues.some(
+      (issue) => issue.code === 'too_big' && issue.path.at(-1) === 'text',
+    );
+    return {
+      success: false,
+      reason: tooLong ? 'too_long' : 'invalid',
+      error: z.prettifyError(result.error),
+    };
   }
   return { success: true, message: result.data };
 }

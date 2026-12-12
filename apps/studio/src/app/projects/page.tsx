@@ -16,6 +16,7 @@ import { useEntrance } from '@/features/shell/motion';
 import { pill } from '@/features/shell/pill';
 import { ProjectCard } from '@/features/shell/project-card';
 import { useProjects } from '@/features/shell/projects-store';
+import { COPY, count } from '@/lib/copy';
 import type { ProjectSummary } from '@/lib/types';
 
 type Filter = 'all' | 'pr' | 'broken';
@@ -27,14 +28,14 @@ const FILTERS: Record<Filter, (project: ProjectSummary) => boolean> = {
 };
 
 function summary(projects: ProjectSummary[]): string {
-  const screens = `${projects.length} ${projects.length === 1 ? 'screen' : 'screens'}`;
+  const built = `${count(projects.length, 'project', 'projects')} built with NachUI.`;
   const prs = projects.filter(FILTERS.pr).length;
-  if (prs === 0) return `${screens} built with NachUI.`;
-  return `${screens} built with NachUI. ${prs} sent as ${prs === 1 ? 'a pull request' : 'pull requests'}.`;
+  if (prs === 0) return built;
+  return `${built} ${count(prs, 'pull request', 'pull requests')} opened.`;
 }
 
 function Projects() {
-  const { projects, failed } = useProjects();
+  const { projects, failed, refresh } = useProjects();
   const entrance = useEntrance();
   const [query, setQuery] = React.useState('');
   const [filter, setFilter] = React.useState<Filter>('all');
@@ -59,7 +60,7 @@ function Projects() {
           <p className="text-muted-strong text-sm">
             {projects && projects.length > 0
               ? summary(projects)
-              : 'Every screen you build lands here.'}
+              : 'Describe a screen and Studio builds it as a project, keeping every version.'}
           </p>
         </div>
         <Link href="/" className={pill({ size: 'sm' })}>
@@ -85,7 +86,7 @@ function Projects() {
           size="sm"
           value={filter}
           onValueChange={(value) => setFilter((value || 'all') as Filter)}
-          aria-label="Show"
+          aria-label="Filter projects"
           className="rounded-full"
         >
           <ToggleGroup.Item value="all" className="rounded-full px-3">
@@ -95,20 +96,23 @@ function Projects() {
             Pull requests
           </ToggleGroup.Item>
           <ToggleGroup.Item value="broken" className="rounded-full px-3">
-            Needs a fix
+            Has errors
           </ToggleGroup.Item>
         </ToggleGroup>
       </div>
 
       {failed ? (
-        <p role="alert" className="text-destructive-text text-sm">
-          Could not load your projects. Refresh to try again.
-        </p>
+        <div role="alert" className="flex flex-col items-start gap-3 text-sm">
+          <p className="text-destructive-text">{COPY.projects.loadFailed}</p>
+          <Button variant="outline" size="sm" onClick={refresh}>
+            {COPY.workspace.tryAgain}
+          </Button>
+        </div>
       ) : projects === null ? (
         <div
           className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-5"
           aria-busy="true"
-          aria-label="Loading projects"
+          aria-label={COPY.loading.projects}
         >
           {Array.from({ length: 4 }, (_, index) => (
             <Skeleton key={index} className="h-60 rounded-lg" />
@@ -122,18 +126,24 @@ function Projects() {
             </Empty.Media>
             <Empty.Title>No projects yet</Empty.Title>
             <Empty.Description>
-              Describe a screen and it lands here, with every version.
+              Describe a screen and Studio builds it as a project, keeping every version.
             </Empty.Description>
           </Empty.Header>
           <Empty.Content>
             <Link href="/" className={pill({ size: 'sm' })}>
-              Start one
+              Create project
             </Link>
           </Empty.Content>
         </Empty>
       ) : visible.length === 0 ? (
         <div className="text-muted-foreground flex flex-col items-start gap-3 text-sm">
-          <p>Nothing matches{query.trim() ? ` “${query.trim()}”` : ' this filter'}.</p>
+          <p>
+            {query.trim()
+              ? `No projects match “${query.trim()}”.`
+              : filter === 'pr'
+                ? 'No projects have a pull request yet.'
+                : 'No projects have errors.'}
+          </p>
           <Button
             variant="outline"
             size="sm"
@@ -142,7 +152,7 @@ function Projects() {
               setFilter('all');
             }}
           >
-            Show everything
+            Show all projects
           </Button>
         </div>
       ) : (
@@ -165,7 +175,7 @@ function Projects() {
               <span className="border-border grid size-11 place-items-center rounded-full border">
                 <PlusIcon size={18} />
               </span>
-              Describe a new screen
+              New project
             </Link>
           </motion.li>
         </motion.ul>

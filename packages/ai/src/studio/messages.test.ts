@@ -37,6 +37,19 @@ describe('parseStudioUserMessage', () => {
   ])('rejects %s', (_, input) => {
     expect(parseStudioUserMessage(input).success).toBe(false);
   });
+
+  it('tells a message that is too long apart from a malformed one', () => {
+    const tooLong = parseStudioUserMessage({
+      id: 'm1',
+      role: 'user',
+      parts: [{ type: 'text', text: 'x'.repeat(STUDIO_MESSAGE_LIMITS.maxChars + 1) }],
+    });
+    expect(tooLong).toMatchObject({ success: false, reason: 'too_long' });
+    expect(parseStudioUserMessage({ id: 'm1', role: 'assistant', parts: [] })).toMatchObject({
+      success: false,
+      reason: 'invalid',
+    });
+  });
 });
 
 describe('projectNameFromPrompt', () => {

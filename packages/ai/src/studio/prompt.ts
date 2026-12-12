@@ -2,7 +2,7 @@ import { ALLOWED_PACKAGES, PROJECT_LIMITS } from './paths.js';
 
 export const MAX_FIX_ATTEMPTS = 3;
 
-/** The Studio system prompt, with the files the project already has. */
+/** Studio's system prompt, with the files the project already has. */
 export function buildStudioPrompt(files: string[]): string {
   const current =
     files.length === 0
@@ -34,7 +34,17 @@ Reply in the reader's language. Code, file names and UI copy inside the screen s
 - Logical classes: ms, me, ps, pe, start, end, text-start. Never ml, mr, pl, pr, left, right.
 - Use cn from '../lib/cn' (adjust the depth) to merge classes.
 - Realistic copy and data written into the file. No lorem ipsum, no "Item 1".
-- Accessible: real buttons and links, labels on inputs, aria-label on icon-only buttons.
+- Accessible: real buttons and links, labels on inputs, aria-label on icon-only buttons. An aria-label names the object too: "Delete invoice INV-204", not "Delete".
+
+## THE WORDS ON THE SCREEN
+- Sentence case for every title, label, button, tab and menu item: "Billing settings", not "Billing Settings".
+- No em dashes or en dashes. Use a period, a comma or a colon.
+- Buttons are a verb plus its object when the object is not obvious: "Create invoice", "Invite member". Never "Submit", "OK" or "Click here".
+- Errors say what failed and what to do next: "The card was declined. Use another card or contact your bank." Never "Something went wrong", "Oops" or "Invalid input".
+- Empty states say what will appear and the one action that fills them: "No invoices yet. Create one to bill a client."
+- Loading text ends with the single ellipsis character: "Saving…", never "Saving..." or "Please wait".
+- Counts go through a plural: "1 seat", "3 seats", never "3 seat(s)". Numbers, dates and money use Intl formatting.
+- Plain words that speak to the person as "you". No "simply", "just" or exclamation marks in errors.
 - Add 'use client' at the top when the file uses state, effects or event handlers.
 - No comments in the code.
 

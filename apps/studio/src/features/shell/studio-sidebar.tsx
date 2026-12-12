@@ -10,6 +10,7 @@ import { SearchIcon } from '@repo/ui/icons/search';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as React from 'react';
+import { COPY, generationsLeft } from '@/lib/copy';
 import { AccountMenu } from './account-menu';
 import { Logo } from './logo';
 import { groupProjects } from './project-groups';
@@ -31,7 +32,7 @@ function UsageCard() {
       <Progress
         value={usage.used}
         max={usage.limit}
-        aria-label={`${left} generations left today`}
+        aria-label={generationsLeft(left)}
         className="h-1"
       />
     </div>
@@ -75,28 +76,30 @@ export function StudioSidebar() {
       </Sidebar.Menu>
 
       <Sidebar.Content>
-        {compact
-          ? null
-          : groups.map((group) => (
-              <Sidebar.Group key={group.label} label={group.label}>
-                <Sidebar.Menu>
-                  {group.projects.map((project) => (
-                    <Sidebar.Item
-                      key={project.id}
-                      asChild
-                      active={pathname === `/p/${project.id}`}
-                      badge={
-                        project.id === liveId ? (
-                          <Spinner size="sm" aria-label="Generating" />
-                        ) : undefined
-                      }
-                    >
-                      <Link href={`/p/${project.id}`}>{project.name}</Link>
-                    </Sidebar.Item>
-                  ))}
-                </Sidebar.Menu>
-              </Sidebar.Group>
-            ))}
+        {compact ? null : projects !== null && projects.length === 0 ? (
+          <p className="text-muted-foreground px-4 py-2 text-xs">{COPY.projects.sidebarEmpty}</p>
+        ) : (
+          groups.map((group) => (
+            <Sidebar.Group key={group.label} label={group.label}>
+              <Sidebar.Menu>
+                {group.projects.map((project) => (
+                  <Sidebar.Item
+                    key={project.id}
+                    asChild
+                    active={pathname === `/p/${project.id}`}
+                    badge={
+                      project.id === liveId ? (
+                        <Spinner size="sm" aria-label={COPY.loading.generating} />
+                      ) : undefined
+                    }
+                  >
+                    <Link href={`/p/${project.id}`}>{project.name}</Link>
+                  </Sidebar.Item>
+                ))}
+              </Sidebar.Menu>
+            </Sidebar.Group>
+          ))
+        )}
       </Sidebar.Content>
 
       <Sidebar.Footer className="border-border gap-2.5 border-t">

@@ -1,6 +1,7 @@
 'use client';
 
 import { useChat } from '@ai-sdk/react';
+import { Button } from '@repo/ui/components/button';
 import { Callout } from '@repo/ui/components/callout';
 import { Skeleton } from '@repo/ui/components/skeleton';
 import { DefaultChatTransport, type UIMessage } from 'ai';
@@ -12,10 +13,12 @@ import { pill } from '@/features/shell/pill';
 import { useProjects } from '@/features/shell/projects-store';
 import { useSession } from '@/features/shell/session';
 import { chatUrl, studioApi } from '@/lib/api';
+import { COPY, limitBody, limitTitle } from '@/lib/copy';
 import type { Project, StudioModel } from '@/lib/types';
 import { readChatError } from './chat-error';
 import { ChatThread } from './chat-thread';
 import { Composer } from './composer';
+import { ErrorDetails } from './error-details';
 import { ExportDialog } from './export-dialog';
 import { liveFiles } from './live-files';
 import { useProject } from './use-project';
@@ -33,6 +36,10 @@ function Loaded({ project, reload }: { project: Project; reload: () => Promise<P
   const [model, setModel] = React.useState<StudioModel>(pending?.model ?? 'flash');
   const [name, setName] = React.useState(project.name);
   const [exportOpen, setExportOpen] = React.useState(searchParams.get('export') === 'pr');
+  const [notice, setNotice] = React.useState<{ tone: 'error' | 'status'; text: string } | null>(
+    null,
+  );
+  const [restoring, setRestoring] = React.useState(false);
   const started = React.useRef(false);
 
   const transport = React.useMemo(
@@ -50,29 +57,37 @@ function Loaded({ project, reload }: { project: Project; reload: () => Promise<P
     [project.id],
   );
 
-  const { messages, sendMessage, status, stop, error, clearError } = useChat<UIMessage>({
-    id: project.id,
-    messages: project.messages,
-    transport,
-    onFinish: () => {
-      void reload();
-      refreshUsage();
-      refreshProjects();
+  const { messages, sendMessage, regenerate, status, stop, error, clearError } = useChat<UIMessage>(
+    {
+      id: project.id,
+      messages: project.messages,
+      transport,
+      onFinish: () => {
+        void reload();
+        refreshUsage();
+        refreshProjects();
+      },
+      onError: () => {
+        void reload();
+        refreshUsage();
+        refreshProjects();
+      },
     },
-    onError: () => {
-      void reload();
-      refreshUsage();
-      refreshProjects();
-    },
-  });
+  );
 
   const send = React.useCallback(
     (text: string, chosen: StudioModel = model) => {
       clearError();
+      setNotice(null);
       void sendMessage({ text }, { body: { model: chosen } });
     },
     [clearError, model, sendMessage],
   );
+
+  const sendAgain = () => {
+    clearError();
+    void regenerate({ body: { model } });
+  };
 
   React.useEffect(() => {
     if (started.current || !pending) return;
@@ -98,8 +113,30 @@ function Loaded({ project, reload }: { project: Project; reload: () => Promise<P
   const outOfGenerations = usage !== null && usage.used >= usage.limit;
 
   const restore = async (version: number) => {
-    await studioApi.restore(project.id, version);
-    await reload();
+    setRestoring(true);
+    setNotice({ tone: 'status', text: COPY.loading.restoring });
+    try {
+      const result = await studioApi.restore(project.id, version);
+      await reload();
+      refreshProjects();
+      setNotice({ tone: 'status', text: COPY.workspace.restored(version, result.version) });
+    } catch {
+      setNotice({ tone: 'error', text: COPY.workspace.restoreFailed });
+    } finally {
+      setRestoring(false);
+    }
+  };
+
+  const rename = async (next: string) => {
+    setName(next);
+    setNotice(null);
+    try {
+      await studioApi.rename(project.id, next);
+      refreshProjects();
+    } catch {
+      setName(project.name);
+      setNotice({ tone: 'error', text: COPY.workspace.renameFailed });
+    }
   };
 
   return (
@@ -110,21 +147,24 @@ function Loaded({ project, reload }: { project: Project; reload: () => Promise<P
         onFix={
           running || outOfGenerations
             ? undefined
-            : (report) => send(`The preview fails with this error. Fix it.\n\n${report}`)
+            : (report) => send(`${COPY.chat.fixPrompt}\n\n${report}`)
         }
+        fixUnavailable={outOfGenerations ? COPY.preview.outOfGenerations : undefined}
         actions={
-          <ExportButton onClick={() => setExportOpen(true)} disabled={project.version === 0} />
+          <ExportButton
+            onClick={() => setExportOpen(true)}
+            disabled={project.version === 0}
+            disabledReason={COPY.workspace.exportLocked}
+          />
         }
         header={(end) => (
           <WorkspaceHeader
             name={name}
             version={project.version}
             versions={project.versions}
-            onRename={async (next) => {
-              setName(next);
-              await studioApi.rename(project.id, next).catch(() => setName(project.name));
-            }}
-            onRestore={running ? undefined : (version) => void restore(version)}
+            onRename={(next) => void rename(next)}
+            onRestore={running || restoring ? undefined : (version) => void restore(version)}
+            restoreLocked={running ? COPY.workspace.versionsLocked : undefined}
             end={end}
           />
         )}
@@ -136,23 +176,44 @@ function Loaded({ project, reload }: { project: Project; reload: () => Promise<P
               currentVersion={project.version}
               running={running}
               waiting={status === 'submitted'}
-              onRestore={(version) => void restore(version)}
+              onRestore={restoring ? undefined : (version) => void restore(version)}
               footer={
                 failure && failure.kind !== 'auth' ? (
                   <Callout variant={failure.kind === 'limit' ? 'warning' : 'danger'} role="alert">
-                    <Callout.Content>{failure.message}</Callout.Content>
+                    <Callout.Title>{failure.title}</Callout.Title>
+                    <Callout.Content className="flex flex-col items-start gap-2">
+                      <span>{failure.message}</span>
+                      {failure.retry && !outOfGenerations ? (
+                        <Button variant="outline" size="sm" onClick={sendAgain}>
+                          {COPY.chat.sendAgain}
+                        </Button>
+                      ) : null}
+                    </Callout.Content>
                   </Callout>
                 ) : project.lastError && !running ? (
                   <Callout variant="warning">
-                    <Callout.Title>This version has an error</Callout.Title>
-                    <Callout.Content>
-                      <span className="font-mono text-xs">{project.lastError}</span>
+                    <Callout.Title>{COPY.versionError.title}</Callout.Title>
+                    <Callout.Content className="flex flex-col items-start gap-2">
+                      <span>{COPY.versionError.body}</span>
+                      <ErrorDetails details={project.lastError} />
                     </Callout.Content>
                   </Callout>
                 ) : null
               }
             />
             <div className="flex flex-col gap-2 p-3 pt-0">
+              {notice ? (
+                <p
+                  role={notice.tone === 'error' ? 'alert' : 'status'}
+                  className={
+                    notice.tone === 'error'
+                      ? 'text-destructive-text text-sm'
+                      : 'text-muted-foreground text-sm'
+                  }
+                >
+                  {notice.text}
+                </p>
+              ) : null}
               <Composer
                 status={status === 'error' ? 'error' : status}
                 model={model}
@@ -162,12 +223,17 @@ function Loaded({ project, reload }: { project: Project; reload: () => Promise<P
                 disabled={outOfGenerations}
                 placeholder={
                   project.version === 0 && messages.length === 0
-                    ? 'Describe the screen'
-                    : 'Ask for a change'
+                    ? COPY.workspace.describePlaceholder
+                    : COPY.workspace.changePlaceholder
                 }
               />
-              <p className="text-muted-foreground text-center text-[11px]">
-                Only NachUI components. Checked before every version.
+              <p
+                role={outOfGenerations ? 'status' : undefined}
+                className="text-muted-foreground text-center text-[11px]"
+              >
+                {outOfGenerations
+                  ? `${limitTitle(usage?.limit)}. ${limitBody(usage?.resetsAt)}`
+                  : COPY.workspace.rules}
               </p>
             </div>
           </>
@@ -180,6 +246,7 @@ function Loaded({ project, reload }: { project: Project; reload: () => Promise<P
         files={project.files}
         hasRepoAccess={user.hasRepoAccess}
         broken={project.lastError}
+        connectFailed={searchParams.has('repos')}
         open={exportOpen}
         onOpenChange={setExportOpen}
         defaultTab={searchParams.get('export') === 'pr' ? 'pr' : 'cli'}
@@ -194,9 +261,12 @@ export function ProjectWorkspace({ id }: { id: string }) {
   if (error === 'not-found') {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
-        <p className="text-muted-strong text-sm">This project does not exist or is not yours.</p>
+        <div className="flex flex-col gap-1">
+          <h1 className="text-sm font-medium">{COPY.workspace.notFoundTitle}</h1>
+          <p className="text-muted-strong text-sm">{COPY.workspace.notFoundBody}</p>
+        </div>
         <Link href="/projects" className={pill({ variant: 'outline', size: 'sm' })}>
-          Back to projects
+          {COPY.workspace.backToProjects}
         </Link>
       </div>
     );
@@ -204,10 +274,14 @@ export function ProjectWorkspace({ id }: { id: string }) {
 
   if (error === 'failed' && !project) {
     return (
-      <div className="flex h-full items-center justify-center p-6">
-        <p role="alert" className="text-muted-foreground text-sm">
-          Could not load the project. Refresh to try again.
-        </p>
+      <div
+        role="alert"
+        className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center"
+      >
+        <p className="text-muted-foreground text-sm">{COPY.workspace.loadFailed}</p>
+        <Button variant="outline" size="sm" onClick={() => void reload()}>
+          {COPY.workspace.tryAgain}
+        </Button>
       </div>
     );
   }
@@ -216,7 +290,7 @@ export function ProjectWorkspace({ id }: { id: string }) {
     return (
       <div
         aria-busy="true"
-        aria-label="Loading project"
+        aria-label={COPY.loading.project}
         className="grid h-full lg:grid-cols-[440px_1fr]"
       >
         <div className="border-border flex flex-col border-e">

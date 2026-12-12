@@ -1,8 +1,10 @@
 'use client';
 
+import { Button } from '@repo/ui/components/button';
 import { usePathname, useRouter } from 'next/navigation';
 import * as React from 'react';
 import { ApiError, studioApi } from '@/lib/api';
+import { COPY } from '@/lib/copy';
 import type { StudioUser, Usage } from '@/lib/types';
 
 type SessionValue = {
@@ -55,8 +57,8 @@ export function SessionProvider({
           status: 'error',
           message:
             error instanceof ApiError && error.status === 503
-              ? 'The Studio is not set up on this server yet.'
-              : 'Could not reach the Studio API. Check that it is running.',
+              ? COPY.session.notSetUp
+              : COPY.session.unreachable,
         });
       },
     );
@@ -79,10 +81,22 @@ export function SessionProvider({
   if (state.status === 'loading') return <>{fallback}</>;
   if (state.status === 'error') {
     return (
-      <div className="flex min-h-dvh items-center justify-center p-6">
-        <p role="alert" className="text-muted-foreground max-w-sm text-center text-sm">
-          {state.message}
-        </p>
+      <div
+        role="alert"
+        className="flex min-h-dvh flex-col items-center justify-center gap-4 p-6 text-center"
+      >
+        <p className="text-muted-foreground max-w-sm text-sm">{state.message}</p>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            setState({ status: 'loading' });
+            loadUser();
+            refreshUsage();
+          }}
+        >
+          {COPY.workspace.tryAgain}
+        </Button>
       </div>
     );
   }
