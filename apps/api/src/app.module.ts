@@ -8,6 +8,7 @@ import { DatabaseHealth } from './common/health/database-health';
 import { validateEnv } from './config/env';
 import { AuthModule } from './modules/auth/auth.module';
 import { ChatModule } from './modules/chat/chat.module';
+import { McpModule } from './modules/mcp/mcp.module';
 import { RegistryModule } from './modules/registry/registry.module';
 import { StudioModule } from './modules/studio/studio.module';
 import { ThemesModule } from './modules/themes/themes.module';
@@ -21,6 +22,7 @@ import { ThemesModule } from './modules/themes/themes.module';
     RegistryModule,
     ThemesModule,
     ChatModule,
+    McpModule,
     AuthModule,
     StudioModule,
   ],

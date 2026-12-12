@@ -18,6 +18,7 @@ export const envSchema = z.object({
   FRONTEND_URLS: urlList,
   PORTFOLIO_URL: z.url().optional(),
   API_URL: z.url().optional(),
+  DOCS_URL: z.url().optional(),
   STUDIO_URL: z.url().optional(),
   GITHUB_CLIENT_ID: z.string().min(1).optional(),
   GITHUB_CLIENT_SECRET: z.string().min(1).optional(),
