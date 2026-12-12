@@ -122,7 +122,7 @@ interface TreeProps {
   indent?: number;
   toggleIcon?: ToggleIcon;
   showLines?: boolean;
-  label?: string;
+  label: string;
 }
 
 interface TreeItemProps {
@@ -186,7 +186,7 @@ const TreeRoot = ({
   indent = 16,
   toggleIcon = 'chevron',
   showLines = false,
-  label = 'Tree',
+  label,
 }: TreeProps): React.JSX.Element => {
   const [expandedList, setExpandedList] = useControllableState<string[]>({
     value: controlledExpanded,

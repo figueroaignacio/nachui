@@ -19,7 +19,7 @@ const causes = [
     value: 'missing-env',
     trigger: 'Environment variable was undefined at build time',
     content:
-      'Variables scoped to Preview are not injected into Production builds. Check the scope column in Settings, Environment Variables, and remember that only NEXT_PUBLIC_ values reach the browser bundle.',
+      'Variables scoped to Preview are not injected into Production builds. Check the scope column in Settings, Environment variables, and remember that only NEXT_PUBLIC_ values reach the browser bundle.',
   },
 ];
 

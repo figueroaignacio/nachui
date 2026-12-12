@@ -279,7 +279,7 @@ const TerminalCopyButton = ({
   className,
   copyLabel = 'Copy output',
   copiedLabel = 'Copied',
-  failedLabel = 'Copy failed',
+  failedLabel = "Couldn't copy",
   onCopied,
   onClick,
   ref,

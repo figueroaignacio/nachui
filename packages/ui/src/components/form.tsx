@@ -101,21 +101,106 @@ function isValidatable(element: Element): element is ValidatableElement {
   );
 }
 
+function labelSource(element: ValidatableElement): HTMLElement | null {
+  const label = element.labels?.[0];
+  if (label) return label;
+  const labelledBy = element.getAttribute('aria-labelledby')?.split(/\s+/)[0];
+  return labelledBy ? element.ownerDocument.getElementById(labelledBy) : null;
+}
+
+function labelText(element: ValidatableElement) {
+  const source = labelSource(element);
+  let text = element.getAttribute('aria-label') ?? '';
+  if (source) {
+    const copy = source.cloneNode(true) as HTMLElement;
+    for (const hidden of Array.from(copy.querySelectorAll('[aria-hidden="true"]'))) hidden.remove();
+    text = copy.textContent ?? '';
+  }
+  text = text
+    .replace(/\(optional\)/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[\s:?.*]+$/, '');
+  if (!text || text.length > 40) return undefined;
+  const second = text.charAt(1);
+  const acronym = second !== second.toLowerCase();
+  return acronym ? text : text.charAt(0).toLowerCase() + text.slice(1);
+}
+
+function controlType(element: ValidatableElement) {
+  if (element instanceof HTMLSelectElement) return 'select';
+  if (element instanceof HTMLTextAreaElement) return 'textarea';
+  return element.type;
+}
+
+const DATE_TYPES = new Set(['date', 'month', 'week', 'datetime-local']);
+
+function missingMessage(element: ValidatableElement, type: string) {
+  const label = labelText(element);
+  if (type === 'checkbox') return 'Select this option to continue.';
+  if (type === 'radio') return 'Select an option.';
+  if (type === 'file') return 'Choose a file.';
+  if (type === 'select') return label ? `Select ${label}.` : 'Select an option.';
+  return label ? `Enter ${label}.` : 'Fill in this field.';
+}
+
+function typeMismatchMessage(type: string) {
+  if (type === 'email') return 'Enter an email address, like name@example.com';
+  if (type === 'url') return 'Enter a full URL, like https://example.com';
+  return 'Check the format of this value.';
+}
+
+function rangeMessage(type: string, edge: 'min' | 'max', limit: string | null) {
+  const atLeast = edge === 'min';
+  if (DATE_TYPES.has(type)) {
+    return atLeast ? `Enter a date on or after ${limit}.` : `Enter a date on or before ${limit}.`;
+  }
+  if (type === 'time') {
+    return atLeast ? `Enter a time at or after ${limit}.` : `Enter a time at or before ${limit}.`;
+  }
+  return atLeast ? `Enter a number of at least ${limit}.` : `Enter a number up to ${limit}.`;
+}
+
+function stepMessage(element: ValidatableElement, type: string) {
+  const step = element.getAttribute('step');
+  if (type !== 'number' && type !== 'range') return 'Choose one of the allowed values.';
+  if (!step || step === '1') return 'Enter a whole number.';
+  return `Enter a number in steps of ${step}.`;
+}
+
+function patternMessage(element: ValidatableElement) {
+  const hint = element.getAttribute('title')?.trim();
+  if (hint) return hint;
+  if (element.getAttribute('aria-describedby')) return 'Use the format shown below.';
+  return 'Check the format of this value.';
+}
+
 function fallbackMessage(element: ValidatableElement) {
   const validity = element.validity;
-  if (validity.valueMissing) return 'This field is required.';
-  if (validity.typeMismatch) return 'Enter a valid value.';
+  const type = controlType(element);
+  if (validity.valueMissing) return missingMessage(element, type);
+  if (validity.typeMismatch) return typeMismatchMessage(type);
+  if (validity.badInput) {
+    return type === 'number' ? 'Enter a number.' : 'Check the format of this value.';
+  }
   if (validity.tooShort) return `Use at least ${element.getAttribute('minlength')} characters.`;
   if (validity.tooLong) return `Use at most ${element.getAttribute('maxlength')} characters.`;
+  if (validity.rangeUnderflow) return rangeMessage(type, 'min', element.getAttribute('min'));
+  if (validity.rangeOverflow) return rangeMessage(type, 'max', element.getAttribute('max'));
+  if (validity.stepMismatch) return stepMessage(element, type);
+  if (validity.patternMismatch) return patternMessage(element);
   return 'Check this value.';
 }
 
-function nativeErrors(form: HTMLFormElement): FormErrors {
+type FormMessageGetter = (element: ValidatableElement) => string | undefined;
+
+function nativeErrors(form: HTMLFormElement, getMessage?: FormMessageGetter): FormErrors {
   const errors: FormErrors = {};
   for (const element of Array.from(form.elements)) {
     if (!isValidatable(element) || !element.name || !element.willValidate) continue;
     if (element.validity.valid || errors[element.name]) continue;
-    errors[element.name] = [element.validationMessage || fallbackMessage(element)];
+    const custom = element.validity.customError ? element.validationMessage : undefined;
+    errors[element.name] = [custom || getMessage?.(element) || fallbackMessage(element)];
   }
   return errors;
 }
@@ -150,6 +235,7 @@ interface FormProps<T = FormValues> extends Omit<
   errors?: FormErrorsInput | null;
   onSubmit?: (data: T, event: React.FormEvent<HTMLFormElement>) => void | Promise<unknown>;
   validationMode?: FormValidationMode;
+  getValidationMessage?: FormMessageGetter;
   ref?: React.Ref<HTMLFormElement>;
 }
 
@@ -159,6 +245,7 @@ function FormRoot<T = FormValues>({
   errors: serverErrorsProp,
   onSubmit,
   validationMode = 'onSubmit',
+  getValidationMessage,
   onReset,
   onBlur,
   onChange,
@@ -264,11 +351,11 @@ function FormRoot<T = FormValues>({
     const form = formRef.current;
     if (!form) return { errors: {} as FormErrors, data: undefined as T | undefined };
     const values = readValues(form);
-    const native = nativeErrors(form);
+    const native = nativeErrors(form, getValidationMessage);
     if (!schema) return { errors: native, data: values as T };
     const fromSchema = schemaErrors(schema, values);
     return { errors: { ...native, ...fromSchema.errors }, data: fromSchema.data };
-  }, [schema]);
+  }, [schema, getValidationMessage]);
 
   const revalidate = React.useCallback(
     (name: string) => {
@@ -644,6 +731,7 @@ export type {
   FormErrorsInput,
   FormErrorSummaryProps,
   FormFieldProps,
+  FormMessageGetter,
   FormProps,
   FormSchema,
   FormSchemaIssue,

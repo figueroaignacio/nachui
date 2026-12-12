@@ -58,9 +58,9 @@ describe('Input', () => {
   });
 
   it('renders with left icon', () => {
-    render(<Input leftIcon={<span data-testid="left-icon">🔍</span>} placeholder="Search..." />);
+    render(<Input leftIcon={<span data-testid="left-icon">🔍</span>} placeholder="Search…" />);
     expect(screen.getByTestId('left-icon')).toBeInTheDocument();
-    expect(screen.getByPlaceholderText('Search...')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Search…')).toBeInTheDocument();
   });
 
   it('renders with right icon', () => {

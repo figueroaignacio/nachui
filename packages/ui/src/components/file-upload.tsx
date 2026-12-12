@@ -160,12 +160,63 @@ function matchesAccept(file: File, accept: string): boolean {
   });
 }
 
+const TYPE_NAMES: Record<string, string> = {
+  'image/*': 'images',
+  'video/*': 'videos',
+  'audio/*': 'audio files',
+  'text/*': 'text files',
+  jpeg: 'JPG',
+  jpg: 'JPG',
+  'svg+xml': 'SVG',
+  plain: 'TXT',
+  markdown: 'Markdown',
+  msword: 'DOC',
+  'vnd.openxmlformats-officedocument.wordprocessingml.document': 'DOCX',
+  'vnd.ms-excel': 'XLS',
+  'vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'XLSX',
+};
+
+function describeAccept(accept: string): string | undefined {
+  const names: string[] = [];
+  for (const raw of accept.split(',')) {
+    const rule = raw.trim().toLowerCase();
+    const key = rule.startsWith('.')
+      ? rule.slice(1)
+      : rule.includes('/*')
+        ? rule
+        : rule.split('/')[1];
+    if (!key) continue;
+    const name = TYPE_NAMES[key] ?? (/^[a-z0-9]+$/.test(key) ? key.toUpperCase() : undefined);
+    if (name && !names.includes(name)) names.push(name);
+  }
+  if (names.length === 0) return undefined;
+  if (names.length === 1) return names[0];
+  return `${names.slice(0, -1).join(', ')} or ${names[names.length - 1]}`;
+}
+
+function filesCount(count: number) {
+  return count === 1 ? '1 file' : `${count} files`;
+}
+
+function limitMessage(maxFiles: number, current: number): string {
+  if (current >= maxFiles) {
+    return maxFiles === 1
+      ? 'You can add 1 file. Remove it to add another.'
+      : `You can add up to ${maxFiles} files. Remove one to add another.`;
+  }
+  if (current === 0) return `You can add up to ${filesCount(maxFiles)}.`;
+  return `You can add ${filesCount(maxFiles - current)} more.`;
+}
+
 function validateFile(file: File, accept: string | undefined, maxSize: number): string | null {
   if (file.size > maxSize) {
-    return `"${file.name}" exceeds the maximum size of ${formatBytes(maxSize)}.`;
+    return `"${file.name}" is larger than ${formatBytes(maxSize)}. Choose a smaller file.`;
   }
   if (accept && !matchesAccept(file, accept)) {
-    return `"${file.name}" is not an accepted file type.`;
+    const types = describeAccept(accept);
+    return types
+      ? `"${file.name}" can't be added. Use ${types}.`
+      : `"${file.name}" can't be added. Choose a different type of file.`;
   }
   return null;
 }
@@ -243,7 +294,7 @@ function useFileUpload(options: UseFileUploadOptions = {}): UseFileUploadReturn 
       const nextErrors: string[] = [];
 
       if (multiple && files.length + batch.length > maxFiles) {
-        reportErrors([`You can upload a maximum of ${maxFiles} files.`]);
+        reportErrors([limitMessage(maxFiles, files.length)]);
         return;
       }
 
@@ -731,7 +782,7 @@ interface FileUploadItemRemoveProps extends React.ButtonHTMLAttributes<HTMLButto
 }
 
 const FileUploadItemRemove = ({
-  label = 'Remove file',
+  label,
   className,
   onClick,
   children,
@@ -739,13 +790,13 @@ const FileUploadItemRemove = ({
   ...props
 }: FileUploadItemRemoveProps & { ref?: React.Ref<HTMLButtonElement> }) => {
   const { removeFile, disabled } = useFileUploadContext();
-  const { id } = useFileUploadItemContext();
+  const { id, file } = useFileUploadItemContext();
 
   return (
     <button
       ref={ref}
       type="button"
-      aria-label={label}
+      aria-label={label ?? `Remove ${file.name}`}
       data-slot="file-upload-item-remove"
       disabled={disabled}
       className={cn(

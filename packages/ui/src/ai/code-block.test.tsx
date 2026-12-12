@@ -83,7 +83,7 @@ describe('CodeBlock', () => {
     writeText.mockImplementationOnce(() => Promise.reject(new Error('denied')));
     render(<Block />);
     await userEvent.click(screen.getByRole('button', { name: 'Copy code' }));
-    expect(await screen.findByText('Copy failed')).toBeInTheDocument();
+    expect(await screen.findByText("Couldn't copy")).toBeInTheDocument();
   });
 
   it('makes the scrolling code reachable from the keyboard', async () => {

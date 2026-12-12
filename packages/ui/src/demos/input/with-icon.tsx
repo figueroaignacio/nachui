@@ -7,7 +7,7 @@ export function WithIcon() {
     <div className="flex w-full max-w-sm flex-col gap-4">
       <Input
         aria-label="Search customers"
-        placeholder="Search customers and invoices"
+        placeholder="Search customers and invoices…"
         leftIcon={<SearchIcon size={16} />}
       />
       <Input

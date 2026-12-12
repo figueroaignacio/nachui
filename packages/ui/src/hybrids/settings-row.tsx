@@ -279,7 +279,7 @@ const SettingsRowValue = ({
   className,
   value,
   copy = false,
-  copyLabel = 'Copy',
+  copyLabel,
   copiedLabel = 'Copied',
   onCopied,
   ref,
@@ -295,7 +295,9 @@ const SettingsRowValue = ({
     };
   }, []);
 
-  const label = copied ? copiedLabel : copyLabel;
+  const buttonId = React.useId();
+  const label = copied ? copiedLabel : (copyLabel ?? 'Copy');
+  const namedByRow = !copied && copyLabel === undefined && Boolean(row.labelId);
 
   return (
     <div
@@ -310,8 +312,10 @@ const SettingsRowValue = ({
       </code>
       {copy ? (
         <button
+          id={buttonId}
           type="button"
           aria-label={label}
+          aria-labelledby={namedByRow ? `${buttonId} ${row.labelId}` : undefined}
           title={label}
           data-copied={copied ? '' : undefined}
           disabled={row.disabled}

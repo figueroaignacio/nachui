@@ -4,7 +4,12 @@ import { Tree } from '../../components/tree';
 
 export function Lines() {
   return (
-    <Tree showLines defaultExpanded={['app', 'app/docs', 'app/docs/elements']} className="max-w-xs">
+    <Tree
+      label="App routes"
+      showLines
+      defaultExpanded={['app', 'app/docs', 'app/docs/elements']}
+      className="max-w-xs"
+    >
       <Tree.Item value="app" label="app">
         <Tree.Item value="app/docs" label="docs">
           <Tree.Item value="app/docs/elements" label="elements">

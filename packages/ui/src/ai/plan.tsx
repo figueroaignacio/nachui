@@ -63,7 +63,7 @@ type PlanStepStatusLabels = Record<PlanStepStatus, string>;
 
 const DEFAULT_STATUS_LABELS: PlanStepStatusLabels = {
   pending: 'Pending',
-  active: 'In progress',
+  active: 'Running',
   complete: 'Done',
   skipped: 'Skipped',
   error: 'Failed',

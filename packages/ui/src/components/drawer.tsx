@@ -222,7 +222,7 @@ const DrawerContent = ({
   showDragHandle = true,
   showClose = true,
   closeLabel = 'Close',
-  handleLabel = 'Resize',
+  handleLabel = 'Expand drawer',
   ref,
   ...props
 }: DrawerContentProps & { ref?: React.Ref<HTMLDivElement> }) => {

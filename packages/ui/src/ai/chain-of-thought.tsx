@@ -51,8 +51,8 @@ type ChainOfThoughtStatus = 'complete' | 'active' | 'pending';
 type ChainOfThoughtStatusLabels = Record<ChainOfThoughtStatus, string>;
 
 const DEFAULT_STATUS_LABELS: ChainOfThoughtStatusLabels = {
-  complete: 'Completed',
-  active: 'In progress',
+  complete: 'Done',
+  active: 'Running',
   pending: 'Pending',
 };
 
@@ -141,7 +141,7 @@ ChainOfThoughtRoot.displayName = 'ChainOfThought';
 
 const ChainOfThoughtHeader = ({
   className,
-  children = 'Chain of Thought',
+  children = 'Chain of thought',
   onClick,
   ref,
   ...props

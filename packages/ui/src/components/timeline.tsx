@@ -12,7 +12,7 @@ interface TimelineLabels {
 }
 
 const DEFAULT_LABELS: TimelineLabels = {
-  completed: 'Completed',
+  completed: 'Done',
   list: 'Timeline',
 };
 

@@ -23,7 +23,7 @@ export function Statuses() {
       <Task defaultOpen={false}>
         <Task.Trigger title="Run the test suite" status="pending" />
         <Task.Content>
-          <Task.Item>Waiting for the previous step</Task.Item>
+          <Task.Item>Starts after the previous step</Task.Item>
         </Task.Content>
       </Task>
       <Task defaultOpen>

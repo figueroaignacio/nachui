@@ -27,11 +27,11 @@ export function Documents() {
       <FileUpload.List />
       <FileUpload.Errors />
       <div className="flex items-center justify-end gap-2">
-        <FileUpload.Clear className="me-auto">Clear</FileUpload.Clear>
+        <FileUpload.Clear className="me-auto">Remove all</FileUpload.Clear>
         <Button size="sm" variant="ghost">
           Later
         </Button>
-        <Button size="sm">Submit</Button>
+        <Button size="sm">Send documents</Button>
       </div>
     </FileUpload>
   );

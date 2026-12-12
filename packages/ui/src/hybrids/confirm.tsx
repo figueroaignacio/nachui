@@ -20,7 +20,7 @@ const DEFAULT_LABELS: ConfirmLabels = {
   confirm: 'Confirm',
   cancel: 'Cancel',
   typeToConfirm: (text) => `Type "${text}" to confirm`,
-  error: 'Something went wrong. Try again.',
+  error: "That didn't go through. Nothing changed, so you can try again.",
 };
 
 interface ConfirmContextValue {
@@ -29,7 +29,7 @@ interface ConfirmContextValue {
   icon?: React.ReactNode;
   variant: ConfirmVariant;
   labels: ConfirmLabels;
-  failed: boolean;
+  failure: string | null;
   requireText?: string;
   typed: string;
   setTyped: (value: string) => void;
@@ -53,7 +53,7 @@ interface ConfirmProps {
   description?: React.ReactNode;
   icon?: React.ReactNode;
   variant?: ConfirmVariant;
-  confirmText?: string;
+  confirmText: string;
   cancelText?: string;
   labels?: Partial<ConfirmLabels>;
   requireText?: string;
@@ -65,6 +65,12 @@ interface ConfirmProps {
   className?: string;
   children?: React.ReactNode;
 }
+
+const errorMessage = (error: unknown): string | undefined => {
+  if (error instanceof Error && error.message) return error.message;
+  if (typeof error === 'string' && error) return error;
+  return undefined;
+};
 
 const isThenable = (value: unknown): value is PromiseLike<unknown> =>
   typeof (value as PromiseLike<unknown> | undefined)?.then === 'function';
@@ -91,7 +97,7 @@ const ConfirmRoot = ({
     defaultValue: defaultOpen,
     onChange: onOpenChange,
   });
-  const [failed, setFailed] = React.useState(false);
+  const [failure, setFailure] = React.useState<string | null>(null);
   const [typed, setTyped] = React.useState('');
 
   const setOpen = React.useCallback(
@@ -99,7 +105,7 @@ const ConfirmRoot = ({
       setStoredOpen(next);
       if (!next) {
         setTyped('');
-        setFailed(false);
+        setFailure(null);
       }
     },
     [setStoredOpen],
@@ -118,14 +124,14 @@ const ConfirmRoot = ({
   const canConfirm = requireText === undefined || typed === requireText;
 
   const confirm = React.useCallback((): void | PromiseLike<unknown> => {
-    setFailed(false);
+    setFailure(null);
     const result = onConfirm?.();
     if (!isThenable(result)) return;
     return result.then(undefined, (error: unknown) => {
-      setFailed(true);
+      setFailure(customLabels?.error ?? errorMessage(error) ?? DEFAULT_LABELS.error);
       throw error;
     });
-  }, [onConfirm]);
+  }, [onConfirm, customLabels?.error]);
 
   const cancel = React.useCallback(() => {
     onCancel?.();
@@ -138,7 +144,7 @@ const ConfirmRoot = ({
       icon,
       variant,
       labels,
-      failed,
+      failure,
       requireText,
       typed,
       setTyped,
@@ -152,7 +158,7 @@ const ConfirmRoot = ({
       icon,
       variant,
       labels,
-      failed,
+      failure,
       requireText,
       typed,
       canConfirm,
@@ -198,7 +204,7 @@ const ConfirmContent = ({
   children,
   ref,
 }: ConfirmContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  const { title, description, icon, variant, labels, failed, requireText, typed, setTyped } =
+  const { title, description, icon, variant, labels, failure, requireText, typed, setTyped } =
     useConfirmContext();
   const inputId = React.useId();
 
@@ -244,7 +250,7 @@ const ConfirmContent = ({
         />
       ) : null}
       <p role="alert" className="text-destructive-text text-sm empty:hidden">
-        {failed ? labels.error : null}
+        {failure}
       </p>
       {children ?? (
         <AlertDialog.Footer>
@@ -331,7 +337,7 @@ interface ConfirmOptions {
   description?: React.ReactNode;
   icon?: React.ReactNode;
   variant?: ConfirmVariant;
-  confirmText?: string;
+  confirmText: string;
   cancelText?: string;
   requireText?: string;
   labels?: Partial<ConfirmLabels>;

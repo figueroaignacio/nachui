@@ -11,7 +11,7 @@ function ArchiveButton() {
     const ok = await confirm({
       title: 'Archive the draft?',
       description: 'It leaves the list but stays searchable.',
-      confirmText: 'Archive',
+      confirmText: 'Archive draft',
     });
     setStatus(ok ? 'Archived. Four drafts in the archive.' : 'Still in the list.');
   };

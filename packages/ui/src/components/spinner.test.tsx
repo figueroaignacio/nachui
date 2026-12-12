@@ -6,7 +6,7 @@ import { Spinner } from './spinner';
 describe('Spinner', () => {
   it('renders with default props', () => {
     render(<Spinner />);
-    const spinner = screen.getByRole('status', { name: 'Loading' });
+    const spinner = screen.getByRole('status', { name: 'Loading…' });
     expect(spinner).toBeInTheDocument();
     expect(spinner).toHaveAttribute('aria-live', 'polite');
   });
@@ -43,9 +43,9 @@ describe('Spinner', () => {
     expect(screen.getByTestId('spinner')).toBeInTheDocument();
   });
 
-  it('announces "Loading" by default and accepts a translated label', () => {
+  it('announces "Loading…" by default and accepts a translated label', () => {
     const { rerender } = render(<Spinner />);
-    expect(screen.getByRole('status', { name: 'Loading' })).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Loading…' })).toBeInTheDocument();
 
     rerender(<Spinner label="Cargando" />);
     expect(screen.getByRole('status', { name: 'Cargando' })).toBeInTheDocument();

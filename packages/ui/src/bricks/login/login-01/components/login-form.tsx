@@ -10,8 +10,8 @@ export function LoginForm() {
   return (
     <Card className="w-full max-w-sm">
       <Card.Header>
-        <Card.Title>Login to your account</Card.Title>
-        <Card.Description>Enter your email below to login to your account</Card.Description>
+        <Card.Title>Sign in to your account</Card.Title>
+        <Card.Description>Enter your email below to sign in to your account</Card.Description>
       </Card.Header>
       <Card.Content>
         <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
@@ -37,7 +37,7 @@ export function LoginForm() {
             </Label>
           </div>
           <Button type="submit" fullWidth>
-            Login
+            Sign in
           </Button>
         </form>
       </Card.Content>

@@ -10,7 +10,7 @@ export function Default() {
   return (
     <div className="flex w-full max-w-md flex-col items-start gap-3">
       <Confirm
-        title="Delete project"
+        title="Delete northwind-web?"
         description="The repository, its deployments and every environment variable go with it. This cannot be undone."
         icon={<TrashIcon size={16} />}
         variant="destructive"

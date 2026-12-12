@@ -23,7 +23,7 @@ const variants = [
     label: 'Error',
     options: {
       title: 'Payment declined',
-      description: 'Visa ending 4242 was rejected by the issuing bank.',
+      description: 'Visa ending 4242 was declined. Use another card or contact your bank.',
       variant: 'error' as const,
     },
   },

@@ -83,6 +83,79 @@ describe('Form', () => {
     expect(document.getElementById(errorId as string)).toHaveAttribute('data-slot', 'field-error');
   });
 
+  it('writes fallback messages from the label, the type and the limits', async () => {
+    render(
+      <Form>
+        <Form.Field name="workEmail">
+          <Field.Label>Work email</Field.Label>
+          <Field.Control>
+            <Input type="email" required />
+          </Field.Control>
+          <Field.Error />
+        </Form.Field>
+        <Form.Field name="website">
+          <Field.Label>Website</Field.Label>
+          <Field.Control>
+            <Input type="url" defaultValue="northwind" />
+          </Field.Control>
+          <Field.Error />
+        </Form.Field>
+        <Form.Field name="seats">
+          <Field.Label>Seats</Field.Label>
+          <Field.Control>
+            <Input type="number" min={1} max={50} defaultValue="0" />
+          </Field.Control>
+          <Field.Error />
+        </Form.Field>
+        <Form.Field name="guests">
+          <Field.Label>Guests</Field.Label>
+          <Field.Control>
+            <Input type="number" max={8} defaultValue="9" />
+          </Field.Control>
+          <Field.Error />
+        </Form.Field>
+        <Form.Submit>Save</Form.Submit>
+      </Form>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(screen.getByRole('textbox', { name: 'Work email' })).toHaveAccessibleDescription(
+      'Enter work email.',
+    );
+    expect(screen.getByRole('textbox', { name: 'Website' })).toHaveAccessibleDescription(
+      'Enter a full URL, like https://example.com',
+    );
+    expect(screen.getByRole('spinbutton', { name: 'Seats' })).toHaveAccessibleDescription(
+      'Enter a number of at least 1.',
+    );
+    expect(screen.getByRole('spinbutton', { name: 'Guests' })).toHaveAccessibleDescription(
+      'Enter a number up to 8.',
+    );
+  });
+
+  it('lets getValidationMessage replace the fallback messages', async () => {
+    render(
+      <Form
+        getValidationMessage={(element) =>
+          element.validity.valueMissing ? 'Completá el campo.' : undefined
+        }
+      >
+        <Form.Field name="city">
+          <Field.Label>City</Field.Label>
+          <Field.Control>
+            <Input required />
+          </Field.Control>
+          <Field.Error />
+        </Form.Field>
+        <Form.Submit>Save</Form.Submit>
+      </Form>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(screen.getByRole('textbox', { name: 'City' })).toHaveAccessibleDescription(
+      'Completá el campo.',
+    );
+  });
+
   it('merges schema errors and prefers their messages', async () => {
     render(<Signup schema={schema} />);
     await userEvent.type(screen.getByRole('textbox', { name: 'Name' }), 'A');

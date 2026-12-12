@@ -17,7 +17,11 @@ async function createAccount(_previous: InviteState, formData: FormData): Promis
   const email = String(formData.get('email') ?? '').toLowerCase();
   await new Promise((resolve) => setTimeout(resolve, 800));
   if (TAKEN.includes(email)) {
-    return { errors: { email: 'Email already taken.' }, email, message: null };
+    return {
+      errors: { email: 'An account already uses this email. Sign in, or use a different email.' },
+      email,
+      message: null,
+    };
   }
   return { errors: null, email: '', message: `Account created for ${email}.` };
 }

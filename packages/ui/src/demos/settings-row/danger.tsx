@@ -16,14 +16,14 @@ export function Danger() {
           <SettingsRow.Value value="sk_live_4f2a…9c1e" copy />
         </SettingsRow>
         <SettingsRow label="Rotate key" description="The current key stops working right away.">
-          <SettingsRow.Action>Rotate</SettingsRow.Action>
+          <SettingsRow.Action>Rotate key</SettingsRow.Action>
         </SettingsRow>
         <SettingsRow
           label="Delete account"
-          description="Removes the workspace, its keys and every component synced to it."
+          description="Deletes the workspace, its keys and every component synced to it. You can't undo this."
         >
           <SettingsRow.Action variant="destructive" onClick={() => setDeleted(true)}>
-            {deleted ? 'Scheduled' : 'Delete account'}
+            {deleted ? 'Deletion scheduled' : 'Delete account'}
           </SettingsRow.Action>
         </SettingsRow>
       </SettingsRow.Section>

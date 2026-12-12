@@ -11,7 +11,7 @@ import { Select } from '../../components/select';
 const schema = z.object({
   name: z.string().trim().min(2, 'Enter your full name.'),
   email: z.email('Enter an email like ada@northwind.dev.'),
-  plan: z.enum(['hobby', 'pro', 'team'], { message: 'Pick a plan to continue.' }),
+  plan: z.enum(['hobby', 'pro', 'team'], { message: 'Select a plan to continue.' }),
   password: z.string().min(8, 'Use at least 8 characters.'),
   terms: z.literal('yes', { message: 'Accept the terms to create an account.' }),
 });
@@ -52,7 +52,7 @@ export function Default() {
         <Field.Label>Plan</Field.Label>
         <Select name="plan">
           <Field.Control>
-            <Select.Trigger placeholder="Pick a plan" />
+            <Select.Trigger placeholder="Select a plan" />
           </Field.Control>
           <Select.Content>
             {plans.map((plan) => (

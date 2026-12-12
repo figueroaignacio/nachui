@@ -73,7 +73,7 @@ export interface CommandLabels {
 const DEFAULT_LABELS: CommandLabels = {
   copy: 'Copy command',
   copyHint: 'Copy to clipboard',
-  copied: 'Copied!',
+  copied: 'Copied',
 };
 
 export interface CommandProps extends React.HTMLAttributes<HTMLDivElement> {

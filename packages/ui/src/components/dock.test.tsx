@@ -26,7 +26,7 @@ describe('Dock', () => {
   it('shows the label as a tooltip on hover', async () => {
     const user = userEvent.setup();
     render(
-      <Dock floating={false}>
+      <Dock floating={false} label="Site">
         <Dock.Item label="Search">
           <svg />
         </Dock.Item>
@@ -40,7 +40,7 @@ describe('Dock', () => {
 
   it('merges into the child when asChild is set', () => {
     render(
-      <Dock floating={false}>
+      <Dock floating={false} label="Site">
         <Dock.Item asChild label="Home" active className="extra">
           <a href="/home">
             <svg />
@@ -72,7 +72,7 @@ describe('Dock', () => {
 
   it('marks the active item with aria-current on buttons too', () => {
     render(
-      <Dock floating={false}>
+      <Dock floating={false} label="Site">
         <Dock.Item label="Home" active>
           <svg />
         </Dock.Item>

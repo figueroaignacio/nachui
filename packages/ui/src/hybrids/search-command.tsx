@@ -67,7 +67,7 @@ interface SearchItem {
 
 interface SearchCommandLabels {
   placeholder: string;
-  empty: string;
+  empty: string | ((query: string) => string);
   navigate: string;
   select: string;
   close: string;
@@ -76,7 +76,10 @@ interface SearchCommandLabels {
 
 const DEFAULT_LABELS: SearchCommandLabels = {
   placeholder: 'Search…',
-  empty: 'No results.',
+  empty: (query) => {
+    const term = query.trim();
+    return term ? `No results for "${term}". Try a shorter or different term.` : 'No results.';
+  },
   navigate: 'navigate',
   select: 'select',
   close: 'close',
@@ -651,7 +654,8 @@ const SearchCommandEmpty = ({
   ref,
   ...props
 }: SearchCommandEmptyProps & { ref?: React.Ref<HTMLParagraphElement> }) => {
-  const { labels } = useSearchCommand();
+  const { labels, query } = useSearchCommand();
+  const message = typeof labels.empty === 'function' ? labels.empty(query) : labels.empty;
 
   return (
     <p
@@ -659,7 +663,7 @@ const SearchCommandEmpty = ({
       className={cn('text-muted-foreground px-2 py-8 text-center text-sm', className)}
       {...props}
     >
-      {children ?? labels.empty}
+      {children ?? message}
     </p>
   );
 };

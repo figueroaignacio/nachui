@@ -64,7 +64,9 @@ export function Settings01() {
                 <Frame.Panel className="flex items-center justify-between gap-4">
                   <div className="space-y-1">
                     <Frame.Title>Two-factor authentication</Frame.Title>
-                    <Frame.Description>Add an extra layer of security.</Frame.Description>
+                    <Frame.Description>
+                      Ask for a code from your phone when you sign in.
+                    </Frame.Description>
                   </div>
                   <Switch />
                 </Frame.Panel>
@@ -72,7 +74,7 @@ export function Settings01() {
                   <Checkbox id="settings-01-logout" defaultChecked />
                   <div className="space-y-0.5">
                     <Label htmlFor="settings-01-logout" className="text-sm">
-                      Log out of other sessions
+                      Sign out of other sessions
                     </Label>
                     <p className="text-muted-foreground text-xs">
                       Recommended after changing your password.
@@ -80,7 +82,7 @@ export function Settings01() {
                   </div>
                 </div>
                 <div className="flex justify-end">
-                  <Button type="submit">Update security</Button>
+                  <Button type="submit">Save security settings</Button>
                 </div>
               </form>
             </Tabs.Content>
@@ -110,7 +112,7 @@ export function Settings01() {
                   </div>
                 </div>
                 <div className="flex justify-end">
-                  <Button type="submit">Save billing</Button>
+                  <Button type="submit">Save billing settings</Button>
                 </div>
               </form>
             </Tabs.Content>

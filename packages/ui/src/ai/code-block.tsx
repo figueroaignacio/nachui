@@ -115,7 +115,7 @@ const CodeBlockCopyButton = ({
   className,
   copyLabel = 'Copy code',
   copiedLabel = 'Copied',
-  failedLabel = 'Copy failed',
+  failedLabel = "Couldn't copy",
   onCopied,
   onClick,
   ref,

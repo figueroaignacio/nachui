@@ -10,7 +10,7 @@ export function Approval() {
   const [status, setStatus] = useState<ToolStatus>('awaiting-approval');
 
   const describe: Record<string, string> = {
-    'awaiting-approval': 'Waiting for your approval',
+    'awaiting-approval': 'Needs your approval',
     running: 'Sending',
     complete: 'Sent to ana@northwind.io',
     denied: 'You denied this call',

@@ -5,10 +5,10 @@ import { Button } from '../../components/button';
 import { Toast, useToast, type ToastPosition } from '../../components/toast';
 
 const positions: { label: string; value: ToastPosition }[] = [
-  { label: 'Top Left', value: 'top-left' },
-  { label: 'Top Right', value: 'top-right' },
-  { label: 'Bottom Left', value: 'bottom-left' },
-  { label: 'Bottom Right', value: 'bottom-right' },
+  { label: 'Top left', value: 'top-left' },
+  { label: 'Top right', value: 'top-right' },
+  { label: 'Bottom left', value: 'bottom-left' },
+  { label: 'Bottom right', value: 'bottom-right' },
 ];
 
 function PositionsInner() {

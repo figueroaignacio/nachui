@@ -81,7 +81,7 @@ function ServerSignup() {
 }
 
 describe('Form in a real browser', () => {
-  it('focuses the first invalid field with the browser message', async () => {
+  it('focuses the first invalid field with the Form message', async () => {
     const screen = await render(<Signup native />);
     const email = screen.getByRole('textbox', { name: 'Email' });
     await userEvent.fill(email, 'ada');
@@ -90,8 +90,9 @@ describe('Form in a real browser', () => {
     await expect.element(email).toHaveFocus();
     await expect.element(email).toHaveAttribute('aria-invalid', 'true');
     const input = email.element() as HTMLInputElement;
-    await expect.element(email).toHaveAccessibleDescription(input.validationMessage);
-    expect(input.validationMessage.length).toBeGreaterThan(0);
+    await expect
+      .element(email)
+      .toHaveAccessibleDescription('Enter an email address, like name@example.com');
     const box = input.getBoundingClientRect();
     expect(box.top).toBeGreaterThanOrEqual(0);
     expect(box.bottom).toBeLessThanOrEqual(window.innerHeight);

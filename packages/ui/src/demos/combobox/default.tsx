@@ -19,7 +19,7 @@ export function Default() {
     <div className="flex w-full max-w-sm flex-col gap-1.5">
       <Label htmlFor="framework">Framework</Label>
       <Combobox>
-        <Combobox.Input id="framework" placeholder="Search framework">
+        <Combobox.Input id="framework" placeholder="Search frameworks…">
           <Combobox.Clear />
         </Combobox.Input>
         <Combobox.Content>

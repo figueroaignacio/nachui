@@ -88,7 +88,7 @@ describe('DataTable', () => {
     await userEvent.click(screen.getByRole('checkbox', { name: 'Select all rows on this page' }));
     expect(onSelectedChange).toHaveBeenLastCalledWith(['r1', 'r2', 'r3']);
     expect(screen.getByText('3 of 12 selected')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Select row Row 01' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Select Row 01' }));
     expect(onSelectedChange).toHaveBeenLastCalledWith(['r2', 'r3']);
     expect(screen.getByRole('checkbox', { name: 'Select all rows on this page' })).toHaveProperty(
       'indeterminate',

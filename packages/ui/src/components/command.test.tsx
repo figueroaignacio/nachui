@@ -42,7 +42,7 @@ describe('Command', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Copy command' }));
 
     await waitFor(() => {
-      expect(screen.getByRole('status')).toHaveTextContent('Copied!');
+      expect(screen.getByRole('status')).toHaveTextContent('Copied');
     });
 
     expect(screen.getByRole('button', { name: 'Copy command' })).toBeInTheDocument();
@@ -90,7 +90,7 @@ describe('Command', () => {
     fireEvent.click(button);
     await waitFor(() => expect(onCopied).toHaveBeenCalledOnce());
     expect(button).toHaveFocus();
-    expect(screen.getByRole('status')).toHaveTextContent('Copied!');
+    expect(screen.getByRole('status')).toHaveTextContent('Copied');
   });
 
   it('scrolls long commands instead of truncating them', () => {

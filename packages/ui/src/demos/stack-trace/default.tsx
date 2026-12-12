@@ -22,7 +22,7 @@ export function Default() {
         <StackTrace.Frames onFrameSelect={setFrame} />
       </StackTrace>
       <p className="text-muted-foreground text-sm" aria-live="polite">
-        {frame ? `Opening ${frame.file} at line ${frame.line}` : 'Pick a frame to open it.'}
+        {frame ? `Opening ${frame.file} at line ${frame.line}` : 'Select a frame to open it.'}
       </p>
     </div>
   );

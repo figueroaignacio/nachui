@@ -37,7 +37,7 @@ export function Creatable() {
     <div className="flex w-full max-w-sm flex-col gap-1.5">
       <Label htmlFor="issue-labels">Labels</Label>
       <Combobox multiple value={value} onValueChange={setValue}>
-        <Combobox.Input id="issue-labels" placeholder="Find or create a label" />
+        <Combobox.Input id="issue-labels" placeholder="Find or create a label…" />
         <Combobox.Content>
           {labels.map((label) => (
             <Combobox.Item key={label.value} value={label.value}>

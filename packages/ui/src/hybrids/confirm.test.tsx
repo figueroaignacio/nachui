@@ -6,6 +6,8 @@ import { Confirm, ConfirmProvider, useConfirm } from './confirm';
 
 vi.mock('motion/react');
 
+const CONFIRM = 'Archive project';
+
 function Deferred() {
   let resolve!: () => void;
   let reject!: (reason?: unknown) => void;
@@ -19,21 +21,33 @@ function Deferred() {
 describe('Confirm', () => {
   it('opens an alertdialog from its trigger', async () => {
     render(
-      <Confirm title="Delete project" description="This cannot be undone.">
+      <Confirm
+        title="Delete project?"
+        description="This cannot be undone."
+        confirmText="Delete project"
+      >
         <Confirm.Trigger>Delete</Confirm.Trigger>
       </Confirm>,
     );
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
     const dialog = await screen.findByRole('alertdialog');
-    expect(dialog).toHaveAccessibleName('Delete project');
+    expect(dialog).toHaveAccessibleName('Delete project?');
     expect(dialog).toHaveAccessibleDescription('This cannot be undone.');
   });
 
   it('cancels, closes and calls onCancel', async () => {
     const onCancel = vi.fn();
     const onConfirm = vi.fn();
-    render(<Confirm title="Sure?" defaultOpen onCancel={onCancel} onConfirm={onConfirm} />);
+    render(
+      <Confirm
+        title="Archive project?"
+        confirmText="Archive project"
+        defaultOpen
+        onCancel={onCancel}
+        onConfirm={onConfirm}
+      />,
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument());
     expect(onCancel).toHaveBeenCalledTimes(1);
@@ -42,16 +56,30 @@ describe('Confirm', () => {
 
   it('confirms, calls onConfirm and closes', async () => {
     const onConfirm = vi.fn();
-    render(<Confirm title="Sure?" defaultOpen onConfirm={onConfirm} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+    render(
+      <Confirm
+        title="Archive project?"
+        confirmText="Archive project"
+        defaultOpen
+        onConfirm={onConfirm}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: CONFIRM }));
     expect(onConfirm).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument());
   });
 
   it('blocks both buttons while an async onConfirm is pending', async () => {
     const deferred = Deferred();
-    render(<Confirm title="Sure?" defaultOpen onConfirm={() => deferred.promise} />);
-    const action = screen.getByRole('button', { name: 'Confirm' });
+    render(
+      <Confirm
+        title="Archive project?"
+        confirmText="Archive project"
+        defaultOpen
+        onConfirm={() => deferred.promise}
+      />,
+    );
+    const action = screen.getByRole('button', { name: CONFIRM });
     const cancel = screen.getByRole('button', { name: 'Cancel' });
     await userEvent.click(action);
     expect(action).toHaveAttribute('aria-disabled', 'true');
@@ -67,16 +95,43 @@ describe('Confirm', () => {
 
   it('stays open and re-enables when onConfirm rejects', async () => {
     const deferred = Deferred();
-    render(<Confirm title="Sure?" defaultOpen onConfirm={() => deferred.promise} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+    render(
+      <Confirm
+        title="Archive project?"
+        confirmText="Archive project"
+        defaultOpen
+        onConfirm={() => deferred.promise}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: CONFIRM }));
     await act(async () => {
-      deferred.reject(new Error('nope'));
+      deferred.reject(new Error('The project is locked by another export.'));
       await deferred.promise.catch(() => undefined);
     });
     expect(screen.getByRole('alertdialog')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Confirm' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: CONFIRM })).toBeEnabled();
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeEnabled();
-    expect(screen.getByRole('alert')).toHaveTextContent('Something went wrong. Try again.');
+    expect(screen.getByRole('alert')).toHaveTextContent('The project is locked by another export.');
+  });
+
+  it('falls back to the default error when the rejection has no message', async () => {
+    const deferred = Deferred();
+    render(
+      <Confirm
+        title="Archive project?"
+        confirmText="Archive project"
+        defaultOpen
+        onConfirm={() => deferred.promise}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: CONFIRM }));
+    await act(async () => {
+      deferred.reject(undefined);
+      await deferred.promise.catch(() => undefined);
+    });
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      "That didn't go through. Nothing changed, so you can try again.",
+    );
   });
 
   it('keeps the alert region mounted and clears the error on retry', async () => {
@@ -87,7 +142,8 @@ describe('Confirm', () => {
     };
     render(
       <Confirm
-        title="Sure?"
+        title="Archive project?"
+        confirmText="Archive project"
         defaultOpen
         onConfirm={onConfirm}
         labels={{ error: 'Could not delete' }}
@@ -95,15 +151,23 @@ describe('Confirm', () => {
     );
     const alert = screen.getByRole('alert');
     expect(alert).toBeEmptyDOMElement();
-    await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+    await userEvent.click(screen.getByRole('button', { name: CONFIRM }));
     await waitFor(() => expect(alert).toHaveTextContent('Could not delete'));
-    await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+    await userEvent.click(screen.getByRole('button', { name: CONFIRM }));
     expect(screen.getByRole('alert')).toBe(alert);
     expect(alert).toBeEmptyDOMElement();
   });
 
   it('focuses the confirmation input when requireText is set', async () => {
-    render(<Confirm title="Delete acme" defaultOpen variant="destructive" requireText="acme" />);
+    render(
+      <Confirm
+        title="Delete acme?"
+        confirmText="Delete acme"
+        defaultOpen
+        variant="destructive"
+        requireText="acme"
+      />,
+    );
     const input = screen.getByLabelText('Type "acme" to confirm');
     await waitFor(() => expect(input).toHaveFocus());
   });
@@ -111,7 +175,8 @@ describe('Confirm', () => {
   it('has no axe violations', async () => {
     render(
       <Confirm
-        title="Delete acme"
+        title="Delete acme?"
+        confirmText="Delete acme"
         description="This is permanent."
         defaultOpen
         requireText="acme"
@@ -122,8 +187,16 @@ describe('Confirm', () => {
 
   it('gates the confirm button behind requireText', async () => {
     const onConfirm = vi.fn();
-    render(<Confirm title="Delete acme" defaultOpen requireText="acme" onConfirm={onConfirm} />);
-    const action = screen.getByRole('button', { name: 'Confirm' });
+    render(
+      <Confirm
+        title="Delete acme?"
+        confirmText="Delete acme"
+        defaultOpen
+        requireText="acme"
+        onConfirm={onConfirm}
+      />,
+    );
+    const action = screen.getByRole('button', { name: 'Delete acme' });
     expect(action).toBeDisabled();
     const input = screen.getByLabelText('Type "acme" to confirm');
     await userEvent.type(input, 'acm');
@@ -135,9 +208,16 @@ describe('Confirm', () => {
   });
 
   it('uses the destructive variant on the action', () => {
-    render(<Confirm title="Sure?" defaultOpen variant="destructive" confirmText="Delete" />);
+    render(
+      <Confirm
+        title="Delete project?"
+        defaultOpen
+        variant="destructive"
+        confirmText="Delete project"
+      />,
+    );
     expect(screen.getByRole('alertdialog')).toHaveAttribute('data-variant', 'destructive');
-    expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass('bg-destructive');
+    expect(screen.getByRole('button', { name: 'Delete project' })).toHaveClass('bg-destructive');
   });
 });
 
@@ -183,7 +263,14 @@ describe('useConfirm', () => {
 
   it('stays open when the backdrop is clicked, like any alert dialog', async () => {
     const onOpenChange = vi.fn();
-    render(<Confirm title="Sure?" defaultOpen onOpenChange={onOpenChange} />);
+    render(
+      <Confirm
+        title="Archive project?"
+        confirmText="Archive project"
+        defaultOpen
+        onOpenChange={onOpenChange}
+      />,
+    );
     const overlay = document.querySelector('[data-slot="alert-dialog-overlay"]');
     expect(overlay).not.toBeNull();
     await userEvent.click(overlay as Element);

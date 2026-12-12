@@ -163,11 +163,11 @@ describe('Banner', () => {
         <Banner.Content>
           <Banner.Title>Update</Banner.Title>
         </Banner.Content>
-        <Banner.Action href="/changelog">Learn more</Banner.Action>
+        <Banner.Action href="/changelog">Read the changelog</Banner.Action>
       </Banner>,
     );
 
-    const action = screen.getByText('Learn more');
+    const action = screen.getByText('Read the changelog');
     expect(action).toBeInTheDocument();
     expect(action).toHaveAttribute('href', '/changelog');
   });

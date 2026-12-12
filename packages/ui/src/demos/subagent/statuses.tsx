@@ -6,7 +6,7 @@ export function Statuses() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-2">
       <Subagent status="pending" defaultOpen={false}>
-        <Subagent.Header name="docs-writer" task="Update the checkout docs" meta="Queued" />
+        <Subagent.Header name="docs-writer" task="Update the checkout docs" meta="After the fix" />
         <Subagent.Content>
           <Subagent.Result>Starts when the fix is merged.</Subagent.Result>
         </Subagent.Content>

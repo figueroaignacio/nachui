@@ -87,7 +87,7 @@ describe('SettingsRow', () => {
         <SettingsRow.Value value="sk_live_4f2…" copy onCopied={onCopied} />
       </SettingsRow>,
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Copy' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Copy API key' }));
     expect(writeText).toHaveBeenCalledWith('sk_live_4f2…');
     expect(onCopied).toHaveBeenCalledWith('sk_live_4f2…');
     expect(screen.getByRole('button', { name: 'Copied' })).toBeInTheDocument();
@@ -126,21 +126,21 @@ describe('SettingsRow', () => {
       </SettingsRow>,
     );
     writeText.mockImplementationOnce(() => Promise.reject(new Error('denied')));
-    fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Copy API key' }));
     await Promise.resolve();
     await Promise.resolve();
     expect(onCopied).not.toHaveBeenCalled();
-    expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy API key' })).toBeInTheDocument();
     Object.assign(navigator, { clipboard: undefined });
     rerender(
       <SettingsRow label="API key">
         <SettingsRow.Value value="sk_2" copy onCopied={onCopied} />
       </SettingsRow>,
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Copy API key' }));
     await Promise.resolve();
     expect(onCopied).not.toHaveBeenCalled();
-    expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy API key' })).toBeInTheDocument();
   });
 
   it('wraps long values and groups them under the row label', () => {

@@ -8,7 +8,7 @@ export function InPromptInput() {
     <div className="w-full max-w-lg">
       <PromptInput onSubmit={() => undefined}>
         <PromptInput.Body>
-          <PromptInput.Textarea placeholder="Ask about any component" />
+          <PromptInput.Textarea placeholder="Ask about any component…" />
         </PromptInput.Body>
         <PromptInput.Footer>
           <PromptInput.Tools>

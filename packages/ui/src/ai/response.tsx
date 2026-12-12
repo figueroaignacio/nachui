@@ -96,11 +96,7 @@ const ResponseCaret = ({
 
 ResponseCaret.displayName = 'ResponseCaret';
 
-const SKELETON_LINES = [
-  'Reading the question and what came before it',
-  'Pulling the parts of the answer together',
-  'Writing it down',
-];
+const SKELETON_LINES = ['Writing an answer…'];
 
 const ResponseSkeleton = ({
   className,

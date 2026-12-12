@@ -17,7 +17,7 @@ export function Default() {
       <DatePicker
         id="delivery-date"
         name="deliveryDate"
-        placeholder="Pick a day"
+        placeholder="Select a day"
         isDateDisabled={isUnavailable}
       />
     </div>

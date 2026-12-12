@@ -81,7 +81,7 @@ const BreadcrumbRoot = ({
   ref,
   ...props
 }: React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement> }) => {
-  return <nav ref={ref} aria-label="breadcrumb" className={className} {...props} />;
+  return <nav ref={ref} aria-label="Breadcrumb" className={className} {...props} />;
 };
 
 const BreadcrumbList = ({
@@ -201,7 +201,7 @@ type BreadcrumbEllipsisProps = React.HTMLAttributes<HTMLSpanElement> & {
 
 const BreadcrumbEllipsis = ({
   className,
-  label = 'More',
+  label = 'Show hidden pages',
   ref,
   ...props
 }: BreadcrumbEllipsisProps & { ref?: React.Ref<HTMLSpanElement> }) => {

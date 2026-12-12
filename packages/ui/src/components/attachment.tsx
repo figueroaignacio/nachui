@@ -250,8 +250,8 @@ interface AttachmentStatusLabels {
 }
 
 const DEFAULT_STATUS_LABELS: AttachmentStatusLabels = {
-  uploading: 'Uploading',
-  error: 'Upload failed',
+  uploading: 'Uploading…',
+  error: "Couldn't upload. Try again.",
 };
 
 interface AttachmentProps extends React.HTMLAttributes<HTMLDivElement> {

@@ -29,7 +29,7 @@ const STEPS = [
     step: 4,
     icon: RocketIcon,
     title: 'Deployed',
-    body: 'Waiting for the production rollout window.',
+    body: 'Ships in the next production rollout window.',
   },
 ];
 

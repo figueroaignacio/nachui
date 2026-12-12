@@ -18,7 +18,7 @@ export function Alert() {
           </Dialog.Description>
         </Dialog.Header>
         <div className="bg-destructive-surface text-destructive-text rounded-md p-3 text-xs">
-          <p className="font-mono">sk_live_9f2c...4ab1</p>
+          <p className="font-mono">sk_live_9f2c…4ab1</p>
           <p className="mt-1">Created Mar 14, last used 42 minutes ago by deploy-runner</p>
         </div>
         <Dialog.Footer>

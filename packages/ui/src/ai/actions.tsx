@@ -167,9 +167,9 @@ ActionsButton.displayName = 'ActionsButton';
 
 const ActionsCopy = ({
   text,
-  label = 'Copy',
+  label = 'Copy message',
   copiedLabel = 'Copied',
-  failedLabel = 'Copy failed',
+  failedLabel = "Couldn't copy",
   timeout = 1500,
   onClick,
   ref,
@@ -220,8 +220,8 @@ const ActionsFeedback = ({
   value: controlledValue,
   defaultValue = null,
   onValueChange,
-  upLabel = 'Good response',
-  downLabel = 'Bad response',
+  upLabel = 'Good answer',
+  downLabel = 'Bad answer',
   ref,
   ...props
 }: ActionsFeedbackProps & { ref?: React.Ref<HTMLDivElement> }) => {

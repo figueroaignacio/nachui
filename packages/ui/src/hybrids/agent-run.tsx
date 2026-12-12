@@ -128,13 +128,13 @@ interface AgentRunLabels {
 }
 
 const DEFAULT_LABELS: AgentRunLabels = {
-  idle: 'Waiting',
+  idle: 'Pending',
   running: 'Running',
   complete: 'Done',
   error: 'Failed',
   input: 'Input',
   output: 'Output',
-  progress: (done, total) => `${done} of ${total} steps`,
+  progress: (done, total) => `${done} of ${total} ${total === 1 ? 'step' : 'steps'}`,
 };
 
 const STATUS_ICON: Record<AgentRunStatus, React.ComponentType<IconProps>> = {

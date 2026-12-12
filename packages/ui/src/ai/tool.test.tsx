@@ -70,7 +70,7 @@ describe('Tool', () => {
         <Tool.Header name="fetch" />
       </Tool>,
     );
-    expect(screen.getByText('Completed')).toBeInTheDocument();
+    expect(screen.getByText('Done')).toBeInTheDocument();
 
     rerender(
       <Tool status="error">
@@ -150,7 +150,7 @@ describe('Tool', () => {
     );
     expect(screen.getByRole('region')).toBeInTheDocument();
     expect(container.firstElementChild).toHaveAttribute('data-status', 'awaiting-approval');
-    expect(screen.getByText('Waiting for approval')).toHaveClass('sr-only');
+    expect(screen.getByText('Needs approval')).toHaveClass('sr-only');
   });
 
   it('strikes through a denied call and names its status', () => {

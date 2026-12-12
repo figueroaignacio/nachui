@@ -37,7 +37,7 @@ interface DockProps extends HTMLMotionProps<'nav'> {
   itemSize?: number;
   magnifiedSize?: number;
   range?: number;
-  label?: string;
+  label: string;
 }
 
 const BAR_TRANSITION = { type: 'spring' as const, stiffness: 420, damping: 34, mass: 0.7 };
@@ -49,7 +49,7 @@ const DockRoot = ({
   itemSize = 40,
   magnifiedSize = 60,
   range = 120,
-  label = 'Dock',
+  label,
   className,
   children,
   onPointerMove,

@@ -19,7 +19,7 @@ export function Streaming() {
         <Reasoning.Trigger />
         <Reasoning.Content>
           The panel opens on its own while the model is thinking and closes once the answer starts,
-          keeping the reasoning one click away instead of in the way.
+          keeping the reasoning close at hand instead of in the way.
         </Reasoning.Content>
       </Reasoning>
     </div>

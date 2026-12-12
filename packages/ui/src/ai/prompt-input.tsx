@@ -97,6 +97,49 @@ function matchesAccept(file: File, accept?: string): boolean {
   });
 }
 
+const TYPE_NAMES: Record<string, string> = {
+  'image/*': 'images',
+  'video/*': 'videos',
+  'audio/*': 'audio files',
+  'text/*': 'text files',
+  jpeg: 'JPG',
+  jpg: 'JPG',
+  'svg+xml': 'SVG',
+  plain: 'TXT',
+  markdown: 'Markdown',
+  msword: 'DOC',
+  'vnd.openxmlformats-officedocument.wordprocessingml.document': 'DOCX',
+  'vnd.ms-excel': 'XLS',
+  'vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'XLSX',
+};
+
+function describeAccept(accept: string): string | undefined {
+  const names: string[] = [];
+  for (const raw of accept.split(',')) {
+    const rule = raw.trim().toLowerCase();
+    const key = rule.startsWith('.')
+      ? rule.slice(1)
+      : rule.includes('/*')
+        ? rule
+        : rule.split('/')[1];
+    if (!key) continue;
+    const name = TYPE_NAMES[key] ?? (/^[a-z0-9]+$/.test(key) ? key.toUpperCase() : undefined);
+    if (name && !names.includes(name)) names.push(name);
+  }
+  if (names.length === 0) return undefined;
+  if (names.length === 1) return names[0];
+  return `${names.slice(0, -1).join(', ')} or ${names[names.length - 1]}`;
+}
+
+const BYTE_UNITS = ['B', 'KB', 'MB', 'GB'];
+
+function formatBytes(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+  const exponent = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), BYTE_UNITS.length - 1);
+  const value = bytes / 1024 ** exponent;
+  return `${exponent === 0 ? value : Number(value.toFixed(1))} ${BYTE_UNITS[exponent]}`;
+}
+
 interface PromptInputProps extends Omit<
   React.FormHTMLAttributes<HTMLFormElement>,
   'onSubmit' | 'onError' | 'value' | 'defaultValue'
@@ -199,15 +242,30 @@ const PromptInputRoot = ({
 
       for (const file of Array.from(incoming)) {
         if (!matchesAccept(file, accept)) {
-          onError?.({ code: 'accept', message: `${file.name} is not an accepted file type.` });
+          const types = accept ? describeAccept(accept) : undefined;
+          onError?.({
+            code: 'accept',
+            message: types
+              ? `"${file.name}" can't be added. Use ${types}.`
+              : `"${file.name}" can't be added. Choose a different type of file.`,
+          });
           continue;
         }
         if (maxFileSize !== undefined && file.size > maxFileSize) {
-          onError?.({ code: 'max_file_size', message: `${file.name} is too large.` });
+          onError?.({
+            code: 'max_file_size',
+            message: `"${file.name}" is larger than ${formatBytes(maxFileSize)}. Choose a smaller file.`,
+          });
           continue;
         }
         if (maxFiles !== undefined && next.length >= maxFiles) {
-          onError?.({ code: 'max_files', message: `You can attach up to ${maxFiles} files.` });
+          onError?.({
+            code: 'max_files',
+            message:
+              maxFiles === 1
+                ? 'You can add 1 file. Remove it to add another.'
+                : `You can add up to ${maxFiles} files. Remove one to add another.`,
+          });
           break;
         }
 

@@ -11,10 +11,10 @@ export function WithText() {
   return (
     <div className="flex w-full max-w-md flex-col items-start gap-3">
       <Confirm
-        title={`Transfer ${PROJECT}`}
+        title={`Transfer ${PROJECT}?`}
         description="Ownership moves to the other team and you lose access to the settings."
         variant="destructive"
-        confirmText="Transfer"
+        confirmText="Transfer project"
         requireText={PROJECT}
         onConfirm={() => setResult(`${PROJECT} transferred.`)}
         onCancel={() => setResult('Nothing changed.')}

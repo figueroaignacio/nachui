@@ -76,7 +76,7 @@ describe('FileUpload', () => {
       expect.objectContaining({ file: expect.objectContaining({ name: 'report.pdf' }) }),
     ]);
 
-    await user.click(screen.getByRole('button', { name: 'Remove file' }));
+    await user.click(screen.getByRole('button', { name: 'Remove report.pdf' }));
     expect(screen.queryByText('report.pdf')).not.toBeInTheDocument();
     expect(onFilesChange).toHaveBeenLastCalledWith([]);
   });
@@ -108,10 +108,10 @@ describe('FileUpload', () => {
     );
     await user.upload(getInput(), makeFile('big.zip', 4096, 'application/zip'));
     expect(screen.getByRole('alert')).toHaveTextContent(
-      '"big.zip" exceeds the maximum size of 1 KB.',
+      '"big.zip" is larger than 1 KB. Choose a smaller file.',
     );
     expect(screen.queryByText('big.zip', { selector: 'span' })).not.toBeInTheDocument();
-    expect(onError).toHaveBeenCalledWith(['"big.zip" exceeds the maximum size of 1 KB.']);
+    expect(onError).toHaveBeenCalledWith(['"big.zip" is larger than 1 KB. Choose a smaller file.']);
   });
 
   it('rejects files that do not match accept', async () => {
@@ -125,7 +125,7 @@ describe('FileUpload', () => {
     );
     await user.upload(getInput(), makeFile('notes.txt', 10, 'text/plain'));
     expect(screen.getByRole('alert')).toHaveTextContent(
-      '"notes.txt" is not an accepted file type.',
+      '"notes.txt" can\'t be added. Use PDF or images.',
     );
     expect(screen.getByTestId('count')).toHaveTextContent('0');
   });
@@ -142,7 +142,24 @@ describe('FileUpload', () => {
     await user.upload(getInput(), [makeFile('a.txt', 1), makeFile('b.txt', 1)]);
     await user.upload(getInput(), [makeFile('c.txt', 1)]);
     expect(screen.getByTestId('count')).toHaveTextContent('2');
-    expect(screen.getByRole('alert')).toHaveTextContent('You can upload a maximum of 2 files.');
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'You can add up to 2 files. Remove one to add another.',
+    );
+  });
+
+  it('names the one-file limit without a plural', async () => {
+    const user = userEvent.setup();
+    render(
+      <FileUpload multiple maxFiles={1}>
+        <FileUpload.Dropzone>Drop</FileUpload.Dropzone>
+        <FileUpload.Errors />
+      </FileUpload>,
+    );
+    await user.upload(getInput(), [makeFile('a.txt', 1)]);
+    await user.upload(getInput(), [makeFile('b.txt', 1)]);
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'You can add 1 file. Remove it to add another.',
+    );
   });
 
   it('accepts dropped files and tracks the dragging state', () => {
@@ -215,7 +232,8 @@ describe('FileUpload focus and announcements', () => {
       </FileUpload>,
     );
 
-    const [first, second] = screen.getAllByRole('button', { name: 'Remove file' });
+    const first = screen.getByRole('button', { name: 'Remove a.pdf' });
+    const second = screen.getByRole('button', { name: 'Remove b.pdf' });
     first?.focus();
     await user.keyboard('{Enter}');
     expect(second).toHaveFocus();
@@ -258,7 +276,7 @@ describe('FileUpload focus and announcements', () => {
     await user.upload(getInput(), makeFile('c.txt', 10));
     expect(status).toHaveTextContent('3 archivos seleccionados');
 
-    await user.click(screen.getAllByRole('button', { name: 'Remove file' })[0]!);
+    await user.click(screen.getByRole('button', { name: 'Remove a.pdf' }));
     expect(screen.getByRole('status')).toBe(status);
     expect(status).toHaveTextContent('2 archivos seleccionados');
     await expectNoAxeViolations(container);

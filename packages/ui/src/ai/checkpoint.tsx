@@ -35,7 +35,7 @@ interface CheckpointProps extends React.HTMLAttributes<HTMLDivElement> {
 const Checkpoint = ({
   className,
   label = 'Checkpoint',
-  restoreLabel = 'Restore',
+  restoreLabel = 'Restore checkpoint',
   onRestore,
   icon,
   children,

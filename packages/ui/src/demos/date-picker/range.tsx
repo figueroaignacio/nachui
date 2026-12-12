@@ -26,7 +26,7 @@ export function Range() {
         id="time-off"
         mode="range"
         name="timeOff"
-        placeholder="Pick your dates"
+        placeholder="Select your dates"
         presets={presets}
         showFooter
       />

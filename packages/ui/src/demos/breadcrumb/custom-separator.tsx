@@ -6,7 +6,7 @@ const crumbs = [
   { label: 'acme-studio', href: '/acme-studio' },
   { label: 'storefront-api', href: '/acme-studio/storefront-api' },
   { label: 'Settings', href: '/acme-studio/storefront-api/settings' },
-  { label: 'Environment Variables', href: null },
+  { label: 'Environment variables', href: null },
 ] as const;
 
 export function CustomSeparator() {

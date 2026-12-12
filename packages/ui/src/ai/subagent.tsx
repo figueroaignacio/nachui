@@ -89,7 +89,7 @@ type SubagentStatus = 'pending' | 'running' | 'complete' | 'error' | 'stopped';
 type SubagentStatusLabels = Record<SubagentStatus, string>;
 
 const DEFAULT_STATUS_LABELS: SubagentStatusLabels = {
-  pending: 'Queued',
+  pending: 'Pending',
   running: 'Running',
   complete: 'Done',
   error: 'Failed',

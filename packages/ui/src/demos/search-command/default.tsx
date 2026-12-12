@@ -82,7 +82,7 @@ export function Default() {
         onSelect={(item) => setLast(item.label)}
       />
       <p className="text-muted-foreground text-xs">
-        {last ? `Selected ${last}` : 'Press ⌘K or click the field'}
+        {last ? `Selected ${last}` : 'Press ⌘K or select the field'}
       </p>
     </div>
   );

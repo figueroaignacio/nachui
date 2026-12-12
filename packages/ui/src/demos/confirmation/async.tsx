@@ -14,7 +14,7 @@ export function Async() {
         </Confirmation.Description>
         <Confirmation.Actions>
           <Confirmation.Deny>Not now</Confirmation.Deny>
-          <Confirmation.Approve onClick={() => wait(1200)}>Merge</Confirmation.Approve>
+          <Confirmation.Approve onClick={() => wait(1200)}>Merge pull request</Confirmation.Approve>
         </Confirmation.Actions>
       </Confirmation>
     </div>

@@ -12,6 +12,7 @@ const file = <FileIcon size={16} />;
 export function PlusMinus() {
   return (
     <Tree
+      label="Docs content"
       toggleIcon="plus-minus"
       showLines
       defaultExpanded={['content', 'content/docs']}

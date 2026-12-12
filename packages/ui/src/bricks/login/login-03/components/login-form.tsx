@@ -70,7 +70,7 @@ export function Login03() {
         <div className="w-full max-w-sm space-y-6">
           <Card.Header compact className="items-center p-0 text-center">
             <Card.Title as="h2" className="text-2xl font-bold">
-              Login to your account
+              Sign in to your account
             </Card.Title>
             <Card.Description>Enter your email and password to continue</Card.Description>
           </Card.Header>

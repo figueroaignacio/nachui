@@ -17,8 +17,8 @@ export function Signup01() {
         <Card.Content>
           <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
             <div className="grid grid-cols-2 gap-3">
-              <Input label="First name" placeholder="John" autoComplete="given-name" />
-              <Input label="Last name" placeholder="Doe" autoComplete="family-name" />
+              <Input label="First name" placeholder="Ada" autoComplete="given-name" />
+              <Input label="Last name" placeholder="Lovelace" autoComplete="family-name" />
             </div>
             <Input label="Email" type="email" placeholder="me@example.com" autoComplete="email" />
             <Input
@@ -41,14 +41,14 @@ export function Signup01() {
                   href="/terms"
                   className="text-foreground font-medium underline underline-offset-4 hover:opacity-80"
                 >
-                  Terms of Service
+                  Terms of service
                 </a>{' '}
                 and{' '}
                 <a
                   href="/privacy"
                   className="text-foreground font-medium underline underline-offset-4 hover:opacity-80"
                 >
-                  Privacy Policy
+                  Privacy policy
                 </a>
               </Label>
             </div>

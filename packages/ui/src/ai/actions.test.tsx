@@ -68,7 +68,7 @@ describe('Actions', () => {
 
     it('copies the text and swaps its label for a while', async () => {
       render(<Actions.Copy text="hello" />);
-      await userEvent.click(screen.getByRole('button', { name: 'Copy' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Copy message' }));
       expect(writeText).toHaveBeenCalledWith('hello');
       expect(await screen.findByRole('button', { name: 'Copied' })).toHaveAttribute('data-active');
       expect(screen.getByRole('status')).toHaveTextContent('Copied');
@@ -79,25 +79,25 @@ describe('Actions', () => {
       writeText.mockImplementationOnce(() => Promise.reject(new Error('denied')));
       render(<Actions.Copy text="hello" failedLabel="Could not copy" />);
       expect(screen.getByRole('status')).toBeEmptyDOMElement();
-      await userEvent.click(screen.getByRole('button', { name: 'Copy' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Copy message' }));
       expect(await screen.findByText('Could not copy')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Copy message' })).toBeInTheDocument();
     });
 
     it('returns to the copy label after the timeout', async () => {
       render(<Actions.Copy text="hello" timeout={10} />);
-      await userEvent.click(screen.getByRole('button', { name: 'Copy' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Copy message' }));
       await screen.findByRole('button', { name: 'Copied' });
       await act(() => new Promise((resolve) => setTimeout(resolve, 30)));
-      expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Copy message' })).toBeInTheDocument();
     });
   });
 
   it('toggles feedback and clears it on a second click', async () => {
     const onValueChange = vi.fn();
     render(<Actions.Feedback onValueChange={onValueChange} />);
-    const up = screen.getByRole('button', { name: 'Good response' });
-    const down = screen.getByRole('button', { name: 'Bad response' });
+    const up = screen.getByRole('button', { name: 'Good answer' });
+    const down = screen.getByRole('button', { name: 'Bad answer' });
     await userEvent.click(up);
     expect(up).toHaveAttribute('aria-pressed', 'true');
     expect(down).toHaveAttribute('aria-pressed', 'false');

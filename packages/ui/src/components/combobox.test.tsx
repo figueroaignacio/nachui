@@ -535,11 +535,11 @@ describe('Combobox', () => {
         type('zzz');
         expect(visibleOptions()).toEqual(['Lima']);
         expect(document.querySelector('[data-slot="combobox-loading"]')).toHaveTextContent(
-          'Searching...',
+          'Searching…',
         );
         act(() => vi.advanceTimersByTime(600));
         const status = document.querySelector('[data-slot="combobox-status"]');
-        expect(status).toHaveTextContent('Searching...');
+        expect(status).toHaveTextContent('Searching…');
         rerender(
           <Combobox filter={false} resultsLabel={(count) => `${count} cities`}>
             <Combobox.Input aria-label="City" />
@@ -551,7 +551,7 @@ describe('Combobox', () => {
         );
         expect(document.querySelector('[data-slot="combobox-loading"]')).not.toBeInTheDocument();
         act(() => vi.advanceTimersByTime(200));
-        expect(status).toHaveTextContent('Searching...');
+        expect(status).toHaveTextContent('Searching…');
         act(() => vi.advanceTimersByTime(400));
         expect(status).toHaveTextContent('2 cities');
       } finally {
@@ -610,10 +610,10 @@ describe('Combobox', () => {
         </Combobox.Content>
       </Combobox>,
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Clear selection' }));
     expect(onValueChange).toHaveBeenCalledWith('');
     expect(input()).toHaveValue('');
-    expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Clear selection' })).not.toBeInTheDocument();
   });
 
   it('respects disabled', () => {

@@ -62,7 +62,7 @@ describe('Chat', () => {
     const onRetry = vi.fn();
     const onFeedback = vi.fn();
     render(<Chat messages={THREAD} onSend={vi.fn()} onRetry={onRetry} onFeedback={onFeedback} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Retry' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Regenerate answer' }));
     await userEvent.click(screen.getByRole('button', { name: 'Bad answer' }));
     expect(onRetry).toHaveBeenCalledWith('a1');
     expect(onFeedback).toHaveBeenCalledWith('a1', 'down');

@@ -5,14 +5,14 @@ import { googleFavicon, Sources } from '../../ai/sources';
 import { usePlayback } from '../../lib/use-playback';
 
 const ITEMS = [
-  { href: 'https://react.dev/reference/react/use', title: 'use – React' },
+  { href: 'https://react.dev/reference/react/use', title: 'use · React' },
   {
     href: 'https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/',
-    title: 'Disclosure pattern – ARIA Authoring Practices Guide',
+    title: 'Disclosure pattern · ARIA Authoring Practices Guide',
   },
   {
     href: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details',
-    title: '<details>: The Details disclosure element – MDN',
+    title: '<details>: The Details disclosure element · MDN',
   },
 ];
 

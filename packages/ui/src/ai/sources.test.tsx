@@ -6,7 +6,7 @@ import { googleFavicon, Sources, sourceHost } from './sources';
 
 const list = (
   <Sources.Content>
-    <Sources.Item href="https://react.dev/reference/react/use" title="use – React" />
+    <Sources.Item href="https://react.dev/reference/react/use" title="use · React" />
     <Sources.Item href="https://www.w3.org/WAI/ARIA/apg/" title="ARIA Authoring Practices" />
   </Sources.Content>
 );
@@ -32,7 +32,7 @@ describe('Sources', () => {
       </Sources>,
     );
     await userEvent.click(screen.getByRole('button'));
-    expect(screen.getByRole('link', { name: /use – React/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /use · React/ })).toHaveAttribute(
       'href',
       'https://react.dev/reference/react/use',
     );

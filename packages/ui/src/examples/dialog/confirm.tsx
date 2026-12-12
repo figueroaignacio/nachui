@@ -14,7 +14,7 @@ export function Confirm() {
         <Dialog.Header>
           <Dialog.Title>Delete storefront-api?</Dialog.Title>
           <Dialog.Description>
-            Deployments, domains and environment variables are removed permanently. Type the project
+            Deployments, domains and environment variables are deleted permanently. Type the project
             name to confirm.
           </Dialog.Description>
         </Dialog.Header>
@@ -24,7 +24,7 @@ export function Confirm() {
             <Button variant="outline">Cancel</Button>
           </Dialog.Close>
           <Dialog.Close asChild>
-            <Button variant="destructive">Delete permanently</Button>
+            <Button variant="destructive">Delete project</Button>
           </Dialog.Close>
         </Dialog.Footer>
       </Dialog.Content>

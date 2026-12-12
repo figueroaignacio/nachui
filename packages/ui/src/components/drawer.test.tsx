@@ -145,7 +145,7 @@ describe('Drawer on a phone', () => {
     render(<Example side="right" />);
     await user.click(screen.getByRole('button', { name: 'Share' }));
     await screen.findByRole('dialog');
-    expect(screen.queryByRole('button', { name: 'Resize' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Expand drawer' })).not.toBeInTheDocument();
   });
 
   it('dims the page without blurring it', async () => {

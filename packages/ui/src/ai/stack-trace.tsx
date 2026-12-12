@@ -287,7 +287,7 @@ const StackTraceCopyButton = ({
   className,
   copyLabel = 'Copy stack trace',
   copiedLabel = 'Copied',
-  failedLabel = 'Copy failed',
+  failedLabel = "Couldn't copy",
   onCopied,
   onClick,
   ref,

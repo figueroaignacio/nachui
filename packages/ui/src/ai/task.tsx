@@ -50,8 +50,8 @@ type TaskStatusLabels = Record<TaskStatus, string>;
 
 const DEFAULT_STATUS_LABELS: TaskStatusLabels = {
   pending: 'Pending',
-  active: 'In progress',
-  complete: 'Completed',
+  active: 'Running',
+  complete: 'Done',
   error: 'Failed',
 };
 

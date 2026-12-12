@@ -113,9 +113,9 @@ type ToolStatusLabels = Record<ToolStatus, string>;
 
 const DEFAULT_STATUS_LABELS: ToolStatusLabels = {
   pending: 'Pending',
-  'awaiting-approval': 'Waiting for approval',
+  'awaiting-approval': 'Needs approval',
   running: 'Running',
-  complete: 'Completed',
+  complete: 'Done',
   error: 'Failed',
   denied: 'Denied',
 };

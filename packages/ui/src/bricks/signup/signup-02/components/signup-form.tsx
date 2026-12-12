@@ -69,14 +69,14 @@ export function Signup02() {
             </div>
             <Separator label="or continue with email" />
             <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
-              <Input label="Full name" placeholder="John Doe" autoComplete="name" />
+              <Input label="Full name" placeholder="Ada Lovelace" autoComplete="name" />
               <Input label="Email" type="email" placeholder="me@example.com" autoComplete="email" />
               <Input
                 label="Password"
                 type="password"
                 placeholder="••••••••"
                 autoComplete="new-password"
-                description="Must be at least 8 characters"
+                description="Use 8 or more characters"
               />
               <Button type="submit" fullWidth>
                 Create account
@@ -86,19 +86,19 @@ export function Signup02() {
         </Card.Content>
         <Card.Footer align="center" className="pb-6">
           <p className="text-muted-foreground text-center text-xs leading-relaxed">
-            By clicking continue, you agree to our{' '}
+            By creating an account, you agree to our{' '}
             <a
               href="/terms"
               className="text-foreground font-medium underline underline-offset-4 hover:opacity-80"
             >
-              Terms of Service
+              Terms of service
             </a>{' '}
             and{' '}
             <a
               href="/privacy"
               className="text-foreground font-medium underline underline-offset-4 hover:opacity-80"
             >
-              Privacy Policy
+              Privacy policy
             </a>
             .
           </p>

@@ -18,7 +18,7 @@ export function Default() {
         Deployment region
       </Label>
       <Select defaultValue="eu-central-1">
-        <Select.Trigger id="deploy-region" placeholder="Pick a region" />
+        <Select.Trigger id="deploy-region" placeholder="Select a region" />
         <Select.Content>
           {regions.map((region) => (
             <Select.Item key={region.value} value={region.value}>

@@ -383,7 +383,7 @@ const ComboboxRoot = (props: ComboboxProps): React.JSX.Element => {
     filter,
     openOnFocus = true,
     loading = false,
-    loadingLabel = 'Searching...',
+    loadingLabel = 'Searching…',
     resultsLabel = defaultResultsLabel,
     disabled = false,
     name,
@@ -1036,7 +1036,7 @@ const ComboboxInput = ({
 };
 
 const ComboboxClear = ({
-  label = 'Clear',
+  label = 'Clear selection',
   className,
 }: ComboboxClearProps): React.JSX.Element | null => {
   const { canClear, clear, disabled, inputRef } = useComboboxContext();

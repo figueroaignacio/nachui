@@ -11,7 +11,11 @@ const file = <FileIcon size={16} />;
 
 export function Icons() {
   return (
-    <Tree defaultExpanded={['packages', 'packages/ui']} className="max-w-xs">
+    <Tree
+      label="Workspace packages"
+      defaultExpanded={['packages', 'packages/ui']}
+      className="max-w-xs"
+    >
       <Tree.Item value="packages" label="packages" icon={folderClosed} iconOpen={folderOpen}>
         <Tree.Item value="packages/ui" label="ui" icon={folderClosed} iconOpen={folderOpen}>
           <Tree.Item value="packages/ui/tree.tsx" label="tree.tsx" icon={file} />

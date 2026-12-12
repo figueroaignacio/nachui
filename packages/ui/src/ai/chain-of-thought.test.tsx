@@ -14,7 +14,7 @@ describe('ChainOfThought', () => {
         </ChainOfThought.Content>
       </ChainOfThought>,
     );
-    expect(screen.getByRole('button', { name: /Chain of Thought/ })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /Chain of thought/ })).toHaveAttribute(
       'aria-expanded',
       'false',
     );
@@ -100,9 +100,9 @@ describe('ChainOfThought', () => {
     const items = screen.getAllByRole('listitem');
     expect(screen.getByRole('list')).toBeInTheDocument();
     expect(items).toHaveLength(3);
-    expect(items[0]).toHaveTextContent('Read the request, Completed');
+    expect(items[0]).toHaveTextContent('Read the request, Done');
     expect(items[1]).toHaveAttribute('aria-current', 'step');
-    expect(items[1]).toHaveTextContent('Search the docs, In progress');
+    expect(items[1]).toHaveTextContent('Search the docs, Running');
     expect(items[2]).not.toHaveAttribute('aria-current');
     expect(items[2]).toHaveTextContent('Write the answer, Up next');
     await expectNoAxeViolations(container);

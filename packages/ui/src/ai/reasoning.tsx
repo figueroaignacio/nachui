@@ -73,7 +73,7 @@ interface ReasoningTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonEle
 type ReasoningContentProps = React.HTMLAttributes<HTMLDivElement>;
 
 const defaultLabel = (isStreaming: boolean, duration?: number): React.ReactNode => {
-  if (isStreaming) return 'Thinking';
+  if (isStreaming) return 'Thinking…';
   if (duration === undefined) return 'Reasoning';
   return `Thought for ${duration} second${duration === 1 ? '' : 's'}`;
 };

@@ -8,19 +8,19 @@ export function Open() {
       <Sources defaultOpen getFavicon={googleFavicon}>
         <Sources.Trigger />
         <Sources.Content>
-          <Sources.Item href="https://nextjs.org/docs/app" title="App Router – Next.js" />
+          <Sources.Item href="https://nextjs.org/docs/app" title="App Router · Next.js" />
           <Sources.Item
             href="https://tailwindcss.com/docs/theme"
-            title="Theme variables – Tailwind"
+            title="Theme variables · Tailwind"
           />
           <Sources.Item
             href="https://motion.dev/docs/react-animate-presence"
-            title="AnimatePresence – Motion"
+            title="AnimatePresence · Motion"
           />
-          <Sources.Item href="https://vitest.dev/guide/" title="Getting started – Vitest" />
+          <Sources.Item href="https://vitest.dev/guide/" title="Getting started · Vitest" />
           <Sources.Item
             href="https://www.typescriptlang.org/tsconfig/"
-            title="tsconfig reference – TypeScript"
+            title="tsconfig reference · TypeScript"
           />
         </Sources.Content>
       </Sources>

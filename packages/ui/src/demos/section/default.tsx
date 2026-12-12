@@ -4,7 +4,7 @@ import { Section } from '../../layout/section';
 const features = [
   { title: 'Preview deploys', detail: 'A URL for every branch, torn down on merge.' },
   { title: 'Edge caching', detail: 'Static output served from 30 regions.' },
-  { title: 'Rollbacks', detail: 'Back to any previous build in one click.' },
+  { title: 'Rollbacks', detail: 'Back to any previous build in one step.' },
 ];
 
 export function Default() {

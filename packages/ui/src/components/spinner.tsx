@@ -61,7 +61,7 @@ function Spinner({
   className,
   size,
   variant,
-  label = 'Loading',
+  label = 'Loading…',
   ref,
   ...props
 }: SpinnerProps & { ref?: React.Ref<HTMLDivElement> }) {

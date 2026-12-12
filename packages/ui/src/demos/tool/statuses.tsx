@@ -6,7 +6,7 @@ export function Statuses() {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       <Tool status="pending">
-        <Tool.Header name="analyze_job_description" description="Waiting for the previous call" />
+        <Tool.Header name="analyze_job_description" description="Starts after the previous call" />
         <Tool.Content>
           <Tool.Input value={{ body: 'Senior frontend engineer, remote, React and Next.js' }} />
         </Tool.Content>

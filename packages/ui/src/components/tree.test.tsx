@@ -7,9 +7,9 @@ import { Tree } from './tree';
 
 vi.mock('motion/react');
 
-function renderTree(props: Omit<React.ComponentProps<typeof Tree>, 'children'> = {}) {
+function renderTree(props: Partial<Omit<React.ComponentProps<typeof Tree>, 'children'>> = {}) {
   return render(
-    <Tree {...props}>
+    <Tree label="Files" {...props}>
       <Tree.Item value="src" label="src">
         <Tree.Item value="src/components" label="components">
           <Tree.Item value="button.tsx" label="button.tsx" />
@@ -139,7 +139,7 @@ describe('Tree expansion state', () => {
   it('supports controlled expansion', async () => {
     const onExpandedChange = vi.fn();
     const { rerender } = render(
-      <Tree expanded={[]} onExpandedChange={onExpandedChange}>
+      <Tree label="Files" expanded={[]} onExpandedChange={onExpandedChange}>
         <Tree.Item value="src" label="src">
           <Tree.Item value="index.ts" label="index.ts" />
         </Tree.Item>
@@ -151,7 +151,7 @@ describe('Tree expansion state', () => {
     expect(item('src')).toHaveAttribute('aria-expanded', 'false');
 
     rerender(
-      <Tree expanded={['src']} onExpandedChange={onExpandedChange}>
+      <Tree label="Files" expanded={['src']} onExpandedChange={onExpandedChange}>
         <Tree.Item value="src" label="src">
           <Tree.Item value="index.ts" label="index.ts" />
         </Tree.Item>
@@ -171,7 +171,7 @@ describe('Tree expansion state', () => {
   it('only re-renders the items whose state changed', async () => {
     const renders = vi.fn();
     render(
-      <Tree>
+      <Tree label="Files">
         <Tree.Item value="src" label="src">
           <Tree.Item value="index.ts" label="index.ts" />
         </Tree.Item>
@@ -190,7 +190,7 @@ describe('Tree expansion state', () => {
   it('returns focus to the parent when a controlled collapse removes the focused item', async () => {
     function Controlled({ expanded }: { expanded: string[] }) {
       return (
-        <Tree expanded={expanded}>
+        <Tree label="Files" expanded={expanded}>
           <Tree.Item value="src" label="src">
             <Tree.Item value="index.ts" label="index.ts" />
           </Tree.Item>
@@ -252,7 +252,7 @@ describe('Tree keyboard', () => {
 
   it('expands every sibling branch with *', () => {
     render(
-      <Tree>
+      <Tree label="Files">
         <Tree.Item value="a" label="a">
           <Tree.Item value="a1" label="a1" />
         </Tree.Item>

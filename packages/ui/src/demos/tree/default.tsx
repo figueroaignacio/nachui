@@ -4,7 +4,7 @@ import { Tree } from '../../components/tree';
 
 export function Default() {
   return (
-    <Tree defaultExpanded={['src', 'src/components']} className="max-w-xs">
+    <Tree label="Project files" defaultExpanded={['src', 'src/components']} className="max-w-xs">
       <Tree.Item value="src" label="src">
         <Tree.Item value="src/components" label="components">
           <Tree.Item value="src/components/button.tsx" label="button.tsx" />

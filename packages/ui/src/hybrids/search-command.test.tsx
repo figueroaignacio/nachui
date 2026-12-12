@@ -140,7 +140,7 @@ describe('SearchCommand', () => {
     expect(status).toBeEmptyDOMElement();
     await userEvent.type(input, 'zzz');
     expect(screen.getByRole('status')).toBe(status);
-    expect(status).toHaveTextContent('No results.');
+    expect(status).toHaveTextContent('No results for "zzz". Try a shorter or different term.');
     expect(status.closest('[role="listbox"]')).toBeNull();
   });
 

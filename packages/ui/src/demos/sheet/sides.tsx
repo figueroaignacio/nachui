@@ -22,7 +22,7 @@ export function Sides() {
             </Sheet.Header>
             <Sheet.Body>
               <p className="text-muted-foreground text-sm">
-                Press Escape, click the backdrop or use the close button to dismiss it.
+                Press Escape, select outside it or use the close button to dismiss it.
               </p>
             </Sheet.Body>
           </Sheet.Content>

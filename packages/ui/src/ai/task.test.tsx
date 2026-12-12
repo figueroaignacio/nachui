@@ -81,7 +81,7 @@ describe('Task', () => {
         </Task.Content>
       </Task>,
     );
-    expect(screen.getByRole('button', { name: 'Run the tests, In progress' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Run the tests, Running' })).toBeInTheDocument();
     await expectNoAxeViolations(container);
     rerender(
       <Task>

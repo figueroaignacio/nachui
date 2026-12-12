@@ -165,7 +165,7 @@ const DatePicker = (props: DatePickerProps): React.JSX.Element => {
     nextMonthLabel,
     showFooter = false,
     todayLabel = 'Today',
-    clearLabel = 'Clear',
+    clearLabel = 'Clear date',
     dialogLabel,
     calendarClassName,
     size,

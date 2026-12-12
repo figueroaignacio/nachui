@@ -11,7 +11,7 @@ export function Default() {
   return (
     <ContextMenu className="w-full max-w-md">
       <ContextMenu.Trigger className="bg-hatch text-muted-foreground flex h-48 w-full items-center justify-center rounded-lg text-sm">
-        Right click here
+        Right-click or long-press here
       </ContextMenu.Trigger>
       <ContextMenu.Content>
         <ContextMenu.Label>report-q3.pdf</ContextMenu.Label>

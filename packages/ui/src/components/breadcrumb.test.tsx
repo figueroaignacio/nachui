@@ -34,7 +34,7 @@ describe('Breadcrumb', () => {
       </Breadcrumb>,
     );
 
-    const nav = screen.getByRole('navigation', { name: 'breadcrumb' });
+    const nav = screen.getByRole('navigation', { name: 'Breadcrumb' });
     expect(nav).toBeInTheDocument();
 
     const homeLink = screen.getByRole('link', { name: 'Home' });
@@ -48,7 +48,7 @@ describe('Breadcrumb', () => {
     render(<Breadcrumb.Ellipsis data-testid="ellipsis" />);
     const ellipsis = screen.getByTestId('ellipsis');
     expect(ellipsis).not.toHaveAttribute('aria-hidden');
-    expect(ellipsis).toHaveTextContent('More');
+    expect(ellipsis).toHaveTextContent('Show hidden pages');
     expect(ellipsis.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
   });
 

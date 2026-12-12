@@ -151,6 +151,7 @@ interface DataTableLabels<T = unknown> {
   sortBy: (header: string) => string;
   results: (total: number, page: number, pageCount: number) => string;
   loading: string;
+  filteredEmpty: string;
 }
 
 const DEFAULT_LABELS: DataTableLabels = {
@@ -161,11 +162,12 @@ const DEFAULT_LABELS: DataTableLabels = {
   previous: 'Previous',
   next: 'Next',
   selectAll: 'Select all rows on this page',
-  selectRow: 'Select row',
+  selectRow: 'Select',
   sortBy: (header) => `Sort by ${header}`,
   results: (total, page, pageCount) =>
     `${total} ${total === 1 ? 'result' : 'results'}, page ${page} of ${pageCount}`,
   loading: 'Loading…',
+  filteredEmpty: 'Try a different filter, or clear it.',
 };
 
 interface DataTableQuery<T> {
@@ -616,10 +618,12 @@ const DataTableContent = ({
     getRowId,
     emptyTitle,
     emptyDescription,
+    filter,
     labels,
     loading,
     id: tableId,
   } = useDataTable();
+  const emptyHint = emptyDescription ?? (filter.trim() ? labels.filteredEmpty : undefined);
 
   const pageIds = rows.map(getRowId);
   const selectedOnPage = pageIds.filter((id) => selected.has(id)).length;
@@ -713,9 +717,7 @@ const DataTableContent = ({
               <Empty className="py-8">
                 <Empty.Header>
                   <Empty.Title>{emptyTitle}</Empty.Title>
-                  {emptyDescription ? (
-                    <Empty.Description>{emptyDescription}</Empty.Description>
-                  ) : null}
+                  {emptyHint ? <Empty.Description>{emptyHint}</Empty.Description> : null}
                 </Empty.Header>
               </Empty>
             </Table.Cell>

@@ -9,7 +9,7 @@ describe('Checkpoint', () => {
     const onRestore = vi.fn();
     const { container } = render(<Checkpoint label="Before the refactor" onRestore={onRestore} />);
     expect(screen.getByRole('group', { name: 'Before the refactor' })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Restore' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Restore checkpoint' }));
     expect(onRestore).toHaveBeenCalledTimes(1);
     await expectNoAxeViolations(container);
   });
