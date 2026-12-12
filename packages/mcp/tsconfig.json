@@ -1,0 +1,14 @@
+{
+  "extends": "@repo/typescript-config/base.json",
+  "compilerOptions": {
+    "declaration": false,
+    "declarationMap": false,
+    "lib": ["es2022"],
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@repo/registry-client": ["../registry-client/src/index.ts"]
+    }
+  },
+  "include": ["src", "tsup.config.ts", "vitest.config.ts"]
+}

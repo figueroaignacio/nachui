@@ -1,0 +1,68 @@
+{
+  "name": "nachui-mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "MCP server for NachUI: the component registry, the docs and the themes as tools for your coding agent",
+  "license": "MIT",
+  "keywords": [
+    "nachui",
+    "mcp",
+    "model-context-protocol",
+    "react",
+    "components"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/figueroaignacio/nachui.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://nachui.tech/en/docs/concepts/mcp",
+  "bin": {
+    "nachui-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/cli.ts",
+    "inspect": "pnpm build && npx -y @modelcontextprotocol/inspector node dist/cli.js",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check-types": "tsc --noEmit",
+    "prepublishOnly": "pnpm build",
+    "release": "pnpm build && npm publish"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/registry-client": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^25.9.2",
+    "eslint": "^10.4.1",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.8"
+  }
+}
