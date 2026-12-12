@@ -13,7 +13,7 @@ export default defineSolo({
   render: ({ open }, set) => (
     <SoloFrame className="h-80 w-[30rem] items-start pt-12">
       <Combobox open={open} onOpenChange={(next) => set('open', next)}>
-        <Combobox.Input aria-label="Framework" placeholder="Search framework" className="w-64">
+        <Combobox.Input aria-label="Framework" placeholder="Search frameworks…" className="w-64">
           <Combobox.Clear />
         </Combobox.Input>
         <Combobox.Content>

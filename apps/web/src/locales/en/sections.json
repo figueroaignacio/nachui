@@ -21,7 +21,7 @@
       "text": "The icon catalog now lives in the docs"
     },
     "catalog": {
-      "heading": "{ai} AI elements, {ui} components, {icons} icons",
+      "heading": "{ai, plural, one {# AI element} other {# AI elements}}, {ui, plural, one {# component} other {# components}}, {icons, plural, one {# icon} other {# icons}}",
       "description": "One file per component. Copy it into your repo and it is yours.",
       "action": "See the whole catalog",
       "iconsCaption": "Icons",
@@ -32,13 +32,12 @@
     }
   },
   "bricks": {
-    "title": "Copy. Paste. Ship.",
-    "subtitle": "",
-    "description": "Production-ready React layouts. Zero dependencies, zero wrappers. Copy-paste directly into your project.",
+    "title": "Whole pages, ready to copy",
+    "description": "Login, sign-up, pricing, settings and a dashboard, built from NachUI components. Copy one into your app and change what you need.",
     "actions": [
       {
-        "label": "Read the Docs",
-        "href": "/docs",
+        "label": "Read the installation guide",
+        "href": "/docs/installation",
         "variant": "default"
       }
     ]
@@ -46,55 +45,55 @@
   "footer": {
     "builtBy": "Built by",
     "source": "Source on GitHub",
-    "headline": "Take the piece.",
+    "headline": "Take the code.",
     "nav": "Footer",
     "github": "NachUI on GitHub",
     "reportIssue": "Report an issue"
   },
   "faq": {
-    "title": "Ownership, Control, and Transparent Code",
+    "title": "Questions before you copy the first file",
     "items": [
       {
         "question": "Why isn't this an npm package?",
-        "answer": "Because you shouldn't be held hostage by a package maintainer. Copy-pasting means the code is yours. Forever. No external dependencies, no security surprises, and zero bloat from code you don't use."
+        "answer": "So the code is yours to change. Each component is a file in your repo, and it changes only when you copy a newer version. Runtime dependencies are five small packages: clsx, tailwind-merge, motion, class-variance-authority and zod. The CLI installs the ones a component needs."
       },
       {
         "question": "What makes NachUI different from other libraries?",
-        "answer": "No black boxes. Unlike traditional libraries that hide logic behind abstractions, NachUI gives you the raw source code. It's a complete Design System with tokens, patterns and guides, and you can audit, modify and extend all of it as your project evolves."
+        "answer": "You get the source, not a compiled package: tokens, components and guidelines you can read and change."
       },
       {
         "question": "Can I use NachUI in commercial projects?",
-        "answer": "Yes. Build anything, ship anywhere. NachUI is free and open-source. No royalties, no attribution required, and no restrictions on how you use the code once it's in your project."
+        "answer": "Yes. NachUI is free and open source under the MIT license. No royalties, and no attribution required."
       },
       {
         "question": "How do I handle updates?",
-        "answer": "You own the schedule. Copy improvements when you want them, or stick with your customized version. No forced npm updates breaking your production build or introducing unwanted changes."
+        "answer": "Nothing updates on its own. When you want a fix, run nachui update or copy the newer file from the docs."
       },
       {
-        "question": "Does it work with frameworks like Next.js or Vite?",
-        "answer": "Perfectly. Built with React and Tailwind CSS, it's compatible with any modern environment including Next.js (App & Pages Router), Remix, Vite, Astro, and more."
+        "question": "Does it work with Next.js, Vite or React Router?",
+        "answer": "Yes. Components work in any React 19 app: Next.js, Vite, TanStack Start or React Router. They import nothing from a framework, so a pasted file runs as it is."
       },
       {
         "question": "How does it work with AI tools like Cursor or Claude?",
-        "answer": "Because every component is copied directly into your repository, AI coding assistants can read, extend, and refactor your design system like any other local file. No black boxes. The docs are built for them too. There is an llms.txt index, every page is also served as raw markdown, and you can install skills that teach an agent the conventions before it writes anything."
+        "answer": "Because every component is copied directly into your repository, AI coding assistants can read, extend, and refactor your design system like any other local file. The docs are built for them too. There is an llms.txt index, every page is also served as raw Markdown, and you can install skills that teach an agent the conventions before it writes anything."
       },
       {
         "question": "Is NachUI built for AI agents as well as developers?",
-        "answer": "Yes, and that was on purpose. Nothing is hidden behind a compiled package, so an agent reads exactly the same source you do. Add .md to any docs URL to get that page as markdown, point your assistant at nachui.tech/llms.txt for the whole index, or install a skill so it already knows how the components are put together. The llms.txt page has the setup for each tool."
+        "answer": "Yes, and that was on purpose. Nothing is hidden behind a compiled package, so an agent reads exactly the same source you do. Add .md to any docs URL to get that page as Markdown, point your assistant at nachui.tech/llms.txt for the whole index, or install a skill so it already knows how the components are put together. The llms.txt page has the setup for each tool."
       },
       {
         "question": "Is it accessible?",
-        "answer": "Always. All components follow WCAG 2.2 and WAI-ARIA standards out of the box. Keyboard navigation, screen reader support, and proper focus states are fundamental, not optional."
+        "answer": "Components are built for WCAG 2.2 AA: keyboard support, visible focus and names for screen readers come with them. Two things stay with you: your theme's contrast, which the theme builder checks, and the words in your labels and errors."
       }
     ]
   },
   "about": {
     "title": "About",
     "subtitle": "Why I created this project",
-    "content1": "I built NachUI with a simple goal: to learn.",
-    "content2": "What started as just a couple of basic components quickly evolved. Curiosity drove me to integrate native AI capabilities, develop a full backend, build a smart CLI, and implement comprehensive testing.",
-    "content3": "But beyond the technical growth, my goal was always to create something genuinely useful. Something free of bloat, free of lock-in, and built with absolute care.",
-    "content4": "This project is a labor of love, what we call in Spanish \"amor al arte\""
+    "content1": "I started NachUI to learn how a design system is made.",
+    "content2": "A few components turned into an assistant that answers from the docs, an API, a CLI and a test suite.",
+    "content3": "I keep it free and without lock-in because it's the library I wanted to use.",
+    "content4": "In Spanish we'd call it amor al arte."
   },
   "sprites": {
     "eyebrow": "NachUI · Sprite",
@@ -159,16 +158,16 @@
     "codeTitle": "Use it"
   },
   "gallery": {
-    "eyebrow": "Components",
+    "eyebrow": "Gallery",
     "title": "Built with NachUI",
-    "description": "Real pieces of product UI built with the library: {count} compositions running live on this page, each one a click away from its docs.",
-    "metaDescription": "A gallery of real UI built with NachUI. Every tile is a working composition running in the browser, one click away from its documentation.",
+    "description": "Real product UI built with NachUI: {count, plural, one {# example} other {# examples}} running live on this page, each one a click away from its docs.",
+    "metaDescription": "A gallery of real UI built with NachUI. Every tile is a working example running in the browser, one click away from its documentation.",
     "examples": "{count, plural, one {# example} other {# examples}}",
     "viewDocs": "Read the docs",
     "back": "All components",
-    "filter": "Filter components...",
-    "search": "Search examples...",
-    "noResults": "Nothing matches that search."
+    "filter": "Filter examples…",
+    "search": "Search examples…",
+    "noResults": "No examples match “{query}”."
   },
   "icons": {
     "title": "Icons drawn for the system",
@@ -187,9 +186,9 @@
     },
     "size": "Size",
     "stroke": "Stroke",
-    "empty": "No icon matches that search.",
+    "empty": "No icons match “{query}”.",
     "filters": "Filters",
-    "install": "Install",
+    "install": "Add with the CLI",
     "use": "Use",
     "copyJsx": "Copy JSX",
     "copySvg": "Copy SVG",
@@ -227,7 +226,7 @@
       "primaryPair": "Text on primary",
       "bodyPair": "Text on background",
       "pass": "Passes AA",
-      "fail": "Below AA"
+      "fail": "Below AA. Change the lightness until it passes."
     },
     "preview": {
       "heading": "Preview",
@@ -281,8 +280,8 @@
           "secondary": "Preview",
           "outline": "Share",
           "ghost": "Cancel",
-          "destructive": "Delete",
-          "link": "Learn more"
+          "destructive": "Delete project",
+          "link": "Read the changelog"
         },
         "badges": {
           "live": "Live",
@@ -313,9 +312,9 @@
     },
     "export": {
       "heading": "Export",
-      "cli": "Install with the CLI",
+      "cli": "Add with the CLI",
       "cliHint": "Run it inside a project and the CLI writes this preset as your stylesheet.",
-      "cliDirty": "The CLI installs presets as they are published. You changed this one, so copy the CSS or download the tokens instead.",
+      "cliDirty": "The CLI writes presets as they are published. You changed this one, so copy the CSS or download the tokens instead.",
       "css": "Stylesheet",
       "cssHint": "The same file the CLI writes, with your changes. Paste it as your global CSS.",
       "copyCss": "Copy CSS",
@@ -330,13 +329,13 @@
     "title": "Catalog",
     "description": "Every tile is the real component, running. Open it, try it and copy the file.",
     "metaDescription": "Every NachUI component, AI element and icon on one page, each one running live and one click away from its code.",
-    "search": "Search {count} pieces",
-    "filterLabel": "Filter by family",
+    "search": "Search {count, plural, one {# component} other {# components}}",
+    "filterLabel": "Filter by section",
     "filters": {
       "all": "All",
       "icons": "Icons"
     },
     "iconsCaption": "One file per icon, 2 stroke, no dependencies",
-    "noResults": "Nothing matches that search."
+    "noResults": "No components match “{query}”."
   }
 }

@@ -123,7 +123,7 @@ export function BrickPreview({
                   'border-border text-muted-foreground hover:text-foreground flex items-center gap-2 border-b pb-3 font-mono text-[12px] transition-colors',
                   isCopied && 'text-success',
                 )}
-                title={isCopied ? 'Copied!' : `Copy: ${installCommand}`}
+                title={isCopied ? 'Copied' : `Copy: ${installCommand}`}
               >
                 {isCopied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
                 <span className="hidden sm:inline">{installCommand}</span>

@@ -1,6 +1,7 @@
 'use client';
 
-import { Button } from '@repo/ui/components/button';
+import { GITHUB_ISSUES_URL } from '@/lib/domains';
+import { Button, buttonVariants } from '@repo/ui/components/button';
 import { Typography } from '@repo/ui/components/typography';
 import { Flex } from '@repo/ui/layout/flex';
 import { useTranslations } from 'next-intl';
@@ -27,7 +28,17 @@ export default function ErrorBoundary({
       <Typography variant="p" className="text-muted-foreground max-w-md text-center">
         {t('description')}
       </Typography>
-      <Button onClick={() => reset()}>{t('retry')}</Button>
+      <Flex gap="2" wrap="wrap" justify="center">
+        <Button onClick={() => reset()}>{t('retry')}</Button>
+        <a
+          href={GITHUB_ISSUES_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonVariants({ variant: 'outline' })}
+        >
+          {t('report')}
+        </a>
+      </Flex>
     </Flex>
   );
 }

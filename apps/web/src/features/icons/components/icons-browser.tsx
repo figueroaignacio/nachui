@@ -350,7 +350,9 @@ export function IconsBrowser({ icons }: { icons: CatalogIcon[] }) {
         </p>
 
         {visible.length === 0 ? (
-          <p className="text-muted-foreground py-16 text-center text-sm">{t('empty')}</p>
+          <p className="text-muted-foreground py-16 text-center text-sm">
+            {t('empty', { query: query.trim() })}
+          </p>
         ) : (
           <ul className="grid grid-cols-4 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(6.75rem,1fr))]">
             {visible.map((icon) => {

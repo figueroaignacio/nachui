@@ -19,7 +19,7 @@ export default defineSolo({
       <div className="w-64">
         <DatePicker
           aria-label="Delivery date"
-          placeholder="Pick a day"
+          placeholder="Select a day"
           open={open}
           onOpenChange={(next) => set('open', next)}
           numberOfMonths={numberOfMonths}

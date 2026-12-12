@@ -6,39 +6,39 @@
     }
   ],
   "componentGrid": {
-    "wip": "trabajando para agregar más…"
+    "wip": "Más componentes en camino"
   },
   "elementsMenu": {
     "label": "Producto",
     "items": [
       {
         "title": "Componentes",
-        "description": "Botones, diálogos, tablas y todas las primitivas interactivas.",
+        "description": "Botones, diálogos, tablas y el resto de los componentes interactivos.",
         "href": "/docs/elements/ui"
       },
       {
-        "title": "Elementos de Layout",
+        "title": "Layout",
         "description": "Flex, Stack, Grid y Container para estructurar tus páginas.",
         "href": "/docs/elements/layout"
       },
       {
         "title": "Elementos AI",
-        "description": "Chat, prompts y primitivos de streaming para apps con IA.",
+        "description": "Chat, prompts y componentes de streaming para apps con IA.",
         "href": "/docs/elements/ai"
       },
       {
         "title": "Catálogo",
-        "description": "Todos los componentes, elementos AI e íconos, corriendo en vivo en una página.",
+        "description": "Todos los componentes, elementos de IA e íconos, corriendo en vivo en una página.",
         "href": "/components"
       },
       {
         "title": "Bloques",
-        "description": "Secciones de página completas listas para copiar en tu app.",
+        "description": "Páginas enteras, como login o precios, listas para copiar en tu app.",
         "href": "/bricks/login"
       },
       {
-        "title": "Iconos",
-        "description": "Un set de iconos dibujado sobre la misma grilla que los componentes.",
+        "title": "Íconos",
+        "description": "Un set de íconos dibujado sobre la misma grilla que los componentes.",
         "href": "/docs/elements/icons"
       },
       {
@@ -62,8 +62,8 @@
         "href": "/docs/concepts/skills"
       },
       {
-        "title": "MCP Server",
-        "description": "Explorá e instalá componentes desde tu agente.",
+        "title": "Servidor MCP",
+        "description": "Explorá y agregá componentes desde tu agente.",
         "href": "/docs/concepts/mcp"
       }
     ]
@@ -75,16 +75,17 @@
     "homeLink": "Inicio de NachUI",
     "close": "Cerrar menú",
     "sheetClose": "Cerrar",
-    "sheetResize": "Cambiar altura",
+    "sheetResize": "Cambiar el tamaño del panel",
     "pageSections": "Secciones de la página",
     "docs": "Documentación",
     "search": "Buscar",
     "ask": "Preguntar a la IA",
     "github": "GitHub",
-    "theme": "Cambiar tema",
+    "themeDark": "Cambiar al tema oscuro",
+    "themeLight": "Cambiar al tema claro",
     "language": "Cambiar idioma",
     "sections": "Secciones",
-    "searchPlaceholder": "Buscar componentes, docs e iconos",
+    "searchPlaceholder": "Buscar componentes, docs e íconos",
     "tabs": [
       {
         "title": "Elementos AI",

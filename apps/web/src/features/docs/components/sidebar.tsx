@@ -146,7 +146,7 @@ export function Sidebar({ previews = {} }: SidebarProps) {
         <div data-sidebar-head className="flex items-center gap-2">
           <button
             type="button"
-            aria-label={t('sidebar.toggle')}
+            aria-label={collapsed ? t('sidebar.show') : t('sidebar.hide')}
             aria-expanded={!collapsed}
             onClick={toggleSidebar}
             className="bg-secondary text-muted-strong hover:text-foreground focus-visible:ring-ring inline-flex size-9.5 shrink-0 items-center justify-center rounded-md shadow-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"

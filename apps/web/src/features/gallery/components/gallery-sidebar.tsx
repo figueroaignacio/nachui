@@ -92,7 +92,9 @@ export function GallerySidebar() {
             );
           })}
           {entries.length === 0 && (
-            <li className="text-muted-foreground px-2.5 py-1.5 text-sm">{t('noResults')}</li>
+            <li className="text-muted-foreground px-2.5 py-1.5 text-sm">
+              {t('noResults', { query: filter.trim() })}
+            </li>
           )}
         </ul>
       </nav>

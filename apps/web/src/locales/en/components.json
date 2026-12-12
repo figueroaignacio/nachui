@@ -7,12 +7,12 @@
     "clear": "Clear search",
     "results": "Search results",
     "label": "Search",
-    "placeholder": "Search...",
-    "noResults": "No results found",
+    "placeholder": "Search components, docs and icons",
+    "noResults": "No results for “{query}”",
     "exit": "to exit",
     "select": "to select",
     "navigate": "to navigate",
-    "tryAnother": "Try a different keyword",
+    "tryAnother": "Check the spelling, or search by name, like Dialog or Toast.",
     "noPreview": "No preview for this page"
   },
   "docsPagination": {
@@ -29,20 +29,20 @@
     "region": "Table, scrollable"
   },
   "codeblockWrapper": {
-    "expand": "View full code",
-    "collapse": "Collapse",
+    "expand": "Show all code",
+    "collapse": "Show less",
     "region": "Code block, scrollable"
   },
   "chat": {
     "ask": "Ask AI",
     "label": "Assistant",
     "input": {
-      "placeholder": "Ask anything about the docs...",
-      "followUp": "Ask a follow-up...",
+      "placeholder": "Ask anything about the docs…",
+      "followUp": "Ask a follow-up…",
       "hint": "Select text on the page to add it here"
     },
     "launcher": {
-      "placeholder": "Ask a question...",
+      "placeholder": "Ask anything about the docs…",
       "shortcut": "Ctrl+I",
       "send": "Send message",
       "stop": "Stop generating"
@@ -60,15 +60,15 @@
       "copy": "Copy",
       "explainLabel": "Explain this page",
       "working": "Working",
-      "thoughtFor": "Thought for {seconds}s",
+      "thoughtFor": "Thought for {seconds, plural, one {# second} other {# seconds}}",
       "steps": "{count, plural, one {# step} other {# steps}}",
       "toolsDone": {
         "searchKnowledgeBase": "Searched the docs",
         "getComponentCode": "Read the component source"
       },
       "toolsError": {
-        "searchKnowledgeBase": "The search failed",
-        "getComponentCode": "Could not read the source"
+        "searchKnowledgeBase": "Couldn't search the docs",
+        "getComponentCode": "Couldn't read the source"
       },
       "sources": "{count, plural, one {Used # source} other {Used # sources}}",
       "copied": "Copied",
@@ -78,28 +78,28 @@
     "errors": {
       "retry": "Try again",
       "offline": {
-        "title": "No connection",
-        "body": "Your device looks offline. It retries on its own when the connection comes back."
+        "title": "You're offline",
+        "body": "Your question is kept. It sends again on its own once you're back online."
       },
       "rate_limit": {
-        "title": "Too many questions",
-        "body": "The assistant hit its request limit. Give it a minute and ask again."
+        "title": "The assistant needs a minute",
+        "body": "Your question is kept. Send it again in a minute."
       },
       "auth": {
-        "title": "Assistant unavailable",
-        "body": "The assistant is not set up correctly on the server. This one is on us, not on you."
+        "title": "The assistant is down",
+        "body": "This one is on us. Search the docs in the meantime, or try again later."
       },
       "timeout": {
-        "title": "Took too long",
-        "body": "The answer did not arrive in time. Your question is still here, so trying again usually works."
+        "title": "The answer took too long",
+        "body": "Your question is still here. Send it again."
       },
       "upstream": {
-        "title": "Assistant unreachable",
-        "body": "We could not reach the assistant. It may be a blip, so try again in a moment."
+        "title": "Couldn't reach the assistant",
+        "body": "Your question is kept. Try again in a moment."
       },
       "unknown": {
-        "title": "Something broke",
-        "body": "The answer could not be generated. Your question is still here, so you can retry it."
+        "title": "The answer didn't come through",
+        "body": "Your question is still here. Try again."
       }
     },
     "suggestions": {
@@ -124,32 +124,32 @@
     "label": "Edit this page"
   },
   "viewRawMarkdown": {
-    "label": "View raw markdown"
+    "label": "View raw Markdown"
   },
   "viewSource": {
     "label": "Component source"
   },
   "openIn": {
     "label": "Open in",
-    "prompt": "Explain the content of this page: {page}. Context: {url}. Explain when to use it, why to use it, best practices, and alternatives based on the documentation provided. It could be a page about components, tools, libraries, concepts, etc. Do not provide unnecessary information. ALWAYS based on the documentation provided."
+    "prompt": "Explain {page} ({url}) using only its documentation: when to use it, why, best practices and alternatives. Keep it short."
   },
   "explainButton": {
-    "label": "Explain this",
-    "prompt": "Explain the content of this page: {page}. Context: {url}. Explain when to use it, why to use it, best practices, and alternatives based on the documentation provided. It could be a page about components, tools, libraries, concepts, etc. Do not provide unnecessary information. ALWAYS based on the documentation provided."
+    "label": "Explain this page",
+    "prompt": "Explain {page} ({url}) using only its documentation: when to use it, why, best practices and alternatives. Keep it short."
   },
   "moreActions": {
     "label": "More page actions"
   },
   "copyMarkdown": {
-    "label": "Copy Markdown",
-    "copied": "Copied!"
+    "label": "Copy as Markdown",
+    "copied": "Copied"
   },
   "banner": {
-    "title": "Still cooking. But it works, I promise - Nacho"
+    "title": "Still cooking, but it works. I promise. Nacho"
   },
   "componentInstallTabs": {
-    "dependencies": "Install the following dependencies:",
-    "copyCode": "Copy and paste the following code into your project.",
+    "dependencies": "Install the dependencies:",
+    "copyCode": "Copy this file into your project.",
     "updatePaths": "Update the import paths to match your project structure."
   },
   "skipLink": {
@@ -157,7 +157,7 @@
   },
   "issueCta": {
     "question": "Found something to improve?",
-    "description": "Notice a bug, typo, or missing detail on this page? Help us make the documentation better by opening a GitHub issue.",
-    "button": "Create an Issue"
+    "description": "Spotted a bug, a typo or something missing on this page? Tell us in a GitHub issue.",
+    "button": "Open an issue on GitHub"
   }
 }

@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import { ScrollShadow } from '@/shared/components/scroll-fade';
 import type { DocBadge, DocSection, SearchResultItem } from '@/lib/definitions';
+import { Button } from '@repo/ui/components/button';
 import { Dialog } from '@repo/ui/components/dialog';
 import { Empty } from '@repo/ui/components/empty';
 import { SearchIcon } from '@repo/ui/icons/search';
@@ -16,6 +17,7 @@ interface SearchResultsProps {
   onSelect: (index: number) => void;
   listboxId: string;
   optionId: (index: number) => string;
+  onClear: () => void;
 }
 
 function ResultItem({
@@ -71,6 +73,7 @@ export function SearchResults({
   onSelect,
   listboxId,
   optionId,
+  onClear,
 }: SearchResultsProps) {
   const t = useTranslations('components.searcher');
   const containerRef = useRef<HTMLDivElement>(null);
@@ -90,12 +93,17 @@ export function SearchResults({
             <SearchIcon size={20} aria-hidden="true" className="text-muted-foreground" />
           </Empty.Media>
           <Empty.Title className="text-foreground text-[15px] font-medium">
-            {t('noResults')}
+            {t('noResults', { query })}
           </Empty.Title>
           <Empty.Description className="text-muted-foreground text-[13px]">
             {t('tryAnother')}
           </Empty.Description>
         </Empty.Header>
+        <Empty.Content>
+          <Button variant="outline" size="sm" onClick={onClear}>
+            {t('clear')}
+          </Button>
+        </Empty.Content>
       </Empty>
     );
   }

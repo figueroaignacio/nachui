@@ -1,18 +1,19 @@
 {
   "notFound": {
     "title": "Página no encontrada",
-    "description": "La página que buscas no existe o ha sido movida.",
+    "description": "Se movió o la dirección tiene un error. Volvé atrás o empezá de nuevo desde el inicio.",
     "actionBack": "Volver",
     "actionHome": "Ir al inicio"
   },
   "error": {
-    "title": "Algo salió mal",
-    "description": "Un error inesperado impidió cargar esta página. Probá de nuevo y, si sigue pasando, recargá.",
-    "retry": "Reintentar"
+    "title": "Esta página no cargó",
+    "description": "Probá de nuevo. Si sigue fallando, recargá la página o contanos en GitHub.",
+    "retry": "Reintentar",
+    "report": "Reportar el problema"
   },
   "globalError": {
-    "title": "El sitio no pudo cargar",
-    "description": "Algo se rompió antes de que la página pudiera mostrarse. Probá de nuevo en un momento.",
+    "title": "El sitio no cargó",
+    "description": "Probá de nuevo en un momento. Si sigue fallando, recargá la página.",
     "retry": "Reintentar"
   }
 }

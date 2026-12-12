@@ -17,8 +17,8 @@ export function CopyButton({ value, className }: CopyButtonProps) {
     <button
       onClick={() => copyToClipboard(value)}
       disabled={isCopied}
-      title={isCopied ? 'Copied!' : 'Copy code'}
-      aria-label={isCopied ? 'Copied!' : 'Copy code'}
+      title={isCopied ? 'Copied' : 'Copy code'}
+      aria-label={isCopied ? 'Copied' : 'Copy code'}
       className={cn(
         'text-muted-foreground hover:text-foreground transition-all duration-100 hover:scale-[1.05] hover:cursor-pointer active:scale-[0.90]',
         className,

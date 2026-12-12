@@ -6,24 +6,24 @@
     }
   ],
   "componentGrid": {
-    "wip": "working on adding more…"
+    "wip": "More components on the way"
   },
   "elementsMenu": {
     "label": "Product",
     "items": [
       {
         "title": "Components",
-        "description": "Buttons, dialogs, tables and every interactive primitive.",
+        "description": "Buttons, dialogs, tables and every other interactive component.",
         "href": "/docs/elements/ui"
       },
       {
-        "title": "Layout Elements",
+        "title": "Layout",
         "description": "Flex, Stack, Grid and Container to structure your pages.",
         "href": "/docs/elements/layout"
       },
       {
         "title": "AI Elements",
-        "description": "Chat, prompts and streaming primitives for AI apps.",
+        "description": "Chat, prompts and streaming components for AI apps.",
         "href": "/docs/elements/ai"
       },
       {
@@ -33,7 +33,7 @@
       },
       {
         "title": "Bricks",
-        "description": "Full page sections ready to copy into your app.",
+        "description": "Whole pages, like login or pricing, ready to copy into your app.",
         "href": "/bricks/login"
       },
       {
@@ -62,8 +62,8 @@
         "href": "/docs/concepts/skills"
       },
       {
-        "title": "MCP Server",
-        "description": "Browse and install components from your agent.",
+        "title": "MCP server",
+        "description": "Browse and add components from your agent.",
         "href": "/docs/concepts/mcp"
       }
     ]
@@ -75,13 +75,14 @@
     "homeLink": "NachUI home",
     "close": "Close menu",
     "sheetClose": "Close",
-    "sheetResize": "Resize",
+    "sheetResize": "Resize panel",
     "pageSections": "Page sections",
     "docs": "Docs",
     "search": "Search",
     "ask": "Ask AI",
     "github": "GitHub",
-    "theme": "Toggle theme",
+    "themeDark": "Switch to dark theme",
+    "themeLight": "Switch to light theme",
     "language": "Switch language",
     "sections": "Sections",
     "searchPlaceholder": "Search components, docs and icons",

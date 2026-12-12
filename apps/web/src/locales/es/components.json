@@ -7,12 +7,12 @@
     "clear": "Limpiar búsqueda",
     "results": "Resultados de búsqueda",
     "label": "Buscar",
-    "placeholder": "Buscar...",
-    "noResults": "No se encontraron resultados",
+    "placeholder": "Buscar componentes, docs e íconos",
+    "noResults": "No hay resultados para “{query}”",
     "exit": "para salir",
     "select": "para seleccionar",
     "navigate": "para navegar",
-    "tryAnother": "Prueba con otra palabra",
+    "tryAnother": "Revisá cómo lo escribiste o buscá por nombre, como Dialog o Toast.",
     "noPreview": "Esta página no tiene vista previa"
   },
   "docsPagination": {
@@ -29,20 +29,20 @@
     "region": "Tabla, desplazable"
   },
   "codeblockWrapper": {
-    "expand": "Ver código completo",
-    "collapse": "Contraer",
+    "expand": "Ver todo el código",
+    "collapse": "Ver menos",
     "region": "Bloque de código, desplazable"
   },
   "chat": {
     "ask": "Preguntar a la IA",
     "label": "Asistente",
     "input": {
-      "placeholder": "Preguntá lo que quieras sobre los docs...",
-      "followUp": "Seguí preguntando...",
+      "placeholder": "Preguntá lo que quieras sobre los docs…",
+      "followUp": "Seguí preguntando…",
       "hint": "Seleccioná texto de la página para sumarlo acá"
     },
     "launcher": {
-      "placeholder": "Haz una pregunta...",
+      "placeholder": "Preguntá lo que quieras sobre los docs…",
       "shortcut": "Ctrl+I",
       "send": "Enviar mensaje",
       "stop": "Detener la respuesta"
@@ -60,14 +60,14 @@
       "copy": "Copiar",
       "explainLabel": "Explicar esta página",
       "working": "Trabajando",
-      "thoughtFor": "Pensó {seconds}s",
+      "thoughtFor": "Pensó {seconds, plural, one {# segundo} other {# segundos}}",
       "steps": "{count, plural, one {# paso} other {# pasos}}",
       "toolsDone": {
         "searchKnowledgeBase": "Buscó en los docs",
         "getComponentCode": "Leyó el código del componente"
       },
       "toolsError": {
-        "searchKnowledgeBase": "La búsqueda falló",
+        "searchKnowledgeBase": "No pudo buscar en los docs",
         "getComponentCode": "No pudo leer el código"
       },
       "sources": "{count, plural, one {Usó # fuente} other {Usó # fuentes}}",
@@ -78,28 +78,28 @@
     "errors": {
       "retry": "Reintentar",
       "offline": {
-        "title": "Sin conexión",
-        "body": "Tu dispositivo parece estar sin conexión. Lo reintenta solo cuando vuelva la conexión."
+        "title": "Estás sin conexión",
+        "body": "Tu pregunta queda guardada. Se envía de nuevo sola cuando vuelvas a tener conexión."
       },
       "rate_limit": {
-        "title": "Demasiadas preguntas",
-        "body": "El asistente llegó a su límite de consultas. Esperá un minuto y volvé a preguntar."
+        "title": "El asistente necesita un minuto",
+        "body": "Tu pregunta queda guardada. Enviala de nuevo en un minuto."
       },
       "auth": {
-        "title": "Asistente no disponible",
-        "body": "El asistente no está bien configurado en el servidor. Es cosa nuestra, no tuya."
+        "title": "El asistente no funciona",
+        "body": "Es cosa nuestra. Mientras tanto, buscá en los docs o probá de nuevo más tarde."
       },
       "timeout": {
-        "title": "Tardó demasiado",
-        "body": "La respuesta no llegó a tiempo. Tu pregunta sigue acá, así que volver a intentar suele funcionar."
+        "title": "La respuesta tardó demasiado",
+        "body": "Tu pregunta sigue acá. Enviala de nuevo."
       },
       "upstream": {
-        "title": "No se pudo contactar al asistente",
-        "body": "No pudimos llegar al asistente. Puede ser algo pasajero, probá de nuevo en un momento."
+        "title": "No se pudo llegar al asistente",
+        "body": "Tu pregunta queda guardada. Probá de nuevo en un momento."
       },
       "unknown": {
-        "title": "Algo falló",
-        "body": "No se pudo generar la respuesta. Tu pregunta sigue acá, así que podés reintentarla."
+        "title": "La respuesta no llegó",
+        "body": "Tu pregunta sigue acá. Probá de nuevo."
       }
     },
     "suggestions": {
@@ -124,40 +124,40 @@
     "label": "Editar esta página"
   },
   "viewRawMarkdown": {
-    "label": "Ver markdown crudo"
+    "label": "Ver Markdown crudo"
   },
   "viewSource": {
     "label": "Código fuente"
   },
   "openIn": {
     "label": "Abrir en",
-    "prompt": "Explícame el contenido de esta página: {page}. Contexto: {url}. Ayúdame a entender cómo usarla. Prepárate para explicar conceptos, dar ejemplos o ayudar a depurar basándote en ella. Puede ser una página sobre componentes, herramientas, bibliotecas, conceptos, etc. No des información innecesaria. SIEMPRE basandote en la documentación proporcionada."
+    "prompt": "Explicá {page} ({url}) usando solo su documentación: cuándo usarlo, por qué, buenas prácticas y alternativas. Que sea breve."
   },
   "explainButton": {
-    "label": "Explícame esto",
-    "prompt": "Explícame el contenido de esta página: {page}. Contexto: {url}. Ayúdame a entender cómo usarla. Prepárate para explicar conceptos, dar ejemplos o ayudar a depurar basándote en ella. Puede ser una página sobre componentes, herramientas, bibliotecas, conceptos, etc. No des información innecesaria. SIEMPRE basandote en la documentación proporcionada."
+    "label": "Explicar esta página",
+    "prompt": "Explicá {page} ({url}) usando solo su documentación: cuándo usarlo, por qué, buenas prácticas y alternativas. Que sea breve."
   },
   "moreActions": {
     "label": "Más acciones de la página"
   },
   "copyMarkdown": {
-    "label": "Copiar Markdown",
-    "copied": "¡Copiado!"
+    "label": "Copiar como Markdown",
+    "copied": "Copiado"
   },
   "banner": {
-    "title": "Aún en desarrollo. Pero funciona, lo prometo - Nacho"
+    "title": "Todavía en el horno, pero funciona. Lo prometo. Nacho"
   },
   "componentInstallTabs": {
-    "dependencies": "Instala las siguientes dependencias:",
-    "copyCode": "Copia y pega el siguiente código en tu proyecto.",
-    "updatePaths": "Actualiza las rutas de importación para que coincidan con la estructura de tu proyecto."
+    "dependencies": "Instalá las dependencias:",
+    "copyCode": "Copiá este archivo en tu proyecto.",
+    "updatePaths": "Actualizá las rutas de importación para que coincidan con la estructura de tu proyecto."
   },
   "skipLink": {
     "label": "Saltar al contenido principal"
   },
   "issueCta": {
     "question": "¿Encontraste algo que mejorar?",
-    "description": "¿Notaste un error, tipografía o detalle faltante en esta página? Ayúdanos a mejorar la documentación abriendo un issue en GitHub.",
-    "button": "Crear un Issue"
+    "description": "¿Viste un error, una errata o algo que falta en esta página? Contanos en un issue de GitHub.",
+    "button": "Abrir un issue en GitHub"
   }
 }

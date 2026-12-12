@@ -21,7 +21,7 @@
       "text": "El catálogo de íconos ya vive en los docs"
     },
     "catalog": {
-      "heading": "{ai} elementos AI, {ui} componentes, {icons} íconos",
+      "heading": "{ai, plural, one {# elemento de IA} other {# elementos de IA}}, {ui, plural, one {# componente} other {# componentes}}, {icons, plural, one {# ícono} other {# íconos}}",
       "description": "Un archivo por componente. Lo copiás a tu repo y pasa a ser tuyo.",
       "action": "Ver todo el catálogo",
       "iconsCaption": "Íconos",
@@ -32,13 +32,12 @@
     }
   },
   "bricks": {
-    "title": "Copia. Pega. Lanza.",
-    "subtitle": "",
-    "description": "Plantillas de React listas para producción. Cero dependencias, cero wrappers. Pégalo directamente en tu proyecto.",
+    "title": "Páginas enteras, listas para copiar",
+    "description": "Login, registro, precios, ajustes y un dashboard, hechos con componentes de NachUI. Copiá uno en tu app y cambiá lo que necesites.",
     "actions": [
       {
-        "label": "Leer Documentación",
-        "href": "/docs",
+        "label": "Leer la guía de instalación",
+        "href": "/docs/installation",
         "variant": "default"
       }
     ]
@@ -46,55 +45,55 @@
   "footer": {
     "builtBy": "Hecho por",
     "source": "Código en GitHub",
-    "headline": "Llevate la pieza.",
+    "headline": "Llevate el código.",
     "nav": "Pie de página",
     "github": "NachUI en GitHub",
     "reportIssue": "Reportar un problema"
   },
   "faq": {
-    "title": "Propiedad, Control y Código Transparente",
+    "title": "Preguntas antes de copiar el primer archivo",
     "items": [
       {
         "question": "¿Por qué no es un paquete npm?",
-        "answer": "Porque no deberías depender de las decisiones de terceros. Al copiar el código, te pertenece para siempre. Sin dependencias externas, sin sorpresas de seguridad y sin código innecesario que ralentice tu app."
+        "answer": "Para que el código sea tuyo y lo puedas cambiar. Cada componente es un archivo en tu repo, y solo cambia cuando copiás una versión más nueva. Las dependencias de runtime son cinco paquetes chicos: clsx, tailwind-merge, motion, class-variance-authority y zod. El CLI instala los que necesita cada componente."
       },
       {
         "question": "¿Qué diferencia a NachUI de otras librerías?",
-        "answer": "Sin cajas negras. A diferencia de las librerías tradicionales que ocultan lógica tras abstracciones, NachUI te entrega el código fuente real. Es un Sistema de Diseño completo que puedes auditar, modificar y extender a tu medida."
+        "answer": "Recibís el código fuente, no un paquete compilado. Es un sistema de diseño completo, con tokens, componentes y guías, que podés leer, cambiar y extender."
       },
       {
-        "question": "¿Puedo usarlo en proyectos comerciales?",
-        "answer": "Sí. Construye lo que quieras, lánzalo donde quieras. NachUI es gratuito y de código abierto. Sin regalías ni restricciones: una vez que el código está en tu proyecto, es tuyo."
+        "question": "¿Puedo usar NachUI en proyectos comerciales?",
+        "answer": "Sí. NachUI es gratis y de código abierto, con licencia MIT. Sin regalías y sin atribución obligatoria."
       },
       {
-        "question": "¿Cómo se manejan las actualizaciones?",
-        "answer": "Tú tienes el control. Copia las mejoras cuando las necesites o mantén tu versión personalizada. Olvida las actualizaciones forzadas de npm que rompen tu entorno de producción."
+        "question": "¿Cómo manejo las actualizaciones?",
+        "answer": "Nada se actualiza solo. Cuando quieras un arreglo, corré nachui update o copiá el archivo nuevo desde los docs."
       },
       {
-        "question": "¿Funciona con frameworks como Next.js o Vite?",
-        "answer": "Perfectamente. Construido con React y Tailwind CSS, es compatible con cualquier entorno moderno: Next.js (App y Pages Router), Remix, Vite, Astro y más."
+        "question": "¿Funciona con Next.js, Vite o React Router?",
+        "answer": "Sí. Los componentes funcionan en cualquier app de React 19: Next.js, Vite, TanStack Start o React Router. No importan nada de un framework, así que un archivo pegado funciona tal cual."
       },
       {
         "question": "¿Cómo funciona con herramientas de IA como Cursor o Claude?",
-        "answer": "Dado que cada componente se copia directamente en tu repositorio, los asistentes de IA pueden leer, extender y refactorizar tu sistema de diseño como cualquier otro archivo local. Sin cajas negras. La documentación también está hecha para ellos. Hay un índice llms.txt, cada página se sirve además como markdown crudo, y podés instalar skills que le enseñan las convenciones a un agente antes de que escriba nada."
+        "answer": "Como cada componente se copia directamente en tu repositorio, los asistentes de IA pueden leer, extender y refactorizar tu sistema de diseño como cualquier otro archivo local. La documentación también está hecha para ellos. Hay un índice llms.txt, cada página se sirve además como Markdown crudo, y podés instalar skills que le enseñan las convenciones a un agente antes de que escriba nada."
       },
       {
         "question": "¿NachUI está pensado tanto para agentes de IA como para desarrolladores?",
-        "answer": "Sí, y fue a propósito. No hay nada escondido detrás de un paquete compilado, así que un agente lee exactamente el mismo código que vos. Agregá .md a cualquier URL de la documentación para obtener esa página en markdown, apuntá tu asistente a nachui.tech/llms.txt para el índice completo, o instalá una skill para que ya sepa cómo están armados los componentes. La página de llms.txt tiene la configuración para cada herramienta."
+        "answer": "Sí, y fue a propósito. No hay nada escondido detrás de un paquete compilado, así que un agente lee exactamente el mismo código que vos. Agregá .md a cualquier URL de la documentación para obtener esa página en Markdown, apuntá tu asistente a nachui.tech/llms.txt para el índice completo, o instalá una skill para que ya sepa cómo están armados los componentes. La página de llms.txt tiene la configuración para cada herramienta."
       },
       {
         "question": "¿Es accesible?",
-        "answer": "Siempre. Todos los componentes cumplen con los estándares WCAG 2.2 y WAI-ARIA de fábrica. Navegación por teclado y soporte para lectores de pantalla son pilares fundamentales, no opcionales."
+        "answer": "Los componentes están hechos para WCAG 2.2 AA: el soporte de teclado, el foco visible y los nombres para lectores de pantalla vienen con ellos. Dos cosas quedan de tu lado: el contraste de tu tema, que el editor de temas revisa, y las palabras de tus labels y errores."
       }
     ]
   },
   "about": {
     "title": "Acerca de",
     "subtitle": "Por qué creé este proyecto",
-    "content1": "Construí NachUI con un objetivo simple: aprender.",
-    "content2": "Lo que empezó como un par de componentes básicos evolucionó rápidamente. La curiosidad me llevó a integrar capacidades nativas de Inteligencia Artificial, desarrollar un backend completo, construir una CLI inteligente y establecer tests exhaustivos.",
-    "content3": "Pero más allá del crecimiento técnico, mi meta siempre fue crear algo genuinamente útil. Algo sin dependencias innecesarias, sin restricciones y construido con cuidado absoluto.",
-    "content4": "Este proyecto está hecho por puro \"amor al arte\"."
+    "content1": "Empecé NachUI para aprender cómo se hace un sistema de diseño.",
+    "content2": "Unos pocos componentes se convirtieron en un asistente que responde desde los docs, una API, un CLI y una suite de tests.",
+    "content3": "Lo mantengo gratis y sin ataduras porque es la librería que yo quería usar.",
+    "content4": "Lo hago por amor al arte."
   },
   "sprites": {
     "eyebrow": "NachUI · Sprite",
@@ -159,16 +158,16 @@
     "codeTitle": "Usalo"
   },
   "gallery": {
-    "eyebrow": "Componentes",
+    "eyebrow": "Galería",
     "title": "Hecho con NachUI",
-    "description": "Piezas reales de interfaz hechas con la librería: {count} composiciones corriendo en vivo en esta página, cada una a un clic de su documentación.",
-    "metaDescription": "Una galería de interfaces reales hechas con NachUI. Cada tarjeta es una composición funcionando en el navegador, a un clic de su documentación.",
+    "description": "Interfaces reales de producto hechas con NachUI: {count, plural, one {# ejemplo} other {# ejemplos}} corriendo en vivo en esta página, cada uno a un clic de su documentación.",
+    "metaDescription": "Una galería de interfaces reales hechas con NachUI. Cada tarjeta es un ejemplo funcionando en el navegador, a un clic de su documentación.",
     "examples": "{count, plural, one {# ejemplo} other {# ejemplos}}",
     "viewDocs": "Leer documentación",
     "back": "Todos los componentes",
-    "filter": "Filtrar componentes...",
-    "search": "Buscar ejemplos...",
-    "noResults": "Nada coincide con esa búsqueda."
+    "filter": "Filtrar ejemplos…",
+    "search": "Buscar ejemplos…",
+    "noResults": "Ningún ejemplo coincide con “{query}”."
   },
   "icons": {
     "title": "Íconos dibujados para el sistema",
@@ -187,9 +186,9 @@
     },
     "size": "Tamaño",
     "stroke": "Trazo",
-    "empty": "Ningún ícono coincide con esa búsqueda.",
+    "empty": "Ningún ícono coincide con “{query}”.",
     "filters": "Filtros",
-    "install": "Instalar",
+    "install": "Agregar con el CLI",
     "use": "Usar",
     "copyJsx": "Copiar JSX",
     "copySvg": "Copiar SVG",
@@ -227,7 +226,7 @@
       "primaryPair": "Texto sobre primario",
       "bodyPair": "Texto sobre el fondo",
       "pass": "Cumple AA",
-      "fail": "No llega a AA"
+      "fail": "No llega a AA. Cambiá la luminosidad hasta que cumpla."
     },
     "preview": {
       "heading": "Vista previa",
@@ -281,8 +280,8 @@
           "secondary": "Vista previa",
           "outline": "Compartir",
           "ghost": "Cancelar",
-          "destructive": "Eliminar",
-          "link": "Saber más"
+          "destructive": "Eliminar proyecto",
+          "link": "Leer el changelog"
         },
         "badges": {
           "live": "En vivo",
@@ -313,9 +312,9 @@
     },
     "export": {
       "heading": "Exportar",
-      "cli": "Instalar con el CLI",
+      "cli": "Agregar con el CLI",
       "cliHint": "Correlo dentro de un proyecto y el CLI escribe este preset como tu hoja de estilos.",
-      "cliDirty": "El CLI instala los presets tal como están publicados. Cambiaste este, así que copiá el CSS o descargá los tokens.",
+      "cliDirty": "El CLI escribe los presets tal como están publicados. Cambiaste este, así que copiá el CSS o descargá los tokens.",
       "css": "Hoja de estilos",
       "cssHint": "El mismo archivo que escribe el CLI, con tus cambios. Pegalo como tu CSS global.",
       "copyCss": "Copiar CSS",
@@ -329,14 +328,14 @@
   "catalog": {
     "title": "Catálogo",
     "description": "Cada tarjeta es el componente real, corriendo. Abrila, probala y copiá el archivo.",
-    "metaDescription": "Todos los componentes, elementos AI e íconos de NachUI en una página, cada uno corriendo en vivo y a un clic de su código.",
-    "search": "Buscar en {count} piezas",
-    "filterLabel": "Filtrar por familia",
+    "metaDescription": "Todos los componentes, elementos de IA e íconos de NachUI en una página, cada uno corriendo en vivo y a un clic de su código.",
+    "search": "Buscar en {count, plural, one {# componente} other {# componentes}}",
+    "filterLabel": "Filtrar por sección",
     "filters": {
       "all": "Todo",
       "icons": "Íconos"
     },
     "iconsCaption": "Un archivo por ícono, trazo de 2 y sin dependencias",
-    "noResults": "Nada coincide con esa búsqueda."
+    "noResults": "Ningún componente coincide con “{query}”."
   }
 }

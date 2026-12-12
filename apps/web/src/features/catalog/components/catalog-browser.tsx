@@ -139,7 +139,7 @@ export function CatalogBrowser({ groups, iconCount }: CatalogBrowserProps) {
 
       {isEmpty && (
         <p role="status" className="text-muted-foreground mt-12 text-sm">
-          {t('noResults')}
+          {t('noResults', { query: query.trim() })}
         </p>
       )}
     </div>

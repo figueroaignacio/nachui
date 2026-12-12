@@ -52,6 +52,11 @@ export function Searcher({ open: isOpen, onOpenChange, previews = EMPTY }: Searc
   const optionId = useCallback((index: number) => `${listboxId}-option-${index}`, [listboxId]);
   const hasOptions = activeItems.length > 0;
 
+  const clearAndFocus = useCallback(() => {
+    clearQuery();
+    inputRef.current?.focus();
+  }, [clearQuery, inputRef]);
+
   useKbdShortcut(['mod', 'k'], () => onOpenChange(!isOpen), { allowInEditable: true });
 
   useEffect(() => {
@@ -111,6 +116,7 @@ export function Searcher({ open: isOpen, onOpenChange, previews = EMPTY }: Searc
             onSelect={setSelectedIndex}
             listboxId={listboxId}
             optionId={optionId}
+            onClear={clearAndFocus}
           />
           <SearchPreview
             item={activeItem}

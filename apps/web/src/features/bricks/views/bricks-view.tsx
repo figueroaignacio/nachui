@@ -44,7 +44,7 @@ export function BricksView() {
               </Stack>
               <Flex align="center" className="mt-6 text-sm font-medium">
                 <span className="text-muted-foreground group-hover:text-foreground transition-colors">
-                  {category.bricks.length} component{category.bricks.length !== 1 ? 's' : ''}
+                  {category.bricks.length} {category.bricks.length === 1 ? 'brick' : 'bricks'}
                 </span>
                 <span className="text-foreground ml-auto -translate-x-2 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">
                   <ArrowRightIcon size={16} />

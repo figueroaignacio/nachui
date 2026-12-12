@@ -1,10 +1,10 @@
 {
   "notFound": {
     "title": "Page not found",
-    "metaTitle": "Documentation not found",
-    "description": "Sorry, the page you are looking for does not exist or has been moved to another location.",
+    "metaTitle": "Page not found",
+    "description": "It moved, or the address has a typo. Start from the docs overview, or go home.",
     "goHome": "Go home",
-    "goDocs": "View documentation"
+    "goDocs": "Go to the overview"
   },
   "navigation": [
     {
@@ -12,7 +12,7 @@
       "title": "Sections",
       "items": [
         {
-          "title": "Getting Started",
+          "title": "Getting started",
           "href": "/docs"
         },
         {
@@ -188,7 +188,7 @@
         {
           "title": "Accordion",
           "href": "/docs/elements/ui/accordion",
-          "description": "Expandable and collapsible content panels."
+          "description": "Stacked sections the reader opens and closes, for FAQs and long settings."
         },
         {
           "title": "Alert Dialog",
@@ -204,22 +204,22 @@
         {
           "title": "Avatar",
           "href": "/docs/elements/ui/avatar",
-          "description": "An image element with a fallback for representing the user."
+          "description": "A person's photo, with their initials when the photo is missing."
         },
         {
           "title": "Badge",
           "href": "/docs/elements/ui/badge",
-          "description": "Displays a badge or a component that looks like a badge."
+          "description": "A short label for a status, a count or a category."
         },
         {
           "title": "Banner",
           "href": "/docs/elements/ui/banner",
-          "description": "A banner to show important information to the user."
+          "description": "A message across the page for news, an outage or an action that is due."
         },
         {
           "title": "Breadcrumb",
           "href": "/docs/elements/ui/breadcrumb",
-          "description": "Indicates the location within the site through a sequence of links."
+          "description": "The path from the top of the site to the current page, as links."
         },
         {
           "title": "Bubble",
@@ -229,7 +229,7 @@
         {
           "title": "Button",
           "href": "/docs/elements/ui/button",
-          "description": "Interactive buttons for user actions."
+          "description": "Starts an action, with variants by importance and sizes."
         },
         {
           "title": "Calendar",
@@ -240,22 +240,22 @@
         {
           "title": "Callout",
           "href": "/docs/elements/ui/callout",
-          "description": "Callout component to show additional content."
+          "description": "A note inside the page for tips, warnings and context the reader needs."
         },
         {
           "title": "Card",
           "href": "/docs/elements/ui/card",
-          "description": "Flexible container with header, content, and footer."
+          "description": "A surface that groups one subject: header, content and footer."
         },
         {
           "title": "Checkbox",
           "href": "/docs/elements/ui/checkbox",
-          "description": "A control that allows the user to toggle between checked and not checked."
+          "description": "Turn one option on or off, or pick several from a list. Has an indeterminate state for groups."
         },
         {
           "title": "Collapsible",
           "href": "/docs/elements/ui/collapsible",
-          "description": "Hide or show sections of content dynamically."
+          "description": "One section the reader shows or hides, like details under a summary."
         },
         {
           "title": "Combobox",
@@ -266,7 +266,7 @@
         {
           "title": "Command",
           "href": "/docs/elements/ui/command",
-          "description": "A component for displaying and copying CLI commands."
+          "description": "A shell command with a copy button."
         },
         {
           "title": "Context Menu",
@@ -282,7 +282,7 @@
         {
           "title": "Dialog",
           "href": "/docs/elements/ui/dialog",
-          "description": "Modal windows for user notifications and interactions."
+          "description": "A window over the page for a task the reader finishes or cancels."
         },
         {
           "title": "Dock",
@@ -298,7 +298,7 @@
         {
           "title": "Dropdown Menu",
           "href": "/docs/elements/ui/dropdown-menu",
-          "description": "Menu that expands to reveal additional options."
+          "description": "A list of actions that opens from a button."
         },
         {
           "title": "Empty",
@@ -350,12 +350,12 @@
         {
           "title": "Kbd",
           "href": "/docs/elements/ui/kbd",
-          "description": "A component to display keyboard shortcuts."
+          "description": "A key or a shortcut, written the way the keyboard shows it."
         },
         {
           "title": "Label",
           "href": "/docs/elements/ui/label",
-          "description": "A label component with required indicator, optional text, and description support."
+          "description": "Names a field, with a required mark, an optional hint and a description."
         },
         {
           "title": "Menubar",
@@ -371,7 +371,7 @@
         {
           "title": "Navigation Menu",
           "href": "/docs/elements/ui/navigation-menu",
-          "description": "A horizontal navigation bar with click-triggered link panels."
+          "description": "A horizontal navigation bar whose links open in panels."
         },
         {
           "title": "Number Field",
@@ -387,22 +387,22 @@
         {
           "title": "Popover",
           "href": "/docs/elements/ui/popover",
-          "description": "A floating panel with interactive content, triggered by click."
+          "description": "A floating panel with interactive content that opens from a trigger."
         },
         {
           "title": "Progress",
           "href": "/docs/elements/ui/progress",
-          "description": "Displays an indicator showing the completion progress of a task."
+          "description": "How much of a task is done, as a bar."
         },
         {
           "title": "Radio",
           "href": "/docs/elements/ui/radio",
-          "description": "A control that allows the user to select one option from a set of mutually exclusive options."
+          "description": "Pick one option from a short list where every option stays visible."
         },
         {
           "title": "Rating",
           "href": "/docs/elements/ui/rating",
-          "description": "Star ratings you can click, hover and drive with the keyboard. Half steps and read-only display."
+          "description": "Star ratings you set with a pointer or the keyboard, with a preview on hover. Half steps and read-only display."
         },
         {
           "title": "Resizable",
@@ -418,12 +418,12 @@
         {
           "title": "Select",
           "href": "/docs/elements/ui/select",
-          "description": "Displays a list of options for the user to pick from."
+          "description": "Pick one option from a list that opens from a field."
         },
         {
           "title": "Separator",
           "href": "/docs/elements/ui/separator",
-          "description": "A visual divider for separating content with optional label."
+          "description": "A line between groups of content, with an optional label."
         },
         {
           "title": "Sheet",
@@ -439,7 +439,7 @@
         {
           "title": "Skeleton",
           "href": "/docs/elements/ui/skeleton",
-          "description": "A placeholder loading component with pulse animation."
+          "description": "The shape of content that is still loading, so the page doesn't jump."
         },
         {
           "title": "Slider",
@@ -450,7 +450,7 @@
         {
           "title": "Spinner",
           "href": "/docs/elements/ui/spinner",
-          "description": "A continuously rotating element indicating loading state."
+          "description": "Shows that something is loading when its shape is unknown."
         },
         {
           "title": "Sprite",
@@ -466,18 +466,18 @@
         {
           "title": "Switch",
           "href": "/docs/elements/ui/switch",
-          "description": "A control that allows the user to toggle between checked and not checked."
+          "description": "Turn a setting on or off. The change applies right away."
         },
         {
           "title": "Table",
           "href": "/docs/elements/ui/table",
-          "description": "A table component to display tabular data.",
+          "description": "Rows and columns of data, with scroll hints when it is wider than the page.",
           "badge": "updated"
         },
         {
           "title": "Tabs",
           "href": "/docs/elements/ui/tabs",
-          "description": "Switch between different content panels easily.",
+          "description": "Switch between views of the same subject without leaving the page.",
           "badge": "updated"
         },
         {
@@ -538,22 +538,22 @@
         {
           "title": "Flex",
           "href": "/docs/elements/layout/flex",
-          "description": "Flexbox container for aligning items."
+          "description": "Lines items up in a row or a column, with gap and alignment."
         },
         {
           "title": "Stack",
           "href": "/docs/elements/layout/stack",
-          "description": "A vertical stack helper."
+          "description": "Puts items one under another with even spacing."
         },
         {
           "title": "Grid",
           "href": "/docs/elements/layout/grid",
-          "description": "Grid layout configuration."
+          "description": "Lays items out in columns that adapt to the width."
         },
         {
           "title": "Container",
           "href": "/docs/elements/layout/container",
-          "description": "Constrains and centers content."
+          "description": "Keeps content at a readable width, centered on the page."
         },
         {
           "title": "Aspect Ratio",
@@ -599,7 +599,7 @@
         {
           "title": "Composer",
           "href": "/docs/elements/hybrids/composer",
-          "description": "The box under a chat: prompt, attachments, suggestions and context in one piece."
+          "description": "The box under a chat: prompt, attachments, suggestions and context in one component."
         },
         {
           "title": "Confirm",
@@ -641,32 +641,39 @@
       "items": [
         {
           "title": "Installation",
-          "href": "/docs/installation"
+          "href": "/docs/installation",
+          "description": "Set up Tailwind, the tokens and your first component."
         },
         {
           "title": "Theming",
-          "href": "/docs/concepts/theming"
+          "href": "/docs/concepts/theming",
+          "description": "Change colors, radius and fonts through the tokens."
         },
         {
-          "title": "Compound Components",
-          "href": "/docs/concepts/compound-components"
+          "title": "Compound components",
+          "href": "/docs/concepts/compound-components",
+          "description": "Why components come in parts, and how to put them together."
         },
         {
           "title": "CLI",
-          "href": "/docs/concepts/cli"
+          "href": "/docs/concepts/cli",
+          "description": "Add, update and delete components from the terminal."
         },
         {
-          "title": "MCP Server",
+          "title": "MCP server",
           "href": "/docs/concepts/mcp",
+          "description": "Browse and add components from your agent.",
           "badge": "updated"
         },
         {
           "title": "llms.txt",
-          "href": "/docs/concepts/llms-txt"
+          "href": "/docs/concepts/llms-txt",
+          "description": "The whole catalog as plain text for any model."
         },
         {
           "title": "Skills",
-          "href": "/docs/concepts/skills"
+          "href": "/docs/concepts/skills",
+          "description": "Conventions an assistant installs into your repo."
         }
       ]
     },
@@ -765,14 +772,15 @@
   "sidebar": {
     "all": "All",
     "filterLabel": "Filter the sidebar by section",
-    "toggle": "Toggle sidebar",
+    "hide": "Hide sidebar",
+    "show": "Show sidebar",
     "catalog": "Catalog"
   },
   "componentsList": {
     "emptyTitle": "No components found",
     "emptyDescription": "There is no \"{section}\" section in the docs navigation."
   },
-  "renderError": "This page could not be rendered.",
+  "renderError": "This page didn't load. Reload it, or read it as Markdown.",
   "preview": {
     "loadError": "This demo could not load",
     "missingTitle": "Demo not registered",

@@ -1,10 +1,10 @@
 {
   "notFound": {
     "title": "Página no encontrada",
-    "metaTitle": "Documentación no encontrada",
-    "description": "Lo sentimos, la página que estás buscando no existe o ha sido movida a otra ubicación.",
-    "goHome": "Volver al inicio",
-    "goDocs": "Ver documentación"
+    "metaTitle": "Página no encontrada",
+    "description": "Se movió o la dirección tiene un error. Empezá desde la introducción de los docs o volvé al inicio.",
+    "goHome": "Ir al inicio",
+    "goDocs": "Ir a la introducción"
   },
   "navigation": [
     {
@@ -188,7 +188,7 @@
         {
           "title": "Accordion",
           "href": "/docs/elements/ui/accordion",
-          "description": "Muestra y oculta contenido expandible."
+          "description": "Secciones apiladas que el lector abre y cierra, para preguntas frecuentes y ajustes largos."
         },
         {
           "title": "Alert Dialog",
@@ -204,22 +204,22 @@
         {
           "title": "Avatar",
           "href": "/docs/elements/ui/avatar",
-          "description": "Un elemento de imagen con respaldo (fallback) para representar a un usuario."
+          "description": "La foto de una persona, con sus iniciales cuando falta la foto."
         },
         {
           "title": "Badge",
           "href": "/docs/elements/ui/badge",
-          "description": "Muestra una insignia o un componente visual tipo etiqueta."
+          "description": "Una etiqueta corta para un estado, una cantidad o una categoría."
         },
         {
           "title": "Banner",
           "href": "/docs/elements/ui/banner",
-          "description": "Un banner para mostrar información importante al usuario."
+          "description": "Un mensaje a lo ancho de la página para novedades, una caída o una acción pendiente."
         },
         {
           "title": "Breadcrumb",
           "href": "/docs/elements/ui/breadcrumb",
-          "description": "Indica la ubicación actual dentro del sitio a través de una secuencia de enlaces."
+          "description": "El camino desde el inicio del sitio hasta la página actual, como enlaces."
         },
         {
           "title": "Bubble",
@@ -229,7 +229,7 @@
         {
           "title": "Button",
           "href": "/docs/elements/ui/button",
-          "description": "Botones interactivos con distintos estilos y tamaños."
+          "description": "Inicia una acción, con variantes según su importancia y tamaños."
         },
         {
           "title": "Calendar",
@@ -240,22 +240,22 @@
         {
           "title": "Callout",
           "href": "/docs/elements/ui/callout",
-          "description": "Componente para mostrar contenido adicional."
+          "description": "Una nota dentro de la página para consejos, advertencias y el contexto que el lector necesita."
         },
         {
           "title": "Card",
           "href": "/docs/elements/ui/card",
-          "description": "Tarjetas minimalistas para agrupar contenido"
+          "description": "Una superficie que agrupa un solo tema: encabezado, contenido y pie."
         },
         {
           "title": "Checkbox",
           "href": "/docs/elements/ui/checkbox",
-          "description": "Un control que permite al usuario alternar entre marcado y no marcado."
+          "description": "Prendé o apagá una opción, o elegí varias de una lista. Tiene un estado indeterminado para grupos."
         },
         {
           "title": "Collapsible",
           "href": "/docs/elements/ui/collapsible",
-          "description": "Secciones plegables con animaciones suaves."
+          "description": "Una sección que el lector muestra u oculta, como los detalles debajo de un resumen."
         },
         {
           "title": "Combobox",
@@ -266,7 +266,7 @@
         {
           "title": "Command",
           "href": "/docs/elements/ui/command",
-          "description": "Un componente para mostrar y copiar comandos de la línea de comandos."
+          "description": "Un comando de terminal con un botón para copiarlo."
         },
         {
           "title": "Context Menu",
@@ -282,12 +282,12 @@
         {
           "title": "Dialog",
           "href": "/docs/elements/ui/dialog",
-          "description": "Ventanas modales para interacción con el usuario."
+          "description": "Una ventana sobre la página para una tarea que el lector termina o cancela."
         },
         {
           "title": "Dock",
           "href": "/docs/elements/ui/dock",
-          "description": "Una barra flotante de acciones con iconos, tooltips, magnificación y ocultado automático."
+          "description": "Una barra flotante de acciones con íconos, tooltips, magnificación y ocultado automático."
         },
         {
           "title": "Drawer",
@@ -298,7 +298,7 @@
         {
           "title": "Dropdown Menu",
           "href": "/docs/elements/ui/dropdown-menu",
-          "description": "Menús desplegables para acciones o navegación."
+          "description": "Una lista de acciones que se abre desde un botón."
         },
         {
           "title": "Empty",
@@ -313,7 +313,7 @@
         {
           "title": "File Upload",
           "href": "/docs/elements/ui/file-upload",
-          "description": "Arrastra y suelta o busca archivos, con validación, previews y un hook para interfaces propias."
+          "description": "Arrastrá y soltá o buscá archivos, con validación, previews y un hook para interfaces propias."
         },
         {
           "title": "Form",
@@ -350,12 +350,12 @@
         {
           "title": "Kbd",
           "href": "/docs/elements/ui/kbd",
-          "description": "Un componente para mostrar atajos de teclado."
+          "description": "Una tecla o un atajo, escrito como lo muestra el teclado."
         },
         {
           "title": "Label",
           "href": "/docs/elements/ui/label",
-          "description": "Un componente label con indicador de obligatoriedad, texto opcional y descripción."
+          "description": "Nombra un campo, con marca de obligatorio, una indicación de opcional y una descripción."
         },
         {
           "title": "Menubar",
@@ -371,7 +371,7 @@
         {
           "title": "Navigation Menu",
           "href": "/docs/elements/ui/navigation-menu",
-          "description": "Una barra de navegación horizontal con paneles de links que se abren al hacer clic."
+          "description": "Una barra de navegación horizontal cuyos enlaces se abren en paneles."
         },
         {
           "title": "Number Field",
@@ -387,22 +387,22 @@
         {
           "title": "Popover",
           "href": "/docs/elements/ui/popover",
-          "description": "Un panel flotante con contenido interactivo, activado por click."
+          "description": "Un panel flotante con contenido interactivo que se abre desde un disparador."
         },
         {
           "title": "Progress",
           "href": "/docs/elements/ui/progress",
-          "description": "Muestra un indicador del progreso de finalización de una tarea."
+          "description": "Cuánto de una tarea está hecho, como una barra."
         },
         {
           "title": "Radio",
           "href": "/docs/elements/ui/radio",
-          "description": "Un control que permite al usuario seleccionar una opción de un conjunto de opciones mutuamente excluyentes."
+          "description": "Elegí una opción de una lista corta donde todas las opciones quedan a la vista."
         },
         {
           "title": "Rating",
           "href": "/docs/elements/ui/rating",
-          "description": "Calificaciones con estrellas para clickear, previsualizar y manejar con teclado. Medios pasos y solo lectura."
+          "description": "Calificaciones con estrellas que se eligen con el puntero o el teclado, con vista previa al pasar el cursor. Medios pasos y solo lectura."
         },
         {
           "title": "Resizable",
@@ -418,12 +418,12 @@
         {
           "title": "Select",
           "href": "/docs/elements/ui/select",
-          "description": "Muestra una lista de opciones para que el usuario elija."
+          "description": "Elegí una opción de una lista que se abre desde un campo."
         },
         {
           "title": "Separator",
           "href": "/docs/elements/ui/separator",
-          "description": "Un divisor visual para separar secciones de contenido con label opcional."
+          "description": "Una línea entre grupos de contenido, con una etiqueta opcional."
         },
         {
           "title": "Sheet",
@@ -439,7 +439,7 @@
         {
           "title": "Skeleton",
           "href": "/docs/elements/ui/skeleton",
-          "description": "Un componente de carga de marcador de posición con animación de pulso."
+          "description": "La forma del contenido que todavía está cargando, para que la página no salte."
         },
         {
           "title": "Slider",
@@ -450,7 +450,7 @@
         {
           "title": "Spinner",
           "href": "/docs/elements/ui/spinner",
-          "description": "Un elemento en rotación continua indicando estado de carga."
+          "description": "Muestra que algo está cargando cuando no se conoce su forma."
         },
         {
           "title": "Sprite",
@@ -466,18 +466,18 @@
         {
           "title": "Switch",
           "href": "/docs/elements/ui/switch",
-          "description": "Un control que permite al usuario alternar entre encendido y apagado."
+          "description": "Prendé o apagá un ajuste. El cambio se aplica en el momento."
         },
         {
           "title": "Table",
           "href": "/docs/elements/ui/table",
-          "description": "Un componente de tabla para mostrar datos tabulares.",
+          "description": "Filas y columnas de datos, con indicadores de scroll cuando es más ancha que la página.",
           "badge": "updated"
         },
         {
           "title": "Tabs",
           "href": "/docs/elements/ui/tabs",
-          "description": "Organiza contenido en pestañas intercambiables.",
+          "description": "Cambiá entre vistas del mismo tema sin salir de la página.",
           "badge": "updated"
         },
         {
@@ -538,27 +538,27 @@
         {
           "title": "Flex",
           "href": "/docs/elements/layout/flex",
-          "description": "Contenedor Flexbox para alinear elementos."
+          "description": "Alinea elementos en una fila o una columna, con separación y alineación."
         },
         {
           "title": "Stack",
           "href": "/docs/elements/layout/stack",
-          "description": "Un asistente de pila vertical."
+          "description": "Pone elementos uno debajo de otro con un espaciado parejo."
         },
         {
           "title": "Grid",
           "href": "/docs/elements/layout/grid",
-          "description": "Configuración de diseño de cuadrícula."
+          "description": "Distribuye elementos en columnas que se adaptan al ancho."
         },
         {
           "title": "Container",
           "href": "/docs/elements/layout/container",
-          "description": "Restringe y centra el contenido."
+          "description": "Mantiene el contenido a un ancho cómodo de leer, centrado en la página."
         },
         {
           "title": "Aspect Ratio",
           "href": "/docs/elements/layout/aspect-ratio",
-          "description": "Mantén una caja en una proporción fija para imágenes, video y embeds."
+          "description": "Mantiene una caja en una proporción fija para imágenes, video y embeds."
         },
         {
           "title": "Center",
@@ -599,7 +599,7 @@
         {
           "title": "Composer",
           "href": "/docs/elements/hybrids/composer",
-          "description": "La caja de abajo de un chat: prompt, adjuntos, sugerencias y contexto en una pieza."
+          "description": "La caja de abajo de un chat: prompt, adjuntos, sugerencias y contexto en un componente."
         },
         {
           "title": "Confirm",
@@ -641,32 +641,39 @@
       "items": [
         {
           "title": "Instalación",
-          "href": "/docs/installation"
+          "href": "/docs/installation",
+          "description": "Configurá Tailwind, los tokens y tu primer componente."
         },
         {
           "title": "Tematización",
-          "href": "/docs/concepts/theming"
+          "href": "/docs/concepts/theming",
+          "description": "Cambiá colores, radio y fuentes desde los tokens."
         },
         {
           "title": "Componentes compuestos",
-          "href": "/docs/concepts/compound-components"
+          "href": "/docs/concepts/compound-components",
+          "description": "Por qué los componentes vienen en partes y cómo se arman."
         },
         {
           "title": "CLI",
-          "href": "/docs/concepts/cli"
+          "href": "/docs/concepts/cli",
+          "description": "Agregá, actualizá y borrá componentes desde la terminal."
         },
         {
-          "title": "MCP Server",
+          "title": "Servidor MCP",
           "href": "/docs/concepts/mcp",
+          "description": "Explorá y agregá componentes desde tu agente.",
           "badge": "updated"
         },
         {
           "title": "llms.txt",
-          "href": "/docs/concepts/llms-txt"
+          "href": "/docs/concepts/llms-txt",
+          "description": "Todo el catálogo en texto plano para cualquier modelo."
         },
         {
           "title": "Skills",
-          "href": "/docs/concepts/skills"
+          "href": "/docs/concepts/skills",
+          "description": "Convenciones que un asistente instala en tu repo."
         }
       ]
     },
@@ -765,14 +772,15 @@
   "sidebar": {
     "all": "Todo",
     "filterLabel": "Filtrar el sidebar por sección",
-    "toggle": "Mostrar u ocultar la barra lateral",
+    "hide": "Ocultar la barra lateral",
+    "show": "Mostrar la barra lateral",
     "catalog": "Catálogo"
   },
   "componentsList": {
     "emptyTitle": "No hay componentes",
     "emptyDescription": "No existe la sección \"{section}\" en la navegación de la documentación."
   },
-  "renderError": "No se pudo mostrar esta página.",
+  "renderError": "Esta página no cargó. Recargala o leela en Markdown.",
   "preview": {
     "loadError": "No se pudo cargar este demo",
     "missingTitle": "Demo no registrado",
