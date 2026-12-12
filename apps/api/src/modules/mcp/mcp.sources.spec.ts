@@ -82,6 +82,17 @@ describe('McpSources', () => {
     );
   });
 
+  it('hides docs failures behind the same plain message', async () => {
+    const sources = create({ DOCS_URL: 'http://127.0.0.1:9' });
+    Object.assign(sources, {
+      docs: () => Promise.reject(new Error('fetch failed: ECONNREFUSED')),
+    });
+    jest.spyOn(sources['logger'], 'error').mockImplementation(() => undefined);
+    await expect(sources.listDocs()).rejects.toThrow(
+      'The NachUI docs are unavailable right now. Try again in a moment.',
+    );
+  });
+
   it('reads themes from the themes service', async () => {
     themes.getAllThemes.mockResolvedValue(['default']);
     themes.getThemeConfig.mockResolvedValue({ css: '', utils: '', config: {} });

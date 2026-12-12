@@ -32,7 +32,14 @@ export type ThemeAssets = z.infer<typeof themeSchema>;
 export class ApiError extends Error {}
 
 /** Thrown when a bare name exists in more than one family. */
-export class AmbiguousComponentError extends ApiError {}
+export class AmbiguousComponentError extends ApiError {
+  constructor(
+    message: string,
+    readonly candidates: string[] = [],
+  ) {
+    super(message);
+  }
+}
 
 export class NotFoundError extends ApiError {}
 
@@ -44,19 +51,47 @@ export function apiUrl(env: NodeJS.ProcessEnv = process.env): string {
   try {
     url = new URL(raw);
   } catch {
-    throw new ApiError(`NACHUI_API_URL is not a valid URL: ${raw}`);
+    throw new ApiError(
+      `NACHUI_API_URL is "${raw}", which is not a URL. Use one like ${DEFAULT_API_URL}, or unset it.`,
+    );
   }
 
   if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-    throw new ApiError(`NACHUI_API_URL must use http or https: ${raw}`);
+    throw new ApiError(
+      `NACHUI_API_URL is "${raw}", but it must start with http or https. Use one like ${DEFAULT_API_URL}, or unset it.`,
+    );
   }
 
   return url.toString().replace(/\/+$/, '');
 }
 
-async function messageFrom(response: Response): Promise<string | undefined> {
-  const body = (await response.json().catch(() => null)) as { message?: unknown } | null;
-  return typeof body?.message === 'string' ? body.message : undefined;
+type ErrorBody = { message?: string; candidates: string[] };
+
+async function errorBody(response: Response): Promise<ErrorBody> {
+  const body = (await response.json().catch(() => null)) as {
+    message?: unknown;
+    candidates?: unknown;
+  } | null;
+  const candidates = Array.isArray(body?.candidates)
+    ? body.candidates.filter((value): value is string => typeof value === 'string')
+    : [];
+  return {
+    message: typeof body?.message === 'string' ? body.message : undefined,
+    candidates,
+  };
+}
+
+function statusMessage(status: number, base: string, pathname: string): string {
+  if (status === 429) {
+    return 'The NachUI registry got too many requests from this address. Wait a minute and try again.';
+  }
+  if (status >= 500) {
+    return 'The NachUI registry is having trouble right now. Try again in a few minutes.';
+  }
+  if (status === 404) {
+    return `The NachUI registry at ${base} has nothing at ${pathname}. Check NACHUI_API_URL if you set it.`;
+  }
+  return `The NachUI registry at ${base} turned down the request for ${pathname}. Check NACHUI_API_URL if you set it, or try again in a few minutes.`;
 }
 
 async function request<T>(pathname: string, schema: z.ZodType<T>): Promise<T> {
@@ -71,10 +106,17 @@ async function request<T>(pathname: string, schema: z.ZodType<T>): Promise<T> {
     });
 
     if (!response.ok) {
-      const message = await messageFrom(response);
-      if (response.status === 409) throw new AmbiguousComponentError(message ?? 'Ambiguous name.');
-      if (response.status === 404) throw new NotFoundError(message ?? 'Not found.');
-      throw new ApiError(message ?? `The registry answered ${response.status}.`);
+      const { message, candidates } = await errorBody(response);
+      const text = message ?? statusMessage(response.status, base, pathname);
+      if (response.status === 409) {
+        throw new AmbiguousComponentError(
+          message ??
+            'That name matches more than one component. Use the full name, like ui/button.',
+          candidates,
+        );
+      }
+      if (response.status === 404) throw new NotFoundError(text);
+      throw new ApiError(text);
     }
 
     body = await response.json();
@@ -82,16 +124,19 @@ async function request<T>(pathname: string, schema: z.ZodType<T>): Promise<T> {
     if (error instanceof ApiError) throw error;
     if (error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError')) {
       throw new ApiError(
-        `The NachUI registry at ${base} did not answer within ${REQUEST_TIMEOUT_MS / 1000}s.`,
+        `The NachUI registry at ${base} didn't answer within ${REQUEST_TIMEOUT_MS / 1000}s.\nCheck your internet connection, or try again in a few minutes.`,
       );
     }
-    const reason = error instanceof Error ? error.message : String(error);
-    throw new ApiError(`Could not reach the NachUI registry at ${base}: ${reason}`);
+    throw new ApiError(
+      `Could not reach the NachUI registry at ${base}.\nCheck your internet connection, or NACHUI_API_URL if you set it.`,
+    );
   }
 
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    throw new ApiError(`The registry at ${base} sent an unexpected response for ${pathname}.`);
+    throw new ApiError(
+      `The NachUI registry at ${base} sent an answer NachUI can't read for ${pathname}.\nCheck NACHUI_API_URL if you set it.`,
+    );
   }
   return parsed.data;
 }

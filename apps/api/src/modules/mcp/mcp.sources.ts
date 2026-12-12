@@ -60,7 +60,8 @@ export class McpSources implements NachuiSources {
       return await run();
     } catch (error) {
       this.logger.error(`MCP ${what} failed`, error instanceof Error ? error.stack : error);
-      throw new Error(`The NachUI ${what} is unavailable right now. Try again in a moment.`, {
+      const verb = what === 'docs' ? 'are' : 'is';
+      throw new Error(`The NachUI ${what} ${verb} unavailable right now. Try again in a moment.`, {
         cause: error,
       });
     }
@@ -79,7 +80,7 @@ export class McpSources implements NachuiSources {
   }
 
   listDocs(): Promise<DocPage[]> {
-    return this.docs();
+    return this.guard('docs', () => this.docs());
   }
 
   listThemes(): Promise<string[]> {

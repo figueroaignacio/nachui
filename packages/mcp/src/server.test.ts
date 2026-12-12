@@ -159,7 +159,7 @@ describe('get_component', () => {
     const { text, isError } = await call('get_component', { name: 'button' });
     expect(isError).toBe(false);
     expect(text).toContain('# ui/button');
-    expect(text).toContain('2 files');
+    expect(text).toContain('2 files: ui/button and the 1 file it imports.');
     expect(text).toContain('npm packages: class-variance-authority, clsx, tailwind-merge');
     expect(text).toContain('npx nachui add ui/button');
     expect(text).toContain('get_doc("elements/ui/button")');
@@ -186,18 +186,22 @@ describe('get_component', () => {
     const ambiguous = await call('get_component', { name: 'dialog' });
     expect(ambiguous.isError).toBe(true);
     expect(ambiguous.text).toContain('ui/dialog, ai/dialog');
+    expect(ambiguous.text).toContain('Ask again with the full name, like `ui/dialog`.');
 
     const typo = await call('get_component', { name: 'buton' });
     expect(typo.isError).toBe(true);
     expect(typo.text).toContain('Did you mean: ui/button?');
 
-    expect((await call('get_component', { name: '../x' })).text).toContain('not a valid slug');
+    expect((await call('get_component', { name: '../x' })).text).toContain(
+      "can't be a component name",
+    );
   });
 });
 
 describe('docs tools', () => {
   it('searches with links to the section', async () => {
     const { text } = await call('search_docs', { query: 'dark mode' });
+    expect(text).toContain('1 result for "dark mode" in the English docs.');
     expect(text).toContain('1. Theming > Dark mode');
     expect(text).toContain('get_doc("concepts/theming", section: "Dark mode")');
     expect(text).toContain('https://nachui.tech/en/docs/concepts/theming#dark-mode');
@@ -210,7 +214,7 @@ describe('docs tools', () => {
 
   it('says when nothing matches', async () => {
     expect((await call('search_docs', { query: 'kubernetes' })).text).toContain(
-      'Nothing in the en docs',
+      'Nothing in the English docs',
     );
   });
 
@@ -239,12 +243,12 @@ describe('docs tools', () => {
 
   it('lists pages grouped by section', async () => {
     const { text } = await call('list_docs');
-    expect(text).toContain('3 pages (en)');
+    expect(text).toContain('3 pages in the English docs.');
     expect(text).toContain('## getting started\n- index: Introduction. Start here.');
     expect(text).toContain('## elements/ui\n- elements/ui/button: Button. Triggers an action.');
 
     const filtered = await call('list_docs', { prefix: 'concepts' });
-    expect(filtered.text).toContain('1 pages');
+    expect(filtered.text).toContain('1 page in the English docs.');
   });
 });
 

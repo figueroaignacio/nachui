@@ -32,7 +32,7 @@ export function splitSlug(slug: string): { family: string | null; name: string }
   const value = slug.trim().toLowerCase();
   if (!isValidSlug(value)) {
     throw new InvalidSlugError(
-      `"${slug}" is not a valid component name. Try "button" or "ui/button".`,
+      `"${slug}" can't be a component name. Use lowercase letters, numbers and dashes, like "button" or "ui/button".`,
     );
   }
 
@@ -58,7 +58,9 @@ export function installPath(item: { slug: string; type?: string | null }, baseDi
   const family = slugFamily ?? item.type ?? 'ui';
 
   if (!SEGMENT.test(family)) {
-    throw new InvalidSlugError(`"${item.slug}" has an invalid family "${family}".`);
+    throw new InvalidSlugError(
+      `The registry sent "${item.slug}" with a folder NachUI doesn't know, "${family}". Report it at https://github.com/figueroaignacio/nachui/issues.`,
+    );
   }
 
   return path.posix.join(baseDir, familyDir(family), `${name}${fileExtension(family)}`);

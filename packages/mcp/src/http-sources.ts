@@ -40,11 +40,15 @@ export function siteUrl(env: NodeJS.ProcessEnv = process.env): string {
   try {
     url = new URL(raw);
   } catch {
-    throw new ApiError(`NACHUI_SITE_URL is not a valid URL: ${raw}`);
+    throw new ApiError(
+      `NACHUI_SITE_URL is "${raw}", which is not a valid URL. Use one like ${DEFAULT_SITE_URL}, or unset it.`,
+    );
   }
 
   if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-    throw new ApiError(`NACHUI_SITE_URL must use http or https: ${raw}`);
+    throw new ApiError(
+      `NACHUI_SITE_URL is "${raw}", but it must start with http or https. Use one like ${DEFAULT_SITE_URL}, or unset it.`,
+    );
   }
 
   return url.toString().replace(/\/+$/, '');
@@ -52,7 +56,11 @@ export function siteUrl(env: NodeJS.ProcessEnv = process.env): string {
 
 export function parseCatalog(body: unknown): DocPage[] {
   const parsed = catalogSchema.safeParse(body);
-  if (!parsed.success) throw new ApiError('The docs site sent an unexpected catalog.');
+  if (!parsed.success) {
+    throw new ApiError(
+      "The NachUI docs sent a page list the MCP server can't read. Check NACHUI_SITE_URL if you set it.",
+    );
+  }
 
   return parsed.data
     .filter((doc) => doc.published !== false)
@@ -90,13 +98,16 @@ export function createDocsCatalog(options: DocsCatalogOptions): () => Promise<Do
         headers: { Accept: 'application/json' },
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
-    } catch (error) {
-      const reason = error instanceof Error ? error.message : String(error);
-      throw new ApiError(`Could not reach the NachUI docs at ${options.url}: ${reason}`);
+    } catch {
+      throw new ApiError(
+        `Could not reach the NachUI docs at ${options.url}. Check your internet connection, or NACHUI_SITE_URL if you set it.`,
+      );
     }
 
     if (!response.ok) {
-      throw new ApiError(`The NachUI docs at ${options.url} answered ${response.status}.`);
+      throw new ApiError(
+        `The NachUI docs at ${options.url} couldn't send the page list. Try again in a few minutes, or check NACHUI_SITE_URL if you set it.`,
+      );
     }
 
     const docs = parseCatalog(await response.json());
@@ -131,7 +142,10 @@ async function lookup(slug: string): Promise<ComponentLookup> {
     if (error instanceof NotFoundError) return { status: 'not-found' };
     if (error instanceof InvalidSlugError) return { status: 'invalid' };
     if (error instanceof AmbiguousComponentError) {
-      const candidates = error.message.match(/[a-z0-9-]+\/[a-z0-9-]+/g) ?? [];
+      const candidates =
+        error.candidates.length > 0
+          ? error.candidates
+          : (error.message.match(/[a-z0-9-]+\/[a-z0-9-]+/g) ?? []);
       return { status: 'ambiguous', candidates: [...new Set(candidates)].sort() };
     }
     throw error;

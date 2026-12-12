@@ -70,24 +70,41 @@ describe('api requests', () => {
     fetchMock.mockResolvedValueOnce(json({ message: 'tool is in ai and ui' }, 409));
     await expect(api.getComponent('tool')).rejects.toThrow(AmbiguousComponentError);
 
+    fetchMock.mockResolvedValueOnce(
+      json({ message: 'tool matches more than one', candidates: ['ai/tool', 'ui/tool', 3] }, 409),
+    );
+    await expect(api.getComponent('tool')).rejects.toMatchObject({
+      message: 'tool matches more than one',
+      candidates: ['ai/tool', 'ui/tool'],
+    });
+
     fetchMock.mockResolvedValueOnce(json({ message: 'nope' }, 404));
     await expect(api.getComponent('nope')).rejects.toThrow(NotFoundError);
   });
 
   it('turns a timeout into a clear error', async () => {
     fetchMock.mockRejectedValueOnce(new DOMException('timed out', 'TimeoutError'));
-    await expect(api.getThemes()).rejects.toThrow(/did not answer within 15s/);
+    await expect(api.getThemes()).rejects.toThrow(/didn't answer within 15s/);
   });
 
   it('turns network failures into a clear error', async () => {
     fetchMock.mockRejectedValueOnce(new TypeError('fetch failed'));
+    const failure = api.getThemes();
+    await expect(failure).rejects.toThrow(
+      'Could not reach the NachUI registry at http://registry.test/api/v1.\nCheck your internet connection, or NACHUI_API_URL if you set it.',
+    );
+    await expect(failure).rejects.not.toThrow(/fetch failed/);
+  });
+
+  it('explains a server failure without a bare status code', async () => {
+    fetchMock.mockResolvedValueOnce(new Response('oops', { status: 502 }));
     await expect(api.getThemes()).rejects.toThrow(
-      'Could not reach the NachUI registry at http://registry.test/api/v1: fetch failed',
+      'The NachUI registry is having trouble right now. Try again in a few minutes.',
     );
   });
 
   it('rejects malformed responses', async () => {
     fetchMock.mockResolvedValueOnce(json({ slug: 'ui/button' }));
-    await expect(api.getComponent('ui/button')).rejects.toThrow(/unexpected response/);
+    await expect(api.getComponent('ui/button')).rejects.toThrow(/can't read/);
   });
 });

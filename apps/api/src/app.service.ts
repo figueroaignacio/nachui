@@ -1,6 +1,18 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { DatabaseHealth } from './common/health/database-health';
 
+const ENDPOINTS: [string, string, string][] = [
+  ['GET', '/api/v1', 'This page'],
+  ['GET', '/api/v1/health', 'Whether the API and its database are working'],
+  ['GET', '/api/v1/registry', 'Every component'],
+  ['GET', '/api/v1/registry/button', 'One component by name'],
+  ['GET', '/api/v1/registry/ui/button', 'One component by full name'],
+  ['GET', '/api/v1/themes', 'Every theme'],
+  ['GET', '/api/v1/themes/default', 'One theme: its stylesheet, lib/cn.ts and nachui.json'],
+  ['POST', '/api/v1/mcp', 'The NachUI MCP server over Streamable HTTP'],
+  ['POST', '/api/v1/chat', 'The docs assistant'],
+];
+
 @Injectable()
 export class AppService {
   private readonly logger = new Logger(AppService.name);
@@ -9,48 +21,20 @@ export class AppService {
 
   getWelcomeMessage(): string {
     const uptime = this.formatUptime(process.uptime());
-    return `
- ███╗   ██╗ █████╗  ██████╗██╗  ██╗██╗   ██╗██╗
- ████╗  ██║██╔══██╗██╔════╝██║  ██║██║   ██║██║
- ██╔██╗ ██║███████║██║     ███████║██║   ██║██║
- ██║╚██╗██║██╔══██║██║     ██╔══██║██║   ██║██║
- ██║ ╚████║██║  ██║╚██████╗██║  ██║╚██████╔╝██║
- ╚═╝  ╚═══╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝
+    const endpoints = ENDPOINTS.map(
+      ([method, path, what]) => `  ${method.padEnd(5)}${path.padEnd(28)}${what}`,
+    ).join('\n');
 
-  ██████╗ ███████╗ ██████╗ ██╗███████╗████████╗██████╗ ██╗   ██╗
-  ██╔══██╗██╔════╝██╔════╝ ██║██╔════╝╚══██╔══╝██╔══██╗╚██╗ ██╔╝
-  ██████╔╝█████╗  ██║  ███╗██║███████╗   ██║   ██████╔╝ ╚████╔╝
-  ██╔══██╗██╔══╝  ██║   ██║██║╚════██║   ██║   ██╔══██╗  ╚██╔╝
-  ██║  ██║███████╗╚██████╔╝██║███████║   ██║   ██║  ██║   ██║
-  ╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝   ╚═╝
+    return `NachUI API
 
-──────────────────────────────────────────────────────────────────
-  The kernel of your Frontend                        v1.0.0
-──────────────────────────────────────────────────────────────────
+Components, themes and docs for the NachUI CLI and MCP server.
+Docs: https://nachui.tech
 
-  "If you think your UI is good, you are probably wrong. Like me"
+Endpoints
+${endpoints}
 
-  NOT a library for weak devs who love 1GB of node_modules.
-  It's for people who know how to copy-paste code and OWN IT.
-
-──────────────────────────────────────────────────────────────────
-  ENDPOINTS
-──────────────────────────────────────────────────────────────────
-
-  GET  /api/v1
-  GET  /api/v1/health
-  GET  /api/v1/inspiration
-  GET  /api/v1/blame
-  GET  /api/v1/registry
-  GET  /api/v1/registry/:slug
-  GET  /api/v1/themes
-  POST /api/v1/chat
-
-──────────────────────────────────────────────────────────────────
-  STATUS   RUNNING (Unlike your last deploy)
-  UPTIME   ${uptime}
-  LICENSE  Just don't say you built it yourself.
-──────────────────────────────────────────────────────────────────
+Uptime  ${uptime}
+Source  https://github.com/figueroaignacio/nachui
 `;
   }
 
@@ -70,8 +54,8 @@ export class AppService {
         latencyMs: database.latencyMs,
       },
       message: healthy
-        ? 'The registry is alive. Your CSS, however, is a disaster.'
-        : 'The database is not answering. For once, it is not your fault.',
+        ? 'The API and its database are working.'
+        : "The database isn't answering, so the registry can't serve components. Try again in a few minutes.",
       timestamp: new Date().toISOString(),
       system: {
         memory: `${Math.round(process.memoryUsage().heapUsed / 1024 / 1024)}MB`,
@@ -83,18 +67,18 @@ export class AppService {
 
   getSecretQuote(): string {
     const quotes = [
-      'Most decorators are just a way to hide bad architecture. Use NachUI instead.',
-      "Real developers don't need 'npm install'. They need a CLI and a dream.",
-      "If it compiles, it's good. If it has NachUI, it's perfect.",
+      'Copy the code, then make it yours.',
+      'A component you can read is a component you can fix.',
+      'Tokens first, then components.',
     ];
     return quotes[Math.floor(Math.random() * quotes.length)];
   }
 
   getBlameResponse() {
     return {
-      error: '404 - Skill Not Found',
-      message: 'The component is fine. Your implementation is the bottleneck.',
-      suggestion: 'Try reading the documentation or go back to jQuery.',
+      message: 'Found a bug in NachUI? Report it with the steps that cause it.',
+      issues: 'https://github.com/figueroaignacio/nachui/issues',
+      docs: 'https://nachui.tech',
     };
   }
 

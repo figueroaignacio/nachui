@@ -40,7 +40,7 @@ describe('parseCatalog', () => {
   });
 
   it('rejects an unexpected shape', () => {
-    expect(() => parseCatalog({ nope: true })).toThrow(/unexpected catalog/);
+    expect(() => parseCatalog({ nope: true })).toThrow(/can't read/);
   });
 });
 
@@ -92,7 +92,11 @@ describe('createDocsCatalog', () => {
       url: 'http://docs.test',
       fetch: vi.fn(async () => json({}, 402)),
     });
-    await expect(catalog()).rejects.toThrow('The NachUI docs at http://docs.test answered 402.');
+    const failed = catalog();
+    await expect(failed).rejects.toThrow(
+      "The NachUI docs at http://docs.test couldn't send the page list.",
+    );
+    await expect(failed).rejects.not.toThrow(/402/);
 
     const offline = createDocsCatalog({
       url: 'http://docs.test',
@@ -100,7 +104,11 @@ describe('createDocsCatalog', () => {
         throw new Error('fetch failed');
       }),
     });
-    await expect(offline()).rejects.toThrow('Could not reach the NachUI docs at http://docs.test');
+    const unreachable = offline();
+    await expect(unreachable).rejects.toThrow(
+      'Could not reach the NachUI docs at http://docs.test. Check your internet connection',
+    );
+    await expect(unreachable).rejects.not.toThrow(/fetch failed/);
   });
 });
 
@@ -115,8 +123,17 @@ describe('createHttpSources', () => {
       if (url.endsWith('/registry/dialog')) {
         return json(
           {
+            message: "'dialog' matches more than one component. Use the full name.",
+            candidates: ['ui/dialog', 'ai/dialog'],
+          },
+          409,
+        );
+      }
+      if (url.endsWith('/registry/card')) {
+        return json(
+          {
             message:
-              "NachUI: 'dialog' exists in more than one family (ai/dialog, ui/dialog). Ask for it by its full name, for example 'ai/dialog'.",
+              "NachUI: 'card' exists in more than one family (ai/card, ui/card). Ask for it by its full name, for example 'ai/card'.",
           },
           409,
         );
@@ -135,8 +152,12 @@ describe('createHttpSources', () => {
       status: 'ambiguous',
       candidates: ['ai/dialog', 'ui/dialog'],
     });
+    await expect(sources.getComponent('card')).resolves.toEqual({
+      status: 'ambiguous',
+      candidates: ['ai/card', 'ui/card'],
+    });
     await expect(sources.getComponent('nope')).resolves.toEqual({ status: 'not-found' });
     await expect(sources.getComponent('../etc')).resolves.toEqual({ status: 'invalid' });
-    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 });

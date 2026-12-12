@@ -98,7 +98,7 @@ function snippetFor(entry: Entry, queryTerms: string[], size = 320): string {
   const end = Math.min(prose.length, start + size);
   const cut = end < prose.length ? prose.lastIndexOf(' ', end) : end;
 
-  return `${start > 0 ? '...' : ''}${prose.slice(start, cut > start ? cut : end).trim()}${end < prose.length ? '...' : ''}`;
+  return `${start > 0 ? '…' : ''}${prose.slice(start, cut > start ? cut : end).trim()}${end < prose.length ? '…' : ''}`;
 }
 
 export class DocsIndex {

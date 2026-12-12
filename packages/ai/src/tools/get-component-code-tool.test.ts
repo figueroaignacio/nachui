@@ -51,14 +51,16 @@ describe('getComponentCode tool', () => {
   it('reports a missing component', async () => {
     const { output } = await run({ status: 'not-found' }, 'nope');
 
-    expect(output).toEqual({ found: false, message: 'Component "nope" not found' });
+    expect(output.found).toBe(false);
+    expect(output.found === false && output.message).toContain('NachUI has no component "nope"');
   });
 
   it('turns a registry failure into a tool result rather than throwing', async () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { output } = await run(new Error('db down'));
 
-    expect(output).toEqual({ found: false, message: 'Failed to fetch component.' });
+    expect(output.found).toBe(false);
+    expect(output.found === false && output.message).toContain("don't write the code from memory");
     spy.mockRestore();
   });
 });

@@ -53,8 +53,10 @@ describe('ThemesService', () => {
   );
 
   it('answers 404 for a well-formed name that does not exist', async () => {
-    await expect(service.getThemeConfig('does-not-exist')).rejects.toBeInstanceOf(
-      NotFoundException,
+    const missing = service.getThemeConfig('does-not-exist');
+    await expect(missing).rejects.toBeInstanceOf(NotFoundException);
+    await expect(missing).rejects.toThrow(
+      /^There is no theme "does-not-exist"\. Available: .*default/,
     );
   });
 });

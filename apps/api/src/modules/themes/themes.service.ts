@@ -60,13 +60,18 @@ export const NACHUI_CONFIG = {
 export class ThemesService {
   async getThemeConfig(theme: string = 'default') {
     if (!THEME_NAME_PATTERN.test(theme)) {
-      throw new BadRequestException(`Theme "${theme}" is not a valid theme name`);
+      throw new BadRequestException(
+        `"${theme}" can't be a theme name. Use lowercase letters, numbers and dashes, like "default".`,
+      );
     }
 
     const themePath = path.join(THEMES_DIR, `${theme}.css`);
 
     if (!existsSync(themePath)) {
-      throw new NotFoundException(`Theme "${theme}" not found`);
+      const available = await this.getAllThemes();
+      throw new NotFoundException(
+        `There is no theme "${theme}". Available: ${available.join(', ')}.`,
+      );
     }
 
     const css = await fs.readFile(themePath, 'utf8');

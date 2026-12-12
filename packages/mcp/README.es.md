@@ -25,14 +25,14 @@ Si tu cliente pide una URL en lugar de un comando, la API de NachUI sirve las mi
 
 ## Herramientas
 
-| Herramienta       | Qué devuelve                                                                                    |
-| ----------------- | ----------------------------------------------------------------------------------------------- |
-| `list_components` | Todos los componentes, agrupados por familia, con los paquetes de npm que necesitan.            |
-| `get_component`   | El código de un componente y cada archivo del registro que importa, con su ruta de instalación. |
-| `search_docs`     | Las secciones de la documentación que mejor responden una búsqueda, en inglés o en español.     |
-| `get_doc`         | Una página completa de la documentación en markdown, o una sola sección.                        |
-| `list_docs`       | Todas las páginas de la documentación con su slug y descripción.                                |
-| `get_theme`       | La hoja de estilos del tema con los tokens, el helper `cn` y un `nachui.json` inicial.          |
+| Herramienta       | Qué devuelve                                                                                 |
+| ----------------- | -------------------------------------------------------------------------------------------- |
+| `list_components` | Todos los componentes, agrupados como en el catálogo, con los paquetes de npm que necesitan. |
+| `get_component`   | El código de un componente y cada archivo que importa, con la ruta donde va.                 |
+| `search_docs`     | Las secciones de la documentación que mejor responden una búsqueda, en inglés o en español.  |
+| `get_doc`         | Una página completa de la documentación en markdown, o una sola sección.                     |
+| `list_docs`       | Todas las páginas de la documentación con su ruta y descripción.                             |
+| `get_theme`       | La hoja de estilos del tema con los tokens, el helper `cn` y un `nachui.json` inicial.       |
 
 También expone cada página de la documentación como recurso (`nachui://docs/{locale}/{slug}`), cada componente (`nachui://components/{family}/{name}`) y dos prompts: `build-with-nachui` y `add-component`.
 

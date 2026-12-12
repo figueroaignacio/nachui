@@ -7,13 +7,17 @@ import { createNachuiServer, SERVER_VERSION } from './server';
 
 const HELP = `nachui-mcp ${SERVER_VERSION}
 
-MCP server for NachUI over stdio. Point your MCP client at:
+MCP server for NachUI over stdio. Add this command to your MCP client:
 
   npx -y nachui-mcp
 
+Options:
+  -v, --version    Show the version
+  -h, --help       Show help
+
 Environment:
-  NACHUI_API_URL   registry API (default https://api-nach-ui.vercel.app/api/v1)
-  NACHUI_SITE_URL  docs site (default https://nachui.tech)
+  NACHUI_API_URL   Registry API (default https://api-nach-ui.vercel.app/api/v1)
+  NACHUI_SITE_URL  Docs site (default https://nachui.tech)
 `;
 
 async function main() {
@@ -43,6 +47,9 @@ async function main() {
 }
 
 main().catch((error: unknown) => {
-  process.stderr.write(`nachui-mcp: ${error instanceof Error ? error.message : String(error)}\n`);
+  const message = error instanceof Error ? error.message : String(error);
+  process.stderr.write(
+    `nachui-mcp couldn't start: ${message}\nRun npx -y nachui-mcp --help to see the settings it reads.\n`,
+  );
   process.exit(1);
 });

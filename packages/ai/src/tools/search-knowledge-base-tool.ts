@@ -65,13 +65,20 @@ export function createSearchKnowledgeBaseTool(
         const results = await search({ query, locale, topK });
 
         if (results.length === 0) {
-          return { found: false, message: `No relevant docs found for "${query}"` };
+          return {
+            found: false,
+            message: `The docs have nothing on "${query}". Try once more with other words; if that finds nothing too, tell the user the NachUI docs don't cover it yet and that they can ask for it at https://github.com/figueroaignacio/nachui/issues. Don't answer from memory.`,
+          };
         }
 
         return { found: true, results };
       } catch (error) {
         console.error('[searchKnowledgeBase] error:', error);
-        return { found: false, message: 'Search failed.' };
+        return {
+          found: false,
+          message:
+            "The docs search is unavailable right now. Tell the user you couldn't check the docs and that they can try again in a moment. Don't answer from memory.",
+        };
       }
     },
   });

@@ -22,7 +22,7 @@ const inputSchema = z.object({
     .string()
     .min(1)
     .max(100)
-    .describe('Component name (`button`) or qualified slug (`ui/button`)'),
+    .describe('Component name (`button`) or full name (`ui/button`)'),
 });
 
 const outputSchema = z.discriminatedUnion('found', [
@@ -42,7 +42,7 @@ export type GetComponentCodeTool = Tool<GetComponentCodeInput, GetComponentCodeO
 export function createGetComponentCodeTool(getComponent: GetComponent): GetComponentCodeTool {
   return tool({
     description:
-      'Get the real source code of a NachUI component from the registry. Accepts a bare name (`button`) or a qualified slug (`ui/button`).',
+      'Get the real source code of a NachUI component from the registry. Accepts a name (`button`) or a full name (`ui/button`).',
     inputSchema,
     outputSchema,
     execute: async ({ componentName }): Promise<GetComponentCodeOutput> => {
@@ -52,19 +52,22 @@ export function createGetComponentCodeTool(getComponent: GetComponent): GetCompo
         if (result.status === 'ambiguous') {
           return {
             found: false,
-            message: `"${componentName}" exists in more than one family (${result.candidates.join(', ')}). Ask again with the qualified slug.`,
+            message: `"${componentName}" matches more than one component: ${result.candidates.join(', ')}. Call getComponentCode again with the full name that fits the question. If you can't tell which one the user means, ask them.`,
           };
         }
 
         if (result.status === 'invalid') {
           return {
             found: false,
-            message: `"${componentName}" is not a valid component name. Use a name like \`button\` or a slug like \`ui/button\`.`,
+            message: `"${componentName}" is not a valid component name. Retry with lowercase letters, numbers and dashes, like \`button\` or \`ui/button\`.`,
           };
         }
 
         if (result.status === 'not-found') {
-          return { found: false, message: `Component "${componentName}" not found` };
+          return {
+            found: false,
+            message: `NachUI has no component "${componentName}". Tell the user it doesn't exist, and don't write one from memory. Use searchKnowledgeBase to suggest a component that does exist.`,
+          };
         }
 
         return {
@@ -75,7 +78,11 @@ export function createGetComponentCodeTool(getComponent: GetComponent): GetCompo
         };
       } catch (error) {
         console.error('[getComponentCode] error:', error);
-        return { found: false, message: 'Failed to fetch component.' };
+        return {
+          found: false,
+          message:
+            "The registry didn't answer, so the source is unavailable right now. Tell the user to try again in a moment, and don't write the code from memory.",
+        };
       }
     },
   });

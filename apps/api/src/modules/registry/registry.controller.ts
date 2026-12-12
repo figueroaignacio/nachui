@@ -41,17 +41,21 @@ export class RegistryController {
 
     if (result.status === 'invalid') {
       throw new BadRequestException(
-        `NachUI: '${input}' is not a valid slug. Use a name like 'button' or 'ui/button'.`,
+        `'${input}' can't be a component name. Use lowercase letters, numbers and dashes, like 'button' or 'ui/button'.`,
       );
     }
 
     if (result.status === 'ambiguous') {
-      throw new ConflictException(
-        `NachUI: '${input}' exists in more than one family (${result.candidates.join(', ')}). ` +
-          `Ask for it by its full name, for example '${result.candidates[0]}'.`,
-      );
+      throw new ConflictException({
+        message:
+          `'${input}' matches more than one component: ${result.candidates.join(', ')}. ` +
+          `Use the full name, like '${result.candidates[0]}'.`,
+        candidates: result.candidates,
+      });
     }
 
-    throw new NotFoundException(`NachUI: the component '${input}' does not exist.`);
+    throw new NotFoundException(
+      `There is no component '${input}'. Run npx nachui list to see every component.`,
+    );
   }
 }

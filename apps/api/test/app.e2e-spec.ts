@@ -43,16 +43,24 @@ describe('App (e2e)', () => {
     await app.close();
   });
 
-  it('GET /api/v1 serves the welcome banner', async () => {
+  it('GET /api/v1 describes the API and its endpoints', async () => {
     const res = await request(app.getHttpServer()).get('/api/v1').expect(200);
+    expect(res.text).toContain(
+      'NachUI API\n\nComponents, themes and docs for the NachUI CLI and MCP server.',
+    );
     expect(res.text).toContain('/api/v1/health');
+    expect(res.text).toContain('/api/v1/registry/ui/button');
   });
 
   it('GET /api/v1/health is 200 when the database answers', async () => {
     check.mockResolvedValueOnce({ status: 'up', latencyMs: 3 });
 
     const res = await request(app.getHttpServer()).get('/api/v1/health').expect(200);
-    expect(res.body).toMatchObject({ status: 'ok', database: { status: 'up' } });
+    expect(res.body).toMatchObject({
+      status: 'ok',
+      database: { status: 'up' },
+      message: 'The API and its database are working.',
+    });
   });
 
   it('GET /api/v1/health is 503 when the database is down', async () => {

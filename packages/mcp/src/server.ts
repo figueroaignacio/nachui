@@ -44,9 +44,18 @@ export const INSTRUCTIONS = `NachUI is a React design system you copy into the p
 Before writing UI with NachUI:
 1. list_components to see what exists. Do not invent components or props the registry does not have.
 2. search_docs or get_doc to learn how a component or pattern is meant to be used (props, accessibility, examples).
-3. get_component to read the real file. It returns the component, every registry file it imports and the npm packages they need, each with the path it goes to.
+3. get_component to read the real file. It returns the component, every file it imports and the npm packages they need, each with the path it goes to.
 
-Files mirror the catalog under the project's base dir (src/components, src/ai, src/lib, ...), so their relative imports resolve unchanged. \`npx nachui add <slug>\` does the same from a terminal. get_theme returns the theme stylesheet with the design tokens.`;
+Files mirror the catalog under the project's base dir (src/components, src/ai, src/lib and so on), so their relative imports resolve unchanged. \`npx nachui add <name>\` does the same from a terminal. get_theme returns the theme stylesheet with the design tokens.`;
+
+const LANGUAGES: Record<(typeof DOC_LOCALES)[number], string> = {
+  en: 'English',
+  es: 'Spanish',
+};
+
+function plural(count: number, one: string, other: string): string {
+  return `${count} ${count === 1 ? one : other}`;
+}
 
 const READ_ONLY = { readOnlyHint: true, idempotentHint: true, openWorldHint: false } as const;
 
@@ -114,8 +123,8 @@ export function createNachuiServer(
     return failure(
       `The registry has no component "${name}".` +
         (suggestions.length > 0
-          ? ` Did you mean: ${suggestions.join(', ')}?`
-          : ' Call list_components to see what exists.'),
+          ? ` Did you mean: ${suggestions.join(', ')}? Call get_component with one of them, or list_components to see every component.`
+          : ' Call list_components to see every component.'),
     );
   }
 
@@ -124,19 +133,19 @@ export function createNachuiServer(
     {
       title: 'List NachUI components',
       description:
-        'Every component in the NachUI registry, grouped by family (ui, layout, ai, hybrids, icons), with the npm packages each one needs. Call it before using a component so you only use ones that exist.',
+        'Every component in the NachUI registry, grouped like the catalog (ui, layout, ai, hybrids, icons), with the npm packages each one needs. Call it before using a component so you only use ones that exist.',
       inputSchema: {
         family: z
           .enum(FAMILIES)
           .optional()
           .describe(
-            'Only this family. `lib` and `hooks` are shared helpers, listed only on request.',
+            'Only this family. `lib` and `hooks` are shared files, listed only on request.',
           ),
         query: z
           .string()
           .max(100)
           .optional()
-          .describe('Only slugs containing this text, for example `menu`.'),
+          .describe('Only names containing this text, for example `menu`.'),
       },
       annotations: { title: 'List NachUI components', ...READ_ONLY },
     },
@@ -153,7 +162,7 @@ export function createNachuiServer(
           return text(
             needle
               ? `No component matches "${query}". Try search_docs, or list_components without a query.`
-              : 'The registry is empty.',
+              : 'The NachUI registry has no components right now. Try again in a few minutes.',
           );
         }
 
@@ -176,10 +185,10 @@ export function createNachuiServer(
 
         const footer = family
           ? ''
-          : '\n\nShared helpers (lib/*, hooks/*) come along automatically with get_component.';
+          : '\n\nShared files (lib/*, hooks/*) come with get_component automatically.';
 
         return text(
-          `${entries.length} components. Read one with get_component, or install it with \`npx nachui add <slug>\`.\n\n${blocks.join('\n\n')}${footer}`,
+          `${plural(entries.length, 'component', 'components')}. Read one with get_component, or add it to a project with \`npx nachui add <name>\`.\n\n${blocks.join('\n\n')}${footer}`,
         );
       }),
   );
@@ -189,19 +198,19 @@ export function createNachuiServer(
     {
       title: 'Get a NachUI component',
       description:
-        'The real source of a NachUI component, the same file the CLI installs, plus every registry file it imports (shared lib helpers, icons, other components) and the npm packages they need. Each file comes with the project path it belongs at, so relative imports resolve as is.',
+        'The real source of a NachUI component, the same file the CLI adds, plus every file it imports (shared files like lib/cn, icons, other components) and the npm packages they need. Each file comes with the project path it belongs at, so relative imports resolve as is.',
       inputSchema: {
         name: z
           .string()
           .min(1)
           .max(100)
           .describe(
-            'Qualified slug (`ui/button`, `ai/prompt-input`) or a bare name (`button`) when it is unique.',
+            'Full name (`ui/button`, `ai/prompt-input`), or the name alone (`button`) when it is unique.',
           ),
         includeDependencies: z
           .boolean()
           .default(true)
-          .describe('Also return the registry files it imports. Default true.'),
+          .describe('Also return the files it imports. Default true.'),
         baseDir: z
           .string()
           .max(100)
@@ -216,12 +225,12 @@ export function createNachuiServer(
 
         if (lookup.status === 'invalid') {
           return failure(
-            `"${name}" is not a valid slug. Use a name like \`button\` or \`ui/button\`.`,
+            `"${name}" can't be a component name. Use lowercase letters, numbers and dashes, like \`button\` or \`ui/button\`.`,
           );
         }
         if (lookup.status === 'ambiguous') {
           return failure(
-            `"${name}" exists in more than one family: ${lookup.candidates.join(', ')}. Ask again with the qualified slug.`,
+            `"${name}" matches more than one component: ${lookup.candidates.join(', ')}. Ask again with the full name, like \`${lookup.candidates[0] ?? `ui/${name}`}\`.`,
           );
         }
         if (lookup.status === 'not-found') return notFoundComponent(name);
@@ -233,7 +242,7 @@ export function createNachuiServer(
               const found = await sources.getComponent(slug);
               if (found.status !== 'found') {
                 throw new Error(
-                  `The registry lists "${slug}" as a dependency but cannot serve it.`,
+                  `${qualifiedSlug(root)} imports "${slug}", but the registry can't serve that file right now. Try again in a moment, or call get_component with includeDependencies: false.`,
                 );
               }
               return found.component;
@@ -250,7 +259,7 @@ export function createNachuiServer(
           `# ${slug}`,
           '',
           items.length > 1
-            ? `${items.length} files: ${slug} and the ${items.length - 1} registry files it imports. Write each one at the path shown.`
+            ? `${items.length} files: ${slug} and the ${plural(items.length - 1, 'file', 'files')} it imports. Write each one at the path shown.`
             : `1 file. Write it at the path shown.`,
           npm.length > 0 ? `npm packages: ${npm.join(', ')}` : 'npm packages: none',
           `Terminal equivalent: npx nachui add ${slug}`,
@@ -273,7 +282,7 @@ export function createNachuiServer(
     {
       title: 'Search the NachUI docs',
       description:
-        'Keyword search across the NachUI documentation, in English or Spanish. Returns the best matching sections with a snippet, the page slug for get_doc and the URL. Use it to find how a component, prop, token or pattern is meant to be used.',
+        'Keyword search across the NachUI documentation, in English or Spanish. Returns the best matching sections with a snippet, the page path for get_doc and the URL. Use it to find how a component, prop, token or pattern is meant to be used.',
       inputSchema: {
         query: z
           .string()
@@ -292,7 +301,7 @@ export function createNachuiServer(
 
         if (hits.length === 0) {
           return text(
-            `Nothing in the ${locale} docs matches "${query}". Try other words, or list_docs to browse every page.`,
+            `Nothing in the ${LANGUAGES[locale]} docs matches "${query}". Try other words, or list_docs to browse every page.`,
           );
         }
 
@@ -306,7 +315,9 @@ export function createNachuiServer(
           ].join('\n');
         });
 
-        return text(`${hits.length} results for "${query}" (${locale}).\n\n${lines.join('\n\n')}`);
+        return text(
+          `${plural(hits.length, 'result', 'results')} for "${query}" in the ${LANGUAGES[locale]} docs.\n\n${lines.join('\n\n')}`,
+        );
       }),
   );
 
@@ -315,14 +326,14 @@ export function createNachuiServer(
     {
       title: 'Read a NachUI docs page',
       description:
-        'A full NachUI docs page as markdown: props tables, examples, accessibility and usage notes. Pass `section` to get only one heading. Accepts a slug (`concepts/theming`, `elements/ui/dialog`), a bare name (`dialog`) or a docs URL.',
+        'A full NachUI docs page as markdown: props tables, examples, accessibility and usage notes. Pass `section` to get only one heading. Accepts a page path (`concepts/theming`, `elements/ui/dialog`), a name alone (`dialog`) or a docs URL.',
       inputSchema: {
         slug: z
           .string()
           .min(1)
           .max(300)
           .describe(
-            'Page slug like `elements/ui/button`, a bare name like `button`, `index`, or a docs URL.',
+            'Page path like `elements/ui/button`, a name alone like `button`, `index`, or a docs URL.',
           ),
         locale: localeSchema,
         section: z
@@ -339,7 +350,7 @@ export function createNachuiServer(
 
         if (result.status === 'ambiguous') {
           return failure(
-            `"${slug}" matches more than one page: ${result.candidates.join(', ')}. Ask again with the full slug.`,
+            `"${slug}" matches more than one page: ${result.candidates.join(', ')}. Ask again with one of these.`,
           );
         }
         if (result.status === 'not-found') {
@@ -349,10 +360,10 @@ export function createNachuiServer(
           });
           const close = [...new Set(hits.map((hit) => displaySlug(hit.doc.slug)))];
           return failure(
-            `No ${locale} docs page "${slug}".` +
+            `There is no ${LANGUAGES[locale]} docs page "${slug}".` +
               (close.length > 0
-                ? ` Close matches: ${close.join(', ')}.`
-                : ' Call list_docs to browse every page.'),
+                ? ` Close matches: ${close.join(', ')}. Call get_doc with one of them, or list_docs to browse every page.`
+                : ' Call list_docs to browse every page, or search_docs to look for a topic.'),
           );
         }
 
@@ -363,7 +374,7 @@ export function createNachuiServer(
           const body = extractSection(doc, section);
           if (!body) {
             return failure(
-              `"${doc.title}" has no section "${section}". Its sections:\n${sectionHeadings(doc).join('\n')}`,
+              `"${doc.title}" has no section "${section}". Ask again with one of these, or leave out section to read the whole page:\n${sectionHeadings(doc).join('\n')}`,
             );
           }
           return text(`# ${doc.title}\n\nSource: ${url}\n\n${body}\n`);
@@ -378,14 +389,14 @@ export function createNachuiServer(
     {
       title: 'List the NachUI docs',
       description:
-        'Every published NachUI docs page with its slug, title and description: getting started, concepts, elements, foundations and guidelines. Filter by a slug prefix such as `concepts` or `elements/ai`.',
+        'Every published NachUI docs page with its path, title and description: getting started, concepts, elements, foundations and guidelines. Filter by a path prefix such as `concepts` or `elements/ai`.',
       inputSchema: {
         locale: localeSchema,
         prefix: z
           .string()
           .max(100)
           .optional()
-          .describe('Only slugs starting with this, for example `concepts` or `elements/ui`.'),
+          .describe('Only paths starting with this, for example `concepts` or `elements/ui`.'),
       },
       annotations: { title: 'List the NachUI docs', ...READ_ONLY },
     },
@@ -398,7 +409,11 @@ export function createNachuiServer(
           .sort((a, b) => a.slug.localeCompare(b.slug));
 
         if (docs.length === 0) {
-          return text(`No ${locale} docs pages${prefix ? ` under "${prefix}"` : ''}.`);
+          return text(
+            prefix
+              ? `There are no ${LANGUAGES[locale]} docs pages under "${prefix}". Call list_docs without a prefix to see every page.`
+              : `There are no ${LANGUAGES[locale]} docs pages right now. Try again in a moment.`,
+          );
         }
 
         const groups = new Map<string, DocPage[]>();
@@ -411,7 +426,7 @@ export function createNachuiServer(
           ([group, pages]) => `## ${group}\n${pages.map(docLine).join('\n')}`,
         );
         return text(
-          `${docs.length} pages (${locale}). Read one with get_doc.\n\n${blocks.join('\n\n')}`,
+          `${plural(docs.length, 'page', 'pages')} in the ${LANGUAGES[locale]} docs. Read one with get_doc.\n\n${blocks.join('\n\n')}`,
         );
       }),
   );
@@ -474,17 +489,21 @@ export function createNachuiServer(
     }),
     {
       title: 'NachUI docs page',
-      description: 'A docs page as markdown, by locale and slug.',
+      description: 'A docs page as markdown, by language and path.',
       mimeType: 'text/markdown',
     },
     async (uri, variables) => {
       const locale = String(variables.locale);
       const slug = String(variables.slug);
       if (!(DOC_LOCALES as readonly string[]).includes(locale)) {
-        throw new Error(`Unknown docs locale "${locale}".`);
+        throw new Error(`There are no docs in "${locale}". Use en or es.`);
       }
       const { result } = await lookupDoc(slug, locale as (typeof DOC_LOCALES)[number]);
-      if (result.status !== 'found') throw new Error(`No docs page at ${uri.href}.`);
+      if (result.status !== 'found') {
+        throw new Error(
+          `There is no docs page at ${uri.href}. List the resources to see every page.`,
+        );
+      }
       return {
         contents: [{ uri: uri.href, mimeType: 'text/markdown', text: docMarkdown(result.doc) }],
       };
@@ -516,7 +535,11 @@ export function createNachuiServer(
       const lookup = await sources.getComponent(
         `${String(variables.family)}/${String(variables.name)}`,
       );
-      if (lookup.status !== 'found') throw new Error(`No component at ${uri.href}.`);
+      if (lookup.status !== 'found') {
+        throw new Error(
+          `There is no component at ${uri.href}. List the resources to see every component.`,
+        );
+      }
       return { contents: [{ uri: uri.href, mimeType: 'text/plain', text: lookup.component.code }] };
     },
   );
@@ -565,7 +588,7 @@ NachUI rules to follow in the code you write:
       title: 'Add a NachUI component',
       description: 'Add one NachUI component and everything it imports to this project.',
       argsSchema: {
-        name: z.string().describe('Component slug, for example "ui/dialog" or "dialog".'),
+        name: z.string().describe('Component name, like "dialog", or full name, like "ui/dialog".'),
       },
     },
     ({ name }) => ({
