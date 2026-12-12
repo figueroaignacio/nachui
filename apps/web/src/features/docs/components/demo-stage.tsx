@@ -10,6 +10,10 @@ import { cn } from '@repo/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { createPortal } from 'react-dom';
+import { SoloProps, ViewSwitch } from './inspector/solo-controls';
+import { SOLOS } from './inspector/solos';
+import { initialValues, type SoloDefinition, type SoloValue } from './inspector/solos/define';
+import { INITIAL_VIEW, StageInspector, type InspectorView } from './inspector/stage-inspector';
 
 type StageMode = 'code' | 'stage';
 
@@ -97,6 +101,8 @@ interface DemoStageProps {
   defaultDemo: React.ReactNode;
   /** Anchor of the installation section in the doc, when the page has one. */
   installHref?: string;
+  /** The component's key in the solo registry, for the inspector's view of it on its own. */
+  soloKey?: string;
   /** The documentation column: the page header and its MDX body. */
   children: React.ReactNode;
 }
@@ -113,6 +119,7 @@ export function DemoStage({
   defaultKey,
   defaultDemo,
   installHref,
+  soloKey,
   children,
 }: DemoStageProps) {
   const t = useTranslations('docs.stage');
@@ -121,6 +128,60 @@ export function DemoStage({
   const [mode, setMode] = React.useState<StageMode>('stage');
   const [codeOutlet, setCodeOutlet] = React.useState<HTMLElement | null>(null);
   const [demoBox, setDemoBox] = React.useState<HTMLElement | null>(null);
+  const [stageBox, setStageBox] = React.useState<HTMLElement | null>(null);
+  const [demoContent, setDemoContent] = React.useState<HTMLElement | null>(null);
+  const [inspecting, setInspecting] = React.useState(false);
+  const [view, setView] = React.useState<InspectorView>(INITIAL_VIEW);
+  const [solo, setSolo] = React.useState<SoloDefinition | null>(null);
+  const [soloValues, setSoloValues] = React.useState<Record<string, SoloValue>>({});
+  const [showSolo, setShowSolo] = React.useState(true);
+  const loadSolo = soloKey ? SOLOS[soloKey] : undefined;
+
+  React.useEffect(() => {
+    if (!inspecting || !loadSolo || solo) return;
+    let cancelled = false;
+    void loadSolo().then(({ default: loaded }) => {
+      if (cancelled) return;
+      setSolo(loaded);
+      setSoloValues(initialValues(loaded));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [inspecting, loadSolo, solo]);
+
+  const soloShown = inspecting && showSolo && solo !== null;
+  const setSoloValue = React.useCallback((key: string, value: SoloValue) => {
+    setSoloValues((current) => ({ ...current, [key]: value }));
+  }, []);
+
+  const fitView = React.useCallback(() => {
+    const element = demoContent?.firstElementChild;
+    if (!soloShown || !demoBox || !(element instanceof HTMLElement)) return INITIAL_VIEW;
+    const style = getComputedStyle(demoBox);
+    const width =
+      demoBox.clientWidth -
+      parseFloat(style.paddingInlineStart) -
+      parseFloat(style.paddingInlineEnd);
+    const height =
+      demoBox.clientHeight -
+      parseFloat(style.paddingBlockStart) -
+      parseFloat(style.paddingBlockEnd);
+    const fit = Math.min(
+      (width * 0.6) / Math.max(1, element.offsetWidth),
+      (height * 0.6) / Math.max(1, element.offsetHeight),
+    );
+    return { zoom: Math.min(2.5, Math.max(1, Math.floor(fit * 4) / 4)), x: 0, y: 0 };
+  }, [soloShown, demoBox, demoContent]);
+
+  React.useEffect(() => {
+    const frame = requestAnimationFrame(() => setView(fitView()));
+    return () => cancelAnimationFrame(frame);
+  }, [fitView, solo]);
+  const soloKeyOf = Object.entries(soloValues)
+    .filter(([key]) => key.startsWith('default'))
+    .map(([key, value]) => `${key}:${String(value)}`)
+    .join('|');
 
   const [codeOwner, setCodeOwner] = React.useState<string | null>(null);
 
@@ -142,10 +203,19 @@ export function DemoStage({
         className="grid min-w-0 gap-2.5 transition-[grid-template-columns] duration-300 ease-out motion-reduce:transition-none lg:grid-cols-[minmax(0,1fr)_0rem] lg:gap-x-0 lg:data-[stage-mode=code]:grid-cols-[minmax(0,1fr)_minmax(0,44%)] lg:data-[stage-mode=code]:gap-x-2.5"
       >
         <section
+          ref={setStageBox}
           aria-label={t('label', { title })}
           className="bg-island relative flex h-[calc(100svh-1rem)] scroll-mt-(--site-header-height) flex-col rounded-lg shadow-xs lg:h-[calc(100svh-1.25rem)]"
         >
-          <div className="relative z-20 flex justify-end p-3">
+          <div
+            className={cn(
+              'relative z-20 flex items-center justify-end gap-2 p-3',
+              inspecting && 'lg:pe-[24rem]',
+            )}
+          >
+            {inspecting && solo && (
+              <ViewSwitch active={showSolo} onActiveChange={setShowSolo} className="me-auto" />
+            )}
             <div
               role="toolbar"
               aria-label={t('toolbar')}
@@ -169,6 +239,29 @@ export function DemoStage({
               </a>
               <button
                 type="button"
+                aria-label={t('inspector.toggle')}
+                title={t('inspector.toggle')}
+                aria-pressed={inspecting}
+                onClick={() => setInspecting((current) => !current)}
+                className={cn(toolButton, 'max-lg:hidden')}
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="m20.5 20.5-4.9-4.9M11 8v6M8 11h6" />
+                </svg>
+              </button>
+              <button
+                type="button"
                 aria-label={t('code')}
                 title={t('code')}
                 aria-pressed={mode === 'code'}
@@ -184,13 +277,59 @@ export function DemoStage({
           <div
             ref={setDemoBox}
             data-no-select
-            className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-6 *:min-w-0 sm:p-10"
+            data-inspecting={inspecting || undefined}
+            className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-6 data-inspecting:cursor-grab data-inspecting:overflow-hidden data-inspecting:pe-[24rem] data-inspecting:data-panning:cursor-grabbing sm:p-10"
+            style={
+              inspecting
+                ? {
+                    backgroundImage:
+                      'radial-gradient(color-mix(in oklab, var(--foreground) 18%, transparent) 1px, transparent 1px)',
+                    backgroundSize: `${16 * view.zoom}px ${16 * view.zoom}px`,
+                    backgroundPosition: `calc(50% + ${view.x}px) calc(50% + ${view.y}px)`,
+                  }
+                : undefined
+            }
           >
-            {defaultDemo}
+            <div
+              ref={setDemoContent}
+              className="flex w-full min-w-0 items-center justify-center *:min-w-0"
+              style={
+                inspecting
+                  ? { transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }
+                  : undefined
+              }
+            >
+              {soloShown ? (
+                <React.Fragment key={soloKeyOf}>
+                  {solo.render(soloValues, setSoloValue)}
+                </React.Fragment>
+              ) : (
+                defaultDemo
+              )}
+            </div>
           </div>
+          {inspecting && stageBox && demoBox && demoContent && (
+            <StageInspector
+              stage={stageBox}
+              demo={demoBox}
+              content={demoContent}
+              view={view}
+              onViewChange={setView}
+              onReset={() => setView(fitView())}
+              props={
+                soloShown ? (
+                  <SoloProps solo={solo} values={soloValues} onValuesChange={setSoloValues} />
+                ) : undefined
+              }
+            />
+          )}
           <PlayButton
             container={demoBox}
-            className="start-1/2 bottom-4 -translate-x-1/2 rtl:translate-x-1/2"
+            className={
+              inspecting
+                ? 'start-3 top-16'
+                : 'start-1/2 bottom-4 -translate-x-1/2 rtl:translate-x-1/2'
+            }
           />
         </section>
 
