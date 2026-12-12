@@ -172,7 +172,7 @@
   },
   "icons": {
     "title": "Icons drawn for the system",
-    "subtitle": "A set drawn on the same grid as the components: 24 by 24, a 1.5 stroke, round caps and joins, and currentColor everywhere. Optional, since every component takes any icon through props.",
+    "subtitle": "A set drawn on the same grid as the components: 24 by 24, a 2 stroke, round caps and joins, and currentColor everywhere. Optional, since every component takes any icon through props.",
     "search": "Search icons by name or tag",
     "filter": "Category",
     "all": "All",
@@ -336,7 +336,7 @@
       "all": "All",
       "icons": "Icons"
     },
-    "iconsCaption": "One file per icon, 1.5 stroke, no dependencies",
+    "iconsCaption": "One file per icon, 2 stroke, no dependencies",
     "noResults": "Nothing matches that search."
   }
 }

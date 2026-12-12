@@ -6,7 +6,7 @@ Model files: `select.tsx` (popup with a list), `dialog.tsx` (modal, `asChild`), 
 
 - `packages/ui/src/<family>/<kebab-name>.tsx`, `'use client'` only when it uses hooks or DOM APIs.
 - Imports: `react`, then third party (`class-variance-authority`, `motion/react`), then relative (`../lib/...`, `./button`). `import type` for types.
-- Icons the component needs are local SVG components in the same file (copy the `ChevronDownIcon` pattern from `select.tsx`: 24 grid, stroke 1.5, `aria-hidden`).
+- Icons the component needs are local SVG components in the same file (copy the `ChevronDownIcon` pattern from `select.tsx`: 24 grid, stroke 2, `aria-hidden`). Copy the drawing from `packages/ui/src/icons/<name>.tsx` as it is, so the component and the set never disagree.
 - Export the compound and its prop types: `export { Select, selectTriggerVariants }` and `export type { SelectProps, ... }`.
 
 ## Props

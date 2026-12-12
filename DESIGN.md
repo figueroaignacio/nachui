@@ -226,21 +226,36 @@ Every surface anchored to a trigger shares one recipe: `bg-popover text-popover-
 
 NachUI ships its own icon set in `packages/ui/src/icons`, one self-contained React component per file. It is optional: every component takes icons through props, so any library works. The set exists so the catalog, the docs and the demos read as one hand.
 
+The style is rounded and a little chunky: a 2 stroke on a slightly smaller live area, big radii and few details, so an icon still reads at 16px and sits well next to pill-shaped controls.
+
 ### Grid and stroke
 
-- **Canvas**: 24 by 24 with a 2px safe area. Nothing draws outside 2..22.
-- **Stroke**: 1.5, `stroke-linecap="round"`, `stroke-linejoin="round"`, `fill="none"`.
-- **Corners**: radius 2 on rectangles, 45 or 90 degree angles, perfect circles. No freehand curves.
-- **Color**: always `stroke="currentColor"`. No fills, no gradients, no ids, no `<defs>`, no transforms.
+- **Canvas**: 24 by 24 with a live area of 3..21. Stroke centerlines stay inside it, so the 2 stroke reaches 2..22 at most.
+- **Keylines**: circle of radius 9, square of 16 (4..20), portrait 14 by 18, landscape 18 by 14. A shape picks the keyline that makes it weigh the same as the others.
+- **Stroke**: 2, `stroke-linecap="round"`, `stroke-linejoin="round"`, `fill="none"`.
+- **Corners**: no sharp corner anywhere. Radius 4 to 4.5 on containers 14 or wider, 2.5 to 3 on mid parts, 1 to 1.5 on small ones. Curves are fine where the form is organic.
+- **Air**: at least 2 units of clear space between strokes (centerlines 4 apart). When a detail crowds at 16px it goes: a 3 by 3 grid becomes 2 by 2.
+- **Families**: one chevron (`M10 7l5 5-5 5` and its rotations), one arrowhead, one circle for every circle plus glyph (`r="8"`), one rounded square for every square plus glyph (16 by 16, `rx="4.5"`), one page for every file.
+- **Dots**: zero length paths (`M12 15h.01`), so they render as a round dot of the stroke width.
+- **Color**: always `currentColor`. No gradients, no ids, no `<defs>`, no transforms.
 - **Primitives**: only `path`, `circle`, `rect`, `line`, `polyline`. Compound shapes stay separate elements so they can be animated later.
 - **Optical alignment**: arrows, play and similar asymmetric shapes are centered by visual weight, not by bounding box.
+
+### Filled twins
+
+Some icons have a solid twin in a sibling file, `<name>-filled.tsx` (`HomeFilledIcon`), for active and selected states: the current page in a menu, a toggled favorite, a checked status. Use the outline at rest and swap to the twin when the state turns on, never both at once.
+
+- The root sets `fill="currentColor"` and `stroke="currentColor"` at width 2, so the same outer path gives the same silhouette as the outline.
+- Inner details become holes of one `<path fill-rule="evenodd">`. The stroke eats 1 unit on each hole edge, so holes are drawn 1 unit larger than they show. Holes never touch each other or come closer than 1.5 to the edge.
+- Open strokes outside the body (a lock shackle, a bell clapper) stay as their own path with `fill="none"`, the only child attribute the twins allow.
 
 ### Component contract
 
 - Exported as `<Name>Icon` from `packages/ui/src/icons/<name>.tsx`, kebab-case file, no shared base component and no imports besides React.
-- Props: `size` (default 24, sets width and height), `strokeWidth` (default 1.5), plus every `SVGProps`. `aria-hidden` is on by default; pass `aria-label` and `aria-hidden={false}` when the icon carries meaning alone.
+- Props: `size` (default 24, sets width and height), `strokeWidth` (default 2), plus every `SVGProps`. `aria-hidden` is on by default; pass `aria-label` and `aria-hidden={false}` when the icon carries meaning alone.
 - No comments in the file: the source is shown verbatim on the catalog page and installed by the CLI as `icons/<name>`.
-- Variants come as sibling files (`search-filled.tsx`), never as a `variant` prop, so each file stays a single drawing.
+- Variants come as sibling files (`home-filled.tsx`), never as a `variant` prop, so each file stays a single drawing.
+- Components that inline an icon copy the drawing from the set as it is, with the same `strokeWidth` default, so a component and the set never disagree.
 
 The test in `packages/ui/src/icons/icons.test.tsx` enforces the contract, and `apps/web/src/features/icons/lib/icons.ts` holds the category and tags of every icon for the Icons docs page (`/docs/elements/icons`).
 
