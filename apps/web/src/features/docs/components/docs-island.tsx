@@ -7,6 +7,7 @@ import { useMenuStore } from '@/features/shell/store/menu-store';
 import { usePathname } from '@/i18n/navigation';
 import { getDocsSections } from '@/lib/docs-navigation';
 import { Drawer } from '@repo/ui/components/drawer';
+import { ListIcon } from '@repo/ui/icons/list';
 import { MenuIcon } from '@repo/ui/icons/menu';
 import { SearchIcon } from '@repo/ui/icons/search';
 import { SparklesIcon } from '@repo/ui/icons/sparkles';
@@ -117,18 +118,7 @@ export function DocsIsland() {
               onClick={() => setTocOpen(true)}
               className={roundButton}
             >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />
-              </svg>
+              <ListIcon size={18} aria-hidden="true" />
             </button>
           )}
           <button

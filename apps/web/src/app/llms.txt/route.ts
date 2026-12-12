@@ -28,7 +28,8 @@ export async function GET() {
     const names = ICON_CATALOG.map((icon) => icon.name).join(', ');
     return (
       `## Icons\n\n` +
-      `An optional icon set drawn on a 24x24 grid with a 1.5 stroke. Each icon is one self-contained React component; ` +
+      `An optional icon set drawn on a 24x24 grid with a 2 stroke and round corners, with solid \`-filled\` twins ` +
+      `for active states. Each icon is one self-contained React component; ` +
       `install with \`npx nachui add icons/<name>\` or copy it from ${SITE_URL}/en/docs/elements/icons.\n\n` +
       `Available: ${names}.`
     );

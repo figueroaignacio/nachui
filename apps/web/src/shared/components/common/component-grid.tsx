@@ -77,7 +77,6 @@ export function ComponentGrid({ items, className }: ComponentGridProps) {
               <ComponentIcon
                 href={item.href}
                 size={16}
-                strokeWidth={1.6}
                 className="text-muted-foreground group-hover/cell:text-foreground transition-colors duration-200"
               />
             </IconTile>
@@ -97,7 +96,7 @@ export function ComponentGrid({ items, className }: ComponentGridProps) {
           tone="muted"
           className="ring-border/60 border-transparent bg-transparent ring-1 ring-inset"
         >
-          <PlusIcon size={16} strokeWidth={1.6} />
+          <PlusIcon size={16} />
         </IconTile>
         <span className="text-muted-foreground truncate font-mono text-xs italic">
           {t('componentGrid.wip')}

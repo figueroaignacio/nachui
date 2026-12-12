@@ -7,7 +7,8 @@ import { Callout } from '@repo/ui/components/callout';
 import { Tabs } from '@repo/ui/components/tabs';
 import { CheckIcon } from '@repo/ui/icons/check';
 import { CopyIcon } from '@repo/ui/icons/copy';
-import { LaptopIcon } from '@repo/ui/icons/laptop';
+import { MonitorIcon } from '@repo/ui/icons/monitor';
+import { SmartphoneIcon } from '@repo/ui/icons/smartphone';
 import { cn } from '@repo/ui/lib/cn';
 import { BrickCodeViewer } from './brick-code-viewer';
 
@@ -93,7 +94,7 @@ export function BrickPreview({
                 aria-label="Desktop viewport"
                 aria-pressed={viewport === 'desktop'}
               >
-                <LaptopIcon size={14} aria-hidden="true" />
+                <MonitorIcon size={14} aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -107,21 +108,7 @@ export function BrickPreview({
                 aria-label="Mobile viewport"
                 aria-pressed={viewport === 'mobile'}
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="12" height="20" x="6" y="2" rx="2" />
-                  <circle cx="12" cy="18" r="1" />
-                </svg>
+                <SmartphoneIcon size={14} aria-hidden="true" />
               </button>
             </div>
 

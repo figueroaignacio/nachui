@@ -44,7 +44,7 @@ export function HeroHeadline() {
             <span aria-hidden="true" className="text-hero-soft whitespace-nowrap">
               {chunks}{' '}
               <span className="hero-chip bg-primary text-primary-foreground rounded-[0.24em] inset-shadow-xs">
-                <SparklesIcon size="0.46em" strokeWidth={1.75} className="m-[0.14em] block" />
+                <SparklesIcon size="0.46em" className="m-[0.14em] block" />
               </span>
             </span>
           ),

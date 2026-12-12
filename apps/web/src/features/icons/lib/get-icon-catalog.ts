@@ -23,9 +23,10 @@ export function toSvg(code: string): string {
     .slice(start, end + '</svg>'.length)
     .replace('width={size}', 'width="24"')
     .replace('height={size}', 'height="24"')
-    .replace('strokeWidth={strokeWidth}', 'stroke-width="1.5"')
+    .replace('strokeWidth={strokeWidth}', 'stroke-width="2"')
     .replace('strokeLinecap', 'stroke-linecap')
     .replace('strokeLinejoin', 'stroke-linejoin')
+    .replace(/fillRule/g, 'fill-rule')
     .replace(/\n\s*aria-hidden="true"/, '')
     .replace(/\n\s*\{\.\.\.props\}/, '');
 

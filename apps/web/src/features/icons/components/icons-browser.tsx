@@ -19,7 +19,7 @@ import { ICON_CATEGORIES, type IconCategory, iconCliCommand, iconUsageSnippet } 
 import { ICON_COMPONENTS } from '../lib/icon-registry';
 
 const SIZES = [16, 20, 24, 32] as const;
-const STROKES = [1, 1.5, 2] as const;
+const STROKES = [1.5, 2, 2.5] as const;
 const RELATED_COUNT = 8;
 
 type Size = (typeof SIZES)[number];
@@ -244,7 +244,7 @@ export function IconsBrowser({ icons }: { icons: CatalogIcon[] }) {
     isCategory(initialCategory) ? initialCategory : 'all',
   );
   const [size, setSize] = useState<Size>(24);
-  const [stroke, setStroke] = useState<Stroke>(1.5);
+  const [stroke, setStroke] = useState<Stroke>(2);
   const [selected, setSelected] = useState<CatalogIcon | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
 

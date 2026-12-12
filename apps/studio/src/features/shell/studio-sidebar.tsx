@@ -4,6 +4,7 @@ import { Progress } from '@repo/ui/components/progress';
 import { Sidebar, useSidebar } from '@repo/ui/components/sidebar';
 import { Spinner } from '@repo/ui/components/spinner';
 import { LayoutGridIcon } from '@repo/ui/icons/layout-grid';
+import { LayoutGridFilledIcon } from '@repo/ui/icons/layout-grid-filled';
 import { PlusIcon } from '@repo/ui/icons/plus';
 import { SearchIcon } from '@repo/ui/icons/search';
 import Link from 'next/link';
@@ -65,7 +66,7 @@ export function StudioSidebar() {
         </Sidebar.Item>
         <Sidebar.Item
           asChild
-          icon={<LayoutGridIcon />}
+          icon={pathname === '/projects' ? <LayoutGridFilledIcon /> : <LayoutGridIcon />}
           tooltip="Projects"
           active={pathname === '/projects'}
         >

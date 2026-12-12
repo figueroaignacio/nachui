@@ -5,14 +5,16 @@ import { StackTrace } from '@repo/ui/ai/stack-trace';
 import { Button } from '@repo/ui/components/button';
 import { Skeleton } from '@repo/ui/components/skeleton';
 import { ToggleGroup } from '@repo/ui/components/toggle-group';
+import { MonitorIcon } from '@repo/ui/icons/monitor';
 import { RefreshIcon } from '@repo/ui/icons/refresh';
+import { SmartphoneIcon } from '@repo/ui/icons/smartphone';
+import { TabletIcon } from '@repo/ui/icons/tablet';
 import { springs } from '@repo/ui/lib/motion';
 import { AnimatePresence, motion, useAnimate, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { landIn, useEntrance } from '@/features/shell/motion';
 import { usePreviewFrame, type PreviewError } from '../preview/use-preview-frame';
 import type { ProjectFiles } from '@/lib/types';
-import { DesktopIcon, PhoneIcon, TabletIcon } from './device-icons';
 
 const WIDTHS = { desktop: '100%', tablet: '768px', phone: '390px' } as const;
 type Device = keyof typeof WIDTHS;
@@ -94,13 +96,13 @@ export function PreviewPanel({
           className="ms-1 hidden rounded-full md:flex"
         >
           <ToggleGroup.Item value="desktop" aria-label="Desktop width" className="rounded-full">
-            <DesktopIcon />
+            <MonitorIcon size={15} />
           </ToggleGroup.Item>
           <ToggleGroup.Item value="tablet" aria-label="Tablet width" className="rounded-full">
-            <TabletIcon />
+            <TabletIcon size={15} />
           </ToggleGroup.Item>
           <ToggleGroup.Item value="phone" aria-label="Phone width" className="rounded-full">
-            <PhoneIcon />
+            <SmartphoneIcon size={15} />
           </ToggleGroup.Item>
         </ToggleGroup>
         <span aria-live="polite" className="flex min-w-0 flex-1 justify-center text-xs">

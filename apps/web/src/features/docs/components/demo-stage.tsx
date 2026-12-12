@@ -3,6 +3,7 @@
 import { ThemeToggle } from '@/components/common/theme-toggle';
 import { useChatStore } from '@/features/chat/store/chat-store';
 import { CodeIcon } from '@repo/ui/icons/code';
+import { PlayFilledIcon } from '@repo/ui/icons/play-filled';
 import { ChevronDownIcon } from '@repo/ui/icons/chevron-down';
 import { SparklesIcon } from '@repo/ui/icons/sparkles';
 import { cn } from '@repo/ui/lib/cn';
@@ -80,9 +81,7 @@ function PlayButton({ container, className }: PlayButtonProps) {
           'bg-secondary text-foreground cursor-pointer gap-2 px-3.5 transition-[color,background-color,transform] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-[0.94] disabled:cursor-default disabled:opacity-60',
         )}
       >
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" />
-        </svg>
+        <PlayFilledIcon size={12} aria-hidden="true" />
         {playing ? t('playing') : t('play')}
       </button>
     </div>

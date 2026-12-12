@@ -10,6 +10,8 @@ import type { DocItem, DocSection } from '@/lib/definitions';
 import { getDocsSections } from '@/lib/docs-navigation';
 import { ChevronRightIcon } from '@repo/ui/icons/chevron-right';
 import { LayoutGridIcon } from '@repo/ui/icons/layout-grid';
+import { PanelLeftIcon } from '@repo/ui/icons/panel-left';
+import { PanelLeftFilledIcon } from '@repo/ui/icons/panel-left-filled';
 import { SearchIcon } from '@repo/ui/icons/search';
 import { SparklesIcon } from '@repo/ui/icons/sparkles';
 import { cn } from '@repo/ui/lib/cn';
@@ -149,25 +151,11 @@ export function Sidebar({ previews = {} }: SidebarProps) {
             onClick={toggleSidebar}
             className="bg-secondary text-muted-strong hover:text-foreground focus-visible:ring-ring inline-flex size-9.5 shrink-0 items-center justify-center rounded-md shadow-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="3" y="4" width="18" height="16" rx="2" />
-              <line x1="9" y1="4" x2="9" y2="20" className={cn(!collapsed && 'hidden')} />
-              <path
-                d="M5 4h4v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
-                fill="currentColor"
-                className={cn(collapsed && 'hidden')}
-              />
-            </svg>
+            {collapsed ? (
+              <PanelLeftIcon size={18} aria-hidden="true" />
+            ) : (
+              <PanelLeftFilledIcon size={18} aria-hidden="true" />
+            )}
           </button>
           <div data-sidebar-extra className="flex min-w-0 flex-1 items-center gap-1">
             <Link
