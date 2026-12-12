@@ -3,7 +3,8 @@ import kleur from 'kleur';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { api } from '../lib/api.js';
+import { api, collectNpmDependencies, resolveTree } from '@repo/registry-client';
+
 import { reportError } from '../lib/errors.js';
 import { planFiles, writeFileSafely } from '../lib/files.js';
 import { splitSlug } from '../lib/layout.js';
@@ -14,7 +15,6 @@ import {
   reportWrites,
   writePlannedFiles,
 } from '../lib/prompts.js';
-import { collectNpmDependencies, resolveTree } from '../lib/tree.js';
 
 export interface UpdateOptions {
   yes?: boolean;

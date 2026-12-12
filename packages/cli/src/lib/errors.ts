@@ -1,7 +1,8 @@
 import * as p from '@clack/prompts';
 import kleur from 'kleur';
 
-import { ApiError } from './api.js';
+import { ApiError } from '@repo/registry-client';
+
 import { ConfigError } from './config.js';
 import { InvalidSlugError } from './layout.js';
 import { CancelledError } from './prompts.js';

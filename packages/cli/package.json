@@ -39,6 +39,7 @@
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
+    "@repo/registry-client": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/node": "^25.9.2",
     "eslint": "^10.4.1",

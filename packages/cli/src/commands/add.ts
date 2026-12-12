@@ -1,7 +1,8 @@
 import * as p from '@clack/prompts';
 import kleur from 'kleur';
 
-import { api } from '../lib/api.js';
+import { api, collectNpmDependencies, resolveTree } from '@repo/registry-client';
+
 import { reportError } from '../lib/errors.js';
 import { planFiles } from '../lib/files.js';
 import { splitSlug } from '../lib/layout.js';
@@ -11,7 +12,6 @@ import {
   reportWrites,
   writePlannedFiles,
 } from '../lib/prompts.js';
-import { collectNpmDependencies, resolveTree } from '../lib/tree.js';
 
 export interface AddOptions {
   overwrite?: boolean;

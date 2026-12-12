@@ -1,7 +1,8 @@
 import * as p from '@clack/prompts';
 import kleur from 'kleur';
 
-import { api } from '../lib/api.js';
+import { api } from '@repo/registry-client';
+
 import { reportError } from '../lib/errors.js';
 import { SUPPORT_FAMILIES } from '../lib/layout.js';
 

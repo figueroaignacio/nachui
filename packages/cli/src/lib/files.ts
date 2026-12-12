@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import type { RegistryItem } from './api.js';
+import type { RegistryItem } from '@repo/registry-client';
+
 import { installPath, resolveInside } from './layout.js';
 
 /**

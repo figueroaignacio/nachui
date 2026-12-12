@@ -3,7 +3,8 @@ import kleur from 'kleur';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { api } from '../lib/api.js';
+import { api } from '@repo/registry-client';
+
 import { CONFIG_FILE, readConfig } from '../lib/config.js';
 import { reportError } from '../lib/errors.js';
 import { fileState, writeFileSafely } from '../lib/files.js';

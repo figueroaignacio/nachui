@@ -1,4 +1,4 @@
-import type { RegistryItem } from './api.js';
+import type { RegistryItem } from './api';
 
 /**
  * Fetches the requested items and, recursively, every item they list in
