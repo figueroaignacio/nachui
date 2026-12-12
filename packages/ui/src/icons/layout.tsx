@@ -4,7 +4,7 @@ export type LayoutIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function LayoutIcon({ size = 24, strokeWidth = 1.5, ...props }: LayoutIconProps) {
+export function LayoutIcon({ size = 24, strokeWidth = 2, ...props }: LayoutIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,9 @@ export function LayoutIcon({ size = 24, strokeWidth = 1.5, ...props }: LayoutIco
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="2.5" width="19" height="19" rx="3.5" />
-      <path d="M2.5 9.5h19" />
-      <path d="M9.5 21.5v-12" />
+      <rect x="4" y="4" width="16" height="16" rx="4.5" />
+      <path d="M4 9.5h16" />
+      <path d="M9.5 9.5V20" />
     </svg>
   );
 }

@@ -4,7 +4,7 @@ export type UserPlusIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function UserPlusIcon({ size = 24, strokeWidth = 1.5, ...props }: UserPlusIconProps) {
+export function UserPlusIcon({ size = 24, strokeWidth = 2, ...props }: UserPlusIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,10 +19,10 @@ export function UserPlusIcon({ size = 24, strokeWidth = 1.5, ...props }: UserPlu
       aria-hidden="true"
       {...props}
     >
-      <circle cx="10" cy="7.5" r="4" />
-      <path d="M2.5 20.5c0-3.3 3.4-6 7.5-6s7.5 2.7 7.5 6h-15Z" />
-      <path d="M19 7.5v6" />
-      <path d="M16 10.5h6" />
+      <circle cx="9.5" cy="8.5" r="3.5" />
+      <path d="M3 19.5c.8-3 3.4-5 6.5-5s5.7 2 6.5 5" />
+      <path d="M18.5 7.5v5" />
+      <path d="M16 10h5" />
     </svg>
   );
 }

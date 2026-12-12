@@ -4,7 +4,7 @@ export type TagIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function TagIcon({ size = 24, strokeWidth = 1.5, ...props }: TagIconProps) {
+export function TagIcon({ size = 24, strokeWidth = 2, ...props }: TagIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function TagIcon({ size = 24, strokeWidth = 1.5, ...props }: TagIconProps
       aria-hidden="true"
       {...props}
     >
-      <path d="M3 5a2 2 0 0 1 2-2h5.2a2 2 0 0 1 1.4.6l8.8 8.8a2 2 0 0 1 0 2.8l-5.2 5.2a2 2 0 0 1-2.8 0L3.6 11.6A2 2 0 0 1 3 10.2V5Z" />
-      <path d="M7.5 7.5h.01" />
+      <path d="M3.5 6a2.5 2.5 0 0 1 2.5-2.5h4.2a2 2 0 0 1 1.4.6l7.6 7.6a2.5 2.5 0 0 1 0 3.5l-4 4a2.5 2.5 0 0 1-3.5 0L4.1 11.6a2 2 0 0 1-.6-1.4Z" />
+      <path d="M8 8h.01" />
     </svg>
   );
 }

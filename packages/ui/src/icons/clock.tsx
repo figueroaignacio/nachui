@@ -4,7 +4,7 @@ export type ClockIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function ClockIcon({ size = 24, strokeWidth = 1.5, ...props }: ClockIconProps) {
+export function ClockIcon({ size = 24, strokeWidth = 2, ...props }: ClockIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function ClockIcon({ size = 24, strokeWidth = 1.5, ...props }: ClockIconP
       aria-hidden="true"
       {...props}
     >
-      <circle cx="12" cy="12" r="9.5" />
-      <path d="M12 7.5V12l3 2" />
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 8v4l2.5 1.5" />
     </svg>
   );
 }

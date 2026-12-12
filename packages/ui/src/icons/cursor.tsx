@@ -4,7 +4,7 @@ export type CursorIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function CursorIcon({ size = 24, strokeWidth = 1.5, ...props }: CursorIconProps) {
+export function CursorIcon({ size = 24, strokeWidth = 2, ...props }: CursorIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,7 +19,7 @@ export function CursorIcon({ size = 24, strokeWidth = 1.5, ...props }: CursorIco
       aria-hidden="true"
       {...props}
     >
-      <path d="M4.5 3.5 19 10.2l-6.2 1.8-2.6 6L4.5 3.5Z" />
+      <path d="M6.1 5.4L18.8 10.5A0.5 0.5 0 0 1 18.8 11.5L13.5 13.5L11.5 18.8A0.5 0.5 0 0 1 10.5 18.8L5.4 6.1A0.5 0.5 0 0 1 6.1 5.4Z" />
     </svg>
   );
 }

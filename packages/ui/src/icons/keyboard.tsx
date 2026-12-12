@@ -4,7 +4,7 @@ export type KeyboardIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function KeyboardIcon({ size = 24, strokeWidth = 1.5, ...props }: KeyboardIconProps) {
+export function KeyboardIcon({ size = 24, strokeWidth = 2, ...props }: KeyboardIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,12 +19,12 @@ export function KeyboardIcon({ size = 24, strokeWidth = 1.5, ...props }: Keyboar
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="5.5" width="19" height="13" rx="3.5" />
-      <path d="M6.5 9.5h.01" />
-      <path d="M10 9.5h.01" />
-      <path d="M14 9.5h.01" />
-      <path d="M17.5 9.5h.01" />
-      <path d="M8 14.5h8" />
+      <rect x="3" y="5.5" width="18" height="13" rx="4" />
+      <path d="M6.5 10h.01" />
+      <path d="M10 10h.01" />
+      <path d="M14 10h.01" />
+      <path d="M17.5 10h.01" />
+      <path d="M8 14h8" />
     </svg>
   );
 }

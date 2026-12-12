@@ -4,7 +4,7 @@ export type CheckCircleIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function CheckCircleIcon({ size = 24, strokeWidth = 1.5, ...props }: CheckCircleIconProps) {
+export function CheckCircleIcon({ size = 24, strokeWidth = 2, ...props }: CheckCircleIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function CheckCircleIcon({ size = 24, strokeWidth = 1.5, ...props }: Chec
       aria-hidden="true"
       {...props}
     >
-      <circle cx="12" cy="12" r="9.5" />
-      <path d="m8 12 2.7 2.7L16 9.3" />
+      <circle cx="12" cy="12" r="8" />
+      <path d="M8.8 12.3l2.1 2.1 4.3-4.4" />
     </svg>
   );
 }

@@ -4,7 +4,7 @@ export type XCircleIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function XCircleIcon({ size = 24, strokeWidth = 1.5, ...props }: XCircleIconProps) {
+export function XCircleIcon({ size = 24, strokeWidth = 2, ...props }: XCircleIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,9 @@ export function XCircleIcon({ size = 24, strokeWidth = 1.5, ...props }: XCircleI
       aria-hidden="true"
       {...props}
     >
-      <circle cx="12" cy="12" r="9.5" />
-      <path d="m15 9-6 6" />
-      <path d="m9 9 6 6" />
+      <circle cx="12" cy="12" r="8" />
+      <path d="M14.5 9.5l-5 5" />
+      <path d="M9.5 9.5l5 5" />
     </svg>
   );
 }

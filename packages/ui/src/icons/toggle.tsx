@@ -4,7 +4,7 @@ export type ToggleIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function ToggleIcon({ size = 24, strokeWidth = 1.5, ...props }: ToggleIconProps) {
+export function ToggleIcon({ size = 24, strokeWidth = 2, ...props }: ToggleIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function ToggleIcon({ size = 24, strokeWidth = 1.5, ...props }: ToggleIco
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="6.5" width="19" height="11" rx="5.5" />
-      <circle cx="16" cy="12" r="2.75" />
+      <rect x="3" y="6" width="18" height="12" rx="6" />
+      <circle cx="15" cy="12" r="2.5" />
     </svg>
   );
 }

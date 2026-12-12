@@ -6,7 +6,7 @@ export type DistributeHorizontalIconProps = React.SVGProps<SVGSVGElement> & {
 
 export function DistributeHorizontalIcon({
   size = 24,
-  strokeWidth = 1.5,
+  strokeWidth = 2,
   ...props
 }: DistributeHorizontalIconProps) {
   return (
@@ -23,9 +23,9 @@ export function DistributeHorizontalIcon({
       aria-hidden="true"
       {...props}
     >
-      <path d="M4 3v18" />
-      <path d="M20 3v18" />
-      <rect x="9" y="8" width="6" height="8" rx="1" />
+      <path d="M4 4v16" />
+      <path d="M20 4v16" />
+      <rect x="8.5" y="7" width="7" height="10" rx="2.5" />
     </svg>
   );
 }

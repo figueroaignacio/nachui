@@ -4,7 +4,7 @@ export type ShieldIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function ShieldIcon({ size = 24, strokeWidth = 1.5, ...props }: ShieldIconProps) {
+export function ShieldIcon({ size = 24, strokeWidth = 2, ...props }: ShieldIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function ShieldIcon({ size = 24, strokeWidth = 1.5, ...props }: ShieldIco
       aria-hidden="true"
       {...props}
     >
-      <path d="M12 2.5 5 5.2a1 1 0 0 0-.6.9V11c0 5 3.2 8.6 7.2 10.3a1 1 0 0 0 .8 0c4-1.7 7.2-5.3 7.2-10.3V6.1a1 1 0 0 0-.6-.9L12 2.5Z" />
-      <path d="m9 12 2 2 4-4" />
+      <path d="M5 7.6a1.5 1.5 0 0 1 1-1.4l5.2-2.4a2 2 0 0 1 1.6 0l5.2 2.4a1.5 1.5 0 0 1 1 1.4V12c0 4.3-3.2 7.3-6.4 8.4a2 2 0 0 1-1.2 0C8.2 19.3 5 16.3 5 12Z" />
+      <path d="M9.2 12.2l2 2 3.8-3.9" />
     </svg>
   );
 }

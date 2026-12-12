@@ -4,11 +4,7 @@ export type ExternalLinkIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function ExternalLinkIcon({
-  size = 24,
-  strokeWidth = 1.5,
-  ...props
-}: ExternalLinkIconProps) {
+export function ExternalLinkIcon({ size = 24, strokeWidth = 2, ...props }: ExternalLinkIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -23,9 +19,9 @@ export function ExternalLinkIcon({
       aria-hidden="true"
       {...props}
     >
-      <path d="M14 3.5h6.5V10" />
-      <path d="M20.5 3.5 11 13" />
-      <path d="M18.5 13.5v3.5a3.5 3.5 0 0 1-3.5 3.5H7a3.5 3.5 0 0 1-3.5-3.5V9A3.5 3.5 0 0 1 7 5.5h3.5" />
+      <path d="M13 4h7v7" />
+      <path d="M20 4l-8 8" />
+      <path d="M18 14.5v1.5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4h1.5" />
     </svg>
   );
 }

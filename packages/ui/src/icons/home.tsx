@@ -4,7 +4,7 @@ export type HomeIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function HomeIcon({ size = 24, strokeWidth = 1.5, ...props }: HomeIconProps) {
+export function HomeIcon({ size = 24, strokeWidth = 2, ...props }: HomeIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,8 @@ export function HomeIcon({ size = 24, strokeWidth = 1.5, ...props }: HomeIconPro
       aria-hidden="true"
       {...props}
     >
-      <path d="M3.5 11.5 12 4l8.5 7.5" />
-      <path d="M5.5 10v8.5a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V10" />
-      <path d="M9.5 20.5v-5a2.5 2.5 0 0 1 5 0v5" />
+      <path d="M4.5 11a2.5 2.5 0 0 1 .9-1.9l5-4.3a2.5 2.5 0 0 1 3.2 0l5 4.3a2.5 2.5 0 0 1 .9 1.9v6.5a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" />
+      <path d="M10 16.5h4" />
     </svg>
   );
 }

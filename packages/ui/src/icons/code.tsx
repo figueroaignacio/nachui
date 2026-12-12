@@ -4,7 +4,7 @@ export type CodeIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function CodeIcon({ size = 24, strokeWidth = 1.5, ...props }: CodeIconProps) {
+export function CodeIcon({ size = 24, strokeWidth = 2, ...props }: CodeIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,9 @@ export function CodeIcon({ size = 24, strokeWidth = 1.5, ...props }: CodeIconPro
       aria-hidden="true"
       {...props}
     >
-      <path d="m7.5 8-4 4 4 4" />
-      <path d="m16.5 8 4 4-4 4" />
-      <path d="m14 5-4 14" />
+      <path d="M7.5 8.5L4 12l3.5 3.5" />
+      <path d="M16.5 8.5L20 12l-3.5 3.5" />
+      <path d="M13.5 5.5l-3 13" />
     </svg>
   );
 }

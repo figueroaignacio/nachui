@@ -6,7 +6,7 @@ export type TextCursorInputIconProps = React.SVGProps<SVGSVGElement> & {
 
 export function TextCursorInputIcon({
   size = 24,
-  strokeWidth = 1.5,
+  strokeWidth = 2,
   ...props
 }: TextCursorInputIconProps) {
   return (
@@ -23,11 +23,11 @@ export function TextCursorInputIcon({
       aria-hidden="true"
       {...props}
     >
-      <path d="M5 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
-      <path d="M19 6h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1" />
-      <path d="M9 4h3" />
-      <path d="M9 20h3" />
-      <path d="M10.5 4v16" />
+      <path d="M7 7H6a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3h1" />
+      <path d="M15 7h3a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-3" />
+      <path d="M11 4v16" />
+      <path d="M9 4h4" />
+      <path d="M9 20h4" />
     </svg>
   );
 }

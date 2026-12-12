@@ -4,7 +4,7 @@ export type CloudUploadIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function CloudUploadIcon({ size = 24, strokeWidth = 1.5, ...props }: CloudUploadIconProps) {
+export function CloudUploadIcon({ size = 24, strokeWidth = 2, ...props }: CloudUploadIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,9 @@ export function CloudUploadIcon({ size = 24, strokeWidth = 1.5, ...props }: Clou
       aria-hidden="true"
       {...props}
     >
-      <path d="M7.5 18.5A4.5 4.5 0 0 1 6.9 9.5 6 6 0 0 1 18.4 8.2a4 4 0 0 1-.9 7.9" />
-      <path d="M12 12.5V21" />
-      <path d="m8.5 16 3.5-3.5 3.5 3.5" />
+      <path d="M7.5 18a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6 1.5 3.3 3.3 0 0 1-1.1 6.5" />
+      <path d="M12 20.5V12" />
+      <path d="M9.5 14.5 12 12l2.5 2.5" />
     </svg>
   );
 }

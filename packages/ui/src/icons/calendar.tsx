@@ -4,7 +4,7 @@ export type CalendarIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function CalendarIcon({ size = 24, strokeWidth = 1.5, ...props }: CalendarIconProps) {
+export function CalendarIcon({ size = 24, strokeWidth = 2, ...props }: CalendarIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,15 +19,11 @@ export function CalendarIcon({ size = 24, strokeWidth = 1.5, ...props }: Calenda
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="4" width="19" height="17" rx="3.5" />
-      <path d="M2.5 9.5h19" />
-      <path d="M7.5 2.5v3" />
-      <path d="M16.5 2.5v3" />
-      <path d="M7.5 14h.01" />
-      <path d="M12 14h.01" />
-      <path d="M16.5 14h.01" />
-      <path d="M7.5 17.5h.01" />
-      <path d="M12 17.5h.01" />
+      <rect x="4" y="5" width="16" height="15.5" rx="4.5" />
+      <path d="M8.5 3.5v3" />
+      <path d="M15.5 3.5v3" />
+      <path d="M4 10h16" />
+      <path d="M12 15h.01" />
     </svg>
   );
 }

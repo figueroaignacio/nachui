@@ -4,7 +4,7 @@ export type BarChartIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function BarChartIcon({ size = 24, strokeWidth = 1.5, ...props }: BarChartIconProps) {
+export function BarChartIcon({ size = 24, strokeWidth = 2, ...props }: BarChartIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,9 @@ export function BarChartIcon({ size = 24, strokeWidth = 1.5, ...props }: BarChar
       aria-hidden="true"
       {...props}
     >
-      <rect x="4" y="11" width="4" height="9" rx="1.5" />
-      <rect x="10" y="4" width="4" height="16" rx="1.5" />
-      <rect x="16" y="8" width="4" height="12" rx="1.5" />
+      <rect x="4" y="12" width="3" height="8" rx="1.5" />
+      <rect x="10.5" y="4" width="3" height="16" rx="1.5" />
+      <rect x="17" y="8" width="3" height="12" rx="1.5" />
     </svg>
   );
 }

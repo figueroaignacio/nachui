@@ -4,7 +4,7 @@ export type MoonIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function MoonIcon({ size = 24, strokeWidth = 1.5, ...props }: MoonIconProps) {
+export function MoonIcon({ size = 24, strokeWidth = 2, ...props }: MoonIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,7 +19,7 @@ export function MoonIcon({ size = 24, strokeWidth = 1.5, ...props }: MoonIconPro
       aria-hidden="true"
       {...props}
     >
-      <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" />
+      <path d="M12 4a5.5 5.5 0 0 0 8 8 8 8 0 1 1-8-8Z" />
     </svg>
   );
 }

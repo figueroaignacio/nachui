@@ -6,7 +6,7 @@ export type MoreHorizontalIconProps = React.SVGProps<SVGSVGElement> & {
 
 export function MoreHorizontalIcon({
   size = 24,
-  strokeWidth = 1.5,
+  strokeWidth = 2,
   ...props
 }: MoreHorizontalIconProps) {
   return (
@@ -23,9 +23,9 @@ export function MoreHorizontalIcon({
       aria-hidden="true"
       {...props}
     >
-      <circle cx="5" cy="12" r="1" />
+      <circle cx="6" cy="12" r="1" />
       <circle cx="12" cy="12" r="1" />
-      <circle cx="19" cy="12" r="1" />
+      <circle cx="18" cy="12" r="1" />
     </svg>
   );
 }

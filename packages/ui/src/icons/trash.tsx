@@ -4,7 +4,7 @@ export type TrashIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function TrashIcon({ size = 24, strokeWidth = 1.5, ...props }: TrashIconProps) {
+export function TrashIcon({ size = 24, strokeWidth = 2, ...props }: TrashIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,11 +19,9 @@ export function TrashIcon({ size = 24, strokeWidth = 1.5, ...props }: TrashIconP
       aria-hidden="true"
       {...props}
     >
-      <path d="M4 6.5h16" />
-      <path d="m6 6.5.8 11.6A3 3 0 0 0 9.8 21h4.4a3 3 0 0 0 3-2.9L18 6.5" />
-      <path d="M9 6.5V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5" />
-      <path d="M10 11v6" />
-      <path d="M14 11v6" />
+      <path d="M5 7h14" />
+      <path d="M9.5 7V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7" />
+      <path d="M6.5 7l.7 10.5a3 3 0 0 0 3 2.5h3.6a3 3 0 0 0 3-2.5L17.5 7" />
     </svg>
   );
 }

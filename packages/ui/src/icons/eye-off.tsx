@@ -4,7 +4,7 @@ export type EyeOffIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function EyeOffIcon({ size = 24, strokeWidth = 1.5, ...props }: EyeOffIconProps) {
+export function EyeOffIcon({ size = 24, strokeWidth = 2, ...props }: EyeOffIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,10 +19,10 @@ export function EyeOffIcon({ size = 24, strokeWidth = 1.5, ...props }: EyeOffIco
       aria-hidden="true"
       {...props}
     >
-      <path d="m3 3 18 18" />
-      <path d="M10.5 5.7c.5-.1 1-.2 1.5-.2 4.2 0 7.5 2.2 9.5 6.5a13.6 13.6 0 0 1-2.4 3.4" />
-      <path d="M6.5 6.6C4.7 7.9 3.4 9.7 2.5 12c2 4.3 5.3 6.5 9.5 6.5 1.5 0 2.8-.3 4-.8" />
-      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+      <path d="M4 4l16 16" />
+      <path d="M10.3 5.7c.6-.1 1.1-.2 1.7-.2 3.6 0 6.5 2.4 8.5 6.5-.5 1-1 1.9-1.7 2.7" />
+      <path d="M7.2 7.2C5.6 8.4 4.4 10 3.5 12c2 4.1 4.9 6.5 8.5 6.5 1.8 0 3.4-.6 4.8-1.7" />
+      <path d="M13.8 13.8a2.5 2.5 0 0 1-3.6-3.6" />
     </svg>
   );
 }

@@ -4,7 +4,7 @@ export type ImageIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function ImageIcon({ size = 24, strokeWidth = 1.5, ...props }: ImageIconProps) {
+export function ImageIcon({ size = 24, strokeWidth = 2, ...props }: ImageIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,9 @@ export function ImageIcon({ size = 24, strokeWidth = 1.5, ...props }: ImageIconP
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="3.5" width="19" height="17" rx="3.5" />
-      <circle cx="8.5" cy="9" r="2" />
-      <path d="m21.5 14.5-3.4-3.4a2 2 0 0 0-2.8 0L7 19.4" />
+      <rect x="3.5" y="4.5" width="17" height="15" rx="4.5" />
+      <circle cx="9" cy="10" r="1.5" />
+      <path d="M4 16.5l3.6-3a2 2 0 0 1 2.6 0l5.3 4.8" />
     </svg>
   );
 }

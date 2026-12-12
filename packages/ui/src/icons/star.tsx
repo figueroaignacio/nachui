@@ -4,7 +4,7 @@ export type StarIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function StarIcon({ size = 24, strokeWidth = 1.5, ...props }: StarIconProps) {
+export function StarIcon({ size = 24, strokeWidth = 2, ...props }: StarIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,7 +19,7 @@ export function StarIcon({ size = 24, strokeWidth = 1.5, ...props }: StarIconPro
       aria-hidden="true"
       {...props}
     >
-      <path d="M10.9 3.6c.4-.9 1.8-.9 2.2 0l1.9 4.2 4.5.5c1 .1 1.4 1.3.7 2l-3.4 3.1.9 4.5c.2 1-.9 1.8-1.7 1.3L12 16.9l-4 2.3c-.8.5-1.9-.3-1.7-1.3l.9-4.5-3.4-3.1c-.7-.7-.3-1.9.7-2l4.5-.5 1.9-4.2Z" />
+      <path d="M11.1 5.1c.4-.8 1.5-.8 1.8 0l1.6 3.4 3.7.5c.8.1 1.2 1.1.6 1.7l-2.8 2.6.7 3.7c.2.8-.7 1.5-1.4 1.1L12 16.4l-3.3 1.7c-.7.4-1.6-.3-1.4-1.1l.7-3.7-2.8-2.6c-.6-.6-.2-1.6.6-1.7l3.7-.5 1.6-3.4Z" />
     </svg>
   );
 }

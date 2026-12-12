@@ -4,7 +4,7 @@ export type DownloadIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function DownloadIcon({ size = 24, strokeWidth = 1.5, ...props }: DownloadIconProps) {
+export function DownloadIcon({ size = 24, strokeWidth = 2, ...props }: DownloadIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,9 @@ export function DownloadIcon({ size = 24, strokeWidth = 1.5, ...props }: Downloa
       aria-hidden="true"
       {...props}
     >
-      <path d="M12 3v11" />
-      <path d="m8 10.5 4 4 4-4" />
-      <path d="M3.5 15v1.5A3.5 3.5 0 0 0 7 20h10a3.5 3.5 0 0 0 3.5-3.5V15" />
+      <path d="M12 4.5v10" />
+      <path d="M8 11l4 4 4-4" />
+      <path d="M5 19.5h14" />
     </svg>
   );
 }

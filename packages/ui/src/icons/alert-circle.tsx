@@ -4,7 +4,7 @@ export type AlertCircleIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function AlertCircleIcon({ size = 24, strokeWidth = 1.5, ...props }: AlertCircleIconProps) {
+export function AlertCircleIcon({ size = 24, strokeWidth = 2, ...props }: AlertCircleIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,9 @@ export function AlertCircleIcon({ size = 24, strokeWidth = 1.5, ...props }: Aler
       aria-hidden="true"
       {...props}
     >
-      <circle cx="12" cy="12" r="9.5" />
-      <path d="M12 7.5V13" />
-      <path d="M12 16.5h.01" />
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 8v4.5" />
+      <path d="M12 16h.01" />
     </svg>
   );
 }

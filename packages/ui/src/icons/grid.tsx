@@ -4,7 +4,7 @@ export type GridIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function GridIcon({ size = 24, strokeWidth = 1.5, ...props }: GridIconProps) {
+export function GridIcon({ size = 24, strokeWidth = 2, ...props }: GridIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,11 +19,11 @@ export function GridIcon({ size = 24, strokeWidth = 1.5, ...props }: GridIconPro
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="2.5" width="19" height="19" rx="3.5" />
-      <path d="M2.5 9h19" />
-      <path d="M2.5 15h19" />
-      <path d="M9 2.5v19" />
-      <path d="M15 2.5v19" />
+      <rect x="4" y="4" width="16" height="16" rx="4.5" />
+      <path d="M4 9.5h16" />
+      <path d="M4 14.5h16" />
+      <path d="M9.5 4v16" />
+      <path d="M14.5 4v16" />
     </svg>
   );
 }

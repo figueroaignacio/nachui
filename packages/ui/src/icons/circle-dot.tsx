@@ -4,7 +4,7 @@ export type CircleDotIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function CircleDotIcon({ size = 24, strokeWidth = 1.5, ...props }: CircleDotIconProps) {
+export function CircleDotIcon({ size = 24, strokeWidth = 2, ...props }: CircleDotIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function CircleDotIcon({ size = 24, strokeWidth = 1.5, ...props }: Circle
       aria-hidden="true"
       {...props}
     >
-      <circle cx="12" cy="12" r="9.5" />
-      <circle cx="12" cy="12" r="3" />
+      <circle cx="12" cy="12" r="8" />
+      <circle cx="12" cy="12" r="2.5" />
     </svg>
   );
 }

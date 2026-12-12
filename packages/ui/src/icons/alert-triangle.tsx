@@ -6,7 +6,7 @@ export type AlertTriangleIconProps = React.SVGProps<SVGSVGElement> & {
 
 export function AlertTriangleIcon({
   size = 24,
-  strokeWidth = 1.5,
+  strokeWidth = 2,
   ...props
 }: AlertTriangleIconProps) {
   return (
@@ -23,9 +23,9 @@ export function AlertTriangleIcon({
       aria-hidden="true"
       {...props}
     >
-      <path d="M10.3 4.2 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z" />
-      <path d="M12 9v4.5" />
-      <path d="M12 16.5h.01" />
+      <path d="M10.3 5.2a2 2 0 0 1 3.4 0l6.6 11.5a2 2 0 0 1-1.7 3H5.4a2 2 0 0 1-1.7-3Z" />
+      <path d="M12 9.5v3" />
+      <path d="M12 16h.01" />
     </svg>
   );
 }

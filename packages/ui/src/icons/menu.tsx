@@ -4,7 +4,7 @@ export type MenuIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function MenuIcon({ size = 24, strokeWidth = 1.5, ...props }: MenuIconProps) {
+export function MenuIcon({ size = 24, strokeWidth = 2, ...props }: MenuIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,9 @@ export function MenuIcon({ size = 24, strokeWidth = 1.5, ...props }: MenuIconPro
       aria-hidden="true"
       {...props}
     >
-      <path d="M4 7h16" />
-      <path d="M4 12h16" />
-      <path d="M4 17h16" />
+      <path d="M5 7h14" />
+      <path d="M5 12h14" />
+      <path d="M5 17h14" />
     </svg>
   );
 }

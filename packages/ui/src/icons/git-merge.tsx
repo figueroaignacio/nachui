@@ -4,7 +4,7 @@ export type GitMergeIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function GitMergeIcon({ size = 24, strokeWidth = 1.5, ...props }: GitMergeIconProps) {
+export function GitMergeIcon({ size = 24, strokeWidth = 2, ...props }: GitMergeIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,11 +19,11 @@ export function GitMergeIcon({ size = 24, strokeWidth = 1.5, ...props }: GitMerg
       aria-hidden="true"
       {...props}
     >
-      <circle cx="6" cy="5" r="2.5" />
-      <circle cx="6" cy="19" r="2.5" />
-      <circle cx="18" cy="12" r="2.5" />
-      <path d="M6 7.5v9" />
-      <path d="M6 7.5a8 8 0 0 0 8 4.5h1.5" />
+      <circle cx="7" cy="6" r="2.5" />
+      <circle cx="7" cy="18" r="2.5" />
+      <circle cx="17" cy="12" r="2.5" />
+      <path d="M7 8.5v7" />
+      <path d="M7 8.5c0 2 1.6 3.5 3.5 3.5h4" />
     </svg>
   );
 }

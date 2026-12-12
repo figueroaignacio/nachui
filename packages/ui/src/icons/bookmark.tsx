@@ -4,7 +4,7 @@ export type BookmarkIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function BookmarkIcon({ size = 24, strokeWidth = 1.5, ...props }: BookmarkIconProps) {
+export function BookmarkIcon({ size = 24, strokeWidth = 2, ...props }: BookmarkIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,7 +19,7 @@ export function BookmarkIcon({ size = 24, strokeWidth = 1.5, ...props }: Bookmar
       aria-hidden="true"
       {...props}
     >
-      <path d="M5 6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v13.7a1 1 0 0 1-1.5.8L12 16.5l-5.5 4a1 1 0 0 1-1.5-.8V6Z" />
+      <path d="M6 6.5a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v12.6c0 .8-.9 1.3-1.6.8L12 16.8l-4.4 3.1c-.7.5-1.6 0-1.6-.8Z" />
     </svg>
   );
 }

@@ -4,7 +4,7 @@ export type TableIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function TableIcon({ size = 24, strokeWidth = 1.5, ...props }: TableIconProps) {
+export function TableIcon({ size = 24, strokeWidth = 2, ...props }: TableIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,10 +19,10 @@ export function TableIcon({ size = 24, strokeWidth = 1.5, ...props }: TableIconP
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="3.5" width="19" height="17" rx="3.5" />
-      <path d="M2.5 9.5h19" />
-      <path d="M2.5 15h19" />
-      <path d="M9.5 9.5v11" />
+      <rect x="4" y="4" width="16" height="16" rx="4.5" />
+      <path d="M4 9.5h16" />
+      <path d="M4 14.5h16" />
+      <path d="M9.5 9.5V20" />
     </svg>
   );
 }

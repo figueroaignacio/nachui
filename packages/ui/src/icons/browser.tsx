@@ -4,7 +4,7 @@ export type BrowserIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function BrowserIcon({ size = 24, strokeWidth = 1.5, ...props }: BrowserIconProps) {
+export function BrowserIcon({ size = 24, strokeWidth = 2, ...props }: BrowserIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,10 +19,10 @@ export function BrowserIcon({ size = 24, strokeWidth = 1.5, ...props }: BrowserI
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="4" width="19" height="16" rx="3.5" />
-      <path d="M2.5 9.5h19" />
-      <path d="M6.5 6.75h.01" />
-      <path d="M9.5 6.75h.01" />
+      <rect x="3" y="4.5" width="18" height="15" rx="4.5" />
+      <path d="M3 11.5h18" />
+      <path d="M7 8h.01" />
+      <path d="M10 8h.01" />
     </svg>
   );
 }

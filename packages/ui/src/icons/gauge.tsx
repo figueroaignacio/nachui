@@ -4,7 +4,7 @@ export type GaugeIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function GaugeIcon({ size = 24, strokeWidth = 1.5, ...props }: GaugeIconProps) {
+export function GaugeIcon({ size = 24, strokeWidth = 2, ...props }: GaugeIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,8 @@ export function GaugeIcon({ size = 24, strokeWidth = 1.5, ...props }: GaugeIconP
       aria-hidden="true"
       {...props}
     >
-      <path d="M3.5 15a9 9 0 1 1 17 0" />
-      <path d="m12 15 4-5" />
-      <circle cx="12" cy="15" r="1" />
+      <path d="M5.1 17a8 8 0 1 1 13.8 0" />
+      <path d="M12 14l3-3.5" />
     </svg>
   );
 }

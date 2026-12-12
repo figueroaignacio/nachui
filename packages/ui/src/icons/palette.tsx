@@ -4,7 +4,7 @@ export type PaletteIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function PaletteIcon({ size = 24, strokeWidth = 1.5, ...props }: PaletteIconProps) {
+export function PaletteIcon({ size = 24, strokeWidth = 2, ...props }: PaletteIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,10 +19,10 @@ export function PaletteIcon({ size = 24, strokeWidth = 1.5, ...props }: PaletteI
       aria-hidden="true"
       {...props}
     >
-      <path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1.1.9-2 2-2h2a5 5 0 0 0 5-5c0-3.9-4.5-6.5-10-6.5Z" />
-      <path d="M7.5 11h.01" />
-      <path d="M10.5 7.5h.01" />
-      <path d="M15 7.5h.01" />
+      <path d="M12 3.5a8.5 8.5 0 0 0 0 17c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.7-1.7h2.1a4 4 0 0 0 4-4c0-4.2-3.8-7.2-8.5-7.2Z" />
+      <path d="M8 11.5h.01" />
+      <path d="M10.5 8h.01" />
+      <path d="M15 8.5h.01" />
     </svg>
   );
 }

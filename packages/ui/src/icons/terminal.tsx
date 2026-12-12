@@ -4,7 +4,7 @@ export type TerminalIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function TerminalIcon({ size = 24, strokeWidth = 1.5, ...props }: TerminalIconProps) {
+export function TerminalIcon({ size = 24, strokeWidth = 2, ...props }: TerminalIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,9 @@ export function TerminalIcon({ size = 24, strokeWidth = 1.5, ...props }: Termina
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="4" width="19" height="16" rx="3.5" />
-      <path d="m7 9.5 3 2.5-3 2.5" />
-      <path d="M12.5 14.5H17" />
+      <rect x="3" y="5" width="18" height="14" rx="4.5" />
+      <path d="M7.5 8.5l3.5 3.5-3.5 3.5" />
+      <path d="M13 15.5h4" />
     </svg>
   );
 }

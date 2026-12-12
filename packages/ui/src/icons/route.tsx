@@ -4,7 +4,7 @@ export type RouteIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function RouteIcon({ size = 24, strokeWidth = 1.5, ...props }: RouteIconProps) {
+export function RouteIcon({ size = 24, strokeWidth = 2, ...props }: RouteIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,9 @@ export function RouteIcon({ size = 24, strokeWidth = 1.5, ...props }: RouteIconP
       aria-hidden="true"
       {...props}
     >
-      <circle cx="6" cy="19" r="2.5" />
-      <circle cx="18" cy="5" r="2.5" />
-      <path d="M8.5 19h6a3 3 0 0 0 0-6h-5a3 3 0 0 1 0-6h6" />
+      <circle cx="6.5" cy="18" r="2.5" />
+      <circle cx="17.5" cy="6" r="2.5" />
+      <path d="M9 18h6a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6" />
     </svg>
   );
 }

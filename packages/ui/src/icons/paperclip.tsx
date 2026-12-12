@@ -4,7 +4,7 @@ export type PaperclipIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function PaperclipIcon({ size = 24, strokeWidth = 1.5, ...props }: PaperclipIconProps) {
+export function PaperclipIcon({ size = 24, strokeWidth = 2, ...props }: PaperclipIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,7 +19,7 @@ export function PaperclipIcon({ size = 24, strokeWidth = 1.5, ...props }: Paperc
       aria-hidden="true"
       {...props}
     >
-      <path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7L9.5 17a1.7 1.7 0 0 1-2.4-2.4L15 6.7" />
+      <path d="M13.8 8L9.6 12.2A1.8 1.8 0 0 0 12.1 14.7L17.1 9.8A3.6 3.6 0 0 0 12 4.7L6 10.7A5.4 5.4 0 0 0 13.6 18.3L18.9 13" />
     </svg>
   );
 }

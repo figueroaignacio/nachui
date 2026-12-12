@@ -4,7 +4,7 @@ export type SearchIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function SearchIcon({ size = 24, strokeWidth = 1.5, ...props }: SearchIconProps) {
+export function SearchIcon({ size = 24, strokeWidth = 2, ...props }: SearchIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function SearchIcon({ size = 24, strokeWidth = 1.5, ...props }: SearchIco
       aria-hidden="true"
       {...props}
     >
-      <circle cx="10.5" cy="10.5" r="7.5" />
-      <path d="m21 21-4.6-4.6" />
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M16 16l4 4" />
     </svg>
   );
 }

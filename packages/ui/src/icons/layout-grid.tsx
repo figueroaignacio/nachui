@@ -4,7 +4,7 @@ export type LayoutGridIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function LayoutGridIcon({ size = 24, strokeWidth = 1.5, ...props }: LayoutGridIconProps) {
+export function LayoutGridIcon({ size = 24, strokeWidth = 2, ...props }: LayoutGridIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,10 +19,10 @@ export function LayoutGridIcon({ size = 24, strokeWidth = 1.5, ...props }: Layou
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="2.5" width="7.5" height="7.5" rx="2" />
-      <rect x="14" y="2.5" width="7.5" height="7.5" rx="2" />
-      <rect x="2.5" y="14" width="7.5" height="7.5" rx="2" />
-      <rect x="14" y="14" width="7.5" height="7.5" rx="2" />
+      <rect x="4" y="4" width="6" height="6" rx="2" />
+      <rect x="14" y="4" width="6" height="6" rx="2" />
+      <rect x="4" y="14" width="6" height="6" rx="2" />
+      <rect x="14" y="14" width="6" height="6" rx="2" />
     </svg>
   );
 }

@@ -4,7 +4,7 @@ export type FolderIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function FolderIcon({ size = 24, strokeWidth = 1.5, ...props }: FolderIconProps) {
+export function FolderIcon({ size = 24, strokeWidth = 2, ...props }: FolderIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,7 @@ export function FolderIcon({ size = 24, strokeWidth = 1.5, ...props }: FolderIco
       aria-hidden="true"
       {...props}
     >
-      <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.4a2.5 2.5 0 0 1 2 1l1.2 1.5h6.4A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-10Z" />
-      <path d="M3 10.5h18" />
+      <path d="M3.5 8.5a3 3 0 0 1 3-3h2.8a2 2 0 0 1 1.5.7l1.1 1.3a2 2 0 0 0 1.5.7h4.1a3 3 0 0 1 3 3v5.3a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3Z" />
     </svg>
   );
 }

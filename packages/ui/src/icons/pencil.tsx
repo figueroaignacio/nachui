@@ -4,7 +4,7 @@ export type PencilIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function PencilIcon({ size = 24, strokeWidth = 1.5, ...props }: PencilIconProps) {
+export function PencilIcon({ size = 24, strokeWidth = 2, ...props }: PencilIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function PencilIcon({ size = 24, strokeWidth = 1.5, ...props }: PencilIco
       aria-hidden="true"
       {...props}
     >
-      <path d="m14.5 5.5 4 4" />
-      <path d="M17.3 3.7a2.5 2.5 0 0 1 3.5 3.5L9 19l-5 1 1-5L17.3 3.7Z" />
+      <path d="M16.4 4.4a2.3 2.3 0 0 1 3.2 3.2L8.4 18.8a2 2 0 0 1-.9.5l-3 .9c-.4.1-.8-.3-.7-.7l.9-3a2 2 0 0 1 .5-.9Z" />
+      <path d="M14 6.8l3.2 3.2" />
     </svg>
   );
 }

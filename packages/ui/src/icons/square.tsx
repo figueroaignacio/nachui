@@ -4,7 +4,7 @@ export type SquareIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function SquareIcon({ size = 24, strokeWidth = 1.5, ...props }: SquareIconProps) {
+export function SquareIcon({ size = 24, strokeWidth = 2, ...props }: SquareIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,7 +19,7 @@ export function SquareIcon({ size = 24, strokeWidth = 1.5, ...props }: SquareIco
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="2.5" width="19" height="19" rx="3.5" />
+      <rect x="4" y="4" width="16" height="16" rx="4.5" />
     </svg>
   );
 }

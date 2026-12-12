@@ -4,7 +4,7 @@ export type CardsIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function CardsIcon({ size = 24, strokeWidth = 1.5, ...props }: CardsIconProps) {
+export function CardsIcon({ size = 24, strokeWidth = 2, ...props }: CardsIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function CardsIcon({ size = 24, strokeWidth = 1.5, ...props }: CardsIconP
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="6.5" width="14.5" height="14.5" rx="3" />
-      <path d="M7 6.5V6a3 3 0 0 1 3-3h8.5a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H17" />
+      <rect x="4" y="8" width="12" height="12" rx="3" />
+      <path d="M8 8V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-1" />
     </svg>
   );
 }

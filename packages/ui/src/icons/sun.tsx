@@ -4,7 +4,7 @@ export type SunIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function SunIcon({ size = 24, strokeWidth = 1.5, ...props }: SunIconProps) {
+export function SunIcon({ size = 24, strokeWidth = 2, ...props }: SunIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -20,14 +20,14 @@ export function SunIcon({ size = 24, strokeWidth = 1.5, ...props }: SunIconProps
       {...props}
     >
       <circle cx="12" cy="12" r="4" />
-      <path d="M12 2.5v2" />
-      <path d="M12 19.5v2" />
-      <path d="m4.9 4.9 1.4 1.4" />
-      <path d="m17.7 17.7 1.4 1.4" />
-      <path d="M2.5 12h2" />
-      <path d="M19.5 12h2" />
-      <path d="m4.9 19.1 1.4-1.4" />
-      <path d="m17.7 6.3 1.4-1.4" />
+      <path d="M12 3v1.5" />
+      <path d="M12 19.5V21" />
+      <path d="M3 12h1.5" />
+      <path d="M19.5 12H21" />
+      <path d="M5.6 5.6l1.1 1.1" />
+      <path d="M17.3 17.3l1.1 1.1" />
+      <path d="M5.6 18.4l1.1-1.1" />
+      <path d="M17.3 6.7l1.1-1.1" />
     </svg>
   );
 }

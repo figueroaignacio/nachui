@@ -4,7 +4,7 @@ export type ChevronUpIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function ChevronUpIcon({ size = 24, strokeWidth = 1.5, ...props }: ChevronUpIconProps) {
+export function ChevronUpIcon({ size = 24, strokeWidth = 2, ...props }: ChevronUpIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,7 +19,7 @@ export function ChevronUpIcon({ size = 24, strokeWidth = 1.5, ...props }: Chevro
       aria-hidden="true"
       {...props}
     >
-      <path d="m6 15 6-6 6 6" />
+      <path d="M7 14l5-5 5 5" />
     </svg>
   );
 }

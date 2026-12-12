@@ -4,7 +4,7 @@ export type ArchiveIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function ArchiveIcon({ size = 24, strokeWidth = 1.5, ...props }: ArchiveIconProps) {
+export function ArchiveIcon({ size = 24, strokeWidth = 2, ...props }: ArchiveIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,9 @@ export function ArchiveIcon({ size = 24, strokeWidth = 1.5, ...props }: ArchiveI
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="3.5" width="19" height="5.5" rx="2" />
-      <path d="M4 9v8.5a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V9" />
-      <path d="M10 13.5h4" />
+      <rect x="3.5" y="4" width="17" height="5" rx="2.5" />
+      <path d="M5 9v7.5a3.5 3.5 0 0 0 3.5 3.5h7a3.5 3.5 0 0 0 3.5-3.5V9" />
+      <path d="M10 13h4" />
     </svg>
   );
 }

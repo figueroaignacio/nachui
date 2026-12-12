@@ -4,7 +4,7 @@ export type InboxIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function InboxIcon({ size = 24, strokeWidth = 1.5, ...props }: InboxIconProps) {
+export function InboxIcon({ size = 24, strokeWidth = 2, ...props }: InboxIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function InboxIcon({ size = 24, strokeWidth = 1.5, ...props }: InboxIconP
       aria-hidden="true"
       {...props}
     >
-      <path d="M3 13.5h4.3a1 1 0 0 1 .9.5l.7 1.5a1 1 0 0 0 .9.5h4.4a1 1 0 0 0 .9-.5l.7-1.5a1 1 0 0 1 .9-.5H21" />
-      <path d="M6 4.5h12a3 3 0 0 1 2.9 2.4L21 12v5.5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V12l.1-5.1A3 3 0 0 1 6 4.5Z" />
+      <path d="M3 12.5v4a3.5 3.5 0 0 0 3.5 3.5h11a3.5 3.5 0 0 0 3.5-3.5v-4l-2.3-5.6A3 3 0 0 0 16 5H8a3 3 0 0 0-2.7 1.9Z" />
+      <path d="M3 12.5h4l1.5 2.5h7l1.5-2.5h4" />
     </svg>
   );
 }

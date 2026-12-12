@@ -4,7 +4,7 @@ export type KeyIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function KeyIcon({ size = 24, strokeWidth = 1.5, ...props }: KeyIconProps) {
+export function KeyIcon({ size = 24, strokeWidth = 2, ...props }: KeyIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,9 @@ export function KeyIcon({ size = 24, strokeWidth = 1.5, ...props }: KeyIconProps
       aria-hidden="true"
       {...props}
     >
-      <circle cx="7.5" cy="15.5" r="4.5" />
-      <path d="m10.7 12.3 8.3-8.3 2.5 2.5" />
-      <path d="m15.5 7.5 2.5 2.5" />
+      <circle cx="8" cy="16" r="4" />
+      <path d="M10.8 13.2 19 5l2 2" />
+      <path d="M15.5 8.5l2 2" />
     </svg>
   );
 }

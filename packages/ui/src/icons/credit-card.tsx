@@ -4,7 +4,7 @@ export type CreditCardIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function CreditCardIcon({ size = 24, strokeWidth = 1.5, ...props }: CreditCardIconProps) {
+export function CreditCardIcon({ size = 24, strokeWidth = 2, ...props }: CreditCardIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,10 +19,9 @@ export function CreditCardIcon({ size = 24, strokeWidth = 1.5, ...props }: Credi
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="4.5" width="19" height="15" rx="3.5" />
-      <path d="M2.5 9.5h19" />
-      <path d="M6.5 15h3" />
-      <path d="M13.5 15h4" />
+      <rect x="3" y="5" width="18" height="14" rx="4" />
+      <path d="M3 10h18" />
+      <path d="M7 15h3" />
     </svg>
   );
 }

@@ -4,7 +4,7 @@ export type LaptopIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function LaptopIcon({ size = 24, strokeWidth = 1.5, ...props }: LaptopIconProps) {
+export function LaptopIcon({ size = 24, strokeWidth = 2, ...props }: LaptopIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function LaptopIcon({ size = 24, strokeWidth = 1.5, ...props }: LaptopIco
       aria-hidden="true"
       {...props}
     >
-      <rect x="3.5" y="4.5" width="17" height="11.5" rx="3" />
-      <path d="M2 19.5h20" />
+      <rect x="4.5" y="4.5" width="15" height="11" rx="3.5" />
+      <path d="M3 19.5h18" />
     </svg>
   );
 }

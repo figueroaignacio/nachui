@@ -4,7 +4,7 @@ export type PanelRightIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function PanelRightIcon({ size = 24, strokeWidth = 1.5, ...props }: PanelRightIconProps) {
+export function PanelRightIcon({ size = 24, strokeWidth = 2, ...props }: PanelRightIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function PanelRightIcon({ size = 24, strokeWidth = 1.5, ...props }: Panel
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="3.5" width="19" height="17" rx="3.5" />
-      <path d="M14.5 3.5v17" />
+      <rect x="4" y="4" width="16" height="16" rx="4.5" />
+      <path d="M14.5 4v16" />
     </svg>
   );
 }

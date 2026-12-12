@@ -4,7 +4,7 @@ export type WandIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function WandIcon({ size = 24, strokeWidth = 1.5, ...props }: WandIconProps) {
+export function WandIcon({ size = 24, strokeWidth = 2, ...props }: WandIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,13 +19,11 @@ export function WandIcon({ size = 24, strokeWidth = 1.5, ...props }: WandIconPro
       aria-hidden="true"
       {...props}
     >
-      <path d="m3 21 11-11" />
-      <path d="m11.5 7.5 5 5" />
-      <path d="M17 3v2.5" />
-      <path d="M21 7h-2.5" />
-      <path d="m20 4-1.5 1.5" />
-      <path d="m14 4 1.5 1.5" />
-      <path d="m20 10-1.5-1.5" />
+      <path d="M4 20l9-9" />
+      <path d="M10.5 8.5l5 5" />
+      <path d="M14.5 5V3" />
+      <path d="M17.7 6.3l1.4-1.4" />
+      <path d="M19 9.5h2" />
     </svg>
   );
 }

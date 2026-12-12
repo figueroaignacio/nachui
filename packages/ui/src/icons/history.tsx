@@ -4,7 +4,7 @@ export type HistoryIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function HistoryIcon({ size = 24, strokeWidth = 1.5, ...props }: HistoryIconProps) {
+export function HistoryIcon({ size = 24, strokeWidth = 2, ...props }: HistoryIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,9 +19,9 @@ export function HistoryIcon({ size = 24, strokeWidth = 1.5, ...props }: HistoryI
       aria-hidden="true"
       {...props}
     >
-      <path d="M3 12a9 9 0 1 0 2.6-6.4" />
-      <path d="M2.5 3.5v4.5H7" />
-      <path d="M12 7.5V12l3 2" />
+      <path d="M4 12a8 8 0 1 0 2.3-5.7L4.5 8" />
+      <path d="M4.5 3.5V8H9" />
+      <path d="M12 8v4l3 2" />
     </svg>
   );
 }

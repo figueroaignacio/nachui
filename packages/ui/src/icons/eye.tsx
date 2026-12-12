@@ -4,7 +4,7 @@ export type EyeIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function EyeIcon({ size = 24, strokeWidth = 1.5, ...props }: EyeIconProps) {
+export function EyeIcon({ size = 24, strokeWidth = 2, ...props }: EyeIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function EyeIcon({ size = 24, strokeWidth = 1.5, ...props }: EyeIconProps
       aria-hidden="true"
       {...props}
     >
-      <path d="M2.5 12c2-4.3 5.3-6.5 9.5-6.5s7.5 2.2 9.5 6.5c-2 4.3-5.3 6.5-9.5 6.5S4.5 16.3 2.5 12Z" />
-      <circle cx="12" cy="12" r="3" />
+      <path d="M3.5 12C5.5 7.9 8.4 5.5 12 5.5s6.5 2.4 8.5 6.5c-2 4.1-4.9 6.5-8.5 6.5S5.5 16.1 3.5 12Z" />
+      <circle cx="12" cy="12" r="2.5" />
     </svg>
   );
 }

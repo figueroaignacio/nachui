@@ -4,7 +4,7 @@ export type ShareIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function ShareIcon({ size = 24, strokeWidth = 1.5, ...props }: ShareIconProps) {
+export function ShareIcon({ size = 24, strokeWidth = 2, ...props }: ShareIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,11 +19,11 @@ export function ShareIcon({ size = 24, strokeWidth = 1.5, ...props }: ShareIconP
       aria-hidden="true"
       {...props}
     >
-      <circle cx="18" cy="5" r="2.5" />
-      <circle cx="6" cy="12" r="2.5" />
-      <circle cx="18" cy="19" r="2.5" />
-      <path d="m8.2 10.8 7.6-4.6" />
-      <path d="m8.2 13.2 7.6 4.6" />
+      <circle cx="17" cy="6" r="2.5" />
+      <circle cx="7" cy="12" r="2.5" />
+      <circle cx="17" cy="18" r="2.5" />
+      <path d="M9.1 10.7l5.8-3.4" />
+      <path d="M9.1 13.3l5.8 3.4" />
     </svg>
   );
 }

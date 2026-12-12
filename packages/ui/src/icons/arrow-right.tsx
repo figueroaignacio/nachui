@@ -4,7 +4,7 @@ export type ArrowRightIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function ArrowRightIcon({ size = 24, strokeWidth = 1.5, ...props }: ArrowRightIconProps) {
+export function ArrowRightIcon({ size = 24, strokeWidth = 2, ...props }: ArrowRightIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function ArrowRightIcon({ size = 24, strokeWidth = 1.5, ...props }: Arrow
       aria-hidden="true"
       {...props}
     >
-      <path d="M4 12h16" />
-      <path d="m13 5 7 7-7 7" />
+      <path d="M5 12h14" />
+      <path d="M14 7l5 5-5 5" />
     </svg>
   );
 }

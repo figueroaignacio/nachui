@@ -6,7 +6,7 @@ export type ChevronsUpDownIconProps = React.SVGProps<SVGSVGElement> & {
 
 export function ChevronsUpDownIcon({
   size = 24,
-  strokeWidth = 1.5,
+  strokeWidth = 2,
   ...props
 }: ChevronsUpDownIconProps) {
   return (
@@ -23,8 +23,8 @@ export function ChevronsUpDownIcon({
       aria-hidden="true"
       {...props}
     >
-      <path d="m7 9 5-5 5 5" />
-      <path d="m7 15 5 5 5-5" />
+      <path d="M7 9l5-5 5 5" />
+      <path d="M7 15l5 5 5-5" />
     </svg>
   );
 }

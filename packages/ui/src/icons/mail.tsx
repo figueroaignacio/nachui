@@ -4,7 +4,7 @@ export type MailIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function MailIcon({ size = 24, strokeWidth = 1.5, ...props }: MailIconProps) {
+export function MailIcon({ size = 24, strokeWidth = 2, ...props }: MailIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +19,8 @@ export function MailIcon({ size = 24, strokeWidth = 1.5, ...props }: MailIconPro
       aria-hidden="true"
       {...props}
     >
-      <rect x="2.5" y="4.5" width="19" height="15" rx="3.5" />
-      <path d="m6.5 9 4 2.7a2.5 2.5 0 0 0 3 0l4-2.7" />
+      <rect x="3.5" y="5.5" width="17" height="13" rx="4.5" />
+      <path d="M7.5 10l3.3 2.2a2 2 0 0 0 2.4 0L16.5 10" />
     </svg>
   );
 }

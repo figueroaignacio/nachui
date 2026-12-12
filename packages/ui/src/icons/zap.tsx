@@ -4,7 +4,7 @@ export type ZapIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-export function ZapIcon({ size = 24, strokeWidth = 1.5, ...props }: ZapIconProps) {
+export function ZapIcon({ size = 24, strokeWidth = 2, ...props }: ZapIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,7 +19,7 @@ export function ZapIcon({ size = 24, strokeWidth = 1.5, ...props }: ZapIconProps
       aria-hidden="true"
       {...props}
     >
-      <path d="M13.6 2.5 4.8 12.6a.8.8 0 0 0 .6 1.3H11l-.9 7.6 8.9-10.1a.8.8 0 0 0-.6-1.3H13l.6-7.6Z" />
+      <path d="M13.5 3.5 5.3 12.9a.8.8 0 0 0 .6 1.3H11l-.5 6.3 8.2-9.4a.8.8 0 0 0-.6-1.3H13Z" />
     </svg>
   );
 }
