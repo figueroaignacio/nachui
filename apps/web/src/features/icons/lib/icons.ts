@@ -23,7 +23,7 @@ export type IconEntry = {
  * file each, and stay free of app data; this table is what the catalog page
  * searches and groups by. getIconCatalog() fails the build when the two drift.
  */
-export const ICON_CATALOG: IconEntry[] = [
+const BASE_CATALOG: IconEntry[] = [
   { name: 'arrow-up', category: 'arrows', tags: ['direction', 'north', 'top'] },
   { name: 'arrow-down', category: 'arrows', tags: ['direction', 'south', 'bottom'] },
   { name: 'arrow-left', category: 'arrows', tags: ['direction', 'west', 'back', 'previous'] },
@@ -169,6 +169,73 @@ export const ICON_CATALOG: IconEntry[] = [
   { name: 'git-merge', category: 'development', tags: ['git', 'merge', 'branch', 'pull request'] },
   { name: 'route', category: 'development', tags: ['path', 'routing', 'flow', 'steps'] },
   { name: 'server', category: 'development', tags: ['api', 'backend', 'database', 'hosting'] },
+  { name: 'list', category: 'layout', tags: ['contents', 'toc', 'bullets', 'outline'] },
+  { name: 'text-align-left', category: 'layout', tags: ['align', 'start', 'paragraph', 'format'] },
+  {
+    name: 'text-align-center',
+    category: 'layout',
+    tags: ['align', 'middle', 'paragraph', 'format'],
+  },
+  { name: 'text-align-right', category: 'layout', tags: ['align', 'end', 'paragraph', 'format'] },
+  { name: 'bold', category: 'layout', tags: ['text', 'strong', 'weight', 'format'] },
+  { name: 'italic', category: 'layout', tags: ['text', 'emphasis', 'slant', 'format'] },
+  { name: 'underline', category: 'layout', tags: ['text', 'underscore', 'format'] },
+  { name: 'monitor', category: 'interface', tags: ['desktop', 'screen', 'device', 'viewport'] },
+  { name: 'tablet', category: 'interface', tags: ['ipad', 'device', 'viewport', 'screen'] },
+  { name: 'smartphone', category: 'interface', tags: ['phone', 'mobile', 'device', 'viewport'] },
+  { name: 'play', category: 'actions', tags: ['start', 'run', 'media', 'demo'] },
+];
+
+/**
+ * Solid twins for active and selected states. Each one shares the category and
+ * tags of its outline, so search finds both.
+ */
+const FILLED_TWINS = [
+  'home-filled',
+  'bell-filled',
+  'heart-filled',
+  'star-filled',
+  'bookmark-filled',
+  'user-filled',
+  'users-filled',
+  'folder-filled',
+  'file-filled',
+  'mail-filled',
+  'message-circle-filled',
+  'calendar-filled',
+  'settings-filled',
+  'lock-filled',
+  'image-filled',
+  'check-circle-filled',
+  'x-circle-filled',
+  'alert-circle-filled',
+  'alert-triangle-filled',
+  'info-filled',
+  'help-circle-filled',
+  'sun-filled',
+  'moon-filled',
+  'sparkles-filled',
+  'zap-filled',
+  'tag-filled',
+  'inbox-filled',
+  'shield-filled',
+  'camera-filled',
+  'video-filled',
+  'layout-grid-filled',
+  'panel-left-filled',
+  'play-filled',
+] as const satisfies readonly IconName[];
+
+export const ICON_CATALOG: IconEntry[] = [
+  ...BASE_CATALOG,
+  ...FILLED_TWINS.map((name): IconEntry => {
+    const outline = BASE_CATALOG.find((entry) => `${entry.name}-filled` === name);
+    return {
+      name,
+      category: outline?.category ?? 'interface',
+      tags: [...(outline?.tags ?? []), 'filled', 'solid', 'active'],
+    };
+  }),
 ];
 
 export function iconComponentName(name: string) {
