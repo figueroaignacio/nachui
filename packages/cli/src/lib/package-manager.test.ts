@@ -77,7 +77,9 @@ describe('getInstallArgs', () => {
   });
 
   it('refuses to run invalid names', () => {
-    expect(() => installPackages(['motion', 'x; rm -rf /'])).toThrow(/invalid package names/);
+    expect(() => installPackages(['motion', 'x; rm -rf /'])).toThrow(
+      "NachUI won't install x; rm -rf /: it is not a valid npm package name.",
+    );
   });
 });
 

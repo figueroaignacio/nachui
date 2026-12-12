@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { chooseTheme } from './init';
+
+import { UserError } from '../lib/errors';
+import { chooseTheme, themeLabel } from './init';
 
 describe('chooseTheme', () => {
   const themes = ['default', 'google', 'nachui'];
@@ -9,12 +11,22 @@ describe('chooseTheme', () => {
   });
 
   it('names the available themes when the requested one is missing', async () => {
-    await expect(chooseTheme(themes, true, 'neon')).rejects.toThrow(
-      'Theme "neon" does not exist. Available themes: default, google, nachui.',
+    const missing = chooseTheme(themes, true, 'neon');
+    await expect(missing).rejects.toThrow(UserError);
+    await expect(missing).rejects.toThrow(
+      'There is no theme "neon". Available: default, google, nachui.',
     );
   });
 
   it('falls back to default with --yes', async () => {
     await expect(chooseTheme(themes, true)).resolves.toBe('default');
+  });
+});
+
+describe('themeLabel', () => {
+  it('uses the names people know the themes by', () => {
+    expect(themeLabel('nachui')).toBe('NachUI');
+    expect(themeLabel('mr-robot')).toBe('Mr. Robot');
+    expect(themeLabel('ocean-blue')).toBe('Ocean Blue');
   });
 });

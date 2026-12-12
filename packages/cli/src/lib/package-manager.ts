@@ -2,6 +2,8 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { UserError } from './errors.js';
+
 export type PackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun';
 
 export function detectPackageManager(cwd: string = process.cwd()): PackageManager {
@@ -51,11 +53,19 @@ export function missingPackages(specs: string[], cwd: string = process.cwd()): s
   const pkgPath = path.join(cwd, 'package.json');
   if (!fs.existsSync(pkgPath)) return specs;
 
-  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as {
+  type PackageJson = {
     dependencies?: Record<string, string>;
     devDependencies?: Record<string, string>;
     peerDependencies?: Record<string, string>;
   };
+  let pkg: PackageJson;
+  try {
+    pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as PackageJson;
+  } catch {
+    throw new UserError(
+      "package.json isn't valid JSON, so NachUI can't tell which npm packages you have. Fix package.json and run the command again.",
+    );
+  }
   const installed = { ...pkg.peerDependencies, ...pkg.devDependencies, ...pkg.dependencies };
 
   return specs.filter((spec) => !(splitPackageSpec(spec).name in installed));
@@ -69,6 +79,12 @@ export function getInstallArgs(
   return { command: agent, args: ['add', ...dependencies] };
 }
 
+/** The command a person would type, like `pnpm add motion`. */
+export function installCommand(agent: PackageManager, dependencies: string[]): string {
+  const { command, args } = getInstallArgs(agent, dependencies);
+  return [command, ...args].join(' ');
+}
+
 /**
  * Runs the package manager without a shell, so a package name can never be
  * read as a command. Windows needs a shell to start `.cmd` shims; the names
@@ -77,7 +93,11 @@ export function getInstallArgs(
 export function installPackages(dependencies: string[], cwd: string = process.cwd()): void {
   const invalid = dependencies.filter((dep) => !isValidPackageSpec(dep));
   if (invalid.length > 0) {
-    throw new Error(`Refusing to install invalid package names: ${invalid.join(', ')}`);
+    throw new UserError(
+      invalid.length === 1
+        ? `NachUI won't install ${invalid[0]}: it is not a valid npm package name.`
+        : `NachUI won't install ${invalid.join(', ')}: they are not valid npm package names.`,
+    );
   }
 
   const { command, args } = getInstallArgs(detectPackageManager(cwd), dependencies);

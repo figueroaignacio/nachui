@@ -2,10 +2,16 @@ import * as p from '@clack/prompts';
 import kleur from 'kleur';
 
 import { ConfigError, readConfig, type NachuiConfig } from './config.js';
+import { CancelledError } from './errors.js';
 import { writeFileSafely, type PlannedFile } from './files.js';
-import { installPackages, missingPackages, partitionPackageSpecs } from './package-manager.js';
-
-export class CancelledError extends Error {}
+import {
+  detectPackageManager,
+  installCommand,
+  installPackages,
+  missingPackages,
+  partitionPackageSpecs,
+} from './package-manager.js';
+import { formatList, plural } from './text.js';
 
 /** Asks a yes/no question; a cancelled prompt (Ctrl+C) aborts the command. */
 export async function confirmOrCancel(message: string, initialValue: boolean): Promise<boolean> {
@@ -18,7 +24,11 @@ export function loadConfigOrExit(cwd: string): NachuiConfig | null {
   try {
     const config = readConfig(cwd);
     if (!config) {
-      p.log.error(kleur.red("nachui.json not found. Run 'nachui init' first."));
+      p.log.error(
+        kleur.red(
+          `There is no nachui.json in this folder. Run ${kleur.cyan('npx nachui init')} first, from your project's root.`,
+        ),
+      );
       process.exitCode = 1;
     }
     return config;
@@ -51,35 +61,44 @@ export async function writePlannedFiles(
 ): Promise<WriteSummary> {
   const summary: WriteSummary = { written: [], unchanged: [], skipped: [] };
 
-  for (const file of plan) {
-    if (file.state === 'unchanged') {
-      summary.unchanged.push(file.relativePath);
-      continue;
-    }
-
-    if (file.state === 'conflict') {
-      const replace =
-        options.overwrite ||
-        (!options.yes &&
-          (await confirmOrCancel(
-            `${kleur.yellow(file.relativePath)} already exists and differs from the registry. Overwrite it?`,
-            false,
-          )));
-
-      if (!replace) {
-        summary.skipped.push(file.relativePath);
+  try {
+    for (const file of plan) {
+      if (file.state === 'unchanged') {
+        summary.unchanged.push(file.relativePath);
         continue;
       }
-    }
 
-    writeFileSafely(file.absolutePath, file.item.code);
-    summary.written.push(file.relativePath);
+      if (file.state === 'conflict') {
+        const replace =
+          options.overwrite ||
+          (!options.yes &&
+            (await confirmOrCancel(
+              `${kleur.yellow(file.relativePath)} is different from the registry version. Replace it?`,
+              false,
+            )));
+
+        if (!replace) {
+          summary.skipped.push(file.relativePath);
+          continue;
+        }
+      }
+
+      writeFileSafely(file.absolutePath, file.item.code);
+      summary.written.push(file.relativePath);
+    }
+  } catch (error) {
+    if (error instanceof CancelledError) error.saved.push(...summary.written);
+    throw error;
   }
 
   return summary;
 }
 
-export function reportWrites(summary: WriteSummary): void {
+/**
+ * Lists what happened to each file. `howToReplace` gets the number of kept
+ * files and says how to replace them with the command that was run.
+ */
+export function reportWrites(summary: WriteSummary, howToReplace: (count: number) => string): void {
   const lines = [
     ...summary.written.map((f) => `${kleur.green('+')} ${f}`),
     ...summary.unchanged.map((f) => `${kleur.gray('=')} ${f} ${kleur.gray('(up to date)')}`),
@@ -87,8 +106,9 @@ export function reportWrites(summary: WriteSummary): void {
   ];
   if (lines.length > 0) p.note(lines.join('\n'), 'Files');
 
-  if (summary.skipped.length > 0) {
-    p.log.warn('Some files were kept as they are. Re-run with --overwrite to replace them.');
+  const kept = summary.skipped.length;
+  if (kept > 0) {
+    p.log.warn(`${plural(kept, 'file', 'files')} kept your changes. ${howToReplace(kept)}`);
   }
 }
 
@@ -103,30 +123,47 @@ export async function ensurePackages(
   const { valid, invalid } = partitionPackageSpecs(specs);
 
   if (invalid.length > 0) {
-    p.log.warn(`Ignoring invalid package names from the registry: ${invalid.join(', ')}`);
+    p.log.warn(
+      `Skipped ${plural(invalid.length, 'npm package', 'npm packages')} with a name that isn't valid: ${invalid.join(', ')}.`,
+    );
   }
 
   const missing = missingPackages(valid, options.cwd);
   if (missing.length === 0) {
-    if (valid.length > 0) p.log.info(kleur.green('All dependencies are already installed.'));
+    if (valid.length > 0) {
+      p.log.info(
+        kleur.green(`${formatList(valid)} ${valid.length === 1 ? 'is' : 'are'} already installed.`),
+      );
+    }
     return;
   }
 
-  p.log.warn(`Missing dependencies: ${kleur.yellow(missing.join(', '))}`);
-  const install = options.yes || (await confirmOrCancel('Install them now?', true));
+  const names = formatList(missing);
+  const manager = detectPackageManager(options.cwd);
+  const command = installCommand(manager, missing);
+  const install =
+    options.yes || (await confirmOrCancel(`Install ${kleur.yellow(names)} with ${manager}?`, true));
 
   if (!install) {
-    p.log.info(`Install them later with your package manager: ${missing.join(' ')}`);
+    p.log.info(
+      `Install ${missing.length === 1 ? 'it' : 'them'} later with ${kleur.cyan(command)}.`,
+    );
     return;
   }
 
   try {
     installPackages(missing, options.cwd);
-    p.log.success(kleur.green('Dependencies installed.'));
+    p.log.success(kleur.green(`Installed ${names}.`));
   } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
-    p.log.error(`Failed to install dependencies: ${reason}`);
-    p.log.info(`Install them manually: ${missing.join(' ')}`);
+    const notFound = (error as { code?: unknown } | null)?.code === 'ENOENT';
+    p.log.error(
+      notFound
+        ? `${manager} isn't installed, or it isn't on your PATH, so ${names} ${missing.length === 1 ? 'was' : 'were'} not installed.`
+        : `${manager} couldn't install ${names}. Its output is above.`,
+    );
+    p.log.info(
+      `Your files are saved. Install ${missing.length === 1 ? 'it' : 'them'} with ${kleur.cyan(command)} once that's fixed.`,
+    );
     process.exitCode = 1;
   }
 }

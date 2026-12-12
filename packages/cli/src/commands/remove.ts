@@ -3,7 +3,7 @@ import kleur from 'kleur';
 import fs from 'node:fs';
 
 import { reportError } from '../lib/errors.js';
-import { candidatePaths, resolveInside } from '../lib/layout.js';
+import { candidateFiles, resolveInside } from '../lib/layout.js';
 import { confirmOrCancel, loadConfigOrExit } from '../lib/prompts.js';
 
 export interface RemoveOptions {
@@ -16,26 +16,31 @@ export async function removeCommand(slug: string, options: RemoveOptions = {}) {
   if (!config) return;
 
   try {
-    const candidates = candidatePaths(slug, config.baseDir);
-    const found = candidates.filter((file) => fs.existsSync(resolveInside(cwd, file)));
+    const candidates = candidateFiles(slug, config.baseDir);
+    const found = candidates.filter((file) => fs.existsSync(resolveInside(cwd, file.path)));
 
     if (found.length === 0) {
-      p.log.error(kleur.red(`${slug} is not installed. Looked in:\n${candidates.join('\n')}`));
-      process.exitCode = 1;
-      return;
-    }
-
-    if (found.length > 1) {
       p.log.error(
         kleur.red(
-          `${slug} is installed in more than one place:\n${found.join('\n')}\nUse the full name, for example "ui/${slug}".`,
+          `${slug} isn't in your project. NachUI looked for:\n${candidates.map((file) => file.path).join('\n')}`,
         ),
       );
       process.exitCode = 1;
       return;
     }
 
-    const [file] = found as [string];
+    if (found.length > 1) {
+      const [first] = found as [(typeof found)[number]];
+      p.log.error(
+        kleur.red(
+          `${slug} is in more than one place:\n${found.map((file) => `${file.slug}  ${file.path}`).join('\n')}\nUse the full name, like ${kleur.cyan(`npx nachui remove ${first.slug}`)}.`,
+        ),
+      );
+      process.exitCode = 1;
+      return;
+    }
+
+    const [{ path: file }] = found as [(typeof found)[number]];
     const confirmed =
       options.yes ||
       (await confirmOrCancel(`Delete ${kleur.red(file)}? This cannot be undone.`, false));
@@ -46,9 +51,8 @@ export async function removeCommand(slug: string, options: RemoveOptions = {}) {
     }
 
     fs.rmSync(resolveInside(cwd, file));
-    p.log.success(`Deleted ${file}`);
-    p.log.info('Shared files it used (like lib/cn.ts) were kept, other components may need them.');
-    p.outro(`${kleur.bgRed().black(' NachUI ')} Clean up complete.`);
+    p.log.info('Kept the shared files it used, like lib/cn.ts. Other components may need them.');
+    p.outro(`Deleted ${slug} (${file}).`);
   } catch (error) {
     reportError(error);
   }

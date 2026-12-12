@@ -45,7 +45,7 @@ describe('readConfig', () => {
   it('reports broken JSON clearly', () => {
     write('{ "baseDir": ');
     expect(() => readConfig(dir)).toThrow(ConfigError);
-    expect(() => readConfig(dir)).toThrow(/not valid JSON/);
+    expect(() => readConfig(dir)).toThrow(/isn't valid JSON .*run npx nachui init again/);
   });
 });
 
@@ -55,7 +55,9 @@ describe('parseConfig', () => {
   });
 
   it('rejects wrong types', () => {
-    expect(() => parseConfig({ baseDir: 42 })).toThrow(/baseDir/);
+    expect(() => parseConfig({ baseDir: 42 })).toThrow(
+      'nachui.json has a problem in "baseDir": it must be a folder name, like "src".',
+    );
     expect(() => parseConfig([])).toThrow(ConfigError);
   });
 

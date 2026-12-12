@@ -5,7 +5,7 @@ import path from 'node:path';
 
 import { api, collectNpmDependencies, resolveTree } from '@repo/registry-client';
 
-import { reportError } from '../lib/errors.js';
+import { reportError, UserError } from '../lib/errors.js';
 import { planFiles, writeFileSafely } from '../lib/files.js';
 import { splitSlug } from '../lib/layout.js';
 import {
@@ -15,6 +15,8 @@ import {
   reportWrites,
   writePlannedFiles,
 } from '../lib/prompts.js';
+import { withSpinner } from '../lib/spinner.js';
+import { ISSUES_URL, plural } from '../lib/text.js';
 
 export interface UpdateOptions {
   yes?: boolean;
@@ -25,74 +27,87 @@ export async function updateCommand(slug: string, options: UpdateOptions = {}) {
   const config = loadConfigOrExit(cwd);
   if (!config) return;
 
-  const s = p.spinner();
+  const saved: string[] = [];
+  const again = kleur.cyan(`npx nachui update ${slug}`);
 
   try {
     const { name } = splitSlug(slug);
 
-    s.start(`Fetching the latest ${kleur.cyan(slug)}...`);
-    let items;
-    try {
-      items = await resolveTree([slug], (value) => api.getComponent(value));
-    } finally {
-      s.stop('Registry lookup finished.');
-    }
+    const items = await withSpinner(
+      {
+        start: `Getting the latest ${kleur.cyan(slug)}…`,
+        success: (found) => `Found ${plural(found.length, 'file', 'files')}.`,
+        failure: `Couldn't get ${slug}.`,
+      },
+      () => resolveTree([slug], (value) => api.getComponent(value)),
+    );
 
     const [root, ...dependencies] = planFiles(items, cwd, config.baseDir);
-    if (!root) throw new Error(`The registry returned nothing for ${slug}.`);
+    if (!root) {
+      throw new UserError(
+        `The registry sent nothing for ${slug}. Try again in a few minutes, or report it at ${ISSUES_URL}.`,
+      );
+    }
 
     if (root.state === 'create') {
-      p.log.error(kleur.red(`${root.relativePath} does not exist, so there is nothing to update.`));
+      p.log.error(kleur.red(`${slug} isn't in your project: there is no ${root.relativePath}.`));
       const legacy = path.join(cwd, config.baseDir, 'components', 'ui', `${name}.tsx`);
       if (fs.existsSync(legacy)) {
         p.log.info(
-          `nachui 2.0 installed it at ${path.relative(cwd, legacy)}. Components now live in ${path.posix.dirname(root.relativePath)}.`,
+          `nachui 2.0 added it at ${path.relative(cwd, legacy)}. Move it to ${root.relativePath} and run ${again} again.`,
         );
+      } else {
+        p.log.info(`Add it with ${kleur.cyan(`npx nachui add ${root.item.slug}`)}.`);
       }
-      p.log.info(`Install it with ${kleur.cyan(`nachui add ${root.item.slug}`)}.`);
       process.exitCode = 1;
       return;
     }
 
+    let replacedRoot = false;
     if (root.state === 'unchanged') {
       p.log.info(`${root.relativePath} is already up to date.`);
     } else {
       const replace =
         options.yes ||
         (await confirmOrCancel(
-          `Update ${kleur.bold(root.relativePath)}? Your local changes to it will be ${kleur.red('overwritten')}.`,
+          `Replace ${kleur.bold(root.relativePath)} with the latest version? Your changes to it will be ${kleur.red('lost')}.`,
           false,
         ));
 
       if (!replace) {
-        p.outro(kleur.yellow('Update cancelled.'));
+        p.outro(kleur.yellow(`Nothing was changed. ${root.relativePath} kept your changes.`));
         return;
       }
       writeFileSafely(root.absolutePath, root.item.code);
-      p.log.success(`Updated ${root.relativePath}`);
+      saved.push(root.relativePath);
+      replacedRoot = true;
+      p.log.success(`Updated ${root.relativePath}.`);
     }
 
-    // Missing dependencies are written; shared files that differ (lib/cn,
-    // a sibling component) are only replaced on request, since other
-    // components use them too.
     const changed = dependencies.filter((file) => file.state === 'conflict');
     let replaceShared = false;
     if (changed.length > 0 && !options.yes) {
-      p.log.warn(
-        `These dependencies differ from the registry:\n${changed.map((f) => `  ${f.relativePath}`).join('\n')}`,
+      const files = changed.map((f) => `  ${f.relativePath}`).join('\n');
+      replaceShared = await confirmOrCancel(
+        `Also replace ${plural(changed.length, 'shared file', 'shared files')} you changed? Other components use ${changed.length === 1 ? 'it' : 'them'} too.\n${files}`,
+        false,
       );
-      replaceShared = await confirmOrCancel('Update them too?', false);
     }
 
     const summary = await writePlannedFiles(dependencies, { overwrite: replaceShared, yes: true });
-    reportWrites(summary);
+    saved.push(...summary.written);
+    reportWrites(
+      summary,
+      (kept) =>
+        `To replace ${kept === 1 ? 'it' : 'them'}, run ${again} again${options.yes ? ' without --yes' : ''} and select Yes.`,
+    );
 
     await ensurePackages(collectNpmDependencies(items), { yes: options.yes, cwd });
 
-    p.outro(
-      `${kleur.bgBlue().white(' NachUI ')} ${root.item.slug} is on the latest registry version.`,
-    );
+    if (replacedRoot || summary.written.length > 0) p.outro(`Updated ${slug}.`);
+    else if (summary.skipped.length > 0) p.outro('Nothing was updated.');
+    else p.outro(`${slug} is already up to date.`);
   } catch (error) {
-    reportError(error);
+    reportError(error, saved);
   }
 }

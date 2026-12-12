@@ -71,3 +71,16 @@ describe('resolveInside', () => {
     expect(() => resolveInside(cwd, '/etc/passwd')).toThrow(InvalidSlugError);
   });
 });
+
+describe('candidateFiles', () => {
+  it('pairs each place a bare name could be with its full name', async () => {
+    const { candidateFiles } = await import('./layout');
+    expect(candidateFiles('tool', 'src')).toContainEqual({
+      slug: 'ai/tool',
+      path: 'src/ai/tool.tsx',
+    });
+    expect(candidateFiles('ui/button', 'src')).toEqual([
+      { slug: 'ui/button', path: 'src/components/button.tsx' },
+    ]);
+  });
+});
