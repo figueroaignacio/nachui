@@ -31,7 +31,7 @@ import { Field } from '@/components/field';
 </Field>
 ```
 
-`Field` genera un id y lo comparte con sus partes. `Label` apunta a él (o al `id` propio del control si le pasás uno), `Description` y `Error` registran sus ids, y `Control` clona el elemento que tiene adentro con `id`, `aria-describedby`, `aria-invalid` y `disabled`. Funciona con cualquier cosa que renderice un control nativo: `Input`, `Textarea`, `Select`, `Switch`, `Checkbox`, `Radio` o un elemento plano. Para un componente que no puede recibir un hijo, llama a `useField()` y esparce el resultado.
+`Field` genera un id y lo comparte con sus partes. `Label` apunta a él (o al `id` propio del control si le pasás uno), `Description` y `Error` registran sus ids, y `Control` clona el elemento que tiene adentro con `id`, `aria-describedby`, `aria-invalid` y `disabled`. Funciona con cualquier cosa que renderice un control nativo: `Input`, `Textarea`, `Select`, `Switch`, `Checkbox`, `Radio` o un elemento plano. Para un componente que no puede recibir un hijo, llamá a `useField()` y esparcí el resultado.
 
 ## Composición
 
@@ -65,7 +65,7 @@ Un formulario vertical: label, control, descripción.
 
 ### Horizontal
 
-`orientation="horizontal"` alinea las partes en una fila. Pon el label y la descripción dentro de `Content` para que se apilen y el control quede al final.
+`orientation="horizontal"` alinea las partes en una fila. Poné el label y la descripción dentro de `Content` para que se apilen y el control quede al final.
 
 <ComponentPreview component="field" demo="horizontal" />
 
@@ -77,7 +77,7 @@ Opciones de radio o checkbox agrupadas bajo una leyenda. Cada opción es su prop
 
 ### Con error
 
-Pasa `invalid` a la raíz y los errores a `Error`. Acepta strings, objetos con `message` y valores vacíos, así que el arreglo de errores de una librería de formularios funciona tal cual. Un mensaje se muestra como texto, varios como lista.
+Pasá `invalid` a la raíz y los errores a `Error`. Acepta strings, objetos con `message` y valores vacíos, así que el arreglo de errores de una librería de formularios funciona tal cual. Un mensaje se muestra como texto, varios como lista.
 
 <ComponentPreview component="field" demo="with-error" />
 

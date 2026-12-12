@@ -37,7 +37,7 @@ With only a trigger as child the panel lays itself out: icon if you gave one, ti
 Pass a `Confirm.Content` to rearrange the footer or add something of yours between the description and the buttons.
 
 ```tsx
-<Confirm title="Sign out everywhere?" onConfirm={signOutAll}>
+<Confirm title="Sign out everywhere?" confirmText="Sign out" onConfirm={signOutAll}>
   <Confirm.Trigger>Sign out</Confirm.Trigger>
   <Confirm.Content>
     <p className="text-muted-foreground text-sm">Your other 3 sessions end now.</p>
@@ -74,7 +74,7 @@ Confirm
 
 ## Async confirm
 
-Return a promise from `onConfirm` and the panel waits for it. The action shows the spinner and stays focused, Cancel disables, and Escape stops closing it. It closes when the promise resolves and stays open, buttons back on, when it rejects, so the reader can try again or bail out.
+Return a promise from `onConfirm` and the panel waits for it. The action shows the spinner and stays focused, Cancel disables, and Escape stops closing it. It closes when the promise resolves and stays open, buttons back on, when it rejects, so the reader can try again or bail out. The panel then says what went wrong: the message of the error you threw, or "That didn't go through. Nothing changed, so you can try again." when it has none. Set `labels.error` to show your own text instead.
 
 ```tsx
 <Confirm
@@ -121,7 +121,7 @@ async function remove(id: string) {
 | `description`  | `ReactNode`                                          | -           | What happens if they say yes                             |
 | `icon`         | `ReactNode`                                          | -           | Rendered in a circle above the title                     |
 | `variant`      | `'default' \| 'destructive'`                         | `'default'` | Tone of the action and where the focus lands             |
-| `confirmText`  | `string`                                             | `'Confirm'` | Label of the action button                               |
+| `confirmText`  | `string`                                             | -           | Label of the action button. **Required.**                |
 | `cancelText`   | `string`                                             | `'Cancel'`  | Label of the cancel button                               |
 | `requireText`  | `string`                                             | -           | Text the reader must type before confirming              |
 | `labels`       | `Partial<{ confirm; cancel; typeToConfirm; error }>` | English     | Every visible string, `typeToConfirm` is a function      |
@@ -169,4 +169,4 @@ async function remove(id: string) {
 | ------------------------------------------------------------- | --------------------------------------------------------------- |
 | `useConfirm(): (options: ConfirmOptions) => Promise<boolean>` | Opens a panel, resolves `true` on confirm and `false` otherwise |
 
-`ConfirmOptions` takes `title`, `description`, `icon`, `variant`, `confirmText`, `cancelText`, `requireText` and `labels`, with the same meaning as the props above. It needs a `ConfirmProvider` above it.
+`ConfirmOptions` takes `title`, `description`, `icon`, `variant`, `confirmText`, `cancelText`, `requireText` and `labels`, with the same meaning as the props above; `confirmText` is required there too. It needs a `ConfirmProvider` above it.

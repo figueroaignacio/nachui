@@ -66,7 +66,7 @@ The textarea is named "Message" for screen readers. Pass `label` to change it, f
 
 ## Files
 
-Files arrive three ways: the clip button, a drop anywhere on the composer, and a drop anywhere on the page when `globalDrop` is set. `accept`, `maxFiles` and `maxFileSize` are checked before a file is kept, and anything rejected goes to `onError` with a code you can show.
+Files arrive three ways: the clip button, a drop anywhere on the composer, and a drop anywhere on the page when `globalDrop` is set. `accept`, `maxFiles` and `maxFileSize` are checked before a file is kept, and anything rejected goes to `onError` with a code and a message you can show as is, the same wording as [File Upload](/docs/elements/ui/file-upload): `"report.zip" is larger than 10 MB. Choose a smaller file.`, `"notes.txt" can't be added. Use images or PDF.` or "You can add up to 4 files. Remove one to add another."
 
 <ComponentPreview component="prompt-input" demo="attachments" />
 

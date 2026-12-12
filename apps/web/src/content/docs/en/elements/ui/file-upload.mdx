@@ -24,7 +24,7 @@ import { FileUpload } from '@/components/file-upload';
 <FileUpload multiple maxFiles={3} maxSize={2 * 1024 * 1024} accept="image/*,.pdf">
   <FileUpload.Dropzone>
     <UploadIcon />
-    <p>Drop files here or click to browse</p>
+    <p>Drop files here or browse your files</p>
   </FileUpload.Dropzone>
   <FileUpload.List />
   <FileUpload.Errors />
@@ -55,7 +55,7 @@ FileUpload
 
 ### Multiple with limits
 
-`multiple` keeps adding to the list. `maxFiles`, `maxSize` and `accept` reject what does not fit and the reasons show up in `Errors`. A batch that would go over `maxFiles` is refused as a whole.
+`multiple` keeps adding to the list. `maxFiles`, `maxSize` and `accept` reject what does not fit and the reasons show up in `Errors`, written so the reader knows what to do next: `"report.zip" is larger than 2 MB. Choose a smaller file.`, `"notes.txt" can't be added. Use images or PDF.` A batch that would go over `maxFiles` is refused as a whole with "You can add up to 3 files. Remove one to add another." ("You can add 1 file. Remove it to add another." when the limit is one).
 
 <ComponentPreview component="file-upload" demo="multiple" />
 
@@ -148,6 +148,6 @@ const { files, errors, isDragging, openFileDialog, getInputProps, getDropzonePro
 
 ### FileUpload.Dropzone, FileUpload.Trigger, FileUpload.ItemPreview, FileUpload.ItemInfo, FileUpload.ItemRemove, FileUpload.Errors, FileUpload.Clear
 
-Parts wired to the shared state. Each accepts `className` and the standard attributes of the element it renders. `ItemRemove` takes a `label` prop for its accessible name, `"Remove file"` by default.
+Parts wired to the shared state. Each accepts `className` and the standard attributes of the element it renders. `ItemRemove` takes a `label` prop for its accessible name, `"Remove {file name}"` by default, like "Remove report.pdf".
 
 When a remove button or `Clear` takes the item it was focused on away with it, focus moves to the next remove button, or back to the dropzone or trigger when the list is empty, so keyboard users never land on the page body.

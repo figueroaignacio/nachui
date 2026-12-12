@@ -22,7 +22,7 @@ import { Combobox } from '@/components/combobox';
 
 ```tsx
 <Combobox>
-  <Combobox.Input placeholder="Search framework" />
+  <Combobox.Input placeholder="Search frameworks…" />
   <Combobox.Content>
     <Combobox.Empty>No results</Combobox.Empty>
     <Combobox.Item value="next">Next.js</Combobox.Item>
@@ -183,7 +183,7 @@ The combobox follows the WAI-ARIA combobox pattern with a listbox popup.
 | `filter`             | `((itemText: string, query: string) => boolean) \| false` | Contains, ignoring case and accents | Decides which items match. `false` shows every rendered item                    |
 | `openOnFocus`        | `boolean`                                                 | `true`                              | Opens the list when the input gets focus or a click                             |
 | `loading`            | `boolean`                                                 | `false`                             | Shows a spinner row at the top of the list                                      |
-| `loadingLabel`       | `string`                                                  | `'Searching...'`                    | Text of the loading row, also announced                                         |
+| `loadingLabel`       | `string`                                                  | `'Searching…'`                      | Text of the loading row, also announced                                         |
 | `resultsLabel`       | `(count: number) => string`                               | -                                   | Text announced with the number of results                                       |
 | `disabled`           | `boolean`                                                 | `false`                             | Disables the input and the chips                                                |
 | `name`               | `string`                                                  | -                                   | Renders hidden inputs so the value submits with forms, one per item in multiple |
@@ -232,10 +232,10 @@ The active option gets `data-highlighted`, so you can style it next to the defau
 
 Only renders when there is text or a value to clear.
 
-| Prop        | Type     | Default   | Description                   |
-| ----------- | -------- | --------- | ----------------------------- |
-| `label`     | `string` | `'Clear'` | Accessible name of the button |
-| `className` | `string` | -         | Additional CSS classes        |
+| Prop        | Type     | Default             | Description                   |
+| ----------- | -------- | ------------------- | ----------------------------- |
+| `label`     | `string` | `'Clear selection'` | Accessible name of the button |
+| `className` | `string` | -                   | Additional CSS classes        |
 
 ### Combobox.Empty, Combobox.Group, Combobox.Label, Combobox.Separator
 

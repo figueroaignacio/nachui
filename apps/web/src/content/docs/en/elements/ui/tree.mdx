@@ -21,7 +21,7 @@ import { Tree } from '@/components/tree';
 ```
 
 ```tsx
-<Tree defaultExpanded={['src']}>
+<Tree label="Project files" defaultExpanded={['src']}>
   <Tree.Item value="src" label="src">
     <Tree.Item value="src/index.ts" label="index.ts" />
   </Tree.Item>
@@ -77,19 +77,19 @@ Pass `icon` for every node and `iconOpen` for branches that change while expande
 
 ### Tree
 
-| Prop               | Type                           | Default     | Description                               |
-| ------------------ | ------------------------------ | ----------- | ----------------------------------------- |
-| `expanded`         | `string[]`                     | -           | Controlled list of expanded branch values |
-| `defaultExpanded`  | `string[]`                     | `[]`        | Branch values expanded on mount           |
-| `onExpandedChange` | `(expanded: string[]) => void` | -           | Callback when a branch opens or closes    |
-| `defaultSelected`  | `string`                       | -           | Initially selected leaf                   |
-| `selected`         | `string`                       | -           | Controlled selected leaf                  |
-| `onSelectedChange` | `(value: string) => void`      | -           | Callback when a leaf is selected          |
-| `indent`           | `number`                       | `16`        | Pixels of indentation per level           |
-| `toggleIcon`       | `'chevron' \| 'plus-minus'`    | `'chevron'` | Expand and collapse icon style            |
-| `showLines`        | `boolean`                      | `false`     | Draw guide lines between levels           |
-| `label`            | `string`                       | `'Tree'`    | Accessible name for the tree              |
-| `className`        | `string`                       | -           | Additional CSS classes                    |
+| Prop               | Type                           | Default     | Description                                 |
+| ------------------ | ------------------------------ | ----------- | ------------------------------------------- |
+| `expanded`         | `string[]`                     | -           | Controlled list of expanded branch values   |
+| `defaultExpanded`  | `string[]`                     | `[]`        | Branch values expanded on mount             |
+| `onExpandedChange` | `(expanded: string[]) => void` | -           | Callback when a branch opens or closes      |
+| `defaultSelected`  | `string`                       | -           | Initially selected leaf                     |
+| `selected`         | `string`                       | -           | Controlled selected leaf                    |
+| `onSelectedChange` | `(value: string) => void`      | -           | Callback when a leaf is selected            |
+| `indent`           | `number`                       | `16`        | Pixels of indentation per level             |
+| `toggleIcon`       | `'chevron' \| 'plus-minus'`    | `'chevron'` | Expand and collapse icon style              |
+| `showLines`        | `boolean`                      | `false`     | Draw guide lines between levels             |
+| `label`            | `string`                       | -           | Accessible name for the tree. **Required.** |
+| `className`        | `string`                       | -           | Additional CSS classes                      |
 
 ### Tree.Item
 

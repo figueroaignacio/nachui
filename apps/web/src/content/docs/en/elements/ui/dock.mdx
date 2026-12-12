@@ -45,7 +45,7 @@ Pass `asChild` to turn the item into whatever you render inside it, like a route
 Items grow as the pointer gets close, the way a desktop dock does. Tune it with `itemSize`, `magnifiedSize` and `range`, or turn it off with `magnify={false}`. It is off automatically when the visitor prefers reduced motion, and it never runs on touch.
 
 ```tsx
-<Dock itemSize={44} magnifiedSize={68} range={140}>
+<Dock label="Site navigation" itemSize={44} magnifiedSize={68} range={140}>
   ...
 </Dock>
 ```
@@ -72,15 +72,15 @@ By default the bar is fixed to the bottom center of the viewport. Use `floating=
 
 ### Dock
 
-| Prop            | Type      | Default  | Description                                                |
-| --------------- | --------- | -------- | ---------------------------------------------------------- |
-| `label`         | `string`  | `'Dock'` | Accessible name of the navigation landmark.                |
-| `hidden`        | `boolean` | `false`  | Slides the bar out and disables pointer events.            |
-| `floating`      | `boolean` | `true`   | Fixes the bar to the bottom center of the viewport.        |
-| `magnify`       | `boolean` | `true`   | Grow items near the pointer.                               |
-| `itemSize`      | `number`  | `40`     | Resting size of each item in pixels.                       |
-| `magnifiedSize` | `number`  | `60`     | Size of the item right under the pointer.                  |
-| `range`         | `number`  | `120`    | Distance in pixels over which the magnification fades out. |
+| Prop            | Type      | Default | Description                                                |
+| --------------- | --------- | ------- | ---------------------------------------------------------- |
+| `label`         | `string`  | -       | Accessible name of the navigation landmark. Required.      |
+| `hidden`        | `boolean` | `false` | Slides the bar out and disables pointer events.            |
+| `floating`      | `boolean` | `true`  | Fixes the bar to the bottom center of the viewport.        |
+| `magnify`       | `boolean` | `true`  | Grow items near the pointer.                               |
+| `itemSize`      | `number`  | `40`    | Resting size of each item in pixels.                       |
+| `magnifiedSize` | `number`  | `60`    | Size of the item right under the pointer.                  |
+| `range`         | `number`  | `120`   | Distance in pixels over which the magnification fades out. |
 
 ### Dock.Item
 

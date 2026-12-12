@@ -23,7 +23,7 @@ import { DatePicker } from '@/components/date-picker';
 ```
 
 ```tsx
-<DatePicker placeholder="Elegí un día" onValueChange={(date) => console.log(date)} />
+<DatePicker placeholder="Seleccioná un día" onValueChange={(date) => console.log(date)} />
 ```
 
 Los valores son strings `YYYY-MM-DD`, igual que en `Calendar`.
@@ -122,7 +122,7 @@ También acepta estas props de [Calendar](/docs/elements/ui/calendar) y se las p
 | `presets`           | `{ label: string; value: V \| (() => V) }[]`   | -                        | Atajos que se listan al lado del calendario                |
 | `showFooter`        | `boolean`                                      | `false`                  | Muestra los botones Today y Clear                          |
 | `todayLabel`        | `string`                                       | `'Today'`                | Texto del botón Today                                      |
-| `clearLabel`        | `string`                                       | `'Clear'`                | Texto del botón Clear                                      |
+| `clearLabel`        | `string`                                       | `'Clear date'`           | Texto del botón Clear                                      |
 | `rangeSeparator`    | `string`                                       | `' - '`                  | Va entre las dos fechas de un rango en el trigger          |
 | `dialogLabel`       | `string`                                       | -                        | Nombre accesible del popover                               |
 | `name`              | `string`                                       | -                        | Envía el valor con formularios mediante inputs ocultos     |

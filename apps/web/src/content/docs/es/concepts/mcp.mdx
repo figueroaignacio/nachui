@@ -64,9 +64,9 @@ Un turno típico: el agente llama a `list_components` para ver qué existe, a `s
 
 `get_component` devuelve más de un archivo cuando el componente importa otros: `ai/prompt-input` viene con los íconos que dibuja y los helpers compartidos `lib/cn` y `lib/use-controllable-state`, cada uno con su ruta bajo `src/`. Pasá `baseDir` si tu proyecto usa otra carpeta, el mismo valor que `baseDir` en `nachui.json`.
 
-## Slugs
+## Nombres de componentes
 
-Los componentes se piden por familia y nombre, los mismos slugs que toma el CLI: `ui/button`, `layout/stack`, `ai/prompt-input`, `hybrids/chat`, `icons/search`. Un nombre pelado como `button` funciona cuando es único entre familias; si no lo es, la herramienta responde con las opciones.
+Los componentes se piden por su nombre completo, los mismos nombres que toma el CLI: `ui/button`, `layout/stack`, `ai/prompt-input`, `hybrids/chat`, `icons/search`. Un nombre pelado como `button` funciona cuando un solo componente lo tiene; si no lo es, la herramienta responde con las opciones.
 
 Las páginas de la documentación usan la ruta después de `/docs`: `concepts/theming`, `elements/ui/dialog`, `foundations/color`. `get_doc` también acepta un nombre pelado (`dialog`), una URL completa de la documentación o su versión `.md`.
 

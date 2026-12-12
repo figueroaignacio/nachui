@@ -23,7 +23,7 @@ import { Actions } from '@/ai/actions';
 ```tsx
 <Actions>
   <Actions.Copy text={answer} />
-  <Actions.Button label="Reintentar" onClick={regenerate}>
+  <Actions.Button label="Regenerar respuesta" onClick={regenerate}>
     <Actions.Icons.retry />
   </Actions.Button>
   <Actions.Button label="Buena respuesta" active={vote === 'up'} onClick={voteUp}>
@@ -61,7 +61,7 @@ Las acciones van naturales en un `Message.Footer`. Dejalas al principio de la fi
 
 ## Copiar
 
-`Actions.Copy` escribe `text` en el portapapeles y cambia a un tilde por un momento, con la etiqueta pasando a "Copied". Una región de estado oculta también lo dice en voz alta, o dice "Copy failed" cuando el portapapeles no deja. `label`, `copiedLabel`, `failedLabel` y `timeout` lo ajustan.
+`Actions.Copy` escribe `text` en el portapapeles y cambia a un tilde por un momento, con la etiqueta pasando a "Copied". Una región de estado oculta también lo dice en voz alta, o dice "Couldn't copy" cuando el portapapeles no deja. `label`, `copiedLabel`, `failedLabel` y `timeout` lo ajustan.
 
 ## Íconos
 
@@ -87,24 +87,24 @@ Las acciones van naturales en un `Message.Footer`. Dejalas al principio de la fi
 
 ### Actions.Copy
 
-| Prop          | Type     | Default         | Description                                          |
-| ------------- | -------- | --------------- | ---------------------------------------------------- |
-| `text`        | `string` | -               | Lo que se copia                                      |
-| `label`       | `string` | `'Copy'`        | Etiqueta en reposo                                   |
-| `copiedLabel` | `string` | `'Copied'`      | Etiqueta después de copiar                           |
-| `failedLabel` | `string` | `'Copy failed'` | Se anuncia cuando falla la escritura al portapapeles |
-| `timeout`     | `number` | `1500`          | Milisegundos hasta que vuelve la etiqueta            |
-| `className`   | `string` | -               | Clases CSS adicionales                               |
+| Prop          | Type     | Default           | Description                                          |
+| ------------- | -------- | ----------------- | ---------------------------------------------------- |
+| `text`        | `string` | -                 | Lo que se copia                                      |
+| `label`       | `string` | `'Copy message'`  | Etiqueta en reposo                                   |
+| `copiedLabel` | `string` | `'Copied'`        | Etiqueta después de copiar                           |
+| `failedLabel` | `string` | `"Couldn't copy"` | Se anuncia cuando falla la escritura al portapapeles |
+| `timeout`     | `number` | `1500`            | Milisegundos hasta que vuelve la etiqueta            |
+| `className`   | `string` | -                 | Clases CSS adicionales                               |
 
 ### Actions.Feedback
 
-| Prop            | Tipo                     | Default           | Descripción                              |
-| --------------- | ------------------------ | ----------------- | ---------------------------------------- |
-| `value`         | `'up' \| 'down' \| null` | -                 | Valoración controlada                    |
-| `defaultValue`  | `'up' \| 'down' \| null` | `null`            | Valoración inicial sin control           |
-| `onValueChange` | `(value) => void`        | -                 | Se llama con la nueva valoración, o null |
-| `upLabel`       | `string`                 | `'Good response'` | Etiqueta del primer botón                |
-| `downLabel`     | `string`                 | `'Bad response'`  | Etiqueta del segundo botón               |
+| Prop            | Tipo                     | Default         | Descripción                              |
+| --------------- | ------------------------ | --------------- | ---------------------------------------- |
+| `value`         | `'up' \| 'down' \| null` | -               | Valoración controlada                    |
+| `defaultValue`  | `'up' \| 'down' \| null` | `null`          | Valoración inicial sin control           |
+| `onValueChange` | `(value) => void`        | -               | Se llama con la nueva valoración, o null |
+| `upLabel`       | `string`                 | `'Good answer'` | Etiqueta del primer botón                |
+| `downLabel`     | `string`                 | `'Bad answer'`  | Etiqueta del segundo botón               |
 
 ### Actions.Branch
 

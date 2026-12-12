@@ -1,6 +1,6 @@
 ---
 title: CLI
-description: Usa el CLI de NachUI para inicializar tu proyecto, agregar, actualizar, eliminar y listar componentes directamente desde la terminal.
+description: Usá el CLI de NachUI para inicializar tu proyecto, agregar, actualizar, eliminar y listar componentes directamente desde la terminal.
 published: true
 toc:
   visible: true
@@ -12,7 +12,7 @@ El CLI de NachUI es la forma más rápida de gestionar componentes en tu proyect
 
 ## Instalación
 
-No necesitas instalar nada de forma global. Usa `pnpm dlx` o `npx` para ejecutar el CLI bajo demanda:
+No necesitás instalar nada de forma global. Usá `pnpm dlx` o `npx` para ejecutar el CLI bajo demanda:
 
 ```bash
 pnpm dlx nachui <comando>
@@ -24,7 +24,7 @@ npx nachui <comando>
 
 ### init
 
-Prepara NachUI en tu proyecto. Este es el **primer comando que debes ejecutar**. Se encargará de:
+Prepara NachUI en tu proyecto. Este es el **primer comando que debés ejecutar**. Se encargará de:
 
 1. Obtener los temas disponibles desde el registro y pedirte que elijas uno.
 2. Crear un archivo de configuración `nachui.json` en la raíz de tu proyecto.
@@ -36,7 +36,7 @@ Prepara NachUI en tu proyecto. Este es el **primer comando que debes ejecutar**.
   <Command command="pnpm dlx nachui init" />
 </div>
 
-Si tu hoja de estilos ya tiene estilos, `init` pregunta antes de reemplazarlos. La respuesta por defecto los conserva y agrega los tokens al final. Si vuelves a ejecutar `init`, reemplaza los tokens de la vez anterior en lugar de sumar una segunda copia. Con `--yes` acepta los valores por defecto sin preguntar y nunca reemplaza tus archivos.
+Si tu hoja de estilos ya tiene estilos, `init` pregunta antes de reemplazarlos. La respuesta por defecto los conserva y agrega los tokens al final. Si volvés a ejecutar `init`, reemplaza los tokens de la vez anterior en lugar de sumar una segunda copia. Con `--yes` acepta los valores por defecto sin preguntar y nunca reemplaza tus archivos.
 
 Con `--theme <nombre>` se saltea la pregunta del tema, por ejemplo `nachui init --theme nachui`; si el nombre no existe, falla y muestra los temas disponibles.
 
@@ -54,7 +54,7 @@ Después de ejecutar `init`, tu proyecto tendrá un archivo `nachui.json` como e
 
 ### add
 
-Agrega uno o más componentes del registro. Requiere que exista `nachui.json` (ejecuta `init` primero).
+Agrega uno o más componentes del registro. Requiere que exista `nachui.json` (ejecutá `init` primero).
 
 <div className="my-12">
   <Command command="pnpm dlx nachui add <component>" />
@@ -91,12 +91,12 @@ src/
 | `-o, --overwrite` | Reemplaza sin preguntar los archivos que difieren del registro                      |
 | `-y, --yes`       | Sin preguntas: instala los paquetes que falten y conserva los archivos que difieren |
 
-Un nombre que existe en más de una familia, como `tool`, necesita su familia: `nachui add ai/tool`.
+Un nombre que tiene más de un componente, como `tool`, necesita su nombre completo: `nachui add ai/tool`.
 
 <Callout variant="success" className="mt-4">
   <Callout.Title>Tip</Callout.Title>
   <Callout.Content>
-    Usa `pnpm dlx nachui list` para ver todos los slugs de componentes disponibles.
+    Usá `pnpm dlx nachui list` para ver el nombre de cada componente.
   </Callout.Content>
 </Callout>
 
@@ -117,7 +117,7 @@ Lista todos los componentes disponibles actualmente en el registro de NachUI.
     npm: react
 ```
 
-Cada entrada muestra el nombre del componente, su slug (el que usas con `add`, `update` y `remove`) y los paquetes de npm que importa.
+Cada entrada muestra el nombre completo que usás con `add`, `update` y `remove`, el nombre visible y los paquetes de npm que importa.
 
 ---
 
@@ -138,8 +138,8 @@ Descarga la última versión de un componente instalado y reemplaza tu archivo l
 <Callout variant="warning" className="mt-4">
   <Callout.Title>Advertencia</Callout.Title>
   <Callout.Content>
-    Ejecutar `update` **sobrescribirá tus cambios locales** en ese componente. Se te pedirá
-    confirmación antes de aplicar la actualización.
+    Ejecutar `update` **reemplaza tus cambios locales** en ese componente. Te pide confirmación
+    antes de aplicar la actualización.
   </Callout.Content>
 </Callout>
 
@@ -148,7 +148,7 @@ El comando:
 1. Verifica que el componente esté donde lo pone `add`, por ejemplo `src/components/button.tsx`.
 2. Descarga el código más reciente del registro y pregunta antes de escribir.
 3. Agrega los archivos nuevos que importe la nueva versión y que todavía no tengas.
-4. Lista los archivos compartidos que difieren del registro, como `lib/cn.ts`, y solo los reemplaza si aceptas, porque otros componentes también los usan.
+4. Lista los archivos compartidos que difieren del registro, como `lib/cn.ts`, y solo los reemplaza si aceptás, porque otros componentes también los usan.
 
 ### remove
 
@@ -164,12 +164,12 @@ Elimina un componente instalado borrando su archivo.
   <Command command="pnpm dlx nachui remove button" />
 </div>
 
-El comando busca el componente en cada carpeta de familia dentro de `baseDir` y pide confirmación antes de borrarlo. Los archivos compartidos como `lib/cn.ts` se conservan, porque otros componentes pueden usarlos. Con `--yes` omite la confirmación.
+El comando busca el componente en cada carpeta dentro de `baseDir` (`ui/`, `ai/`, `layout/` y el resto) y pide confirmación antes de borrarlo. Los archivos compartidos como `lib/cn.ts` se conservan, porque otros componentes pueden usarlos. Con `--yes` omite la confirmación.
 
 <Callout variant="warning" className="mt-4">
   <Callout.Title>Advertencia</Callout.Title>
   <Callout.Content>
-    Esta acción no se puede deshacer. Asegúrate de que ya no necesitas el componente antes de
+    Esta acción no se puede deshacer. Asegurate de que ya no necesitás el componente antes de
     confirmar.
   </Callout.Content>
 </Callout>
@@ -178,23 +178,23 @@ El comando busca el componente en cada carpeta de familia dentro de `baseDir` y 
 
 <Steps>
 
-#### Inicializa NachUI en tu proyecto
+#### Inicializá NachUI en tu proyecto
 
 <Command command="pnpm dlx nachui init" />
 
-#### Explora los componentes disponibles
+#### Explorá los componentes disponibles
 
 <Command command="pnpm dlx nachui list" />
 
-#### Agrega un componente
+#### Agregá un componente
 
 <Command command="pnpm dlx nachui add button" />
 
-#### Actualiza un componente a la última versión
+#### Actualizá un componente a la última versión
 
 <Command command="pnpm dlx nachui update button" />
 
-#### Elimina un componente que ya no necesitas
+#### Eliminá un componente que ya no necesitás
 
 <Command command="pnpm dlx nachui remove button" />
 
@@ -214,6 +214,6 @@ Los archivos van a `<baseDir>/<carpeta de la familia>/<nombre>`: los elementos d
 
 Tailwind CSS v4 no tiene archivo de configuración, así que no hay nada más que indicar: el tema vive en variables CSS dentro de tu hoja de estilos.
 
-Un `nachui.json` de una versión anterior del CLI sigue funcionando. No tiene `baseDir`, así que los componentes van a `src/`. Los componentes que esa versión instaló en `src/components/ui/` quedan donde están; muévelos a `src/components/` si quieres que `update` los encuentre.
+Un `nachui.json` de una versión anterior del CLI sigue funcionando. No tiene `baseDir`, así que los componentes van a `src/`. Los componentes que esa versión instaló en `src/components/ui/` quedan donde están; movelos a `src/components/` si querés que `update` los encuentre.
 
-Para usar un registro local o propio, define `NACHUI_API_URL`, por ejemplo `NACHUI_API_URL=http://localhost:3001/api/v1 npx nachui list`.
+Para usar un registro local o propio, definí `NACHUI_API_URL`, por ejemplo `NACHUI_API_URL=http://localhost:3001/api/v1 npx nachui list`.

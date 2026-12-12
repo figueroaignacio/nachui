@@ -40,7 +40,7 @@ import { Breadcrumb } from '@/components/breadcrumb';
 
 ## Composición
 
-Usa la siguiente composición para construir un `Breadcrumb`:
+Usá la siguiente composición para construir un `Breadcrumb`:
 
 ```tree
 Breadcrumb
@@ -66,9 +66,10 @@ Breadcrumb
 
 ### Breadcrumb
 
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |
+| Prop         | Tipo     | Por defecto    | Descripción                       |
+| ------------ | -------- | -------------- | --------------------------------- |
+| `aria-label` | `string` | `"Breadcrumb"` | Nombre del landmark de navegación |
+| `className`  | `string` | -              | Clases CSS adicionales            |
 
 ### Breadcrumb.List
 
@@ -104,7 +105,7 @@ Breadcrumb
 
 ### Breadcrumb.Ellipsis
 
-| Prop        | Tipo     | Por defecto | Descripción                                                        |
-| ----------- | -------- | ----------- | ------------------------------------------------------------------ |
-| `label`     | `string` | `"More"`    | Texto que escuchan los lectores de pantalla para los ítems ocultos |
-| `className` | `string` | -           | Clases CSS adicionales                                             |
+| Prop        | Tipo     | Por defecto           | Descripción                                                        |
+| ----------- | -------- | --------------------- | ------------------------------------------------------------------ |
+| `label`     | `string` | `"Show hidden pages"` | Texto que escuchan los lectores de pantalla para los ítems ocultos |
+| `className` | `string` | -                     | Clases CSS adicionales                                             |

@@ -20,9 +20,19 @@ Directa, calma y humana. Escribí como lo explicaría una colega que sabe del te
 
 Lo corto le gana a lo ingenioso. Los chistes envejecen mal y cansan la tercera vez que alguien los ve, y nadie quiere un juego de palabras en la pantalla que le acaba de hacer perder su trabajo.
 
+## Voz en español
+
+La documentación y las interfaces en español usan voseo rioplatense.
+
+- Los botones, labels y elementos de menú van en infinitivo: "Copiar", "Reintentar", "Guardar cambios".
+- Las oraciones le hablan a la persona de vos: "Probá de nuevo", "Elegí un plan", "Podés cambiarlo después".
+- Nunca mezcles vos y tú en la misma interfaz. "Puedes" y "elige" no van.
+
 ## Mayúscula solo al principio
 
 Títulos, botones, labels, elementos de menú y tabs llevan mayúscula solo en la primera palabra y en los nombres propios. "Crear proyecto", "Configuración de facturación", "Invitá a tu equipo". En español es la norma, y vale la pena cuidarla cuando traducís desde un original en inglés que Usa Mayúsculas En Cada Palabra.
+
+Los nombres de componentes son nombres propios y conservan sus mayúsculas: Alert Dialog, Date Picker, Prompt Input.
 
 No pongas punto final en títulos, botones ni labels. Usalo en descripciones y en cualquier texto de más de una oración.
 
@@ -42,7 +52,6 @@ El texto de un botón es un verbo y un objeto: "Eliminar proyecto", "Enviar invi
 - Mantené el mismo verbo en todo el flujo. Si el botón de la página dice "Eliminar", el del diálogo también, no "Quitar" ni "Confirmar".
 - Un botón de cancelar puede decir lo que la persona conserva: "Conservar proyecto" es más claro que "Cancelar" cuando cancelar suena destructivo.
 - Los links dicen adónde llevan. "Leé la guía de facturación", no "Hacé clic acá" ni "Más información" suelto.
-- Usá el imperativo con voseo en las instrucciones ("Elegí un plan", "Escribí tu email"), y el infinitivo en los botones ("Guardar cambios", "Crear cuenta").
 
 ## Mensajes de error
 
@@ -90,7 +99,42 @@ Formateá con `Intl`, nunca a mano. `Intl.DateTimeFormat` e `Intl.NumberFormat` 
 - Sin signos de exclamación, salvo quizás una vez después de algo que la persona de verdad vaya a celebrar.
 - Sin relleno ni frases con olor a IA: "sin fricciones", "potenciá", "robusto", "de manera eficiente", "en el mundo actual", "es importante destacar", "sumergite", "llevá tu proyecto al siguiente nivel". Si una oración funciona sin una palabra, sacá la palabra.
 - Sin "por favor" en las instrucciones y sin "perdón" en errores de rutina. Guardá la disculpa para cuando de verdad le fallaste a la persona.
+- Los puntos suspensivos son un solo carácter, "…", no tres puntos. Van en los textos de carga y en los placeholders: "Guardando…", "Buscar componentes…".
 - Sin jerga que la persona no trajo. "Iniciar sesión" en lugar de "autenticarse", "No se pudo guardar" en lugar de "Falló la persistencia".
+
+## Palabras que usamos
+
+Una cosa, una palabra, en todas las páginas. Estas son las palabras que usa NachUI para sus propias cosas, en la documentación, el CLI y Studio.
+
+| Palabra                               | Qué es                                                                             | No                         |
+| ------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------- |
+| componente                            | Cualquier cosa del catálogo que agregás a tu proyecto                              | pieza, primitiva, ítem     |
+| AI Elements                           | Solo el nombre de la familia. Cada uno es un componente                            | "un AI Element"            |
+| ejemplo                               | Una pantalla terminada de la galería                                               | plantilla                  |
+| brick                                 | Una página entera, lista para agregar                                              | bloque                     |
+| nombre, nombre completo               | "button" y "ui/button", lo que le pasás a `nachui add`                             | id                         |
+| paquetes de npm, archivos compartidos | Lo que agrega `npm install`, y los archivos de `lib/` que importan los componentes | dependencias para los dos  |
+| Studio                                | NachUI Studio, sin artículo: "Abrir Studio"                                        | el Studio                  |
+| proyecto                              | Lo que alguien arma en Studio                                                      | app, espacio de trabajo    |
+| generación                            | Una corrida del agente de Studio que escribe código                                | build, tarea               |
+| iniciar sesión                        | Entrar a una cuenta                                                                | loguearse, autenticarse    |
+| conectar repositorios                 | Darle a Studio acceso a GitHub                                                     | vincular, integrar         |
+| repositorio, pull request             | Escritos completos en el texto                                                     | repo, PR                   |
+| estados de un paso                    | Pending · Running · Done · Failed                                                  | Queued, In progress, Error |
+| respuesta                             | Lo que escribe el asistente                                                        | output, devolución         |
+
+Con los verbos pasa lo mismo. Cada uno significa una sola cosa:
+
+| Verbo      | Qué significa                                                    | Ejemplo                 |
+| ---------- | ---------------------------------------------------------------- | ----------------------- |
+| Agregar    | Sumar un componente a tu proyecto                                | "Agregar Dialog"        |
+| Instalar   | Solo paquetes de npm                                             | "Instalar motion"       |
+| Eliminar   | Desaparece y no se puede deshacer                                | "Eliminar proyecto"     |
+| Quitar     | Sale de un lugar, pero sigue existiendo                          | "Quitar de favoritos"   |
+| Reemplazar | Poner la versión nueva sobre la tuya                             | "Reemplazar button.tsx" |
+| Limpiar    | Vaciar campos, una búsqueda o filtros                            | "Limpiar filtros"       |
+| Cancelar   | Frenar y dejar todo como estaba                                  | "Cancelar"              |
+| Elegir     | Seleccionar algo. No "hacer clic": no todo el mundo usa un mouse | "Elegir un tema"        |
 
 ## En lugar de esto, escribí esto
 

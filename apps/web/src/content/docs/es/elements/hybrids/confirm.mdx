@@ -37,7 +37,7 @@ Con solo un trigger como hijo, el panel se arma solo: ícono si le pasaste uno, 
 Pasale un `Confirm.Content` para reordenar el footer o meter algo tuyo entre la descripción y los botones.
 
 ```tsx
-<Confirm title="¿Cerrar sesión en todos lados?" onConfirm={signOutAll}>
+<Confirm title="¿Cerrar sesión en todos lados?" confirmText="Cerrar sesión" onConfirm={signOutAll}>
   <Confirm.Trigger>Cerrar sesión</Confirm.Trigger>
   <Confirm.Content>
     <p className="text-muted-foreground text-sm">Tus otras 3 sesiones terminan ahora.</p>
@@ -74,7 +74,7 @@ Confirm
 
 ## Confirmación asíncrona
 
-Devolvé una promesa desde `onConfirm` y el panel la espera. La acción muestra el spinner y conserva el foco, Cancelar se deshabilita, y Escape deja de cerrarlo. Se cierra cuando la promesa resuelve, y si rechaza se queda abierto con los botones de vuelta, para reintentar o salir.
+Devolvé una promesa desde `onConfirm` y el panel la espera. La acción muestra el spinner y conserva el foco, Cancelar se deshabilita, y Escape deja de cerrarlo. Se cierra cuando la promesa resuelve, y si rechaza se queda abierto con los botones de vuelta, para reintentar o salir. El panel dice qué salió mal: el mensaje del error que lanzaste, o "That didn't go through. Nothing changed, so you can try again." si no tiene. Pasá `labels.error` para mostrar tu propio texto.
 
 ```tsx
 <Confirm
@@ -121,7 +121,7 @@ async function remove(id: string) {
 | `description`  | `ReactNode`                                          | -           | Qué pasa si dicen que sí                                    |
 | `icon`         | `ReactNode`                                          | -           | Se muestra en un círculo arriba del título                  |
 | `variant`      | `'default' \| 'destructive'`                         | `'default'` | Tono de la acción y dónde cae el foco                       |
-| `confirmText`  | `string`                                             | `'Confirm'` | Etiqueta del botón de acción                                |
+| `confirmText`  | `string`                                             | -           | Etiqueta del botón de acción. **Obligatoria.**              |
 | `cancelText`   | `string`                                             | `'Cancel'`  | Etiqueta del botón de cancelar                              |
 | `requireText`  | `string`                                             | -           | Texto que hay que escribir antes de confirmar               |
 | `labels`       | `Partial<{ confirm; cancel; typeToConfirm; error }>` | Inglés      | Todos los textos visibles, `typeToConfirm` es una función   |
@@ -169,4 +169,4 @@ async function remove(id: string) {
 | ------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `useConfirm(): (options: ConfirmOptions) => Promise<boolean>` | Abre un panel, resuelve `true` al confirmar y `false` en cualquier otro caso |
 
-`ConfirmOptions` acepta `title`, `description`, `icon`, `variant`, `confirmText`, `cancelText`, `requireText` y `labels`, con el mismo significado que las props de arriba. Necesita un `ConfirmProvider` por encima.
+`ConfirmOptions` acepta `title`, `description`, `icon`, `variant`, `confirmText`, `cancelText`, `requireText` y `labels`, con el mismo significado que las props de arriba; ahí `confirmText` también es obligatoria. Necesita un `ConfirmProvider` por encima.

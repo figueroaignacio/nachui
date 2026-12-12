@@ -64,9 +64,9 @@ A typical turn: the agent calls `list_components` to see what exists, `search_do
 
 `get_component` returns more than one file when the component imports others: `ai/prompt-input` comes with the icons it draws and the shared `lib/cn` and `lib/use-controllable-state` helpers, each one with its path under `src/`. Pass `baseDir` if your project uses a different folder, the same value as `baseDir` in `nachui.json`.
 
-## Slugs
+## Component names
 
-Components are addressed by family and name, the same slugs the CLI takes: `ui/button`, `layout/stack`, `ai/prompt-input`, `hybrids/chat`, `icons/search`. A bare name like `button` works when it is unique across families; when it is not, the tool answers with the candidates.
+Components are asked for by their full name, the same names the CLI takes: `ui/button`, `layout/stack`, `ai/prompt-input`, `hybrids/chat`, `icons/search`. A bare name like `button` works when only one component has it; when it is not, the tool answers with the candidates.
 
 Docs pages use the path after `/docs`: `concepts/theming`, `elements/ui/dialog`, `foundations/color`. `get_doc` also accepts a bare name (`dialog`), a full docs URL or its `.md` version.
 

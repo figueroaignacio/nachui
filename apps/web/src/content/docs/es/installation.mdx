@@ -1,6 +1,6 @@
 ---
 title: Instalación
-description: Configura NachUI a mano en Next.js, Vite, TanStack Start o React Router. Instala Tailwind CSS v4, agrega los helpers y los tokens del tema, y copia los componentes que necesites.
+description: Configurá NachUI a mano en Next.js, Vite, TanStack Start o React Router. Instalá Tailwind CSS v4, agregá los helpers y los tokens del tema, y copiá los componentes que necesites.
 published: true
 date: 2025-10-22
 locale: es
@@ -8,11 +8,11 @@ toc:
   visible: true
 ---
 
-NachUI es React y Tailwind CSS sin más, así que funciona en cualquier proyecto con React 19. Lo más rápido es `nachui init`, que hace todo lo de esta página en un solo comando (mira [Empezar](/docs)). Esta guía recorre los mismos pasos a mano, para cuando quieres ver cada pieza o no puedes usar el CLI. Lleva unos minutos y se hace una sola vez.
+NachUI es React y Tailwind CSS sin más, así que funciona en cualquier proyecto con React 19. Lo más rápido es `nachui init`, que hace todo lo de esta página en un solo comando (mirá [Empezar](/docs)). Esta guía recorre los mismos pasos a mano, para cuando querés ver cada pieza o no podés usar el CLI. Lleva unos minutos y se hace una sola vez.
 
 <Callout variant="info">
   <Callout.Title>Requisitos previos</Callout.Title>
-  <Callout.Content>Antes de comenzar, asegúrate de que tu proyecto tenga:</Callout.Content>
+  <Callout.Content>Antes de comenzar, asegurate de que tu proyecto tenga:</Callout.Content>
 </Callout>
 
 - **React 19+**
@@ -22,7 +22,7 @@ NachUI es React y Tailwind CSS sin más, así que funciona en cualquier proyecto
 
 ## No depende de Next.js
 
-Muchos componentes empiezan con `'use client'`. Esa línea es una directiva de React, no algo propio de Next.js. Los frameworks que usan React Server Components (como el App Router de Next.js) la leen para saber qué archivos corren en el navegador. En el resto, como Vite, TanStack Start o React Router, es un string que el bundler ignora. Puedes dejarla en cualquier setup.
+Muchos componentes empiezan con `'use client'`. Esa línea es una directiva de React, no algo propio de Next.js. Los frameworks que usan React Server Components (como el App Router de Next.js) la leen para saber qué archivos corren en el navegador. En el resto, como Vite, TanStack Start o React Router, es un string que el bundler ignora. Podés dejarla en cualquier setup.
 
 Los componentes solo importan de `react`, `react-dom`, `motion`, `clsx`, `tailwind-merge` y `class-variance-authority`. No usan router, ni cargador de fuentes, ni APIs de ningún framework.
 
@@ -30,9 +30,9 @@ Los componentes solo importan de `react`, `react-dom`, `motion`, `clsx`, `tailwi
 
 <Steps>
 
-#### Configura tu framework con Tailwind CSS v4
+#### Configurá tu framework con Tailwind CSS v4
 
-Elige tu framework. Si ya tienes un proyecto con Tailwind CSS v4 funcionando, pasa al siguiente paso y solo fíjate dónde está tu hoja de estilos principal.
+Elegí tu framework. Si ya tenés un proyecto con Tailwind CSS v4 funcionando, pasá al siguiente paso y solo fijate dónde está tu hoja de estilos principal.
 
 <SyncedTabs
   values={["next", "vite", "tanstack", "react-router"]}
@@ -51,7 +51,7 @@ Elige tu framework. Si ya tienes un proyecto con Tailwind CSS v4 funcionando, pa
 
 <TabsContent value="next" className="mt-5">
 
-Crea la app con TypeScript, Tailwind CSS, el App Router y una carpeta `src/`:
+Creá la app con TypeScript, Tailwind CSS, el App Router y una carpeta `src/`:
 
 ```bash
 npx create-next-app@latest my-app --ts --tailwind --app --src-dir
@@ -62,13 +62,13 @@ Tailwind CSS v4 ya viene conectado a través de `@tailwindcss/postcss`, así que
 - **Carpeta de código:** `src/`
 - **Hoja de estilos principal:** `src/app/globals.css`
 
-Si tu proyecto existente todavía usa Tailwind CSS v3, actualízalo primero con `npx @tailwindcss/upgrade`.
+Si tu proyecto existente todavía usa Tailwind CSS v3, actualizalo primero con `npx @tailwindcss/upgrade`.
 
 </TabsContent>
 
 <TabsContent value="vite" className="mt-5">
 
-Crea una app con React y TypeScript, y después agrega Tailwind CSS con su plugin de Vite:
+Creá una app con React y TypeScript, y después agregá Tailwind CSS con su plugin de Vite:
 
 ```bash
 npm create vite@latest my-app -- --template react-ts
@@ -76,7 +76,7 @@ cd my-app
 npm install tailwindcss @tailwindcss/vite
 ```
 
-Registra el plugin junto al de React:
+Registrá el plugin junto al de React:
 
 ```ts title="vite.config.ts"
 import tailwindcss from '@tailwindcss/vite';
@@ -95,13 +95,13 @@ export default defineConfig({
 
 <TabsContent value="tanstack" className="mt-5">
 
-Crea la app con el CLI de TanStack y elige Tailwind CSS cuando te pregunte por los add-ons:
+Creá la app con el CLI de TanStack y elegí Tailwind CSS cuando te pregunte por los add-ons:
 
 ```bash
 npx @tanstack/cli@latest create
 ```
 
-Si en cambio quieres agregar Tailwind CSS a un proyecto de TanStack Start que ya existe, instálalo y registra el plugin de Vite:
+Si en cambio querés agregar Tailwind CSS a un proyecto de TanStack Start que ya existe, instalalo y registrá el plugin de Vite:
 
 ```bash
 npm install tailwindcss @tailwindcss/vite
@@ -115,7 +115,7 @@ export default defineConfig({
 });
 ```
 
-Después crea la hoja de estilos y enlázala desde la ruta raíz:
+Después creá la hoja de estilos y enlazala desde la ruta raíz:
 
 ```css title="src/styles/app.css"
 @import 'tailwindcss';
@@ -138,7 +138,7 @@ export const Route = createRootRoute({
 
 <TabsContent value="react-router" className="mt-5">
 
-Crea la app con el template oficial:
+Creá la app con el template oficial:
 
 ```bash
 npx create-react-router@latest my-app
@@ -146,15 +146,15 @@ npx create-react-router@latest my-app
 
 El template ya trae Tailwind CSS v4 y `@tailwindcss/vite`, así que no hace falta instalar nada más.
 
-- **Carpeta de código:** `app/` (donde esta guía dice `src/`, usa `app/`)
+- **Carpeta de código:** `app/` (donde esta guía dice `src/`, usá `app/`)
 - **Hoja de estilos principal:** `app/app.css`
 
-La hoja de estilos del template define sus propios colores en `html` y `body`. Vas a reemplazar ese archivo en un paso posterior, así que no necesitas conservarlos.
+La hoja de estilos del template define sus propios colores en `html` y `body`. Vas a reemplazar ese archivo en un paso posterior, así que no necesitás conservarlos.
 
 </TabsContent>
 </SyncedTabs>
 
-#### Instala las dependencias
+#### Instalá las dependencias
 
 <PackageManagerTabs command="motion clsx tailwind-merge class-variance-authority" />
 
@@ -165,11 +165,11 @@ Estas librerías se usan para:
 - **tailwind-merge**: combinar clases de Tailwind sin conflictos
 - **class-variance-authority**: variantes de los componentes
 
-Los iconos no necesitan ningún paquete extra. Los componentes traen sus propios SVG, y el [set de iconos de NachUI](/icons), que es opcional, es un archivo por icono que copias igual que un componente. También sirve cualquier otra librería de iconos, porque todos los componentes los reciben por props.
+Los iconos no necesitan ningún paquete extra. Los componentes traen sus propios SVG, y el [set de iconos de NachUI](/icons), que es opcional, es un archivo por icono que copiás igual que un componente. También sirve cualquier otra librería de iconos, porque todos los componentes los reciben por props.
 
-#### Agrega el helper `cn`
+#### Agregá el helper `cn`
 
-Dentro de tu carpeta de código, crea el helper que usan todos los componentes para combinar clases:
+Dentro de tu carpeta de código, creá el helper que usan todos los componentes para combinar clases:
 
 ```typescript title="src/lib/cn.ts"
 import { clsx, type ClassValue } from 'clsx';
@@ -180,9 +180,9 @@ export function cn(...inputs: ClassValue[]) {
 }
 ```
 
-#### Agrega los tokens de movimiento
+#### Agregá los tokens de movimiento
 
-Junto a `cn`, crea el archivo que guarda el vocabulario de animación. Cada componente que se mueve lee sus springs y variantes de acá, así toda la librería comparte un mismo material físico y lo ajustas en un solo lugar:
+Junto a `cn`, creá el archivo que guarda el vocabulario de animación. Cada componente que se mueve lee sus springs y variantes de acá, así toda la librería comparte un mismo material físico y lo ajustás en un solo lugar:
 
 ```typescript title="src/lib/motion.ts"
 import type { Transition, Variants } from 'motion/react';
@@ -349,23 +349,23 @@ export const cascade = {
 
 Tres springs cubren todo. `snappy` es para hover, press y toggles, `smooth` para paneles, menús y collapsibles, y `gentle` para las superficies grandes como los diálogos. Los elementos flotantes abren desde el lado de su trigger y se van más rápido de lo que llegaron.
 
-#### Agrega los helpers de estado, overlays y posicionamiento
+#### Agregá los helpers de estado, overlays y posicionamiento
 
-En `lib/` viven tres archivos más, y solo los necesitas cuando agregas un componente que los importa:
+En `lib/` viven tres archivos más, y solo los necesitás cuando agregás un componente que los importa:
 
-- [`use-controllable-state.ts`](https://github.com/figueroaignacio/nachui/blob/main/packages/ui/src/lib/use-controllable-state.ts) permite que un componente funcione de las dos maneras: le pasas `value` u `open` y lo controlas tú, o no los pasas y él maneja su propio estado. La mayoría de los componentes con estado lo usan.
+- [`use-controllable-state.ts`](https://github.com/figueroaignacio/nachui/blob/main/packages/ui/src/lib/use-controllable-state.ts) permite que un componente funcione de las dos maneras: le pasás `value` u `open` y lo controlás vos, o no los pasás y él maneja su propio estado. La mayoría de los componentes con estado lo usan.
 - [`overlay.ts`](https://github.com/figueroaignacio/nachui/blob/main/packages/ui/src/lib/overlay.ts) tiene lo que comparten los diálogos, sheets, drawers, menús y toasts: el bloqueo del scroll, el focus trap y la pila de capas abiertas, para que Escape cierre solo la que está arriba.
 - [`floating.ts`](https://github.com/figueroaignacio/nachui/blob/main/packages/ui/src/lib/floating.ts) ubica popovers, tooltips, menús y selects junto a su trigger. Los pasa al otro lado cuando no hay lugar, los mantiene dentro de la pantalla y los renderiza al final de la página para que un padre con `overflow: hidden` no los corte.
 
-Si un archivo que pegas importa `../lib/use-controllable-state`, `../lib/overlay` o `../lib/floating`, copia ese helper en `src/lib/`, junto a `cn.ts`. La CLI lo hace por ti.
+Si un archivo que pegás importa `../lib/use-controllable-state`, `../lib/overlay` o `../lib/floating`, copiá ese helper en `src/lib/`, junto a `cn.ts`. La CLI lo hace por vos.
 
-Los elementos AI comparten un archivo más, [`arrival.ts`](https://github.com/figueroaignacio/nachui/blob/main/packages/ui/src/lib/arrival.ts). Es lo que hace que un mensaje nuevo, un paso terminado o un contador se animen cuando cambian, y se queden quietos cuando la página carga. Sus cuatro animaciones (`arrive`, `token`, `status` y `roll`) son keyframes comunes: cópialas de [`globals.css`](https://github.com/figueroaignacio/nachui/blob/main/packages/ui/src/css/globals.css) junto con sus líneas `--animate-*` de `@theme`.
+Los componentes de AI Elements comparten un archivo más, [`arrival.ts`](https://github.com/figueroaignacio/nachui/blob/main/packages/ui/src/lib/arrival.ts). Es lo que hace que un mensaje nuevo, un paso terminado o un contador se animen cuando cambian, y se queden quietos cuando la página carga. Sus cuatro animaciones (`arrive`, `token`, `status` y `roll`) son keyframes comunes: copialas de [`globals.css`](https://github.com/figueroaignacio/nachui/blob/main/packages/ui/src/css/globals.css) junto con sus líneas `--animate-*` de `@theme`.
 
 También toman sus íconos del [set de íconos de NachUI](/docs/elements/icons): un archivo que importa `../icons/check` necesita `check.tsx` en `src/icons/`. Cada ícono es un archivo chico sin más imports que React. El CLI copia los que usa cada elemento.
 
-#### Agrega los tokens del tema
+#### Agregá los tokens del tema
 
-Reemplaza el contenido de tu hoja de estilos principal (la que anotaste en el primer paso) por lo siguiente. Si tu archivo ya tiene su propia línea `@import 'tailwindcss'`, conserva la tuya y pega todo lo demás debajo.
+Reemplazá el contenido de tu hoja de estilos principal (la que anotaste en el primer paso) por lo siguiente. Si tu archivo ya tiene su propia línea `@import 'tailwindcss'`, conservá la tuya y pegá todo lo demás debajo.
 
 {/* tokens:install:start */}
 
@@ -635,32 +635,32 @@ Reemplaza el contenido de tu hoja de estilos principal (la que anotaste en el pr
 
 {/* tokens:install:end */}
 
-Este es el tema por defecto. Cada color es una variable tuya, así que puedes cambiarlo más adelante sin tocar ningún componente. En [Theming](/docs/concepts/theming) se explica cómo funcionan los tokens.
+Este es el tema por defecto. Cada color es una variable tuya, así que podés cambiarlo más adelante sin tocar ningún componente. En [Theming](/docs/concepts/theming) se explica cómo funcionan los tokens.
 
-#### Organiza las carpetas
+#### Organizá las carpetas
 
-Los componentes se importan entre sí y a los helpers con rutas relativas, como `../lib/cn` o `../components/button`. Si mantienes esta estructura dentro de tu carpeta de código, cada archivo que pegues funciona tal cual:
+Los componentes se importan entre sí y a los helpers con rutas relativas, como `../lib/cn` o `../components/button`. Si mantenés esta estructura dentro de tu carpeta de código, cada archivo que pegues funciona tal cual:
 
 <div className="mt-6">
-  <Tree defaultExpanded={['src', 'src/components', 'src/lib']}>
+  <Tree label="Carpetas del proyecto" defaultExpanded={['src', 'src/components', 'src/lib']}>
     <TreeItem value="src" label="src">
       <TreeItem value="src/components" label="components">
         <TreeItem value="src/components/button.tsx" label="button.tsx" />
         <TreeItem value="src/components/card.tsx" label="card.tsx" />
         <TreeItem value="src/components/dialog.tsx" label="dialog.tsx" />
-        <TreeItem value="src/components/more" label="..." />
+        <TreeItem value="src/components/more" label="…" />
       </TreeItem>
       <TreeItem value="src/ai" label="ai">
         <TreeItem value="src/ai/prompt-input.tsx" label="prompt-input.tsx" />
-        <TreeItem value="src/ai/more" label="..." />
+        <TreeItem value="src/ai/more" label="…" />
       </TreeItem>
       <TreeItem value="src/hybrids" label="hybrids">
         <TreeItem value="src/hybrids/chat.tsx" label="chat.tsx" />
-        <TreeItem value="src/hybrids/more" label="..." />
+        <TreeItem value="src/hybrids/more" label="…" />
       </TreeItem>
       <TreeItem value="src/icons" label="icons">
         <TreeItem value="src/icons/check.tsx" label="check.tsx" />
-        <TreeItem value="src/icons/more" label="..." />
+        <TreeItem value="src/icons/more" label="…" />
       </TreeItem>
       <TreeItem value="src/lib" label="lib">
         <TreeItem value="src/lib/cn.ts" label="cn.ts" />
@@ -679,17 +679,17 @@ Los componentes se importan entre sí y a los helpers con rutas relativas, como 
 - `icons/`: los íconos que usan los elementos de IA, un archivo cada uno
 - `lib/`: el helper `cn`, los tokens de movimiento y los helpers compartidos
 
-Si prefieres otra estructura, como `components/ui/`, también funciona. Solo actualiza los imports al principio de cada archivo que pegues para que apunten a tus carpetas, por ejemplo `@/lib/cn` en Next.js o `~/lib/cn` en React Router.
+Si preferís otra estructura, como `components/ui/`, también funciona. Solo actualizá los imports al principio de cada archivo que pegues para que apunten a tus carpetas, por ejemplo `@/lib/cn` en Next.js o `~/lib/cn` en React Router.
 
 </Steps>
 
-## Agrega tu primer componente
+## Agregá tu primer componente
 
-1. Abre la página del componente que quieres, por ejemplo [Button](/docs/elements/ui/button).
-2. Copia el código desde la pestaña **Manual**.
-3. Pégalo en la carpeta que corresponde, en este caso `src/components/button.tsx`.
-4. Si la página indica dependencias extra, instálalas.
-5. Impórtalo y úsalo:
+1. Abrí la página del componente que querés, por ejemplo [Button](/docs/elements/ui/button).
+2. Copiá el código desde la pestaña **Manual**.
+3. Pegalo en la carpeta que corresponde, en este caso `src/components/button.tsx`.
+4. Si la página indica dependencias extra, instalalas.
+5. Importalo y usalo:
 
 ```tsx
 import { Button } from './components/button';
@@ -699,14 +699,14 @@ export function App() {
 }
 ```
 
-Algunos componentes usan otros. Cuando un archivo importa algo como `./label` o `../components/dialog`, copia ese componente también.
+Algunos componentes usan otros. Cuando un archivo importa algo como `./label` o `../components/dialog`, copiá ese componente también.
 
 ## Modo oscuro
 
-El tema oscuro se activa cuando el elemento `<html>` tiene la clase `dark`. Alterna esa clase de la forma en que tu app maneje el cambio de tema.
+El tema oscuro se activa cuando el elemento `<html>` tiene la clase `dark`. Alterná esa clase de la forma en que tu app maneje el cambio de tema.
 
 ## Próximos pasos
 
-- Recorre la [galería de componentes](/components) para ver todo lo disponible
-- Lee [Theming](/docs/concepts/theming) para adaptar los tokens a tu marca
-- Mira la página del [CLI](/docs/concepts/cli) para instalar y actualizar componentes desde la terminal
+- Recorré la [galería de componentes](/components) para ver todo lo disponible
+- Leé [Theming](/docs/concepts/theming) para adaptar los tokens a tu marca
+- Mirá la página del [CLI](/docs/concepts/cli) para instalar y actualizar componentes desde la terminal

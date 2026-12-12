@@ -55,7 +55,7 @@ Tool
 
 ## Aprobación
 
-Algunas llamadas no deberían correr hasta que el usuario lo diga. Usá `status="awaiting-approval"`: la tarjeta se abre sola, el borde toma el tono de advertencia y los lectores de pantalla escuchan "Waiting for approval". Poné un [Confirmation](/docs/elements/ai/confirmation) adentro de `Tool.Content` y avanzá el estado con la respuesta: a `running` si aprueba, a `denied` si no. Una llamada rechazada deja su nombre tachado, así la conversación muestra lo que no pasó.
+Algunas llamadas no deberían correr hasta que el usuario lo diga. Usá `status="awaiting-approval"`: la tarjeta se abre sola, el borde toma el tono de advertencia y los lectores de pantalla escuchan "Needs approval". Poné un [Confirmation](/docs/elements/ai/confirmation) adentro de `Tool.Content` y avanzá el estado con la respuesta: a `running` si aprueba, a `denied` si no. Una llamada rechazada deja su nombre tachado, así la conversación muestra lo que no pasó.
 
 <ComponentPreview component="tool" demo="approval" />
 

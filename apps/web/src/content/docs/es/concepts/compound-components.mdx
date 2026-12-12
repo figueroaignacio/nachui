@@ -1,6 +1,6 @@
 ---
 title: Componentes compuestos
-description: Aprende el patrón de componentes compuestos para crear APIs de UI flexibles, tipadas y con estados compartidos.
+description: Aprendé el patrón de componentes compuestos para crear APIs de UI flexibles, tipadas y con estados compartidos.
 published: true
 toc:
   visible: true
@@ -89,7 +89,7 @@ Tabs.Content = function TabsContent({ value, children }: TabsContentProps) {
 
 ## Cuándo usar este patrón
 
-Usa componentes compuestos cuando un elemento de UI tiene varias piezas nombradas que dependen de un estado compartido. Buenos candidatos son:
+Usá componentes compuestos cuando un elemento de UI tiene varias piezas nombradas que dependen de un estado compartido. Buenos candidatos son:
 
 - pestañas
 - acordeones
@@ -97,16 +97,16 @@ Usa componentes compuestos cuando un elemento de UI tiene varias piezas nombrada
 - encabezados/pies de diálogo
 - controles de formulario con etiqueta y descripción
 
-Si el componente es simple y solo necesita un elemento, prefiere una API de componente único.
+Si el componente es simple y solo necesita un elemento, preferí una API de componente único.
 
 ## Buenas prácticas
 
-- exporta los subcomponentes como miembros estáticos del componente raíz
-- mantiene el estado compartido y la generación de clases en el componente raíz
-- evita contextos profundamente anidados salvo que la jerarquía lo requiera
-- documenta los nombres de los subcomponentes y el orden esperado
-- usa props claras y tipadas para cada hijo
+- exportá los subcomponentes como miembros estáticos del componente raíz
+- mantené el estado compartido y la generación de clases en el componente raíz
+- evitá contextos profundamente anidados salvo que la jerarquía lo requiera
+- documentá los nombres de los subcomponentes y el orden esperado
+- usá props claras y tipadas para cada hijo
 
 ## Por qué esta arquitectura funciona en NachUI
 
-NachUI prioriza primitivas de UI predecibles y componibles. Los componentes compuestos mantienen las APIs claras y facilitan agregar ranuras opcionales o variantes sin romper a los consumidores.
+NachUI prioriza primitivas de UI predecibles y componibles. Los componentes compuestos mantienen las APIs claras, y podés sumar más adelante una ranura opcional o una variante sin romper el código que ya usa el componente.

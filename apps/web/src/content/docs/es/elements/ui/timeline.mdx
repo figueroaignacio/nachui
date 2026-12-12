@@ -34,11 +34,11 @@ import { Timeline } from '@/components/timeline';
 </Timeline>
 ```
 
-Cada item declara su `step`. Los items cuyo step es menor o igual al `value` del timeline están completados: su indicador se rellena con el color primario y el separador que sale de ellos lo acompaña. El item en `value` además recibe `data-active`, así puedes darle estilo propio al paso actual. La raíz renderiza una lista ordenada y cada item un elemento de lista.
+Cada item declara su `step`. Los items cuyo step es menor o igual al `value` del timeline están completados: su indicador se rellena con el color primario y el separador que sale de ellos lo acompaña. El item en `value` además recibe `data-active`, así podés darle estilo propio al paso actual. La raíz renderiza una lista ordenada y cada item un elemento de lista.
 
 ## Composición
 
-Usa la siguiente composición para construir un `Timeline`:
+Usá la siguiente composición para construir un `Timeline`:
 
 ```tree
 Timeline
@@ -61,7 +61,7 @@ Timeline
 
 ### Íconos
 
-Pasa un ícono como children del indicador y ajusta su tamaño con `className`. Agrega padding al item para que el contenido no choque con el marcador más grande.
+Pasá un ícono como children del indicador y ajustá su tamaño con `className`. Agregá padding al item para que el contenido no choque con el marcador más grande.
 
 <ComponentPreview component="timeline" demo="icons" />
 
@@ -73,7 +73,7 @@ Pasa un ícono como children del indicador y ajusta su tamaño con `className`. 
 
 ### Fechas a la izquierda
 
-Desplaza el item con un margen y posiciona la fecha en el canal libre. Las piezas son elementos simples, así que con un par de clases alcanza.
+Desplazá el item con un margen y posicioná la fecha en el canal libre. Las piezas son elementos simples, así que con un par de clases alcanza.
 
 <ComponentPreview component="timeline" demo="left-dates" />
 
@@ -81,13 +81,13 @@ Desplaza el item con un margen y posiciona la fecha en el canal libre. Las pieza
 
 ### Timeline
 
-| Prop          | Type                         | Default      | Description                                                                                                                                      |
-| ------------- | ---------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `value`       | `number`                     | `1`          | Los pasos menores o iguales a este valor están completados                                                                                       |
-| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Dirección del layout                                                                                                                             |
-| `alternate`   | `boolean`                    | `false`      | Refleja un item de cada dos a través de la línea (vertical, desde el breakpoint `sm`)                                                            |
-| `labels`      | `Partial<TimelineLabels>`    | -            | Texto para lectores de pantalla: `completed` (`"Completed"`) se lee en los pasos terminados y `list` (`"Timeline"`) nombra el scroll horizontal. |
-| `className`   | `string`                     | -            | Clases CSS adicionales                                                                                                                           |
+| Prop          | Type                         | Default      | Description                                                                                                                                 |
+| ------------- | ---------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`       | `number`                     | `1`          | Los pasos menores o iguales a este valor están completados                                                                                  |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Dirección del layout                                                                                                                        |
+| `alternate`   | `boolean`                    | `false`      | Refleja un item de cada dos a través de la línea (vertical, desde el breakpoint `sm`)                                                       |
+| `labels`      | `Partial<TimelineLabels>`    | -            | Texto para lectores de pantalla: `completed` (`"Done"`) se lee en los pasos terminados y `list` (`"Timeline"`) nombra el scroll horizontal. |
+| `className`   | `string`                     | -            | Clases CSS adicionales                                                                                                                      |
 
 ### Timeline.Item
 

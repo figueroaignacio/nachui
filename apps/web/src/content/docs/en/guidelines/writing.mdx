@@ -26,6 +26,8 @@ Titles, buttons, labels, menu items and tabs use sentence case: capitalize the f
 
 Title Case Makes Every Word Fight For Attention. It is harder to read, and people apply it inconsistently. Sentence case has one rule and everyone follows it the same way.
 
+Component names are proper nouns and keep their capitals: Alert Dialog, Date Picker, Prompt Input.
+
 Leave the period off titles, buttons and labels. Use it in descriptions and any text with more than one sentence.
 
 ## Buttons say what happens
@@ -91,7 +93,42 @@ Format with `Intl`, never by hand. `Intl.DateTimeFormat` and `Intl.NumberFormat`
 - No exclamation marks, except maybe once after something the reader will genuinely celebrate.
 - No filler and no AI-sounding boilerplate: "seamless", "effortless", "leverage", "robust", "in today's fast-paced world", "it's important to note", "dive in", "unlock". If a sentence still works without a word, remove the word.
 - No "please" in instructions and no "sorry" in routine errors. Save the apology for when you actually let the reader down.
+- The ellipsis is one character, "…", not three periods. Use it in loading labels and placeholders: "Saving…", "Search components…".
 - No jargon the reader did not bring. "Sign in" over "authenticate", "Couldn't save" over "Persistence failed".
+
+## Words we use
+
+One thing, one word, on every page. These are the words NachUI uses for its own things, in the docs, the CLI and Studio.
+
+| Word                       | Means                                                              | Not                        |
+| -------------------------- | ------------------------------------------------------------------ | -------------------------- |
+| component                  | Anything from the catalog you add to your project                  | piece, primitive, item     |
+| AI Elements                | The family name only. One of them is a component                   | "an AI element"            |
+| example                    | A finished screen in the gallery                                   | template                   |
+| brick                      | A whole page, ready to add                                         | block                      |
+| name, full name            | "button" and "ui/button", what you pass to `nachui add`            | id                         |
+| npm packages, shared files | What `npm install` adds, and the files in `lib/` components import | dependencies for both      |
+| Studio                     | NachUI Studio, with no article: "Open Studio"                      | the Studio                 |
+| project                    | What someone builds in Studio                                      | app, workspace             |
+| generation                 | One run of the Studio agent that writes code                       | build, job                 |
+| sign in                    | Getting into an account                                            | log in, authenticate       |
+| connect repositories       | Giving Studio access to GitHub                                     | link, integrate            |
+| repository, pull request   | Spelled out in copy                                                | repo, PR                   |
+| step states                | Pending · Running · Done · Failed                                  | Queued, In progress, Error |
+| answer                     | What the assistant writes back                                     | response, reply, output    |
+
+The verbs work the same way. Each one means one thing:
+
+| Verb    | Means                                                   | Example                 |
+| ------- | ------------------------------------------------------- | ----------------------- |
+| Add     | Put a component into your project                       | "Add Dialog"            |
+| Install | npm packages only                                       | "Install motion"        |
+| Delete  | It is gone and can't be undone                          | "Delete project"        |
+| Remove  | Out of a place, but it still exists                     | "Remove from favorites" |
+| Replace | Put the new version over yours                          | "Replace button.tsx"    |
+| Clear   | Empty fields, a search or filters                       | "Clear filters"         |
+| Cancel  | Stop and keep things as they were                       | "Cancel"                |
+| Select  | Choose something. Not "click": not everyone has a mouse | "Select a theme"        |
 
 ## Instead of this, write this
 

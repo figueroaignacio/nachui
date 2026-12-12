@@ -38,7 +38,7 @@ import { Input } from '@/components/input';
 
 ## Composición
 
-Utiliza la siguiente composición para construir un `Form`:
+Utilizá la siguiente composición para construir un `Form`:
 
 ```tree
 Form
@@ -57,7 +57,7 @@ Form
 
 El form se renderiza con `noValidate`, así que el navegador nunca muestra sus propios globos. Al enviar:
 
-1. Cada control con nombre pasa por las validaciones nativas del navegador (`required`, `type="email"`, `minLength`, `pattern` y demás) y su `validationMessage` pasa a ser el error.
+1. Cada control con nombre pasa por las validaciones nativas del navegador (`required`, `type="email"`, `minLength`, `pattern` y demás). Si alguna falla, el error es un mensaje propio de NachUI y no el del navegador: "Enter email." (a partir del label del campo, o "Fill in this field." si no tiene), "Enter an email address, like name@example.com", "Enter a number of at least 1." y así. Si no coincide con el `pattern`, se muestra el `title` del control. Un mensaje que pongas con `setCustomValidity` sigue ganando.
 2. Si pasás un `schema`, los datos del form pasan por `schema.safeParse`. Las claves repetidas llegan como arrays. Cada issue se asigna al campo por su path unido con puntos, así `address.city` cae en `<Form.Field name="address.city">`. Si los dos reportan el mismo campo, gana el mensaje del schema, porque es el texto que escribiste vos.
 3. Si algo falló, el envío se cancela, `Form.ErrorSummary` lista los problemas y el foco va al primer campo inválido.
 4. Si todo pasó, la `action` corre como siempre y se llama a `onSubmit` con los datos, parseados por el schema cuando hay uno.
@@ -65,6 +65,12 @@ El form se renderiza con `noValidate`, así que el navegador nunca muestra sus p
 Después de un envío fallido cada campo se vuelve a validar cuando pierde el foco, así los errores desaparecen a medida que se corrigen. Escribir nunca dispara la validación salvo que pidas `validationMode="onChange"`. Resetear el form limpia todos los errores.
 
 Sirve cualquier librería de validación con un `safeParse` al estilo zod. El componente no importa zod.
+
+Los mensajes incluidos están en inglés. Para traducirlos, pasá `getValidationMessage` (su tipo es `FormMessageGetter`): recibe el control inválido y devuelve el texto, o `undefined` para quedarte con el de NachUI. Si preferís los mensajes del navegador, devolvelos tal cual:
+
+```tsx
+<Form getValidationMessage={(el) => el.validationMessage}>{/* ... */}</Form>
+```
 
 ## Variantes
 
@@ -116,13 +122,14 @@ Con solo `onSubmit`, el form evita la navegación del navegador por vos y llama 
 
 Acepta todos los atributos de `form`.
 
-| Prop             | Tipo                                        | Por defecto  | Descripción                                                  |
-| ---------------- | ------------------------------------------- | ------------ | ------------------------------------------------------------ |
-| `schema`         | `{ safeParse(data) }`                       | -            | Schema que se valida al enviar, por ejemplo un objeto de zod |
-| `action`         | `string \| (formData: FormData) => void`    | -            | Action del form. Solo corre si la validación pasa            |
-| `onSubmit`       | `(data, event) => void \| Promise<unknown>` | -            | Se llama con los datos cuando la validación pasa             |
-| `errors`         | `Record<string, string \| string[]>`        | -            | Errores del servidor, con el nombre del campo como clave     |
-| `validationMode` | `'onSubmit' \| 'onBlur' \| 'onChange'`      | `'onSubmit'` | Cuándo se validan los campos antes del primer envío          |
+| Prop                   | Tipo                                        | Por defecto  | Descripción                                                                 |
+| ---------------------- | ------------------------------------------- | ------------ | --------------------------------------------------------------------------- |
+| `schema`               | `{ safeParse(data) }`                       | -            | Schema que se valida al enviar, por ejemplo un objeto de zod                |
+| `action`               | `string \| (formData: FormData) => void`    | -            | Action del form. Solo corre si la validación pasa                           |
+| `onSubmit`             | `(data, event) => void \| Promise<unknown>` | -            | Se llama con los datos cuando la validación pasa                            |
+| `errors`               | `Record<string, string \| string[]>`        | -            | Errores del servidor, con el nombre del campo como clave                    |
+| `validationMode`       | `'onSubmit' \| 'onBlur' \| 'onChange'`      | `'onSubmit'` | Cuándo se validan los campos antes del primer envío                         |
+| `getValidationMessage` | `(element) => string \| undefined`          | -            | Mensaje para una validación nativa que falla. `undefined` deja el de NachUI |
 
 ### Form.Field
 

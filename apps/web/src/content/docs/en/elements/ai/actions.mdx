@@ -23,10 +23,10 @@ import { Actions } from '@/ai/actions';
 ```tsx
 <Actions>
   <Actions.Copy text={answer} />
-  <Actions.Button label="Retry" onClick={regenerate}>
+  <Actions.Button label="Regenerate answer" onClick={regenerate}>
     <Actions.Icons.retry />
   </Actions.Button>
-  <Actions.Button label="Good response" active={vote === 'up'} onClick={voteUp}>
+  <Actions.Button label="Good answer" active={vote === 'up'} onClick={voteUp}>
     <Actions.Icons.thumbsUp />
   </Actions.Button>
 </Actions>
@@ -61,7 +61,7 @@ Actions sit naturally in a `Message.Footer`. Keep them at the start of the row f
 
 ## Copy
 
-`Actions.Copy` writes `text` to the clipboard and swaps to a check for a moment, with the label changing to "Copied". A hidden status region says "Copied" out loud as well, or "Copy failed" when the clipboard refuses. `label`, `copiedLabel`, `failedLabel` and `timeout` tune it.
+`Actions.Copy` writes `text` to the clipboard and swaps to a check for a moment, with the label changing to "Copied". A hidden status region says "Copied" out loud as well, or "Couldn't copy" when the clipboard refuses. `label`, `copiedLabel`, `failedLabel` and `timeout` tune it.
 
 ## Icons
 
@@ -87,24 +87,24 @@ Actions sit naturally in a `Message.Footer`. Keep them at the start of the row f
 
 ### Actions.Copy
 
-| Prop          | Type     | Default         | Description                              |
-| ------------- | -------- | --------------- | ---------------------------------------- |
-| `text`        | `string` | -               | What gets copied                         |
-| `label`       | `string` | `'Copy'`        | Label at rest                            |
-| `copiedLabel` | `string` | `'Copied'`      | Label after copying                      |
-| `failedLabel` | `string` | `'Copy failed'` | Announced when the clipboard write fails |
-| `timeout`     | `number` | `1500`          | Milliseconds before the label returns    |
-| `className`   | `string` | -               | Additional CSS classes                   |
+| Prop          | Type     | Default           | Description                              |
+| ------------- | -------- | ----------------- | ---------------------------------------- |
+| `text`        | `string` | -                 | What gets copied                         |
+| `label`       | `string` | `'Copy message'`  | Label at rest                            |
+| `copiedLabel` | `string` | `'Copied'`        | Label after copying                      |
+| `failedLabel` | `string` | `"Couldn't copy"` | Announced when the clipboard write fails |
+| `timeout`     | `number` | `1500`            | Milliseconds before the label returns    |
+| `className`   | `string` | -                 | Additional CSS classes                   |
 
 ### Actions.Feedback
 
-| Prop            | Type                     | Default           | Description                         |
-| --------------- | ------------------------ | ----------------- | ----------------------------------- |
-| `value`         | `'up' \| 'down' \| null` | -                 | Controlled rating                   |
-| `defaultValue`  | `'up' \| 'down' \| null` | `null`            | Initial rating when uncontrolled    |
-| `onValueChange` | `(value) => void`        | -                 | Called with the new rating, or null |
-| `upLabel`       | `string`                 | `'Good response'` | Label of the first button           |
-| `downLabel`     | `string`                 | `'Bad response'`  | Label of the second button          |
+| Prop            | Type                     | Default         | Description                         |
+| --------------- | ------------------------ | --------------- | ----------------------------------- |
+| `value`         | `'up' \| 'down' \| null` | -               | Controlled rating                   |
+| `defaultValue`  | `'up' \| 'down' \| null` | `null`          | Initial rating when uncontrolled    |
+| `onValueChange` | `(value) => void`        | -               | Called with the new rating, or null |
+| `upLabel`       | `string`                 | `'Good answer'` | Label of the first button           |
+| `downLabel`     | `string`                 | `'Bad answer'`  | Label of the second button          |
 
 ### Actions.Branch
 

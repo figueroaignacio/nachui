@@ -41,7 +41,7 @@ La raíz es un `form` de verdad. Al enviar llama a `onSubmit` con `{ text, files
 
 ## Composición
 
-Usa la siguiente composición para construir un `PromptInput`:
+Usá la siguiente composición para construir un `PromptInput`:
 
 ```tree
 PromptInput
@@ -66,7 +66,7 @@ El textarea se llama "Message" para los lectores de pantalla. Pasá `label` para
 
 ## Archivos
 
-Los archivos entran por tres lados: el botón del clip, un drop en cualquier parte del composer, y un drop en cualquier parte de la página cuando se activa `globalDrop`. `accept`, `maxFiles` y `maxFileSize` se revisan antes de quedarse con el archivo, y lo que se rechaza va a `onError` con un código que podés mostrar.
+Los archivos entran por tres lados: el botón del clip, un drop en cualquier parte del composer, y un drop en cualquier parte de la página cuando se activa `globalDrop`. `accept`, `maxFiles` y `maxFileSize` se revisan antes de quedarse con el archivo, y lo que se rechaza va a `onError` con un código y un mensaje que podés mostrar tal cual, con el mismo texto que [File Upload](/docs/elements/ui/file-upload): `"report.zip" is larger than 10 MB. Choose a smaller file.`, `"notes.txt" can't be added. Use images or PDF.` o "You can add up to 4 files. Remove one to add another."
 
 <ComponentPreview component="prompt-input" demo="attachments" />
 

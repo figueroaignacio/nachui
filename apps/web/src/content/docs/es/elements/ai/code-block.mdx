@@ -72,13 +72,13 @@ No trae ninguno, a propósito: un highlighter es la única dependencia que dupli
 
 ### CodeBlock.CopyButton
 
-| Prop          | Type                     | Default         | Description                                          |
-| ------------- | ------------------------ | --------------- | ---------------------------------------------------- |
-| `copyLabel`   | `string`                 | `'Copy code'`   | Nombre accesible en reposo                           |
-| `copiedLabel` | `string`                 | `'Copied'`      | Nombre accesible durante 1,5 s después de copiar     |
-| `failedLabel` | `string`                 | `'Copy failed'` | Se anuncia cuando falla la escritura al portapapeles |
-| `onCopied`    | `(code: string) => void` | -               | Se llama después de escribir al portapapeles         |
-| `className`   | `string`                 | -               | Clases CSS adicionales                               |
+| Prop          | Type                     | Default           | Description                                          |
+| ------------- | ------------------------ | ----------------- | ---------------------------------------------------- |
+| `copyLabel`   | `string`                 | `'Copy code'`     | Nombre accesible en reposo                           |
+| `copiedLabel` | `string`                 | `'Copied'`        | Nombre accesible durante 1,5 s después de copiar     |
+| `failedLabel` | `string`                 | `"Couldn't copy"` | Se anuncia cuando falla la escritura al portapapeles |
+| `onCopied`    | `(code: string) => void` | -                 | Se llama después de escribir al portapapeles         |
+| `className`   | `string`                 | -                 | Clases CSS adicionales                               |
 
 ### CodeBlock.Content
 

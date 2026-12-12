@@ -84,14 +84,14 @@ Poné `status="running"` y seguí sumando texto a `output`. Al final titila un c
 | --------------- | -------------------------------------------- | ----------------------- | --------------------------------- |
 | `label`         | `string`                                     | `"Output of <command>"` | Nombre accesible de la región     |
 | `renderLine`    | `(line: string, index: number) => ReactNode` | -                       | Dibuja cada línea a tu manera     |
-| `finishedLabel` | `(exitCode?: number) => string`              | `"Command finished..."` | Se anuncia al terminar la corrida |
+| `finishedLabel` | `(exitCode?: number) => string`              | `"Command finished…"`   | Se anuncia al terminar la corrida |
 | `className`     | `string`                                     | -                       | Clases CSS adicionales            |
 
 ### Terminal.CopyButton
 
-| Prop          | Tipo                       | Default         | Descripción                        |
-| ------------- | -------------------------- | --------------- | ---------------------------------- |
-| `copyLabel`   | `string`                   | `'Copy output'` | Nombre accesible                   |
-| `copiedLabel` | `string`                   | `'Copied'`      | Nombre y mensaje después de copiar |
-| `failedLabel` | `string`                   | `'Copy failed'` | Mensaje si falla la copia          |
-| `onCopied`    | `(output: string) => void` | -               | Se llama después de copiar         |
+| Prop          | Tipo                       | Default           | Descripción                        |
+| ------------- | -------------------------- | ----------------- | ---------------------------------- |
+| `copyLabel`   | `string`                   | `'Copy output'`   | Nombre accesible                   |
+| `copiedLabel` | `string`                   | `'Copied'`        | Nombre y mensaje después de copiar |
+| `failedLabel` | `string`                   | `"Couldn't copy"` | Mensaje si falla la copia          |
+| `onCopied`    | `(output: string) => void` | -                 | Se llama después de copiar         |

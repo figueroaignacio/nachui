@@ -41,7 +41,7 @@ Response.Skeleton
 
 ## Streaming
 
-Mientras `isStreaming` es true, un cursor parpadea después del último nodo y la raíz lleva `aria-busy`. Antes del primer token no hay nada que mostrar, así que renderizá `Response.Skeleton` en su lugar: tres líneas con brillo que se leen como una respuesta escribiéndose.
+Mientras `isStreaming` es true, un cursor parpadea después del último nodo y la raíz lleva `aria-busy`. Antes del primer token no hay nada que mostrar, así que renderizá `Response.Skeleton` en su lugar: una línea con brillo, "Writing an answer…", que se lee como una respuesta en camino.
 
 <ComponentPreview component="response" demo="streaming" />
 
@@ -68,7 +68,7 @@ Mientras `isStreaming` es true, un cursor parpadea después del último nodo y l
 
 ### Response.Skeleton
 
-| Prop        | Type       | Default                | Description                    |
-| ----------- | ---------- | ---------------------- | ------------------------------ |
-| `lines`     | `string[]` | tres líneas de relleno | Texto de cada línea con brillo |
-| `className` | `string`   | -                      | Clases CSS adicionales         |
+| Prop        | Type       | Default                  | Description                    |
+| ----------- | ---------- | ------------------------ | ------------------------------ |
+| `lines`     | `string[]` | `['Writing an answer…']` | Texto de cada línea con brillo |
+| `className` | `string`   | -                        | Clases CSS adicionales         |

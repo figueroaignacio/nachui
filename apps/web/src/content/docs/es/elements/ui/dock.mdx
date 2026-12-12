@@ -45,7 +45,7 @@ Pasá `asChild` para que el ítem sea lo que renderices adentro, por ejemplo un 
 Los ítems crecen cuando el puntero se acerca, como en un dock de escritorio. Ajustalo con `itemSize`, `magnifiedSize` y `range`, o apagalo con `magnify={false}`. Se desactiva solo cuando el visitante prefiere menos movimiento, y nunca corre en pantallas táctiles.
 
 ```tsx
-<Dock itemSize={44} magnifiedSize={68} range={140}>
+<Dock label="Navegación del sitio" itemSize={44} magnifiedSize={68} range={140}>
   ...
 </Dock>
 ```
@@ -72,15 +72,15 @@ Por defecto la barra queda fija abajo y al centro del viewport. Usá `floating={
 
 ### Dock
 
-| Prop            | Type      | Default  | Descripción                                                   |
-| --------------- | --------- | -------- | ------------------------------------------------------------- |
-| `label`         | `string`  | `'Dock'` | Nombre accesible del landmark de navegación.                  |
-| `hidden`        | `boolean` | `false`  | Desliza la barra fuera de la vista y desactiva el puntero.    |
-| `floating`      | `boolean` | `true`   | Fija la barra abajo y al centro del viewport.                 |
-| `magnify`       | `boolean` | `true`   | Agranda los ítems cerca del puntero.                          |
-| `itemSize`      | `number`  | `40`     | Tamaño en reposo de cada ítem, en píxeles.                    |
-| `magnifiedSize` | `number`  | `60`     | Tamaño del ítem justo debajo del puntero.                     |
-| `range`         | `number`  | `120`    | Distancia en píxeles en la que la magnificación se desvanece. |
+| Prop            | Type      | Default | Descripción                                                   |
+| --------------- | --------- | ------- | ------------------------------------------------------------- |
+| `label`         | `string`  | -       | Nombre accesible del landmark de navegación. Obligatorio.     |
+| `hidden`        | `boolean` | `false` | Desliza la barra fuera de la vista y desactiva el puntero.    |
+| `floating`      | `boolean` | `true`  | Fija la barra abajo y al centro del viewport.                 |
+| `magnify`       | `boolean` | `true`  | Agranda los ítems cerca del puntero.                          |
+| `itemSize`      | `number`  | `40`    | Tamaño en reposo de cada ítem, en píxeles.                    |
+| `magnifiedSize` | `number`  | `60`    | Tamaño del ítem justo debajo del puntero.                     |
+| `range`         | `number`  | `120`   | Distancia en píxeles en la que la magnificación se desvanece. |
 
 ### Dock.Item
 

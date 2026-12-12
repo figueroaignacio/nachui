@@ -36,7 +36,7 @@ import { Attachment } from '@/components/attachment';
 </Attachment>
 ```
 
-`Attachment` solo muestra. No sabe cómo llegó el archivo, así que sirve para una cola de subida, un compositor de mensajes, un hilo de comentarios o una lista de archivos que ya están en el servidor. Combínalo con [File Upload](/docs/elements/ui/file-upload) cuando necesites el selector y la validación.
+`Attachment` solo muestra. No sabe cómo llegó el archivo, así que sirve para una cola de subida, un compositor de mensajes, un hilo de comentarios o una lista de archivos que ya están en el servidor. Combinalo con [File Upload](/docs/elements/ui/file-upload) cuando necesites el selector y la validación.
 
 ## Composición
 
@@ -83,18 +83,18 @@ La variante `row` por defecto, una lista apilada con ícono por tipo, nombre, ta
 
 ## Helpers
 
-`formatFileSize(bytes, decimals?)` convierte una cantidad de bytes en `1.5 MB`. `Attachment.Size` lo llama por ti.
+`formatFileSize(bytes, decimals?)` convierte una cantidad de bytes en `1.5 MB`. `Attachment.Size` lo llama por vos.
 
 ## Referencia de API
 
 ### Attachment
 
-| Prop           | Tipo                                               | Por defecto                                          | Descripción                                                                      |
-| -------------- | -------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `variant`      | `"row"` \| `"card"` \| `"chip"`                    | `"row"`                                              | Layout de las partes                                                             |
-| `status`       | `"idle"` \| `"uploading"` \| `"done"` \| `"error"` | `"idle"`                                             | Se expone como `data-status` y da estilo                                         |
-| `statusLabels` | `{ uploading?: string; error?: string }`           | `{ uploading: "Uploading", error: "Upload failed" }` | Texto que escuchan los lectores de pantalla en los estados `uploading` y `error` |
-| `className`    | `string`                                           | -                                                    | Clases CSS adicionales                                                           |
+| Prop           | Tipo                                               | Por defecto                                                         | Descripción                                                                      |
+| -------------- | -------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `variant`      | `"row"` \| `"card"` \| `"chip"`                    | `"row"`                                                             | Layout de las partes                                                             |
+| `status`       | `"idle"` \| `"uploading"` \| `"done"` \| `"error"` | `"idle"`                                                            | Se expone como `data-status` y da estilo                                         |
+| `statusLabels` | `{ uploading?: string; error?: string }`           | `{ uploading: "Uploading…", error: "Couldn't upload. Try again." }` | Texto que escuchan los lectores de pantalla en los estados `uploading` y `error` |
+| `className`    | `string`                                           | -                                                                   | Clases CSS adicionales                                                           |
 
 ### Attachment.Preview
 

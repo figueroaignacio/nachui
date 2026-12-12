@@ -32,11 +32,11 @@ import { Task } from '@/ai/task';
 </Task>
 ```
 
-Una tarea arranca abierta, porque lo interesante de la corrida de un agente suele ser el paso en el que está. Pon `defaultOpen={false}` en las que ya terminaron.
+Una tarea arranca abierta, porque lo interesante de la corrida de un agente suele ser el paso en el que está. Poné `defaultOpen={false}` en las que ya terminaron.
 
 ## Composición
 
-Usa la siguiente composición para construir un `Task`:
+Usá la siguiente composición para construir un `Task`:
 
 ```tree
 Task
@@ -65,13 +65,13 @@ Task
 
 ### Task.Trigger
 
-| Prop           | Type                                             | Default                                         | Description                                                 |
-| -------------- | ------------------------------------------------ | ----------------------------------------------- | ----------------------------------------------------------- |
-| `title`        | `string`                                         | -                                               | Etiqueta del paso                                           |
-| `status`       | `'pending' \| 'active' \| 'complete' \| 'error'` | `'complete'`                                    | Icono y color del indicador                                 |
-| `statusLabels` | `Partial<Record<status, string>>`                | `Pending`, `In progress`, `Completed`, `Failed` | Estado que leen los lectores de pantalla después del título |
-| `children`     | `ReactNode`                                      | -                                               | Reemplaza el título si se pasa                              |
-| `className`    | `string`                                         | -                                               | Clases CSS adicionales                                      |
+| Prop           | Type                                             | Default                                | Description                                                 |
+| -------------- | ------------------------------------------------ | -------------------------------------- | ----------------------------------------------------------- |
+| `title`        | `string`                                         | -                                      | Etiqueta del paso                                           |
+| `status`       | `'pending' \| 'active' \| 'complete' \| 'error'` | `'complete'`                           | Icono y color del indicador                                 |
+| `statusLabels` | `Partial<Record<status, string>>`                | `Pending`, `Running`, `Done`, `Failed` | Estado que leen los lectores de pantalla después del título |
+| `children`     | `ReactNode`                                      | -                                      | Reemplaza el título si se pasa                              |
+| `className`    | `string`                                         | -                                      | Clases CSS adicionales                                      |
 
 ### Task.Content
 

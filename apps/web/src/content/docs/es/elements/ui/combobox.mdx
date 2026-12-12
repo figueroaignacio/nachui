@@ -22,7 +22,7 @@ import { Combobox } from '@/components/combobox';
 
 ```tsx
 <Combobox>
-  <Combobox.Input placeholder="Buscar framework" />
+  <Combobox.Input placeholder="Buscar frameworks…" />
   <Combobox.Content>
     <Combobox.Empty>Sin resultados</Combobox.Empty>
     <Combobox.Item value="next">Next.js</Combobox.Item>
@@ -33,7 +33,7 @@ import { Combobox } from '@/components/combobox';
 
 ## Composición
 
-Utiliza la siguiente composición para construir un `Combobox`:
+Utilizá la siguiente composición para construir un `Combobox`:
 
 ```tree
 Combobox
@@ -112,7 +112,7 @@ function AirportSearch() {
     <Combobox
       filter={false}
       loading={loading}
-      loadingLabel="Buscando..."
+      loadingLabel="Buscando…"
       resultsLabel={(count) => (count === 1 ? '1 resultado' : `${count} resultados`)}
       inputValue={query}
       onInputValueChange={(next) => {
@@ -185,7 +185,7 @@ El combobox sigue el patrón combobox de WAI-ARIA con un listbox emergente.
 | `filter`             | `((itemText: string, query: string) => boolean) \| false` | Contiene, sin mayúsculas ni acentos | Decide qué elementos coinciden. `false` muestra todos los elementos renderizados                  |
 | `openOnFocus`        | `boolean`                                                 | `true`                              | Abre la lista cuando el input recibe foco o un click                                              |
 | `loading`            | `boolean`                                                 | `false`                             | Muestra una fila con spinner arriba de la lista                                                   |
-| `loadingLabel`       | `string`                                                  | `'Searching...'`                    | Texto de la fila de carga, que también se anuncia                                                 |
+| `loadingLabel`       | `string`                                                  | `'Searching…'`                      | Texto de la fila de carga, que también se anuncia                                                 |
 | `resultsLabel`       | `(count: number) => string`                               | -                                   | Texto que se anuncia con la cantidad de resultados                                                |
 | `disabled`           | `boolean`                                                 | `false`                             | Deshabilita el input y los chips                                                                  |
 | `name`               | `string`                                                  | -                                   | Renderiza inputs ocultos para que el valor se envíe con formularios, uno por elemento en múltiple |
@@ -234,10 +234,10 @@ La opción activa recibe `data-highlighted`, así podés darle estilo además de
 
 Solo se renderiza cuando hay texto o un valor para limpiar.
 
-| Prop        | Tipo     | Por defecto | Descripción                |
-| ----------- | -------- | ----------- | -------------------------- |
-| `label`     | `string` | `'Clear'`   | Nombre accesible del botón |
-| `className` | `string` | -           | Clases CSS adicionales     |
+| Prop        | Tipo     | Por defecto         | Descripción                |
+| ----------- | -------- | ------------------- | -------------------------- |
+| `label`     | `string` | `'Clear selection'` | Nombre accesible del botón |
+| `className` | `string` | -                   | Clases CSS adicionales     |
 
 ### Combobox.Empty, Combobox.Group, Combobox.Label, Combobox.Separator
 

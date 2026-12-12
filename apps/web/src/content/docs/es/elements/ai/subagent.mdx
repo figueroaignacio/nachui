@@ -34,7 +34,7 @@ import { Subagent } from '@/ai/subagent';
 </Subagent>
 ```
 
-Un subagente puede hacer decenas de llamadas. En la conversación principal al usuario le alcanza con saber quién hizo qué y cómo terminó, así que se abre mientras corre y queda cerrado al terminar. Adentro va cualquier AI Element: [Tool](/docs/elements/ai/tool), [Terminal](/docs/elements/ai/terminal), incluso otro `Subagent`. La línea al costado muestra que todo pertenece a este.
+Un subagente puede hacer decenas de llamadas. En la conversación principal al usuario le alcanza con saber quién hizo qué y cómo terminó, así que se abre mientras corre y queda cerrado al terminar. Adentro va cualquier componente de AI Elements: [Tool](/docs/elements/ai/tool), [Terminal](/docs/elements/ai/terminal), incluso otro `Subagent`. La línea al costado muestra que todo pertenece a este.
 
 `Subagent.Result` es lo que le devolvió al agente principal. Suele ser lo único que vale la pena leer.
 

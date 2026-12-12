@@ -146,14 +146,14 @@ SettingsRow.Section
 
 ### SettingsRow.Value
 
-| Prop          | Tipo                      | Default    | Descripción                                     |
-| ------------- | ------------------------- | ---------- | ----------------------------------------------- |
-| `value`       | `string`                  | -          | El texto que se muestra en mono                 |
-| `copy`        | `boolean`                 | `false`    | Suma el botón de copiar                         |
-| `copyLabel`   | `string`                  | `'Copy'`   | Nombre accesible en reposo                      |
-| `copiedLabel` | `string`                  | `'Copied'` | Nombre accesible durante 1.5s después de copiar |
-| `onCopied`    | `(value: string) => void` | -          | Se llama después de escribir al portapapeles    |
-| `className`   | `string`                  | -          | Clases CSS adicionales                          |
+| Prop          | Tipo                      | Default    | Descripción                                                                                                          |
+| ------------- | ------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------- |
+| `value`       | `string`                  | -          | El texto que se muestra en mono                                                                                      |
+| `copy`        | `boolean`                 | `false`    | Suma el botón de copiar                                                                                              |
+| `copyLabel`   | `string`                  | -          | Nombre accesible en reposo. Sin ella el botón se llama "Copy" más la etiqueta de la fila, por ejemplo "Copy API key" |
+| `copiedLabel` | `string`                  | `'Copied'` | Nombre accesible durante 1.5s después de copiar                                                                      |
+| `onCopied`    | `(value: string) => void` | -          | Se llama después de escribir al portapapeles                                                                         |
+| `className`   | `string`                  | -          | Clases CSS adicionales                                                                                               |
 
 ### SettingsRow.Section
 

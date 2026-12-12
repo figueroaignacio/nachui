@@ -21,10 +21,10 @@ import { Textarea } from '@/components/textarea';
 ```
 
 ```tsx
-<Textarea label="Notas" description="Visible para todo el equipo." placeholder="Escribe algo" />
+<Textarea label="Notas" description="Visible para todo el equipo." placeholder="Escribí algo" />
 ```
 
-El label, la descripción, el error y el contador quedan asociados al textarea mediante `aria-describedby`, así que un lector de pantalla los anuncia juntos. El id se genera si no pasas uno.
+El label, la descripción, el error y el contador quedan asociados al textarea mediante `aria-describedby`, así que un lector de pantalla los anuncia juntos. El id se genera si no pasás uno.
 
 ## Variantes
 
@@ -62,10 +62,12 @@ Las partes se exponen para layouts personalizados:
 
 ```tsx
 <Textarea.Wrapper>
-  <Textarea.Label htmlFor="custom">Layout personalizado</Textarea.Label>
-  <Textarea.Description>Texto de ayuda.</Textarea.Description>
-  <textarea id="custom" />
-  <Textarea.Error>Algo salió mal.</Textarea.Error>
+  <Textarea.Label htmlFor="reason">Motivo</Textarea.Label>
+  <Textarea.Description>
+    Contale a quien administra el espacio por qué necesitás acceso.
+  </Textarea.Description>
+  <textarea id="reason" />
+  <Textarea.Error>Escribí al menos 20 caracteres para que tenga contexto.</Textarea.Error>
 </Textarea.Wrapper>
 ```
 

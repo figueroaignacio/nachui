@@ -81,21 +81,21 @@ The default filter is a case-insensitive match on label, description and keyword
 
 ### SearchCommand
 
-| Prop            | Type                                           | Default   | Description                                         |
-| --------------- | ---------------------------------------------- | --------- | --------------------------------------------------- |
-| `items`         | `SearchItem[]`                                 | -         | What the palette searches                           |
-| `open`          | `boolean`                                      | -         | Controlled open state                               |
-| `defaultOpen`   | `boolean`                                      | `false`   | Open state when uncontrolled                        |
-| `onOpenChange`  | `(open: boolean) => void`                      | -         | Called when the open state changes                  |
-| `hotkey`        | `string \| null`                               | `'k'`     | Key that toggles it with ⌘ or Ctrl; `null` disables |
-| `placeholder`   | `string`                                       | `Search…` | Text of the trigger and the input                   |
-| `emptyText`     | `string`                                       | -         | Shown when nothing matches                          |
-| `filter`        | `(item: SearchItem, query: string) => boolean` | -         | Replaces the default match                          |
-| `onSelect`      | `(item: SearchItem) => void`                   | -         | Called after the item's own `onSelect`              |
-| `closeOnSelect` | `boolean`                                      | `true`    | Close the dialog after a selection                  |
-| `labels`        | `Partial<SearchCommandLabels>`                 | English   | Placeholder, empty, hints and trigger name          |
-| `className`     | `string`                                       | -         | Additional CSS classes                              |
-| `children`      | `ReactNode`                                    | -         | Replaces the default trigger and dialog             |
+| Prop            | Type                                           | Default   | Description                                                                                                                                                      |
+| --------------- | ---------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`         | `SearchItem[]`                                 | -         | What the palette searches                                                                                                                                        |
+| `open`          | `boolean`                                      | -         | Controlled open state                                                                                                                                            |
+| `defaultOpen`   | `boolean`                                      | `false`   | Open state when uncontrolled                                                                                                                                     |
+| `onOpenChange`  | `(open: boolean) => void`                      | -         | Called when the open state changes                                                                                                                               |
+| `hotkey`        | `string \| null`                               | `'k'`     | Key that toggles it with ⌘ or Ctrl; `null` disables                                                                                                              |
+| `placeholder`   | `string`                                       | `Search…` | Text of the trigger and the input                                                                                                                                |
+| `emptyText`     | `string`                                       | -         | Shown when nothing matches                                                                                                                                       |
+| `filter`        | `(item: SearchItem, query: string) => boolean` | -         | Replaces the default match                                                                                                                                       |
+| `onSelect`      | `(item: SearchItem) => void`                   | -         | Called after the item's own `onSelect`                                                                                                                           |
+| `closeOnSelect` | `boolean`                                      | `true`    | Close the dialog after a selection                                                                                                                               |
+| `labels`        | `Partial<SearchCommandLabels>`                 | English   | Placeholder, empty, hints and trigger name. `empty` can be `(query) => string`; by default it reads `No results for "{query}". Try a shorter or different term.` |
+| `className`     | `string`                                       | -         | Additional CSS classes                                                                                                                                           |
+| `children`      | `ReactNode`                                    | -         | Replaces the default trigger and dialog                                                                                                                          |
 
 ### SearchItem
 

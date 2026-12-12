@@ -81,21 +81,21 @@ El filtro por defecto es una coincidencia sin distinguir mayúsculas sobre label
 
 ### SearchCommand
 
-| Prop            | Tipo                                           | Default   | Descripción                                         |
-| --------------- | ---------------------------------------------- | --------- | --------------------------------------------------- |
-| `items`         | `SearchItem[]`                                 | -         | Lo que busca la paleta                              |
-| `open`          | `boolean`                                      | -         | Estado abierto controlado                           |
-| `defaultOpen`   | `boolean`                                      | `false`   | Estado inicial cuando no es controlado              |
-| `onOpenChange`  | `(open: boolean) => void`                      | -         | Se llama cuando cambia el estado                    |
-| `hotkey`        | `string \| null`                               | `'k'`     | Tecla que la abre con ⌘ o Ctrl; `null` la desactiva |
-| `placeholder`   | `string`                                       | `Search…` | Texto del disparador y del input                    |
-| `emptyText`     | `string`                                       | -         | Se muestra cuando nada coincide                     |
-| `filter`        | `(item: SearchItem, query: string) => boolean` | -         | Reemplaza la coincidencia por defecto               |
-| `onSelect`      | `(item: SearchItem) => void`                   | -         | Se llama después del `onSelect` propio del item     |
-| `closeOnSelect` | `boolean`                                      | `true`    | Cierra el diálogo después de elegir                 |
-| `labels`        | `Partial<SearchCommandLabels>`                 | Inglés    | Placeholder, vacío, ayudas y nombre del disparador  |
-| `className`     | `string`                                       | -         | Clases CSS adicionales                              |
-| `children`      | `ReactNode`                                    | -         | Reemplaza el disparador y el diálogo por defecto    |
+| Prop            | Tipo                                           | Default   | Descripción                                                                                                                                                              |
+| --------------- | ---------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `items`         | `SearchItem[]`                                 | -         | Lo que busca la paleta                                                                                                                                                   |
+| `open`          | `boolean`                                      | -         | Estado abierto controlado                                                                                                                                                |
+| `defaultOpen`   | `boolean`                                      | `false`   | Estado inicial cuando no es controlado                                                                                                                                   |
+| `onOpenChange`  | `(open: boolean) => void`                      | -         | Se llama cuando cambia el estado                                                                                                                                         |
+| `hotkey`        | `string \| null`                               | `'k'`     | Tecla que la abre con ⌘ o Ctrl; `null` la desactiva                                                                                                                      |
+| `placeholder`   | `string`                                       | `Search…` | Texto del disparador y del input                                                                                                                                         |
+| `emptyText`     | `string`                                       | -         | Se muestra cuando nada coincide                                                                                                                                          |
+| `filter`        | `(item: SearchItem, query: string) => boolean` | -         | Reemplaza la coincidencia por defecto                                                                                                                                    |
+| `onSelect`      | `(item: SearchItem) => void`                   | -         | Se llama después del `onSelect` propio del item                                                                                                                          |
+| `closeOnSelect` | `boolean`                                      | `true`    | Cierra el diálogo después de elegir                                                                                                                                      |
+| `labels`        | `Partial<SearchCommandLabels>`                 | Inglés    | Placeholder, vacío, ayudas y nombre del disparador. `empty` puede ser `(query) => string`; por defecto dice `No results for "{query}". Try a shorter or different term.` |
+| `className`     | `string`                                       | -         | Clases CSS adicionales                                                                                                                                                   |
+| `children`      | `ReactNode`                                    | -         | Reemplaza el disparador y el diálogo por defecto                                                                                                                         |
 
 ### SearchItem
 

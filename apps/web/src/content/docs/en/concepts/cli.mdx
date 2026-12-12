@@ -91,13 +91,11 @@ src/
 | `-o, --overwrite` | Replace files that differ from the registry without asking                       |
 | `-y, --yes`       | Skip prompts: install missing packages, keep files that differ from the registry |
 
-A name that exists in more than one family, like `tool`, needs its family: `nachui add ai/tool`.
+A name that more than one component has, like `tool`, needs its full name: `nachui add ai/tool`.
 
 <Callout variant="success" className="mt-4">
   <Callout.Title>Tip</Callout.Title>
-  <Callout.Content>
-    Use `pnpm dlx nachui list` to see all available component slugs.
-  </Callout.Content>
+  <Callout.Content>Use `pnpm dlx nachui list` to see the name of every component.</Callout.Content>
 </Callout>
 
 ### list
@@ -117,7 +115,7 @@ Lists all components currently available in the NachUI registry.
     npm: react
 ```
 
-Each entry shows the component name, its slug (used with `add`, `update` and `remove`), and the npm packages it imports.
+Each entry shows the full name you pass to `add`, `update` and `remove`, the display name, and the npm packages it imports.
 
 ---
 
@@ -138,8 +136,8 @@ Fetches the latest version of an installed component and replaces your local fil
 <Callout variant="warning" className="mt-4">
   <Callout.Title>Warning</Callout.Title>
   <Callout.Content>
-    Running `update` will **overwrite your local changes** to that component. You will be asked to
-    confirm before the update is applied.
+    Running `update` **replaces your local changes** to that component. You will be asked to confirm
+    before the update is applied.
   </Callout.Content>
 </Callout>
 
@@ -164,7 +162,7 @@ Removes an installed component by deleting its file.
   <Command command="pnpm dlx nachui remove button" />
 </div>
 
-The command looks for the component in every family folder under `baseDir` and asks for confirmation before deleting it. Shared files such as `lib/cn.ts` are kept, because other components may use them. Pass `--yes` to skip the confirmation.
+The command looks for the component in every folder under `baseDir` (`ui/`, `ai/`, `layout/` and the rest) and asks for confirmation before deleting it. Shared files such as `lib/cn.ts` are kept, because other components may use them. Pass `--yes` to skip the confirmation.
 
 <Callout variant="warning" className="mt-4">
   <Callout.Title>Warning</Callout.Title>

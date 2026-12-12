@@ -1,6 +1,6 @@
 ---
 title: File Upload
-description: Arrastra y suelta o busca archivos, con validación, previews y un hook para interfaces propias.
+description: Arrastrá y soltá o buscá archivos, con validación, previews y un hook para interfaces propias.
 published: true
 date: 2026-08-31
 locale: es
@@ -24,7 +24,7 @@ import { FileUpload } from '@/components/file-upload';
 <FileUpload multiple maxFiles={3} maxSize={2 * 1024 * 1024} accept="image/*,.pdf">
   <FileUpload.Dropzone>
     <UploadIcon />
-    <p>Suelta archivos aquí o haz clic para buscar</p>
+    <p>Soltá archivos acá o elegilos de tu equipo</p>
   </FileUpload.Dropzone>
   <FileUpload.List />
   <FileUpload.Errors />
@@ -32,11 +32,11 @@ import { FileUpload } from '@/components/file-upload';
 </FileUpload>
 ```
 
-La raíz es dueña del input de archivos oculto y del estado: los archivos aceptados, los errores de validación y si hay algo arrastrándose encima. El dropzone abre el selector con clic, Enter o Espacio y acepta drops. `List` renderiza un `Item` por archivo con preview, nombre, tamaño y un botón para quitarlo, y acepta una función de render cuando quieres tu propia fila. Las imágenes reciben un preview con object URL que se libera cuando el archivo sale de la lista.
+La raíz es dueña del input de archivos oculto y del estado: los archivos aceptados, los errores de validación y si hay algo arrastrándose encima. El dropzone abre el selector con clic, Enter o Espacio y acepta drops. `List` renderiza un `Item` por archivo con preview, nombre, tamaño y un botón para quitarlo, y acepta una función de render cuando querés tu propia fila. Las imágenes reciben un preview con object URL que se libera cuando el archivo sale de la lista.
 
 ## Composición
 
-Usa la siguiente composición para construir un `FileUpload`:
+Usá la siguiente composición para construir un `FileUpload`:
 
 ```tree
 FileUpload
@@ -55,7 +55,7 @@ FileUpload
 
 ### Múltiple con límites
 
-`multiple` sigue agregando a la lista. `maxFiles`, `maxSize` y `accept` rechazan lo que no encaja y los motivos aparecen en `Errors`. Un lote que superaría `maxFiles` se rechaza completo.
+`multiple` sigue agregando a la lista. `maxFiles`, `maxSize` y `accept` rechazan lo que no encaja y los motivos aparecen en `Errors`, escritos para que la persona sepa qué hacer: `"report.zip" is larger than 2 MB. Choose a smaller file.`, `"notes.txt" can't be added. Use images or PDF.` Un lote que superaría `maxFiles` se rechaza completo con "You can add up to 3 files. Remove one to add another." ("You can add 1 file. Remove it to add another." cuando el límite es uno).
 
 <ComponentPreview component="file-upload" demo="multiple" />
 
@@ -73,7 +73,7 @@ Una sola imagen con el preview dentro del propio dropzone. `useFileUploadContext
 
 ### Progreso
 
-Pasa una función de render a `List` y compón las partes del item alrededor de tu propia lógica de subida. Esta demo simula la subida con un timer y una barra `Progress`.
+Pasá una función de render a `List` y componé las partes del item alrededor de tu propia lógica de subida. Esta demo simula la subida con un timer y una barra `Progress`.
 
 <ComponentPreview component="file-upload" demo="upload-progress" />
 
@@ -148,6 +148,6 @@ const { files, errors, isDragging, openFileDialog, getInputProps, getDropzonePro
 
 ### FileUpload.Dropzone, FileUpload.Trigger, FileUpload.ItemPreview, FileUpload.ItemInfo, FileUpload.ItemRemove, FileUpload.Errors, FileUpload.Clear
 
-Partes conectadas al estado compartido. Cada una acepta `className` y los atributos estándar del elemento que renderiza. `ItemRemove` acepta una prop `label` para su nombre accesible, `"Remove file"` por defecto.
+Partes conectadas al estado compartido. Cada una acepta `className` y los atributos estándar del elemento que renderiza. `ItemRemove` acepta una prop `label` para su nombre accesible, `"Remove {nombre del archivo}"` por defecto, por ejemplo "Remove report.pdf".
 
 Cuando un botón de quitar o `Clear` desaparece con el foco encima, el foco pasa al siguiente botón de quitar, o vuelve al dropzone o al trigger si la lista queda vacía, así quien usa teclado nunca termina en el body de la página.

@@ -146,14 +146,14 @@ SettingsRow.Section
 
 ### SettingsRow.Value
 
-| Prop          | Type                      | Default    | Description                            |
-| ------------- | ------------------------- | ---------- | -------------------------------------- |
-| `value`       | `string`                  | -          | The text shown in mono                 |
-| `copy`        | `boolean`                 | `false`    | Adds the copy button                   |
-| `copyLabel`   | `string`                  | `'Copy'`   | Accessible name at rest                |
-| `copiedLabel` | `string`                  | `'Copied'` | Accessible name for 1.5s after copying |
-| `onCopied`    | `(value: string) => void` | -          | Called after the clipboard write       |
-| `className`   | `string`                  | -          | Additional CSS classes                 |
+| Prop          | Type                      | Default    | Description                                                                                            |
+| ------------- | ------------------------- | ---------- | ------------------------------------------------------------------------------------------------------ |
+| `value`       | `string`                  | -          | The text shown in mono                                                                                 |
+| `copy`        | `boolean`                 | `false`    | Adds the copy button                                                                                   |
+| `copyLabel`   | `string`                  | -          | Accessible name at rest. Without it the button is named "Copy" plus the row label, like "Copy API key" |
+| `copiedLabel` | `string`                  | `'Copied'` | Accessible name for 1.5s after copying                                                                 |
+| `onCopied`    | `(value: string) => void` | -          | Called after the clipboard write                                                                       |
+| `className`   | `string`                  | -          | Additional CSS classes                                                                                 |
 
 ### SettingsRow.Section
 

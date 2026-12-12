@@ -84,14 +84,14 @@ Set `status="running"` and keep appending to `output`. A cursor blinks at the en
 | --------------- | -------------------------------------------- | ----------------------- | ----------------------------- |
 | `label`         | `string`                                     | `"Output of <command>"` | Accessible name of the region |
 | `renderLine`    | `(line: string, index: number) => ReactNode` | -                       | Renders each line yourself    |
-| `finishedLabel` | `(exitCode?: number) => string`              | `"Command finished..."` | Announced when the run ends   |
+| `finishedLabel` | `(exitCode?: number) => string`              | `"Command finished…"`   | Announced when the run ends   |
 | `className`     | `string`                                     | -                       | Additional CSS classes        |
 
 ### Terminal.CopyButton
 
-| Prop          | Type                       | Default         | Description                    |
-| ------------- | -------------------------- | --------------- | ------------------------------ |
-| `copyLabel`   | `string`                   | `'Copy output'` | Accessible name                |
-| `copiedLabel` | `string`                   | `'Copied'`      | Name and message after copying |
-| `failedLabel` | `string`                   | `'Copy failed'` | Message when the copy fails    |
-| `onCopied`    | `(output: string) => void` | -               | Called after a successful copy |
+| Prop          | Type                       | Default           | Description                    |
+| ------------- | -------------------------- | ----------------- | ------------------------------ |
+| `copyLabel`   | `string`                   | `'Copy output'`   | Accessible name                |
+| `copiedLabel` | `string`                   | `'Copied'`        | Name and message after copying |
+| `failedLabel` | `string`                   | `"Couldn't copy"` | Message when the copy fails    |
+| `onCopied`    | `(output: string) => void` | -                 | Called after a successful copy |

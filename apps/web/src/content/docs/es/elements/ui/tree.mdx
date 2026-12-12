@@ -21,7 +21,7 @@ import { Tree } from '@/components/tree';
 ```
 
 ```tsx
-<Tree defaultExpanded={['src']}>
+<Tree label="Archivos del proyecto" defaultExpanded={['src']}>
   <Tree.Item value="src" label="src">
     <Tree.Item value="src/index.ts" label="index.ts" />
   </Tree.Item>
@@ -33,7 +33,7 @@ Un item con hijos es una rama: al hacer clic alterna la expansión. Un item sin 
 
 ## Composición
 
-Usa la siguiente composición para construir un `Tree`:
+Usá la siguiente composición para construir un `Tree`:
 
 ```tree
 Tree
@@ -51,7 +51,7 @@ Tree
 
 ### Iconos
 
-Pasa `icon` en cada nodo y `iconOpen` en las ramas que cambian al expandirse, como las carpetas.
+Pasá `icon` en cada nodo y `iconOpen` en las ramas que cambian al expandirse, como las carpetas.
 
 <ComponentPreview component="tree" demo="icons" />
 
@@ -88,7 +88,7 @@ Pasa `icon` en cada nodo y `iconOpen` en las ramas que cambian al expandirse, co
 | `indent`           | `number`                       | `16`        | Píxeles de sangría por nivel                 |
 | `toggleIcon`       | `'chevron' \| 'plus-minus'`    | `'chevron'` | Estilo del icono de expandir y colapsar      |
 | `showLines`        | `boolean`                      | `false`     | Dibuja guías entre niveles                   |
-| `label`            | `string`                       | `'Tree'`    | Nombre accesible del árbol                   |
+| `label`            | `string`                       | -           | Nombre accesible del árbol. **Obligatorio.** |
 | `className`        | `string`                       | -           | Clases CSS adicionales                       |
 
 ### Tree.Item
