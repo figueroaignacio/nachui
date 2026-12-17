@@ -61,7 +61,6 @@ export async function ComponentDocView({ doc, preview }: ComponentDocViewProps) 
         defaultKey={`${preview.component}/${preview.demo}`}
         defaultDemo={Demo ? <Demo /> : null}
         installHref={installHref}
-        soloKey={doc.slugAsParams.replace(/^elements\//, '')}
       >
         <article className="@container min-w-0 pb-4">
           <header className="mt-2 mb-12">

@@ -793,57 +793,6 @@
     "doc": "Documentation",
     "code": "Demo code",
     "play": "Play",
-    "playing": "Playing",
-    "inspector": {
-      "toggle": "Inspect",
-      "panel": "Inspector",
-      "hint": "Point at any part of the component to read its box, spacing, type, colors and motion. Drag the background to move it, Ctrl and the wheel to zoom.",
-      "zoomLabel": "Zoom",
-      "zoomIn": "Zoom in",
-      "zoomOut": "Zoom out",
-      "reset": "Center",
-      "box": "Box",
-      "type": "Type and color",
-      "still": "No transition",
-      "speedLabel": "Speed",
-      "traceEmpty": "Use the component and the curve of what moved stays here.",
-      "duration": "Took {ms} ms at 1×",
-      "channels": {
-        "scale": "scale",
-        "x": "x",
-        "y": "y",
-        "opacity": "opacity"
-      },
-      "rows": {
-        "size": "Size",
-        "padding": "Padding",
-        "margin": "Margin",
-        "gap": "Gap",
-        "radius": "Radius",
-        "font": "Type",
-        "color": "Color",
-        "background": "Background",
-        "shadow": "Shadow",
-        "opacity": "Opacity"
-      },
-      "view": "View",
-      "demo": "Demo",
-      "solo": "Solo",
-      "noProps": "Nothing to change here: it takes no props that change how it looks.",
-      "copy": "Copy",
-      "copied": "Copied",
-      "tabs": {
-        "props": "Props",
-        "element": "Element",
-        "motion": "Motion"
-      },
-      "code": "Code",
-      "path": "Path",
-      "state": "State",
-      "transitions": "Transitions",
-      "propsHint": "Change a prop and the code updates. Copy it as it is.",
-      "pointHint": "Point at the component to measure it.",
-      "motionHint": "Use the component: its last move stays drawn here. Slow it down to follow it."
-    }
+    "playing": "Playing"
   }
 }

@@ -793,57 +793,6 @@
     "doc": "Documentación",
     "code": "Código del demo",
     "play": "Reproducir",
-    "playing": "Reproduciendo",
-    "inspector": {
-      "toggle": "Inspeccionar",
-      "panel": "Inspector",
-      "hint": "Pasá el puntero por cualquier parte del componente para leer su caja, espacios, texto, colores y motion. Arrastrá el fondo para moverlo, Ctrl y la rueda para el zoom.",
-      "zoomLabel": "Zoom",
-      "zoomIn": "Acercar",
-      "zoomOut": "Alejar",
-      "reset": "Centrar",
-      "box": "Caja",
-      "type": "Texto y color",
-      "still": "Sin transición",
-      "speedLabel": "Velocidad",
-      "traceEmpty": "Usá el componente y acá queda la curva de lo que se movió.",
-      "duration": "Duró {ms} ms a 1×",
-      "channels": {
-        "scale": "escala",
-        "x": "x",
-        "y": "y",
-        "opacity": "opacidad"
-      },
-      "rows": {
-        "size": "Tamaño",
-        "padding": "Padding",
-        "margin": "Margin",
-        "gap": "Gap",
-        "radius": "Radio",
-        "font": "Texto",
-        "color": "Color",
-        "background": "Fondo",
-        "shadow": "Sombra",
-        "opacity": "Opacidad"
-      },
-      "view": "Vista",
-      "demo": "Demo",
-      "solo": "Solo",
-      "noProps": "Nada para cambiar acá: no tiene props que cambien cómo se ve.",
-      "copy": "Copiar",
-      "copied": "Copiado",
-      "tabs": {
-        "props": "Props",
-        "element": "Elemento",
-        "motion": "Movimiento"
-      },
-      "code": "Código",
-      "path": "Ruta",
-      "state": "Estado",
-      "transitions": "Transiciones",
-      "propsHint": "Cambiá una prop y el código se actualiza. Copialo tal cual.",
-      "pointHint": "Pasá el puntero por el componente para medirlo.",
-      "motionHint": "Usá el componente: su último movimiento queda dibujado acá. Bajá la velocidad para seguirlo."
-    }
+    "playing": "Reproduciendo"
   }
 }
