@@ -1,20 +1,15 @@
 import { useDocsSections } from '@/hooks/use-docs-sections';
 import { useMemo } from 'react';
+import { getReadingOrder } from '../lib/docs-tree';
 
 export function useDocsNavigation(currentPath: string) {
-  const docsNavigation = useDocsSections();
+  const sections = useDocsSections();
 
-  const { prev, next } = useMemo(() => {
-    const allItems = docsNavigation.flatMap((section) => section.items);
-    const currentIndex = allItems.findIndex((item) => item.href === currentPath);
+  return useMemo(() => {
+    const pages = getReadingOrder(sections);
+    const index = pages.findIndex((page) => page.href === currentPath);
+    if (index === -1) return { prev: null, next: null };
 
-    if (currentIndex === -1) return { prev: null, next: null };
-
-    return {
-      prev: currentIndex > 0 ? allItems[currentIndex - 1] : null,
-      next: currentIndex < allItems.length - 1 ? allItems[currentIndex + 1] : null,
-    };
-  }, [docsNavigation, currentPath]);
-
-  return { prev, next };
+    return { prev: pages[index - 1] ?? null, next: pages[index + 1] ?? null };
+  }, [sections, currentPath]);
 }

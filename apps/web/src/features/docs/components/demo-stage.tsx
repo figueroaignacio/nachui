@@ -1,6 +1,5 @@
 'use client';
 
-import { ThemeToggle } from '@/components/common/theme-toggle';
 import { useChatStore } from '@/features/chat/store/chat-store';
 import { CodeIcon } from '@repo/ui/icons/code';
 import { PlayFilledIcon } from '@repo/ui/icons/play-filled';
@@ -177,7 +176,6 @@ export function DemoStage({
               >
                 <CodeIcon size={15} aria-hidden="true" />
               </button>
-              <ThemeToggle />
             </div>
           </div>
 

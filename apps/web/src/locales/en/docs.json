@@ -770,8 +770,9 @@
     "updated": "Updated"
   },
   "sidebar": {
-    "all": "All",
-    "filterLabel": "Filter the sidebar by section",
+    "filter": "Find a page",
+    "back": "Back to all sections",
+    "overview": "Overview",
     "hide": "Hide sidebar",
     "show": "Show sidebar",
     "catalog": "Catalog"

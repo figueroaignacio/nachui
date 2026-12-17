@@ -5,7 +5,6 @@ import { useChatStore } from '@/features/chat/store/chat-store';
 import { OPEN_SEARCH_EVENT } from '@/features/shell/components/site-header';
 import { useMenuStore } from '@/features/shell/store/menu-store';
 import { usePathname } from '@/i18n/navigation';
-import { getDocsSections } from '@/lib/docs-navigation';
 import { Drawer } from '@repo/ui/components/drawer';
 import { ListIcon } from '@repo/ui/icons/list';
 import { MenuIcon } from '@repo/ui/icons/menu';
@@ -16,6 +15,8 @@ import { useReducedMotion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useDocsTree } from '../hooks/use-docs-tree';
+import { findGroup } from '../lib/docs-tree';
 
 type Heading = { id: string; text: string; level: number };
 
@@ -50,7 +51,6 @@ function readHeadings(): Heading[] {
  * assistant. It replaces the sidebar drawer below desktop.
  */
 export function DocsIsland() {
-  const t = useTranslations('docs');
   const tHeader = useTranslations('ui.header');
   const pathname = usePathname();
   const mounted = useMounted();
@@ -66,9 +66,9 @@ export function DocsIsland() {
     return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
-  const sections = getDocsSections(t);
-  const section = sections.find((entry) => entry.items.some((item) => item.href === pathname));
-  const page = section?.items.find((item) => item.href === pathname);
+  const tree = useDocsTree();
+  const group = findGroup(tree, pathname);
+  const page = (group?.items ?? tree.links).find((item) => item.href === pathname);
 
   const goTo = (id: string) => {
     setTocOpen(false);
@@ -101,7 +101,7 @@ export function DocsIsland() {
         >
           <MenuIcon size={18} aria-hidden="true" className="shrink-0" />
           <span className="flex min-w-0 flex-col leading-tight">
-            {section && <span className="truncate text-xs opacity-75">{section.title}</span>}
+            {group && <span className="truncate text-xs opacity-75">{group.title}</span>}
             <span className="truncate text-[15px] font-medium">
               {page?.title ?? tHeader('menu')}
             </span>

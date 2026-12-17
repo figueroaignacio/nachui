@@ -212,6 +212,16 @@ function collectUnquotedColons(problems) {
   walk(DOCS_ROOT);
 }
 
+/** Route groups, like `(docs)`, are folders that do not show in the URL. */
+function hasAppPage(href) {
+  const root = join(APP_ROOT, 'src/app/[locale]');
+  const groups = readdirSync(root).filter((name) => /^\(.+\)$/.test(name));
+  return ['', ...groups].some((group) => {
+    const page = join(root, group, href.slice(1), 'page.tsx');
+    return statSync(page, { throwIfNoEntry: false })?.isFile() ?? false;
+  });
+}
+
 function main() {
   const brickSlugs = readBrickSlugs();
   const problems = [];
@@ -253,12 +263,7 @@ function main() {
 
       // Static app routes (/components, /about, ...) pass when their
       // page.tsx exists; localised content lives in the messages, not files.
-      const appPage = join(APP_ROOT, 'src/app/[locale]', href.slice(1), 'page.tsx');
-      try {
-        if (statSync(appPage).isFile()) continue;
-      } catch {
-        // fall through to unchecked
-      }
+      if (hasAppPage(href)) continue;
 
       unchecked.push(`[${locale}] ${href}  (${source})`);
     }

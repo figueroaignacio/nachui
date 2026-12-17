@@ -7,7 +7,7 @@ const TILES = Array.from({ length: 6 }, (_, index) => index);
 /** The catalog while it loads: its header, the filters and the first tiles. */
 export default function CatalogLoading() {
   return (
-    <div aria-busy="true" className="mx-auto w-full max-w-[70rem] pt-10 pb-24 sm:pt-14">
+    <div aria-busy="true" className="mx-auto w-full max-w-[70rem] pt-10 pb-24 sm:pt-14 lg:pt-12">
       <Skeleton className="h-9 w-44 lg:h-10" />
       <Skeleton className="mt-4 h-6 w-full max-w-[52ch]" />
       <div className="mt-7 flex flex-wrap items-center gap-2">

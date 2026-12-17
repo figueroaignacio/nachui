@@ -696,34 +696,17 @@ body:has(.hero-stage) .site-header {
     border-radius: var(--radius-lg);
     background-color: var(--island);
     box-shadow: var(--elevation-xs);
-    transition:
-      opacity 320ms ease-out,
-      transform 460ms cubic-bezier(0.22, 1.2, 0.36, 1);
-  }
-
-  body[data-docs-sidebar='collapsed']:has([data-docs-grid]) [data-sidebar-rail]::before {
-    opacity: 0;
-    transform: translateX(-1.25rem) scale(0.98);
-    transition:
-      opacity 160ms ease-in,
-      transform 200ms ease-in;
-  }
-
-  [dir='rtl']
-    body[data-docs-sidebar='collapsed']:has([data-docs-grid])
-    [data-sidebar-rail]::before {
-    transform: translateX(1.25rem) scale(0.98);
   }
 
   /*
-   * Collapsing: the sidebar column closes with a soft overshoot and the stage
-   * grows into it. The rail keeps its width, so nothing inside reflows while
-   * the column moves; its contents slide out of focus toward the edge, and on
-   * the way back they arrive one after the other. The button never moves: it
-   * ends up floating over the corner of the stage.
+   * Collapsing: the sidebar column closes and the stage grows into it. The rail
+   * keeps its width, so nothing inside reflows while the column moves; it only
+   * fades. The button never moves: it ends up over the corner of the stage.
    */
   body:has([data-docs-grid]) [data-docs-grid] {
-    transition: grid-template-columns 420ms cubic-bezier(0.22, 1.12, 0.36, 1);
+    transition:
+      grid-template-columns 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      gap 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body:has([data-docs-grid]) [data-docs-grid] > aside {
@@ -735,69 +718,38 @@ body:has(.hero-stage) .site-header {
     width: 19rem;
   }
 
-  body:has([data-docs-grid]) [data-sidebar-nav],
+  body:has([data-docs-grid]) [data-sidebar-rail]::before,
   body:has([data-docs-grid]) [data-sidebar-extra] {
     transition:
-      opacity 320ms ease-out,
-      transform 460ms cubic-bezier(0.22, 1.2, 0.36, 1),
-      filter 320ms ease-out,
+      opacity 200ms ease-out,
       visibility 0s;
   }
 
-  body:has([data-docs-grid]) [data-sidebar-extra] {
-    transition-delay: 70ms;
-  }
-
-  body:has([data-docs-grid]) [data-sidebar-nav] {
-    transition-delay: 130ms;
-  }
-
-  body[data-docs-sidebar='collapsed']:has([data-docs-grid]) [data-docs-grid] {
+  [data-docs-sidebar='collapsed'] body:has([data-docs-grid]) [data-docs-grid] {
     grid-template-columns: 0rem minmax(0, 1fr);
     gap: 0;
   }
 
-  body[data-docs-sidebar='collapsed']:has([data-docs-grid]) [data-sidebar-rail] {
+  [data-docs-sidebar='collapsed'] body:has([data-docs-grid]) [data-sidebar-rail] {
     pointer-events: none;
   }
 
-  body[data-docs-sidebar='collapsed']:has([data-docs-grid]) [data-sidebar-rail] button {
+  [data-docs-sidebar='collapsed'] body:has([data-docs-grid]) [data-sidebar-toggle] {
     pointer-events: auto;
   }
 
-  body[data-docs-sidebar='collapsed']:has([data-docs-grid]) [data-sidebar-nav],
-  body[data-docs-sidebar='collapsed']:has([data-docs-grid]) [data-sidebar-extra] {
+  [data-docs-sidebar='collapsed'] body:has([data-docs-grid]) [data-sidebar-rail]::before,
+  [data-docs-sidebar='collapsed'] body:has([data-docs-grid]) [data-sidebar-extra] {
     visibility: hidden;
     opacity: 0;
-    filter: blur(6px);
-    transform: translateX(-1.25rem) scale(0.96);
     transition:
-      opacity 160ms ease-in,
-      transform 200ms ease-in,
-      filter 160ms ease-in,
-      visibility 0s 200ms;
-  }
-
-  [dir='rtl'] body[data-docs-sidebar='collapsed']:has([data-docs-grid]) [data-sidebar-nav],
-  [dir='rtl'] body[data-docs-sidebar='collapsed']:has([data-docs-grid]) [data-sidebar-extra] {
-    transform: translateX(1.25rem) scale(0.96);
+      opacity 120ms ease-in,
+      visibility 0s 120ms;
   }
 
   @media (prefers-reduced-motion: reduce) {
     body:has([data-docs-grid]) [data-docs-grid] {
       transition: none;
-    }
-
-    body:has([data-docs-grid]) [data-sidebar-rail]::before {
-      transform: none !important;
-      transition: opacity 150ms linear;
-    }
-
-    body:has([data-docs-grid]) [data-sidebar-nav],
-    body:has([data-docs-grid]) [data-sidebar-extra] {
-      filter: none !important;
-      transform: none !important;
-      transition: opacity 150ms linear;
     }
   }
 }

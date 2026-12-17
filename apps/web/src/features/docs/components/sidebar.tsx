@@ -4,138 +4,23 @@ import { LocaleSwitcher } from '@/components/common/locale-switcher';
 import { Logo } from '@/components/common/logo';
 import { ThemeToggle } from '@/components/common/theme-toggle';
 import { useChatStore } from '@/features/chat/store/chat-store';
-import { OPEN_SEARCH_EVENT } from '@/features/shell/components/site-header';
-import { Link, usePathname } from '@/i18n/navigation';
-import type { DocItem, DocSection } from '@/lib/definitions';
-import { getDocsSections } from '@/lib/docs-navigation';
-import { ChevronRightIcon } from '@repo/ui/icons/chevron-right';
-import { LayoutGridIcon } from '@repo/ui/icons/layout-grid';
+import { useMounted } from '@/hooks/use-mounted';
+import { Link } from '@/i18n/navigation';
 import { PanelLeftIcon } from '@repo/ui/icons/panel-left';
-import { PanelLeftFilledIcon } from '@repo/ui/icons/panel-left-filled';
-import { SearchIcon } from '@repo/ui/icons/search';
 import { SparklesIcon } from '@repo/ui/icons/sparkles';
 import { cn } from '@repo/ui/lib/cn';
-import { scrollFadeStyle, useScrollEdges } from '@repo/ui/lib/scroll-hint';
-import { AnimatePresence } from 'motion/react';
 import { useTranslations } from 'next-intl';
-import * as React from 'react';
-import { revealActiveLink, sectionOf } from '../lib/section-filters';
-import type { SidebarPreview as SidebarPreviewData } from '../lib/sidebar-previews';
-import { SidebarPreview } from './sidebar-preview';
+import { useSidebarState } from '../hooks/use-sidebar-state';
+import { REVEAL_ACTIVE_LINK_SCRIPT } from '../lib/reveal-active-link';
+import { DocsNav, docsRow } from './docs-nav';
 
-const PREVIEW_OPEN_DELAY = 350;
-const PREVIEW_CLOSE_DELAY = 150;
-
-const iconButton =
-  'text-muted-foreground hover:text-foreground hover:bg-secondary focus-visible:ring-ring inline-flex size-9.5 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none';
-const sectionRow =
-  'text-foreground hover:bg-secondary focus-visible:ring-ring flex h-11 items-center rounded-md px-2.5 text-base font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset';
-
-interface SidebarProps {
-  previews?: Record<string, SidebarPreviewData>;
-}
-
-interface HoveredItem {
-  item: DocItem;
-  preview: SidebarPreviewData;
-  rect: DOMRect;
-  edge: number;
-}
-
-export function Sidebar({ previews = {} }: SidebarProps) {
-  const pathname = usePathname();
-  const [hovered, setHovered] = React.useState<HoveredItem | null>(null);
-  const previewTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-  const isPreviewOpen = React.useRef(false);
-  const navRef = React.useRef<HTMLElement>(null);
-  const { track: trackNav, edges: navEdges } = useScrollEdges<HTMLElement>('y');
-  const setNav = React.useCallback(
-    (node: HTMLElement | null) => {
-      navRef.current = node;
-      trackNav(node);
-    },
-    [trackNav],
-  );
-
-  React.useEffect(() => {
-    isPreviewOpen.current = hovered !== null;
-  }, [hovered]);
-
-  const clearPreviewTimer = React.useCallback(() => {
-    if (previewTimer.current) clearTimeout(previewTimer.current);
-    previewTimer.current = null;
-  }, []);
-
-  const showPreview = React.useCallback(
-    (item: DocItem, rect: DOMRect) => {
-      const preview = previews[item.href];
-      const nav = navRef.current;
-      clearPreviewTimer();
-      if (!preview || !nav) {
-        previewTimer.current = setTimeout(() => setHovered(null), PREVIEW_CLOSE_DELAY);
-        return;
-      }
-      const next = { item, preview, rect, edge: nav.getBoundingClientRect().right };
-      if (isPreviewOpen.current) {
-        setHovered(next);
-        return;
-      }
-      previewTimer.current = setTimeout(() => setHovered(next), PREVIEW_OPEN_DELAY);
-    },
-    [previews, clearPreviewTimer],
-  );
-
-  const hidePreview = React.useCallback(() => {
-    clearPreviewTimer();
-    previewTimer.current = setTimeout(() => setHovered(null), PREVIEW_CLOSE_DELAY);
-  }, [clearPreviewTimer]);
-
-  React.useEffect(() => clearPreviewTimer, [pathname, clearPreviewTimer]);
-
-  const t = useTranslations('docs');
+export function Sidebar() {
+  const t = useTranslations('docs.sidebar');
   const tHeader = useTranslations('ui.header');
-  const tBadges = useTranslations('docs.badges');
   const openChat = useChatStore((state) => state.openChat);
-  const [collapsed, setCollapsed] = React.useState(false);
-
-  React.useEffect(() => {
-    if (collapsed) document.body.dataset.docsSidebar = 'collapsed';
-    else delete document.body.dataset.docsSidebar;
-    return () => {
-      delete document.body.dataset.docsSidebar;
-    };
-  }, [collapsed]);
-
-  const toggleSidebar = () => setCollapsed((current) => !current);
-  const docsNavigation = getDocsSections(t);
-
-  const current = React.useMemo(
-    () => sectionOf(docsNavigation, pathname),
-    [docsNavigation, pathname],
-  );
-  const [openSection, setOpenSection] = React.useState<string | null>(current);
-  const [renderedPath, setRenderedPath] = React.useState(pathname);
-
-  if (renderedPath !== pathname) {
-    setRenderedPath(pathname);
-    setOpenSection(current);
-    setHovered(null);
-  }
-  React.useEffect(() => {
-    const nav = navRef.current;
-    if (nav) revealActiveLink(nav, 0, 0.85);
-  }, [current, pathname]);
-
-  React.useEffect(() => {
-    const nav = navRef.current;
-    if (!nav) return;
-    const close = () => {
-      clearPreviewTimer();
-      setHovered(null);
-    };
-    nav.addEventListener('scroll', close, { passive: true });
-    return () => nav.removeEventListener('scroll', close);
-  }, [clearPreviewTimer]);
+  const { collapsed, toggle } = useSidebarState();
+  const mounted = useMounted();
+  const toggleLabel = collapsed ? t('show') : t('hide');
 
   return (
     <aside className="hidden lg:block">
@@ -143,167 +28,49 @@ export function Sidebar({ previews = {} }: SidebarProps) {
         data-sidebar-rail
         className="sticky top-[calc(var(--site-header-height)+2.5rem)] grid h-[calc(100vh-var(--site-header-height)-4.5rem)] gap-3"
       >
-        <div data-sidebar-head className="flex items-center gap-2">
+        <div className="flex items-center gap-2">
           <button
             type="button"
-            aria-label={collapsed ? t('sidebar.show') : t('sidebar.hide')}
+            data-sidebar-toggle
+            aria-label={toggleLabel}
+            title={toggleLabel}
             aria-expanded={!collapsed}
-            onClick={toggleSidebar}
-            className="bg-secondary text-muted-strong hover:text-foreground focus-visible:ring-ring inline-flex size-9.5 shrink-0 items-center justify-center rounded-md shadow-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            onClick={toggle}
+            className="bg-island text-muted-foreground hover:text-foreground hover:bg-secondary focus-visible:ring-ring inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none"
           >
-            {collapsed ? (
-              <PanelLeftIcon size={18} aria-hidden="true" />
-            ) : (
-              <PanelLeftFilledIcon size={18} aria-hidden="true" />
-            )}
+            <PanelLeftIcon size={18} aria-hidden="true" />
           </button>
-          <div data-sidebar-extra className="flex min-w-0 flex-1 items-center gap-1">
-            <Link
-              href="/"
-              aria-label={tHeader('homeLink')}
-              className="text-foreground focus-visible:ring-ring flex min-w-0 items-center gap-2.5 rounded-sm ps-1 text-[17px] font-semibold tracking-tight focus-visible:ring-2 focus-visible:outline-none"
-            >
-              <Logo withText size={20} />
-            </Link>
-            <button
-              type="button"
-              aria-label={tHeader('search')}
-              title={tHeader('search')}
-              onClick={() => window.dispatchEvent(new Event(OPEN_SEARCH_EVENT))}
-              className={cn(iconButton, 'ms-auto')}
-            >
-              <SearchIcon size={18} aria-hidden="true" />
-            </button>
-          </div>
+          <Link
+            data-sidebar-extra
+            href="/"
+            aria-label={tHeader('homeLink')}
+            className="focus-visible:ring-ring flex h-9 items-center rounded-sm px-1 focus-visible:ring-2 focus-visible:outline-none"
+          >
+            <Logo withText size={20} />
+          </Link>
         </div>
 
-        <nav
-          ref={setNav}
-          data-sidebar-nav
-          style={scrollFadeStyle('y', navEdges)}
-          className="hide-scrollbar relative flex min-h-0 flex-col gap-1 overflow-y-scroll pb-6"
-        >
-          <Link
-            href="/components"
-            aria-current={pathname === '/components' ? 'page' : undefined}
-            className={cn(sectionRow, 'gap-2.5')}
-          >
-            <LayoutGridIcon size={17} aria-hidden="true" className="text-muted-foreground" />
-            {t('sidebar.catalog')}
-          </Link>
-          {docsNavigation.map((section: DocSection) => {
-            const isOpen = openSection === section.id;
-            const panelId = `docs-sidebar-${section.id}`;
-            return (
-              <div key={section.id} data-section={section.id}>
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => setOpenSection(isOpen ? null : section.id)}
-                  className={cn(sectionRow, 'w-full cursor-pointer gap-2.5 text-start')}
-                >
-                  <span className="min-w-0 flex-1 truncate">{section.title}</span>
-                  <span className="text-muted-foreground font-mono text-xs font-normal tabular-nums">
-                    {section.items.length}
-                  </span>
-                  <ChevronRightIcon
-                    size={16}
-                    aria-hidden="true"
-                    className={cn(
-                      'text-muted-foreground transition-transform duration-200 motion-reduce:transition-none rtl:-scale-x-100',
-                      isOpen && 'rotate-90 rtl:rotate-90',
-                    )}
-                  />
-                </button>
-                <div
-                  id={panelId}
-                  inert={!isOpen}
-                  className={cn(
-                    'grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none',
-                    isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
-                  )}
-                >
-                  <ul className="flex min-h-0 flex-col gap-0.5 overflow-hidden">
-                    {section.items.map((item: DocItem) => {
-                      const isActive = pathname === item.href;
-                      return (
-                        <li key={item.href} className="last:pb-2">
-                          <Link
-                            href={item.href}
-                            target={item.target}
-                            rel={item.target ? 'noopener noreferrer' : undefined}
-                            aria-current={isActive ? 'page' : undefined}
-                            onPointerEnter={(event) => {
-                              if (event.pointerType !== 'mouse') return;
-                              showPreview(item, event.currentTarget.getBoundingClientRect());
-                            }}
-                            onPointerLeave={hidePreview}
-                            onClick={() => {
-                              clearPreviewTimer();
-                              setHovered(null);
-                            }}
-                            className={cn(
-                              'focus-visible:ring-ring flex h-9.5 items-center gap-2.5 rounded-md px-2.5 text-[15px] transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
-                              isActive
-                                ? 'bg-secondary text-foreground font-medium shadow-xs'
-                                : 'text-muted-foreground hover:text-foreground',
-                            )}
-                          >
-                            <span
-                              aria-hidden="true"
-                              className={cn(
-                                'size-1.5 shrink-0 rounded-full',
-                                isActive ? 'bg-brand' : 'bg-transparent',
-                              )}
-                            />
-                            <span className="min-w-0 flex-1 truncate">{item.title}</span>
-                            {item.badge ? (
-                              <span className="text-brand-text text-xs font-medium">
-                                {tBadges(item.badge)}
-                              </span>
-                            ) : null}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              </div>
-            );
-          })}
-        </nav>
+        <div data-sidebar-extra className="flex min-h-0 flex-col">
+          <DocsNav className="flex-1" />
+        </div>
 
-        <div
-          data-sidebar-extra
-          data-sidebar-foot
-          className="bg-secondary flex items-center gap-0.5 rounded-lg p-1 shadow-xs"
-        >
+        <div data-sidebar-extra className="flex items-center gap-0.5">
           <button
             type="button"
             onClick={openChat}
-            className="text-foreground hover:bg-muted focus-visible:ring-ring flex h-9.5 min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-[15px] transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            className={cn(
+              docsRow,
+              'text-foreground hover:bg-secondary/60 h-9 min-w-0 flex-1 cursor-pointer text-[15px]',
+            )}
           >
-            <SparklesIcon size={17} aria-hidden="true" />
+            <SparklesIcon size={17} aria-hidden="true" className="shrink-0" />
             <span className="truncate">{tHeader('ask')}</span>
           </button>
-          <ThemeToggle />
-          <LocaleSwitcher />
+          <ThemeToggle className="size-9" />
+          <LocaleSwitcher className="size-9" />
         </div>
       </div>
-      <AnimatePresence>
-        {hovered && (
-          <SidebarPreview
-            key="sidebar-preview"
-            preview={hovered.preview}
-            badge={hovered.item.badge}
-            anchor={hovered.rect}
-            edge={hovered.edge}
-            onPointerEnter={clearPreviewTimer}
-            onPointerLeave={hidePreview}
-          />
-        )}
-      </AnimatePresence>
+      {!mounted && <script dangerouslySetInnerHTML={{ __html: REVEAL_ACTIVE_LINK_SCRIPT }} />}
     </aside>
   );
 }

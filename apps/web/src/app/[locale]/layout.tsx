@@ -12,6 +12,7 @@ import { SITE_URL } from '@/lib/constants';
 import { getAbsoluteUrl, getAssetUrl } from '@/lib/domains';
 import { SPRITE_CSS } from '@repo/ui/components/sprite';
 import { getSidebarPreviews } from '@/features/docs/lib/sidebar-previews';
+import { SIDEBAR_STATE_SCRIPT } from '@/features/docs/lib/sidebar-state';
 import { ContentRepository } from '@/lib/content-repository';
 import { fontCode, fontHeading, fontSans, fontSerif } from '@/lib/font';
 import { Analytics } from '@vercel/analytics/next';
@@ -73,6 +74,7 @@ export default async function RootLayout({ children, params }: LocaleLayoutProps
     <html lang={locale} suppressHydrationWarning>
       <head>
         <ThemeInitScript />
+        <script dangerouslySetInnerHTML={{ __html: SIDEBAR_STATE_SCRIPT }} />
         <Analytics />
         <script
           type="application/ld+json"

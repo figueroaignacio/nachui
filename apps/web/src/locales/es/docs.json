@@ -770,8 +770,9 @@
     "updated": "Actualizado"
   },
   "sidebar": {
-    "all": "Todo",
-    "filterLabel": "Filtrar el sidebar por sección",
+    "filter": "Buscar una página",
+    "back": "Volver a todas las secciones",
+    "overview": "Introducción",
     "hide": "Ocultar la barra lateral",
     "show": "Mostrar la barra lateral",
     "catalog": "Catálogo"

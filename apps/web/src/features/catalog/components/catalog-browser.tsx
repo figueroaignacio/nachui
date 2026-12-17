@@ -50,7 +50,7 @@ export function CatalogBrowser({ groups, iconCount }: CatalogBrowserProps) {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-[70rem] pt-10 pb-24 sm:pt-14">
+    <div className="mx-auto w-full max-w-[70rem] pt-10 pb-24 sm:pt-14 lg:pt-12">
       <h1 className="font-heading text-foreground text-3xl leading-[1.1] font-semibold tracking-[-0.03em] lg:text-4xl">
         {t('title')}
         <span aria-hidden="true" className="bg-brand ms-[0.05em] inline-block size-[0.16em]" />
