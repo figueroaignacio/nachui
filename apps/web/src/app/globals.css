@@ -81,11 +81,11 @@ html:has([data-chat-launcher]) {
 
 /*
  * The site footer is always dark: the `.dark` class on it scopes the dark
- * tokens. The haze is a lemon floor with waves rolling over it. Each shape
+ * tokens. The haze is a pine floor with waves rolling over it. Each shape
  * is a radial gradient that only moves by transform, so nothing is blurred or
  * repainted per frame. `--haze-solid` is the part of the floor that stays solid
- * lemon, tall enough to hold the bottom bar (and the ask box, when it floats
- * over the page), so the text on it always reads against Limón.
+ * pine, tall enough to hold the bottom bar (and the ask box, when it floats
+ * over the page), so the text on it always reads against Pino.
  */
 .site-footer {
   --haze-solid: calc(6rem + var(--haze-extra, 0rem));
@@ -159,7 +159,7 @@ body:has([data-chat-launcher]) .site-footer {
 }
 
 /*
- * Waves: a strip twice as wide as the footer, tiled with soft lemon crests,
+ * Waves: a strip twice as wide as the footer, tiled with soft pine crests,
  * slides left by half its width and loops, while it rises and falls on its own
  * clock. Each tile size divides the half strip evenly, so the loop has no seam.
  */
@@ -603,12 +603,12 @@ body:has([data-chat-launcher]) .site-footer {
   --page: var(--background);
   --island: var(--surface-muted);
   --island-hover: var(--accent);
-  --brand: oklch(92% 0.19 108);
-  --brand-text: oklch(50% 0.11 108);
-  --brand-soft: oklch(96.5% 0.05 108);
-  --brand-line: oklch(86% 0.16 108);
-  --brand-highlight: oklch(92% 0.19 108);
-  --brand-highlight-foreground: oklch(19% 0 0);
+  --brand: var(--primary);
+  --brand-text: oklch(44% 0.095 162);
+  --brand-soft: oklch(96.5% 0.016 162);
+  --brand-line: oklch(78% 0.075 162);
+  --brand-highlight: var(--primary);
+  --brand-highlight-foreground: var(--primary-foreground);
 }
 
 @theme inline {
@@ -625,12 +625,12 @@ body:has([data-chat-launcher]) .site-footer {
 
 .dark {
   --island-hover: var(--card);
-  --brand: oklch(89% 0.165 106);
-  --brand-text: oklch(90% 0.15 106);
-  --brand-soft: oklch(27% 0.045 108);
-  --brand-line: oklch(45% 0.09 108);
-  --brand-highlight: oklch(89% 0.165 106);
-  --brand-highlight-foreground: oklch(28% 0.06 108);
+  --brand: var(--primary);
+  --brand-text: oklch(80% 0.096 162);
+  --brand-soft: oklch(27% 0.04 162);
+  --brand-line: oklch(37% 0.075 162);
+  --brand-highlight: var(--primary);
+  --brand-highlight-foreground: var(--primary-foreground);
 }
 
 /* The floating header: a 44px row of pills with 12px of air above and below.

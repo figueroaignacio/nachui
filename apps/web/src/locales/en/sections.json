@@ -203,7 +203,7 @@
     "use": "Load {name} in the builder",
     "selected": "In the builder",
     "presets": {
-      "nachui": "The theme this site runs on. Warm paper grays and a near-black primary.",
+      "nachui": "The theme this site runs on. Pure grays and a deep pine green primary.",
       "default": "Plain neutral grays with a blue primary. A clean place to start.",
       "google": "Google blue on white, with the brand colors in the feedback states.",
       "microsoft": "Fluent blue, warm off-white surfaces and tight corners.",

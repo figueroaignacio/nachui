@@ -8,7 +8,7 @@ date: 2026-11-09
 locale: es
 ---
 
-El color en NachUI es casi todo neutro. El modo claro se arma con grises cálidos tipo papel, con un tinte muy leve (tono entre 75 y 85, croma muy baja), para que el blanco nunca se vea clínico. El modo oscuro usa grises puros, con croma cero, escalonados para que las superficies se apilen con claridad sobre un fondo casi negro. Los únicos tonos de verdad son los cuatro colores de feedback y el resaltado de sintaxis, que los reutiliza.
+El color en NachUI es casi todo neutro. Los dos modos se arman con grises puros, con croma cero, escalonados para que las superficies se apilen con claridad: una página blanca con islas gris claro en modo claro, una página casi negra en modo oscuro. Los únicos tonos de verdad son el verde pino de `primary`, los cuatro colores de feedback y el resaltado de sintaxis, que los reutiliza.
 
 Todos los valores de abajo se leen directo de los archivos del tema `nachui`, `light.tokens.json` y `dark.tokens.json`, así que esta página no puede desfasarse de lo que usan los componentes.
 
@@ -24,7 +24,7 @@ Algunos tokens no tienen utilidad de Tailwind a propósito. `--grid-color` solo 
 
 **Surface** es el orden de apilado de la interfaz. En modo oscuro las superficies se aclaran a medida que suben: background 14.5%, surface muted 18.2%, card 21.8%, popover 23.9%. Por eso todo lo flotante usa `bg-popover` y nunca `bg-background`: en una página oscura, un menú con `bg-background` no tiene borde visible.
 
-**Interactive** cubre los rellenos de los controles. `primary` es el casi negro (o casi blanco) de los botones principales y los controles marcados, `secondary` y `accent` son los rellenos suaves de botones secundarios y estados hover, y `muted` es el resaltado detrás de los ítems de menú, los tracks y los skeletons. `muted-foreground` es para leyendas y placeholders, y `muted-strong` es el color de cuerpo más suave para textos largos.
+**Interactive** cubre los rellenos de los controles. `primary` es el verde pino de los botones principales y los controles marcados, `secondary` y `accent` son los rellenos suaves de botones secundarios y estados hover, y `muted` es el resaltado detrás de los ítems de menú, los tracks y los skeletons. `muted-foreground` es para leyendas y placeholders, y `muted-strong` es el color de cuerpo más suave para textos largos.
 
 **Structure** tiene las líneas. `border` es el trazo por defecto, `border-interactive` es el trazo más fuerte que toman los campos en hover y foco, `input` es el trazo de los campos de formulario y `ring` es el anillo de foco.
 

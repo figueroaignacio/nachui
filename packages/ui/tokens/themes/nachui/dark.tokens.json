@@ -96,16 +96,16 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.89, 0.165, 106],
-          "hex": "#eae14a"
+          "components": [0.5, 0.1, 162],
+          "hex": "#1a7551"
         }
       },
       "primary-foreground": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.28, 0.06, 108],
-          "hex": "#2c2b00"
+          "components": [0.985, 0, 0],
+          "hex": "#fafafa"
         }
       },
       "secondary": {
@@ -194,8 +194,8 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.89, 0.165, 106],
-          "hex": "#eae14a"
+          "components": [0.74, 0.12, 162],
+          "hex": "#5ac293"
         }
       },
       "rule": {
