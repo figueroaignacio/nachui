@@ -10,9 +10,9 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.p
 INK = '#141414'
 NIGHT = '#070707'
 PAPER = '#ffffff'
-ACCENT = '#f2ed2b'
-ACCENT_DARK = '#eae14a'
-ACCENT_DEEP = '#2c2b00'
+ACCENT = '#046242'
+ACCENT_DARK = '#1a7551'
+ACCENT_LIGHT = '#5ac293'
 
 K = 100 / B
 GAP = 30
@@ -175,7 +175,7 @@ def jobs():
         og = (f'<div style="width:1200px;height:630px;background:{INK};position:relative;font-family:\'Hanken Grotesk\',sans-serif">'
               f'<svg style="position:absolute;left:{f((1200-LW)/2)}px;top:{f(250-LH/2)}px" width="{f(LW)}" height="{LH}" viewBox="0 0 {f(w)} {f(h)}">{inner}</svg>'
               f'<div style="position:absolute;left:0;right:0;top:372px;text-align:center;color:#bdbdbd;font-size:34px;letter-spacing:-0.01em">{line}</div>'
-              f'<div style="position:absolute;left:0;right:0;bottom:48px;text-align:center;color:{ACCENT_DARK};font-size:22px">nachui.tech</div></div>')
+              f'<div style="position:absolute;left:0;right:0;bottom:48px;text-align:center;color:{ACCENT_LIGHT};font-size:22px">nachui.tech</div></div>')
         add(rel, page(og, 1200, 630, INK, True), 1200, 630, False)
     return J
 

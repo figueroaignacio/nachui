@@ -33,23 +33,22 @@ Every logo comes in five colorways: `ink`, `paper`, `two-tone`, `two-tone-revers
 
 ## Color
 
-| Name       | Hex       | OKLCH                   | Role                                  |
-| ---------- | --------- | ----------------------- | ------------------------------------- |
-| Ink        | `#141414` | `oklch(19% 0 0)`        | The mark on light grounds, dark tiles |
-| Night      | `#070707` | `oklch(13% 0 0)`        | Darkest ground, matches the site      |
-| Graphite   | `#585858` | `oklch(46% 0 0)`        | Secondary text                        |
-| Line       | `#d9d9d9` | `oklch(88.5% 0 0)`      | Rules and borders                     |
-| Island     | `#f2f2f2` | `oklch(96.2% 0 0)`      | Soft panels                           |
-| Paper      | `#ffffff` | `oklch(100% 0 0)`       | The mark on dark grounds              |
-| Limón      | `#f2ed2b` | `oklch(92% 0.19 108)`   | The piece on light grounds, fills     |
-| Limón Dark | `#eae14a` | `oklch(89% 0.165 106)`  | The piece on dark grounds             |
-| Limón Deep | `#2c2b00` | `oklch(28% 0.06 108)`   | Text on Limón Dark                    |
-| Limón Text | `#706d00` | `oklch(52% 0.112 108)`  | Accent text and focus rings on white  |
-| Limón Wash | `#f6f7d0` | `oklch(96.5% 0.05 108)` | Tinted surfaces                       |
+| Name       | Hex       | OKLCH                    | Role                                                                    |
+| ---------- | --------- | ------------------------ | ----------------------------------------------------------------------- |
+| Ink        | `#141414` | `oklch(19% 0 0)`         | The mark on light grounds, dark tiles                                   |
+| Night      | `#070707` | `oklch(13% 0 0)`         | Darkest ground, matches the site                                        |
+| Graphite   | `#585858` | `oklch(46% 0 0)`         | Secondary text                                                          |
+| Line       | `#d9d9d9` | `oklch(88.5% 0 0)`       | Rules and borders                                                       |
+| Island     | `#f2f2f2` | `oklch(96.2% 0 0)`       | Soft panels                                                             |
+| Paper      | `#ffffff` | `oklch(100% 0 0)`        | The mark on dark grounds                                                |
+| Pino       | `#046242` | `oklch(44% 0.095 162)`   | The piece on light grounds, fills, accent text and focus rings on white |
+| Pino Dark  | `#1a7551` | `oklch(50% 0.1 162)`     | The piece on dark grounds, fills in dark mode                           |
+| Pino Light | `#5ac293` | `oklch(74% 0.12 162)`    | Accent text and focus rings on dark grounds                             |
+| Pino Wash  | `#ebf7f0` | `oklch(96.5% 0.016 162)` | Tinted surfaces                                                         |
 
-Limón, Limón Dark and Limón Deep are the site's `primary` and `primary-foreground` tokens in `packages/ui/tokens/themes/nachui`, and Limón Text is its light `ring`, so the brand and the product never drift. Limón is the only brand hue. In the two-tone mark only the piece takes it, because the piece is the part that becomes yours.
+Pino and Pino Dark are the site's `primary` token in `packages/ui/tokens/themes/nachui`, and Pino and Pino Light are its `ring`, so the brand and the product never drift. Text on both fills is `#fafafa`. Pino is the only brand hue. In the two-tone mark only the piece takes it, because the piece is the part that becomes yours.
 
-Contrast: Ink on Limón 14.9:1, Limón Deep on Limón Dark 10.6:1, Limón Dark on Night 14.7:1, Limón Text on Paper 5.4:1, Graphite on Paper 7.1:1. Limón itself on Paper is 1.2:1: it works as a fill next to Ink, never as text, icons, strokes or focus rings on white. Those take Limón Text.
+Contrast: Pino on Paper 7.4:1, `#fafafa` on Pino 7.1:1, `#fafafa` on Pino Dark 5.5:1, Pino Dark on Night 3.5:1, Pino Dark on Ink 3.2:1, Pino Light on Night 9.2:1, Graphite on Paper 7.1:1. Pino Dark works on dark grounds as a fill and in the mark, never as text: that takes Pino Light.
 
 ## Typography
 
@@ -71,7 +70,7 @@ These are the fonts the docs site already ships, so nothing new has to load.
 
 - Don't move, resize or rotate the piece, or close the gap.
 - Don't round the cut corners or square the outer ones.
-- Don't color the block in Limón or the piece in anything but Limón, Limón Dark or the mark's own color.
+- Don't color the block in Pino or the piece in anything but Pino, Pino Dark or the mark's own color.
 - Don't add gradients, shadows, outlines or effects.
 - Don't stretch, rotate or rebuild the wordmark in a font.
 - Don't place the mark on busy images or on grounds without enough contrast.
