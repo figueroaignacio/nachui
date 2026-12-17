@@ -23,7 +23,6 @@ import {
   trapFocus,
   useIsClient,
   useLayer,
-  usePortalContainer,
 } from '../lib/overlay';
 import { backdrop, reveal, slideVariants, springs } from '../lib/motion';
 import { useControllableState } from '../lib/use-controllable-state';
@@ -233,7 +232,6 @@ const DrawerContent = ({
   const [hasFooter, setHasFooter] = React.useState(false);
   const scrollContext = React.useMemo(() => ({ edges: bodyEdges, setHasFooter }), [bodyEdges]);
   const layer = useLayer(open, true);
-  const portalContainer = usePortalContainer();
   const triggerRef = React.useRef<HTMLElement | null>(null);
 
   const dragY = useMotionValue(0);
@@ -421,7 +419,7 @@ const DrawerContent = ({
     </AnimatePresence>
   );
 
-  return createPortal(drawer, portalContainer ?? document.body);
+  return createPortal(drawer, document.body);
 };
 
 const DrawerClose = ({

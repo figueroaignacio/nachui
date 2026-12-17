@@ -11,7 +11,6 @@ import {
   trapFocus,
   useIsClient,
   useLayer,
-  usePortalContainer,
 } from '../lib/overlay';
 import { backdrop, reveal, slideVariants, springs, tap } from '../lib/motion';
 import { useControllableState } from '../lib/use-controllable-state';
@@ -275,7 +274,6 @@ const SheetContent = ({
   const contentRef = React.useRef<HTMLDivElement>(null);
   const composedRef = useComposedRef<HTMLDivElement>(contentRef, ref);
   const layer = useLayer(open, true);
-  const portalContainer = usePortalContainer();
   const restoreRef = React.useRef<HTMLElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -367,7 +365,7 @@ const SheetContent = ({
     </AnimatePresence>
   );
 
-  return createPortal(sheet, portalContainer ?? document.body);
+  return createPortal(sheet, document.body);
 };
 
 SheetContent.displayName = 'SheetContent';

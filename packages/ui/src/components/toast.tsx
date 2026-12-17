@@ -7,7 +7,7 @@ import { createPortal } from 'react-dom';
 import { cn } from '../lib/cn';
 import { buzz, GESTURE_EDGE, isFinger, shouldCommit } from '../lib/gesture';
 import { springs } from '../lib/motion';
-import { useIsClient, usePortalContainer } from '../lib/overlay';
+import { useIsClient } from '../lib/overlay';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
@@ -424,7 +424,6 @@ function ToastProvider({
   const [toasts, setToasts] = React.useState<ToastData[]>([]);
   const [regionFocused, setRegionFocused] = React.useState(false);
   const mounted = useIsClient();
-  const portalContainer = usePortalContainer();
   const labels = { ...DEFAULT_LABELS, ...labelOverrides };
   const regionRef = React.useRef<HTMLDivElement | null>(null);
   const toastsRef = React.useRef<ToastData[]>(toasts);
@@ -562,7 +561,7 @@ function ToastProvider({
               ))}
             </AnimatePresence>
           </div>,
-          portalContainer ?? document.body,
+          document.body,
         )}
     </ToastContext>
   );

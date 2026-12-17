@@ -106,34 +106,6 @@ export function useLayer(
   );
 }
 
-const PortalContainerContext = React.createContext<HTMLElement | null>(null);
-
-export function PortalContainer({
-  container,
-  children,
-}: {
-  container: HTMLElement | null;
-  children: React.ReactNode;
-}) {
-  return React.createElement(PortalContainerContext, { value: container }, children);
-}
-
-export function usePortalContainer() {
-  return React.use(PortalContainerContext);
-}
-
-export function containsFixed(element: HTMLElement) {
-  const style = getComputedStyle(element);
-  return (
-    style.transform !== 'none' ||
-    style.perspective !== 'none' ||
-    style.filter !== 'none' ||
-    style.containerType === 'size' ||
-    style.containerType === 'inline-size' ||
-    /layout|paint|strict|content/.test(style.contain)
-  );
-}
-
 export function lockPageScroll() {
   const root = document.documentElement;
   const depth = Number(root.dataset.scrollLocked ?? '0');
