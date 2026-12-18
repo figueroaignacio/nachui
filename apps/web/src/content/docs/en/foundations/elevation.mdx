@@ -16,14 +16,15 @@ Rendered with the values from the token files, on the real colors of each mode.
 
 <ElevationScale />
 
-| Utility           | Use                                                                                        |
-| ----------------- | ------------------------------------------------------------------------------------------ |
-| `shadow-xs`       | Surfaces in the page that cast nothing: islands, secondary buttons, chips, badges          |
-| `shadow-sm`       | Cards and controls one step up: card, outline button, active tab, toolbar                  |
-| `shadow-md`       | Anchored floating surfaces: popover, hover card, dropdown and context menu, select, toast  |
-| `shadow-lg`       | Modal surfaces: dialog, sheet, drawer                                                      |
-| `inset-shadow-xs` | Solid fills: primary and destructive buttons, selected day, checked checkbox               |
-| `inset-shadow-sm` | Sunk areas, always with `bg-well`: fields, tab and toggle tracks, slider, switch, progress |
+| Utility              | Use                                                                                       |
+| -------------------- | ----------------------------------------------------------------------------------------- |
+| `shadow-xs`          | Surfaces in the page that cast nothing: islands, secondary buttons, chips, badges         |
+| `shadow-sm`          | Cards and controls one step up: card, outline button, active tab, toolbar                 |
+| `shadow-md`          | Anchored floating surfaces: popover, hover card, dropdown and context menu, select, toast |
+| `shadow-lg`          | Modal surfaces: dialog, sheet, drawer                                                     |
+| `inset-shadow-xs`    | Solid fills: primary and destructive buttons, selected day, checked checkbox              |
+| `inset-shadow-sm`    | Sunk areas, always with `bg-well`: tab and toggle tracks, slider, switch, progress        |
+| `inset-shadow-field` | Fields, always with `bg-field`: input, select, textarea, OTP slots, checkbox and radio    |
 
 The rule of thumb: the further something is from the page, and the more it blocks, the bigger its shadow. Something anchored to a trigger gets `md`; something that takes over the screen gets `lg`. Anything else, like `shadow-xl`, `shadow-2xl` or an arbitrary shadow, is off the table.
 
@@ -36,7 +37,7 @@ It replaces borders. A container never needs one, and a border is left for divid
 ```tsx
 <div className="bg-card rounded-lg p-6 shadow-sm">In the flow</div>
 <div className="bg-popover rounded-md p-4 shadow-md">Floating</div>
-<input className="bg-well inset-shadow-sm rounded-md px-3" />
+<input className="bg-field inset-shadow-field rounded-md px-3" />
 ```
 
 The light is an inset shadow, so a child with an opaque background that reaches the edge covers it. Use a translucent fill such as `bg-well/60` for the header of a card.

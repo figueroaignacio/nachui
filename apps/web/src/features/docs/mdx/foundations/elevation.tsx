@@ -40,6 +40,13 @@ const levels = [
     name: 'well',
     surface: 'well',
   },
+  {
+    utility: 'inset-shadow-field',
+    token: 'relief-field',
+    group: 'relief',
+    name: 'field',
+    surface: 'field',
+  },
 ] as const;
 
 type Level = (typeof levels)[number];
@@ -55,7 +62,8 @@ const copy = {
       md: 'Popover, menus, toast',
       lg: 'Dialog, sheet, drawer',
       fill: 'Primary button',
-      well: 'Fields, tracks',
+      well: 'Tracks',
+      field: 'Fields',
     },
   },
   es: {
@@ -67,7 +75,8 @@ const copy = {
       md: 'Popover, menús, toast',
       lg: 'Diálogo, sheet, drawer',
       fill: 'Botón primario',
-      well: 'Campos, tracks',
+      well: 'Tracks',
+      field: 'Campos',
     },
   },
 } as const;

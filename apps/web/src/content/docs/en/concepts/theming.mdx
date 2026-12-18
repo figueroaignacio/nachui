@@ -78,13 +78,14 @@ Follow the pairing and contrast takes care of itself: a theme author only has to
 
 The stacking order of the interface, from the page backwards to floating layers.
 
-| Token             | Utility            | Role                                                     |
-| ----------------- | ------------------ | -------------------------------------------------------- |
-| `--background`    | `bg-background`    | The page canvas                                          |
-| `--card`          | `bg-card`          | Panels and cards raised off the canvas                   |
-| `--popover`       | `bg-popover`       | Floating layers: dropdowns, popovers, tooltips           |
-| `--surface-muted` | `bg-surface-muted` | Islands, panel headers, hovered rows                     |
-| `--well`          | `bg-well`          | Sunk areas: fields, tab tracks, slider and switch tracks |
+| Token             | Utility            | Role                                                 |
+| ----------------- | ------------------ | ---------------------------------------------------- |
+| `--background`    | `bg-background`    | The page canvas                                      |
+| `--card`          | `bg-card`          | Panels and cards raised off the canvas               |
+| `--popover`       | `bg-popover`       | Floating layers: dropdowns, popovers, tooltips       |
+| `--surface-muted` | `bg-surface-muted` | Islands, panel headers, hovered rows                 |
+| `--well`          | `bg-well`          | Sunk tracks: tabs, toggles, slider, switch, progress |
+| `--field`         | `bg-field`         | Fields: input, select, textarea, OTP slots           |
 
 Each of `--background`, `--card` and `--popover` has a matching `-foreground`.
 
@@ -159,6 +160,7 @@ Reaching for `text-destructive` on a pale background is the common mistake. That
 | `--elevation-xs`                                                                                                                            | `shadow-xs`                 | The edge light of a raised surface, no drop shadow |
 | `--relief-fill`                                                                                                                             | `inset-shadow-xs`           | The light on a solid fill, like a primary button   |
 | `--relief-well`                                                                                                                             | `inset-shadow-sm`           | The inner shadow of a sunk area                    |
+| `--relief-field`                                                                                                                            | `inset-shadow-field`        | The 1px edge of a field                            |
 | `--elevation-sm` / `-md` / `-lg`                                                                                                            | `shadow-sm` / `-md` / `-lg` | The edge light plus a drop shadow                  |
 | `--code`                                                                                                                                    | `bg-code`                   | Code block surface                                 |
 | `--code-plain`, `--code-keyword`, `--code-string`, `--code-function`, `--code-number`, `--code-tag`, `--code-comment`, `--code-punctuation` | -                           | Syntax colors, read directly by the code block     |
@@ -305,11 +307,11 @@ The rule exists because of how the cascade fails here. A theme that omits `--suc
 
 So when you write a theme, work down the contract:
 
-- **Surfaces**: `background`, `card`, `popover`, `surface-muted`, `well` and their foregrounds
+- **Surfaces**: `background`, `card`, `popover`, `surface-muted`, `well`, `field` and their foregrounds
 - **Interactive**: `primary`, `secondary`, `accent`, `muted`, `inverse` and their foregrounds, plus `muted-strong`
 - **Structure**: `border`, `border-interactive`, `input`, `ring`, `rule`, `grid-color`
 - **Feedback**: all five roles for each of `destructive`, `warning`, `success`, `info`
-- **Scrim, elevation and relief**: `overlay`, `elevation-xs`, `elevation-sm`, `elevation-md`, `elevation-lg`, `relief-fill`, `relief-well`
+- **Scrim, elevation and relief**: `overlay`, `elevation-xs`, `elevation-sm`, `elevation-md`, `elevation-lg`, `relief-fill`, `relief-well`, `relief-field`
 - **Code**: `code` plus the eight syntax tokens
 - **Radius**: `--radius`, in `:root` only
 

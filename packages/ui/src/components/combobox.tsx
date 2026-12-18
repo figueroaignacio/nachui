@@ -933,8 +933,8 @@ const ComboboxInput = ({
       data-state={expanded ? 'open' : 'closed'}
       data-disabled={disabled || undefined}
       className={cn(
-        'text-foreground bg-well flex min-h-9 w-full cursor-text items-center gap-2 rounded-md px-3 text-sm inset-shadow-sm transition-[color,box-shadow]',
-        'hover:bg-well/60',
+        'text-foreground bg-field inset-shadow-field flex min-h-9 w-full cursor-text items-center gap-2 rounded-md px-3 text-sm transition-[color,box-shadow]',
+        'hover:bg-field/60',
         'focus-within:ring-ring focus-within:ring-2',
         'has-[input[aria-invalid=true]]:ring-destructive has-[input[aria-invalid=true]]:ring-2',
         'data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-40',

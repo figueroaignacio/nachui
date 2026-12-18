@@ -10,6 +10,7 @@
   --popover-foreground: #201f1e;
   --surface-muted: oklch(95.3% 0.002 67.8);
   --well: #f0eeec;
+  --field: #f0eeec;
   --inverse: oklch(24% 0.002 67.7);
   --inverse-foreground: oklch(98.3% 0.002 67.8);
   --overlay: oklch(24% 0.002 67.7 / 0.32);
@@ -81,6 +82,9 @@
   --relief-well:
     inset 0 1px 2px oklch(24% 0.002 67.7 / 0.12), inset 0 0 0 1px oklch(24% 0.002 67.7 / 0.045),
     0 1px 0 oklch(100% 0 0 / 0.9);
+  --relief-field:
+    inset 0 1px 2px oklch(24% 0.002 67.7 / 0.12), inset 0 0 0 1px oklch(24% 0.002 67.7 / 0.045),
+    0 1px 0 oklch(100% 0 0 / 0.9);
 
   --radius: 0.25rem;
 }
@@ -94,6 +98,7 @@
   --popover-foreground: #f3f2f1;
   --surface-muted: oklch(23.4% 0.003 67.7);
   --well: #161514;
+  --field: #161514;
   --inverse: oklch(96.2% 0.002 67.8);
   --inverse-foreground: oklch(17.4% 0.003 67.7);
   --overlay: oklch(0% 0 0 / 0.6);
@@ -168,6 +173,9 @@
   --relief-well:
     inset 0 1px 2px oklch(0% 0 0 / 0.55), inset 0 0 0 1px oklch(0% 0 0 / 0.3),
     0 1px 0 oklch(100% 0 0 / 0.11);
+  --relief-field:
+    inset 0 1px 2px oklch(0% 0 0 / 0.55), inset 0 0 0 1px oklch(0% 0 0 / 0.3),
+    0 1px 0 oklch(100% 0 0 / 0.11);
 }
 
 @theme inline {
@@ -179,6 +187,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-surface-muted: var(--surface-muted);
   --color-well: var(--well);
+  --color-field: var(--field);
   --color-inverse: var(--inverse);
   --color-inverse-foreground: var(--inverse-foreground);
   --color-overlay: var(--overlay);
@@ -234,6 +243,7 @@
   --shadow-lg: var(--elevation-lg);
   --inset-shadow-xs: var(--relief-fill);
   --inset-shadow-sm: var(--relief-well);
+  --inset-shadow-field: var(--relief-field);
 }
 
 @utility hide-scrollbar {

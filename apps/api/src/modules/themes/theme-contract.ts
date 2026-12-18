@@ -22,6 +22,7 @@ export const THEME_CONTRACT = [
   '--popover-foreground',
   '--surface-muted',
   '--well',
+  '--field',
 
   // Interactive
   '--primary',
@@ -74,6 +75,7 @@ export const THEME_CONTRACT = [
   '--elevation-lg',
   '--relief-fill',
   '--relief-well',
+  '--relief-field',
 
   // Code surface and syntax. Consumed by apps/web, in the Prism theme of
   // codeblock.tsx — not by @repo/ui, so a contract test that only looks at

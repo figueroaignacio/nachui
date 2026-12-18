@@ -410,8 +410,8 @@ function NumberFieldGroup({ className, ref, ...props }: NumberFieldGroupProps) {
       data-slot="number-field-group"
       data-disabled={disabled ? '' : undefined}
       className={cn(
-        'text-foreground bg-well flex h-9 w-full items-stretch overflow-hidden rounded-md inset-shadow-sm transition-[color,box-shadow]',
-        'hover:bg-well/60 focus-within:ring-ring focus-within:ring-2',
+        'text-foreground bg-field inset-shadow-field flex h-9 w-full items-stretch overflow-hidden rounded-md transition-[color,box-shadow]',
+        'hover:bg-field/60 focus-within:ring-ring focus-within:ring-2',
         'has-[[aria-invalid=true]]:ring-destructive has-[[aria-invalid=true]]:ring-destructive has-[[aria-invalid=true]]:ring-2',
         'data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40',
         className,

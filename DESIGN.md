@@ -27,7 +27,8 @@ All tokens live in `packages/ui/src/css/globals.css` as CSS variables on `:root`
 | **Card**          | `oklch(100% 0 0)`      | `oklch(22.5% 0 0)`     | Primary containers, one step above an island                         |
 | **Popover**       | `oklch(100% 0 0)`      | `oklch(25% 0 0)`       | Every floating surface: menus, popovers, toasts                      |
 | **Surface Muted** | `oklch(96.2% 0 0)`     | `oklch(18.5% 0 0)`     | Islands: preview stages, doc panels, tiles, the `bg-hatch` fill      |
-| **Well**          | `oklch(93% 0 0)`       | `oklch(16.5% 0 0)`     | Sunk areas: fields, tracks of tabs, toggles, sliders and switches    |
+| **Well**          | `oklch(93% 0 0)`       | `oklch(16.5% 0 0)`     | Sunk tracks: tabs, toggles, sliders, switches and progress           |
+| **Field**         | `oklch(97.5% 0 0)`     | `oklch(25.5% 0 0)`     | Fields: one step off the card, a touch lighter than it in dark mode  |
 | **Inverse**       | `oklch(19% 0 0)`       | `oklch(97% 0 0)`       | High contrast fills that flip with the mode, like the default banner |
 | **Overlay**       | `oklch(19% 0 0 / 0.5)` | `oklch(0% 0 0 / 0.72)` | Backdrop behind dialogs, sheets and drawers                          |
 
@@ -145,18 +146,19 @@ Segmented controls apply the first case: the tabs list and the toggle group are 
 
 ### Elevation Scale
 
-What sticks out can be pressed or floats; what is sunk can be filled in. `--elevation-xs` to `--elevation-lg` (`shadow-xs` to `shadow-lg`) are the raised side and all carry the same edge light. `--relief-fill` and `--relief-well` (`inset-shadow-xs` and `inset-shadow-sm`) are the light on a solid fill and the inner shadow of a well. Use only these six, never `shadow-xl`, `shadow-2xl` or arbitrary shadows. The names stay inside Tailwind's size scale so `tailwind-merge` can override them.
+What sticks out can be pressed or floats; what is sunk can be filled in. `--elevation-xs` to `--elevation-lg` (`shadow-xs` to `shadow-lg`) are the raised side and all carry the same edge light. `--relief-fill`, `--relief-well` and `--relief-field` (`inset-shadow-xs`, `inset-shadow-sm` and `inset-shadow-field`) are the light on a solid fill, the inner shadow of a well and the 1px edge of a field. Use only these seven, never `shadow-xl`, `shadow-2xl` or arbitrary shadows. The names stay inside Tailwind's size scale so `tailwind-merge` can override them.
 
 The edge light in dark mode is a 1px white line inside the edge: 13.5% at the top, 6.5% at the sides and less at the bottom, with a 3.5% ring outside so it reads as set in. In light mode it is a soft dark edge with a lip underneath. It is an inset shadow: a child with an opaque background that reaches the edge covers it, so card headers use a translucent fill (`bg-well/60`).
 
-| Utility           | Use                                                                                                                                  |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `shadow-xs`       | Surfaces that cast nothing: islands, secondary buttons, chips, badges, kbd                                                           |
-| `shadow-sm`       | Cards and other in-flow containers, and inline controls that sit above their track, like the active tab pill                         |
-| `shadow-md`       | Anchored floating surfaces: popover, hover card, dropdown and context menu, select content, navigation menu, toast                   |
-| `shadow-lg`       | Modal surfaces: dialog, sheet, drawer                                                                                                |
-| `inset-shadow-xs` | Solid fills: primary and destructive buttons, default badge, selected day, checked checkbox and radio                                |
-| `inset-shadow-sm` | Wells, with `bg-well`: fields, tabs and toggle group tracks, slider, switch, progress. Code blocks and terminals use it on `bg-code` |
+| Utility              | Use                                                                                                                            |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `shadow-xs`          | Surfaces that cast nothing: islands, secondary buttons, chips, badges, kbd                                                     |
+| `shadow-sm`          | Cards and other in-flow containers, and inline controls that sit above their track, like the active tab pill                   |
+| `shadow-md`          | Anchored floating surfaces: popover, hover card, dropdown and context menu, select content, navigation menu, toast             |
+| `shadow-lg`          | Modal surfaces: dialog, sheet, drawer                                                                                          |
+| `inset-shadow-xs`    | Solid fills: primary and destructive buttons, default badge, selected day, checked checkbox and radio                          |
+| `inset-shadow-sm`    | Wells, with `bg-well`: tabs and toggle group tracks, slider, switch, progress. Code blocks and terminals use it on `bg-code`   |
+| `inset-shadow-field` | Fields, with `bg-field`: input, textarea, select, combobox, number field, date picker, OTP slots, unchecked checkbox and radio |
 
 Nothing draws a box with a border. A card or any other in-flow container is `bg-card` with `shadow-sm`, so it floats one step above the island it sits on. A border is only a rule: a divider between rows, the rail of a list, or the dashed outline of a drop target.
 
@@ -185,8 +187,8 @@ Every surface anchored to a trigger shares one recipe: `bg-popover text-popover-
 
 ### Inputs & Forms
 
-- **Background**: a well, `bg-well inset-shadow-sm`, moving to `bg-well/60` on hover
-- **Border**: none
+- **Background**: `bg-field inset-shadow-field`, moving to `bg-field/60` on hover. Fields are not sunk: in light mode they sit one step off the card, in dark mode a touch lighter than it, so they never read as a hole
+- **Border**: none; the 1px edge is the `inset-shadow-field` relief
 - **Focus**: a 2px ring in `ring`, at about 3:1 against the page; invalid fields use the destructive hue instead
 - **Invalid**: `aria-invalid` draws the 2px ring in destructive
 - **Placeholder**: `muted-foreground`

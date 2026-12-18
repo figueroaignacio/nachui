@@ -78,13 +78,14 @@ Si respetás el par, el contraste se resuelve solo: quien escribe el tema solo t
 
 El orden de apilado de la interfaz, desde el lienzo hasta las capas flotantes.
 
-| Token             | Utilidad           | Rol                                                     |
-| ----------------- | ------------------ | ------------------------------------------------------- |
-| `--background`    | `bg-background`    | El lienzo de la página                                  |
-| `--card`          | `bg-card`          | Paneles y tarjetas elevadas sobre el lienzo             |
-| `--popover`       | `bg-popover`       | Capas flotantes: dropdowns, popovers, tooltips          |
-| `--surface-muted` | `bg-surface-muted` | Islas, cabeceras de panel, filas en hover               |
-| `--well`          | `bg-well`          | Zonas hundidas: campos, tracks de tabs, slider y switch |
+| Token             | Utilidad           | Rol                                                      |
+| ----------------- | ------------------ | -------------------------------------------------------- |
+| `--background`    | `bg-background`    | El lienzo de la página                                   |
+| `--card`          | `bg-card`          | Paneles y tarjetas elevadas sobre el lienzo              |
+| `--popover`       | `bg-popover`       | Capas flotantes: dropdowns, popovers, tooltips           |
+| `--surface-muted` | `bg-surface-muted` | Islas, cabeceras de panel, filas en hover                |
+| `--well`          | `bg-well`          | Tracks hundidos: tabs, toggles, slider, switch, progress |
+| `--field`         | `bg-field`         | Campos: input, select, textarea, casillas de OTP         |
 
 `--background`, `--card` y `--popover` tienen cada uno su `-foreground`.
 
@@ -159,6 +160,7 @@ Usar `text-destructive` sobre un fondo claro es el error típico: ese es el rell
 | `--elevation-xs`                                                                                                                            | `shadow-xs`                 | La luz del filo de una superficie, sin sombra proyectada    |
 | `--relief-fill`                                                                                                                             | `inset-shadow-xs`           | La luz sobre un relleno sólido, como un botón primario      |
 | `--relief-well`                                                                                                                             | `inset-shadow-sm`           | La sombra interior de una zona hundida                      |
+| `--relief-field`                                                                                                                            | `inset-shadow-field`        | El borde de 1px de un campo                                 |
 | `--elevation-sm` / `-md` / `-lg`                                                                                                            | `shadow-sm` / `-md` / `-lg` | La luz del filo más una sombra proyectada                   |
 | `--code`                                                                                                                                    | `bg-code`                   | Superficie de los bloques de código                         |
 | `--code-plain`, `--code-keyword`, `--code-string`, `--code-function`, `--code-number`, `--code-tag`, `--code-comment`, `--code-punctuation` | -                           | Colores de sintaxis, leídos directo por el bloque de código |
@@ -305,11 +307,11 @@ La regla existe por cómo falla la cascada acá. Un tema que omite `--success-su
 
 Así que cuando escribas un tema, recorré el contrato:
 
-- **Superficies**: `background`, `card`, `popover`, `surface-muted`, `well` y sus foregrounds
+- **Superficies**: `background`, `card`, `popover`, `surface-muted`, `well`, `field` y sus foregrounds
 - **Interacción**: `primary`, `secondary`, `accent`, `muted`, `inverse` y sus foregrounds, más `muted-strong`
 - **Estructura**: `border`, `border-interactive`, `input`, `ring`, `rule`, `grid-color`
 - **Feedback**: los cinco roles de `destructive`, `warning`, `success` e `info`
-- **Scrim, elevación y relieve**: `overlay`, `elevation-xs`, `elevation-sm`, `elevation-md`, `elevation-lg`, `relief-fill`, `relief-well`
+- **Scrim, elevación y relieve**: `overlay`, `elevation-xs`, `elevation-sm`, `elevation-md`, `elevation-lg`, `relief-fill`, `relief-well`, `relief-field`
 - **Código**: `code` más los ocho tokens de sintaxis
 - **Radio**: `--radius`, solo en `:root`
 

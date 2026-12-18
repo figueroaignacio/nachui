@@ -99,6 +99,7 @@ export function pairsFor(tokens: Record<string, Oklch>): Pair[] {
     'muted',
     'surface-muted',
     'well',
+    'field',
     'code',
   ]) {
     pairs.push({

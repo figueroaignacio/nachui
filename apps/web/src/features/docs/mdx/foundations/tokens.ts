@@ -176,6 +176,8 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
   { fg: 'muted-foreground', bg: 'muted' },
   { fg: 'foreground', bg: 'well' },
   { fg: 'muted-foreground', bg: 'well' },
+  { fg: 'foreground', bg: 'field' },
+  { fg: 'muted-foreground', bg: 'field' },
   ...FEEDBACK.flatMap((hue): ContrastPair[] => [
     { fg: `${hue}-foreground`, bg: hue },
     { fg: `${hue}-text`, bg: `${hue}-surface` },

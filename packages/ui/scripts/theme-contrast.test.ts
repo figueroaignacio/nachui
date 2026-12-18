@@ -19,6 +19,8 @@ const TEXT_PAIRS: Array<[string, string]> = [
   ['muted-foreground', 'muted'],
   ['foreground', 'well'],
   ['muted-foreground', 'well'],
+  ['foreground', 'field'],
+  ['muted-foreground', 'field'],
   ['primary-foreground', 'primary'],
   ['secondary-foreground', 'secondary'],
   ['accent-foreground', 'accent'],

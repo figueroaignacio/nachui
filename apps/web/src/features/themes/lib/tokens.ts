@@ -222,6 +222,7 @@ function tailwindMapping(groups: TokenBucket[]) {
     '  --shadow-lg: var(--elevation-lg);',
     '  --inset-shadow-xs: var(--relief-fill);',
     '  --inset-shadow-sm: var(--relief-well);',
+    '  --inset-shadow-field: var(--relief-field);',
   ].join('\n');
   return `${colors}\n\n${radius}\n\n${shadow}`;
 }

@@ -65,6 +65,14 @@
           "hex": "#e8e8e8"
         }
       },
+      "field": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.975, 0, 0],
+          "hex": "#f7f7f7"
+        }
+      },
       "inverse": {
         "$type": "color",
         "$value": {
@@ -995,6 +1003,35 @@
             "value": 0,
             "unit": "px"
           }
+        }
+      ]
+    },
+    "field": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.915, 0, 0],
+            "hex": "#e3e3e3"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          },
+          "inset": true
         }
       ]
     }

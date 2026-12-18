@@ -16,14 +16,15 @@ Renderizado con los valores de los archivos de tokens, sobre los colores reales 
 
 <ElevationScale locale="es" />
 
-| Utilidad          | Uso                                                                                               |
-| ----------------- | ------------------------------------------------------------------------------------------------- |
-| `shadow-xs`       | Superficies de la página que no proyectan nada: islas, botones secundarios, chips, badges         |
-| `shadow-sm`       | Cards y controles un paso más arriba: card, botón outline, tab activa, toolbar                    |
-| `shadow-md`       | Superficies flotantes ancladas: popover, hover card, dropdown y context menu, select, toast       |
-| `shadow-lg`       | Superficies modales: diálogo, sheet, drawer                                                       |
-| `inset-shadow-xs` | Rellenos sólidos: botones primarios y destructivos, día elegido, checkbox marcado                 |
-| `inset-shadow-sm` | Zonas hundidas, siempre con `bg-well`: campos, tracks de tabs y toggles, slider, switch, progress |
+| Utilidad             | Uso                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------- |
+| `shadow-xs`          | Superficies de la página que no proyectan nada: islas, botones secundarios, chips, badges   |
+| `shadow-sm`          | Cards y controles un paso más arriba: card, botón outline, tab activa, toolbar              |
+| `shadow-md`          | Superficies flotantes ancladas: popover, hover card, dropdown y context menu, select, toast |
+| `shadow-lg`          | Superficies modales: diálogo, sheet, drawer                                                 |
+| `inset-shadow-xs`    | Rellenos sólidos: botones primarios y destructivos, día elegido, checkbox marcado           |
+| `inset-shadow-sm`    | Zonas hundidas, siempre con `bg-well`: tracks de tabs y toggles, slider, switch, progress   |
+| `inset-shadow-field` | Campos, siempre con `bg-field`: input, select, textarea, casillas de OTP, checkbox y radio  |
 
 La regla general: cuanto más lejos está algo de la página, y cuanto más tapa, más grande es su sombra. Algo anclado a un trigger lleva `md`; algo que ocupa la pantalla lleva `lg`. Cualquier otra cosa, como `shadow-xl`, `shadow-2xl` o una sombra arbitraria, queda afuera.
 
@@ -36,7 +37,7 @@ Reemplaza a los bordes. Un contenedor nunca necesita uno, y el borde queda para 
 ```tsx
 <div className="bg-card rounded-lg p-6 shadow-sm">En el flujo</div>
 <div className="bg-popover rounded-md p-4 shadow-md">Flotante</div>
-<input className="bg-well inset-shadow-sm rounded-md px-3" />
+<input className="bg-field inset-shadow-field rounded-md px-3" />
 ```
 
 La luz es una sombra interior, así que un hijo con fondo opaco que llega al filo la tapa. Usá un relleno translúcido como `bg-well/60` para la cabecera de una card.
