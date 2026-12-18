@@ -16,7 +16,7 @@ from the product**: its promise and traits come from the `Business`, never inven
 ([`DEC-45`](https://github.com/openpedd/openpedd/blob/main/spec/decisions/DEC-45-brand-identity.md)). Written by `/brand`
 ([the brand](https://github.com/openpedd/openpedd/blob/main/spec/modules/design/brand.md)).
 
-**Empty.** No Brand Guidelines are written yet: `/brand` writes them in the branding change, before the `Brand System`.
+**Written in the code today.** The Lift logo, the palette with Pino, the icons and the share images, with the tools that generate them, are in [`packages/brand/README.md`](../../../packages/brand/README.md). `/brand --extract` writes them here, with the promise and traits they come from.
 
 ## What they declare
 

@@ -18,7 +18,7 @@ this folder holds what was decided and why ([`DEC-52`](https://github.com/openpe
 It is the [Design System](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/items/design-system.md) item of a definition, right after the brand: built from the client's brand,
 made in the branding change, or `pending` on purpose, which its frontmatter's `status` says.
 
-**Empty.** No Brand System is written yet: the branding change fills it before the first screens ([`ENT-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/foundation.md)).
+**Written in the code today.** NachUI is its own design system: the visual rules are in [`DESIGN.md`](../../../DESIGN.md), the DTCG tokens in `packages/ui/tokens/`, the catalog in `packages/ui/src` with a story per demo in `apps/storybook`. The branding change writes here, part by part, the decision and its reason, linking those files ([`ENT-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/foundation.md)).
 
 ## What it declares
 
