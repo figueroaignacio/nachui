@@ -1,6 +1,6 @@
 #!/bin/sh
-# OpenPEDD's pre-push hook (DEC-54): the checks CI runs, before the push. `pedd init` points git at this
-# folder (core.hooksPath); `git push --no-verify` skips it when you must.
+# OpenPEDD's pre-push hook (DEC-54): the checks CI runs, before the push. Husky runs it from
+# .husky/_, as it does commit-msg and pre-commit; `git push --no-verify` skips it when you must.
 root=$(git rev-parse --show-toplevel) || exit 0
 cd "$root" || exit 0
 if [ -f .pedd/openpedd/packages/cli/bin/pedd.mjs ]; then pedd="node .pedd/openpedd/packages/cli/bin/pedd.mjs"
