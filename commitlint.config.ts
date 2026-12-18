@@ -19,6 +19,7 @@ const config: UserConfig = {
         'ci',
         'chore',
         'revert',
+        'spec',
       ],
     ],
     'subject-case': [0],
