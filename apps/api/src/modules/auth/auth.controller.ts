@@ -9,7 +9,7 @@ import {
   Res,
   UseGuards,
 } from '@nestjs/common';
-import type { StudioUser } from '@repo/db';
+import type { StudioUser } from '@nachui/db';
 import type { Request, Response } from 'express';
 import { GithubError } from '../github/github.client';
 import {

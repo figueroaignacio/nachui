@@ -1,11 +1,11 @@
 'use client';
 
-import { Button } from '@repo/ui/components/button';
-import { Tooltip } from '@repo/ui/components/tooltip';
-import { Typography } from '@repo/ui/components/typography';
-import { MessagePlusIcon } from '@repo/ui/icons/message-plus';
-import { TrashIcon } from '@repo/ui/icons/trash';
-import { XIcon } from '@repo/ui/icons/x';
+import { Button } from '@nachui/ui/components/button';
+import { Tooltip } from '@nachui/ui/components/tooltip';
+import { Typography } from '@nachui/ui/components/typography';
+import { MessagePlusIcon } from '@nachui/ui/icons/message-plus';
+import { TrashIcon } from '@nachui/ui/icons/trash';
+import { XIcon } from '@nachui/ui/icons/x';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef } from 'react';
 

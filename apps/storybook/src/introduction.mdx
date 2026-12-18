@@ -20,6 +20,6 @@ Use the toolbar to switch between light and dark, and between left to right and 
 Nobody writes these stories by hand. `scripts/generate-stories.mjs` reads `packages/ui/src/demos`, `bricks`, `examples` and `icons` and writes them to `src/generated` every time Storybook starts, builds or type checks. Add a demo to the catalog and it shows up here on the next run.
 
 ```bash
-pnpm --filter storybook dev     # http://localhost:6006
-pnpm --filter storybook build   # static site in storybook-static
+pnpm --filter @nachui/storybook dev     # http://localhost:6006
+pnpm --filter @nachui/storybook build   # static site in storybook-static
 ```

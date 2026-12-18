@@ -1,9 +1,9 @@
 import { CodeBlock } from '@/components/mdx/codeblock';
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard';
-import { Button } from '@repo/ui/components/button';
-import { CheckIcon } from '@repo/ui/icons/check';
-import { CopyIcon } from '@repo/ui/icons/copy';
-import { DownloadIcon } from '@repo/ui/icons/download';
+import { Button } from '@nachui/ui/components/button';
+import { CheckIcon } from '@nachui/ui/icons/check';
+import { CopyIcon } from '@nachui/ui/icons/copy';
+import { DownloadIcon } from '@nachui/ui/icons/download';
 import { useTranslations } from 'next-intl';
 
 import type { ThemeMode } from '../lib/customize';

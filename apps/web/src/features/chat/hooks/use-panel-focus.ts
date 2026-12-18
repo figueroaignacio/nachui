@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, type RefObject } from 'react';
-import { focusFirst, trapFocus, useLayer } from '@repo/ui/lib/overlay';
+import { focusFirst, trapFocus, useLayer } from '@nachui/ui/lib/overlay';
 
 interface PanelFocusOptions {
   open: boolean;

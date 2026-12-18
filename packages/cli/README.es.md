@@ -45,5 +45,5 @@ pnpm --filter nachui build
 ## Arquitectura
 
 - `src/commands`: un archivo por comando (`init`, `add`, `list`, `update`, `remove`).
-- `src/lib`: la lectura de `nachui.json`, dónde va cada archivo, las preguntas, los errores y el manejo del gestor de paquetes. El cliente del registro vive en `@repo/registry-client`.
+- `src/lib`: la lectura de `nachui.json`, dónde va cada archivo, las preguntas, los errores y el manejo del gestor de paquetes. El cliente del registro vive en `@nachui/registry-client`.
 - `src/index.ts`: el punto de entrada, que procesa los argumentos con `commander`.

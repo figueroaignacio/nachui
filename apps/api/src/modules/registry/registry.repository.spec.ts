@@ -1,7 +1,7 @@
 const where = jest.fn();
 
 jest.mock(
-  '@repo/db',
+  '@nachui/db',
   () => ({
     components: { slug: 'slug' },
     db: { select: () => ({ from: () => ({ where }) }) },

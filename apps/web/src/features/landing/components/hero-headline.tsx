@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { CornerDownLeftIcon } from '@repo/ui/icons/corner-down-left';
-import { SparklesIcon } from '@repo/ui/icons/sparkles';
+import { CornerDownLeftIcon } from '@nachui/ui/icons/corner-down-left';
+import { SparklesIcon } from '@nachui/ui/icons/sparkles';
 import { useTranslations } from 'next-intl';
 import { HeroThemeSwitch } from './hero-theme-switch';
 

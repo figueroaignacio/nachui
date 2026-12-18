@@ -1,9 +1,9 @@
 import type { Message } from '@/lib/definitions';
 import { ScrollShadow } from '@/components/scroll-fade';
-import { Button } from '@repo/ui/components/button';
-import { RefreshIcon } from '@repo/ui/icons/refresh';
-import { SquareIcon } from '@repo/ui/icons/square';
-import { cn } from '@repo/ui/lib/cn';
+import { Button } from '@nachui/ui/components/button';
+import { RefreshIcon } from '@nachui/ui/icons/refresh';
+import { SquareIcon } from '@nachui/ui/icons/square';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 import type { RefObject } from 'react';
 import { useEffect } from 'react';

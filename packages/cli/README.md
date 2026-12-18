@@ -45,5 +45,5 @@ pnpm --filter nachui build
 ## Architecture
 
 - `src/commands`: one file per command (`init`, `add`, `list`, `update`, `remove`).
-- `src/lib`: `nachui.json` parsing, where each file goes, prompts, errors and package manager handling. The registry client lives in `@repo/registry-client`.
+- `src/lib`: `nachui.json` parsing, where each file goes, prompts, errors and package manager handling. The registry client lives in `@nachui/registry-client`.
 - `src/index.ts`: the entry point, which parses arguments with `commander`.

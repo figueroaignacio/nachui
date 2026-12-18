@@ -28,7 +28,7 @@ Built for the next generation of CSS, this library leverages the Direct-to-CSS a
 
 ## Usage
 
-As a developer, you don't install `@repo/ui`. You use this workspace as a reference, selecting the primitive you need (e.g., `button.tsx`), and pasting it into your own workspace.
+As a developer, you don't install `@nachui/ui`. You use this workspace as a reference, selecting the primitive you need (e.g., `button.tsx`), and pasting it into your own workspace.
 
 ```tsx
 // Example of a NachUI Button primitive implementation

@@ -1,6 +1,6 @@
 import { ContentRepository } from '@/lib/content-repository';
 import { useTranslations } from 'next-intl';
-import { Command } from '@repo/ui/components/command';
+import { Command } from '@nachui/ui/components/command';
 
 const REPO = 'figueroaignacio/nachui';
 

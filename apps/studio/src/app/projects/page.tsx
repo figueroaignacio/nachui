@@ -1,13 +1,13 @@
 'use client';
 
-import { Button } from '@repo/ui/components/button';
-import { Empty } from '@repo/ui/components/empty';
-import { Input } from '@repo/ui/components/input';
-import { Skeleton } from '@repo/ui/components/skeleton';
-import { ToggleGroup } from '@repo/ui/components/toggle-group';
-import { FolderIcon } from '@repo/ui/icons/folder';
-import { PlusIcon } from '@repo/ui/icons/plus';
-import { SearchIcon } from '@repo/ui/icons/search';
+import { Button } from '@nachui/ui/components/button';
+import { Empty } from '@nachui/ui/components/empty';
+import { Input } from '@nachui/ui/components/input';
+import { Skeleton } from '@nachui/ui/components/skeleton';
+import { ToggleGroup } from '@nachui/ui/components/toggle-group';
+import { FolderIcon } from '@nachui/ui/icons/folder';
+import { PlusIcon } from '@nachui/ui/icons/plus';
+import { SearchIcon } from '@nachui/ui/icons/search';
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import * as React from 'react';

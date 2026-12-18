@@ -1,9 +1,9 @@
 'use client';
 
 import { useTabState } from '@/hooks/use-tab-state';
-import { Tabs } from '@repo/ui/components/tabs';
+import { Tabs } from '@nachui/ui/components/tabs';
 import { useTranslations } from 'next-intl';
-import { Command } from '@repo/ui/components/command';
+import { Command } from '@nachui/ui/components/command';
 import type { ReactNode } from 'react';
 
 interface ComponentInstallTabsClientProps {

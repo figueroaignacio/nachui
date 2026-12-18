@@ -1,10 +1,10 @@
 'use client';
 
 import { usePathname } from '@/i18n/navigation';
-import { Skeleton } from '@repo/ui/components/skeleton';
-import { Container } from '@repo/ui/layout/container';
-import { Stack } from '@repo/ui/layout/stack';
-import { cn } from '@repo/ui/lib/cn';
+import { Skeleton } from '@nachui/ui/components/skeleton';
+import { Container } from '@nachui/ui/layout/container';
+import { Stack } from '@nachui/ui/layout/stack';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 
 const PARAGRAPH_WIDTHS = ['w-full', 'w-11/12', 'w-4/5'];

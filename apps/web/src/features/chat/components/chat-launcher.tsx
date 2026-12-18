@@ -1,7 +1,7 @@
 'use client';
 
-import { PromptInput } from '@repo/ui/ai/prompt-input';
-import { reveal, springs } from '@repo/ui/lib/motion';
+import { PromptInput } from '@nachui/ui/ai/prompt-input';
+import { reveal, springs } from '@nachui/ui/lib/motion';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 

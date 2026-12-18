@@ -9,7 +9,7 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { createStudioAgent, type StudioAgentDeps, type StudioAgentUIMessage } from '@repo/ai';
+import { createStudioAgent, type StudioAgentDeps, type StudioAgentUIMessage } from '@nachui/ai';
 import {
   catalogSlug,
   checkProject,
@@ -19,8 +19,8 @@ import {
   STUDIO_MESSAGE_LIMITS,
   StudioWorkspace,
   type StudioDiagnostic,
-} from '@repo/ai/studio-core';
-import type { StudioFiles, StudioProject, StudioUser } from '@repo/db';
+} from '@nachui/ai/studio-core';
+import type { StudioFiles, StudioProject, StudioUser } from '@nachui/db';
 import { pipeAgentUIStreamToResponse } from 'ai';
 import type { Response } from 'express';
 import { AuthService } from '../auth/auth.service';

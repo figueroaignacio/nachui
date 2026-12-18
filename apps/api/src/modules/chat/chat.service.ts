@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
-import { createNachUIAgent, validateChatMessages } from '@repo/ai';
-import type { NachUIAgent, NachUIAgentUIMessage } from '@repo/ai';
+import { createNachUIAgent, validateChatMessages } from '@nachui/ai';
+import type { NachUIAgent, NachUIAgentUIMessage } from '@nachui/ai';
 import { pipeAgentUIStreamToResponse } from 'ai';
 import type { Response } from 'express';
 import { RegistryRepository } from '../registry/registry.repository';

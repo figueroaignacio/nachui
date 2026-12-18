@@ -1,9 +1,9 @@
 'use client';
 
 import { Link } from '@/i18n/navigation';
-import { IconTile } from '@repo/ui/components/icon-tile';
-import { PlusIcon } from '@repo/ui/icons/plus';
-import { cn } from '@repo/ui/lib/cn';
+import { IconTile } from '@nachui/ui/components/icon-tile';
+import { PlusIcon } from '@nachui/ui/icons/plus';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { ComponentIcon } from './component-icons';

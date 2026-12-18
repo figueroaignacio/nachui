@@ -1,14 +1,14 @@
 'use client';
 
 import { useChatStore } from '@/features/chat/store/chat-store';
-import { Button } from '@repo/ui/components/button';
-import { Toolbar } from '@repo/ui/components/toolbar';
-import { Tooltip } from '@repo/ui/components/tooltip';
-import { CodeIcon } from '@repo/ui/icons/code';
-import { PlayFilledIcon } from '@repo/ui/icons/play-filled';
-import { ChevronDownIcon } from '@repo/ui/icons/chevron-down';
-import { SparklesIcon } from '@repo/ui/icons/sparkles';
-import { cn } from '@repo/ui/lib/cn';
+import { Button } from '@nachui/ui/components/button';
+import { Toolbar } from '@nachui/ui/components/toolbar';
+import { Tooltip } from '@nachui/ui/components/tooltip';
+import { CodeIcon } from '@nachui/ui/icons/code';
+import { PlayFilledIcon } from '@nachui/ui/icons/play-filled';
+import { ChevronDownIcon } from '@nachui/ui/icons/chevron-down';
+import { SparklesIcon } from '@nachui/ui/icons/sparkles';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { createPortal } from 'react-dom';

@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { embedQuery } from '@repo/ai';
+import { embedQuery } from '@nachui/ai';
 import { DocChunkSearchResult, RagRepository } from './rag.repository';
 
 @Injectable()

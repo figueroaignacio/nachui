@@ -1,4 +1,4 @@
-jest.mock('@repo/db', () => ({}), { virtual: true });
+jest.mock('@nachui/db', () => ({}), { virtual: true });
 
 import type { RegistryRepository } from '../registry/registry.repository';
 import { CatalogService, importPathOf, installPath } from './catalog.service';

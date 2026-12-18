@@ -83,7 +83,7 @@ function main() {
     }
 
     for (const [, spec] of source.matchAll(/from ['"]([^'"]+)['"]/g)) {
-      if (spec.startsWith('@repo/ui')) {
+      if (spec.startsWith('@nachui/ui')) {
         problems.push(
           `${rel}: imports "${spec}". Workspace imports are not rewritten, ` +
             'use a relative path so the copied snippet resolves.',

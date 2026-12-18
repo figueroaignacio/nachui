@@ -1,5 +1,5 @@
 {
-  "name": "@repo/ui",
+  "name": "@nachui/ui",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -62,8 +62,8 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@repo/eslint-config": "workspace:*",
-    "@repo/typescript-config": "workspace:*",
+    "@nachui/eslint-config": "workspace:*",
+    "@nachui/typescript-config": "workspace:*",
     "@tailwindcss/postcss": "catalog:",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",

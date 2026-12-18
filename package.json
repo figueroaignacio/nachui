@@ -18,7 +18,7 @@
     "check": "node scripts/check-size.mjs && pnpm checks",
     "check:links": "node scripts/check-links.mjs",
     "check:size": "node scripts/check-size.mjs",
-    "checks": "pnpm --filter @repo/ui checks && pnpm --filter web checks"
+    "checks": "pnpm --filter @nachui/ui checks && pnpm --filter @nachui/web checks"
   },
   "lint-staged": {
     "*.{json,md,mdx,yml,yaml,css}": [
@@ -37,7 +37,8 @@
     "@commitlint/cli": "^21.0.2",
     "@commitlint/config-conventional": "^21.0.2",
     "@commitlint/types": "^21.0.1",
-    "@repo/db": "workspace:*",
+    "@nachui/db": "workspace:*",
+    "@nachui/eslint-config": "workspace:*",
     "@types/node": "catalog:",
     "eslint": "catalog:",
     "husky": "^9.1.7",

@@ -1,4 +1,4 @@
-import type { SpriteParts } from '@repo/ui/components/sprite';
+import type { SpriteParts } from '@nachui/ui/components/sprite';
 import type { Messages } from 'next-intl';
 
 export type CastId = keyof Messages['sections']['sprites']['cast'];

@@ -1,5 +1,5 @@
 import path from 'node:path';
-import families from '@repo/ui/families.json';
+import families from '@nachui/ui/families.json';
 
 export const FAMILY_DIRS: Readonly<Record<string, string>> = Object.fromEntries([
   ...families.families.map((family) => [family.id, family.installDir]),

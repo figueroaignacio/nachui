@@ -1,8 +1,8 @@
 'use client';
 
-import { Checkpoint } from '@repo/ui/ai/checkpoint';
-import { Conversation } from '@repo/ui/ai/conversation';
-import { Shimmer } from '@repo/ui/ai/shimmer';
+import { Checkpoint } from '@nachui/ui/ai/checkpoint';
+import { Conversation } from '@nachui/ui/ai/conversation';
+import { Shimmer } from '@nachui/ui/ai/shimmer';
 import type { UIMessage } from 'ai';
 import { motion } from 'motion/react';
 import * as React from 'react';

@@ -1,4 +1,4 @@
-import { catalogSlug, resolveImport } from '@repo/ai/studio-paths';
+import { catalogSlug, resolveImport } from '@nachui/ai/studio-paths';
 import type { ProjectFiles } from '@/lib/types';
 
 const IMPORT = /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]/g;

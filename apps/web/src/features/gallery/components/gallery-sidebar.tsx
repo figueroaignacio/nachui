@@ -2,10 +2,10 @@
 
 import { NavBadge } from '@/components/common/nav-badge';
 import { Link, usePathname } from '@/i18n/navigation';
-import { Input } from '@repo/ui/components/input';
-import { SearchIcon } from '@repo/ui/icons/search';
-import { cn } from '@repo/ui/lib/cn';
-import { scrollFadeStyle, useScrollEdges } from '@repo/ui/lib/scroll-hint';
+import { Input } from '@nachui/ui/components/input';
+import { SearchIcon } from '@nachui/ui/icons/search';
+import { cn } from '@nachui/ui/lib/cn';
+import { scrollFadeStyle, useScrollEdges } from '@nachui/ui/lib/scroll-hint';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { countGalleryExamples, getGalleryComponents, humanize } from '../lib/gallery-registry';

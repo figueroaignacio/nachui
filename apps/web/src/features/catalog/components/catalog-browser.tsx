@@ -1,9 +1,9 @@
 'use client';
 
 import { ScrollFade } from '@/components/scroll-fade';
-import { Input } from '@repo/ui/components/input';
-import { ToggleGroup } from '@repo/ui/components/toggle-group';
-import { SearchIcon } from '@repo/ui/icons/search';
+import { Input } from '@nachui/ui/components/input';
+import { ToggleGroup } from '@nachui/ui/components/toggle-group';
+import { SearchIcon } from '@nachui/ui/icons/search';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import type { CatalogGroup } from '../lib/catalog';

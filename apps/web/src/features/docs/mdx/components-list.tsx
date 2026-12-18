@@ -4,7 +4,7 @@ import { CATALOG_FAMILIES, buildCatalogEntries } from '@/features/catalog/lib/ca
 import { getSidebarPreviews } from '@/lib/sidebar-previews';
 import { useDocsSections } from '@/hooks/use-docs-sections';
 import { ContentRepository } from '@/lib/content-repository';
-import { Empty } from '@repo/ui/components/empty';
+import { Empty } from '@nachui/ui/components/empty';
 import { useLocale, useTranslations } from 'next-intl';
 
 export function ComponentsList({ section = 'ui' }: { section?: string }) {

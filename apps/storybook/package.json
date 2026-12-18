@@ -1,5 +1,5 @@
 {
-  "name": "storybook",
+  "name": "@nachui/storybook",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -15,9 +15,9 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
-    "@repo/eslint-config": "workspace:*",
-    "@repo/typescript-config": "workspace:*",
-    "@repo/ui": "workspace:*",
+    "@nachui/eslint-config": "workspace:*",
+    "@nachui/typescript-config": "workspace:*",
+    "@nachui/ui": "workspace:*",
     "@storybook/addon-a11y": "^10.6.8",
     "@storybook/addon-docs": "^10.6.8",
     "@storybook/react-vite": "^10.6.8",

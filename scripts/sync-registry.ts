@@ -1,4 +1,4 @@
-import type { ComponentFamily } from '@repo/db';
+import type { ComponentFamily } from '@nachui/db';
 import fs from 'node:fs';
 import path from 'node:path';
 import { FAMILIES, ICONS_DIR } from '../packages/ui/src/lib/registry';
@@ -75,7 +75,7 @@ async function main() {
     return;
   }
 
-  const { components, db, inArray } = await import('@repo/db');
+  const { components, db, inArray } = await import('@nachui/db');
 
   let failed = 0;
 

@@ -1,2 +1,2 @@
-import { config } from '@repo/eslint-config';
+import { config } from '@nachui/eslint-config';
 export default config;

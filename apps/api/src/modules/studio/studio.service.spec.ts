@@ -1,11 +1,11 @@
-jest.mock('@repo/db', () => ({}), { virtual: true });
-jest.mock('@repo/ai', () => ({ createStudioAgent: jest.fn(() => ({ tools: {} })) }));
+jest.mock('@nachui/db', () => ({}), { virtual: true });
+jest.mock('@nachui/ai', () => ({ createStudioAgent: jest.fn(() => ({ tools: {} })) }));
 jest.mock('ai', () => ({ pipeAgentUIStreamToResponse: jest.fn(() => Promise.resolve()) }));
 
 import { HttpException } from '@nestjs/common';
-import { createStudioAgent } from '@repo/ai';
-import type { StudioWorkspace } from '@repo/ai/studio-core';
-import type { StudioProject, StudioUser } from '@repo/db';
+import { createStudioAgent } from '@nachui/ai';
+import type { StudioWorkspace } from '@nachui/ai/studio-core';
+import type { StudioProject, StudioUser } from '@nachui/db';
 import { pipeAgentUIStreamToResponse } from 'ai';
 import type { Response } from 'express';
 import type { StudioConfig } from '../../config/env';

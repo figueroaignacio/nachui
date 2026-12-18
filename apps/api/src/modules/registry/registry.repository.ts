@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Component, components, db, eq, like, NewComponent } from '@repo/db';
+import { Component, components, db, eq, like, NewComponent } from '@nachui/db';
 import { normalizeSlug } from './slug';
 
 export type SlugResolution =

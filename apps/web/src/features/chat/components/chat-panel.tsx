@@ -4,7 +4,7 @@ import { useCallback, useLayoutEffect, useRef } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import { useMediaQuery } from '@/hooks/use-media-query';
-import { lockPageScroll } from '@repo/ui/lib/overlay';
+import { lockPageScroll } from '@nachui/ui/lib/overlay';
 
 import { useChatStore } from '../store/chat-store';
 import { ChatWindow } from './chat-window';

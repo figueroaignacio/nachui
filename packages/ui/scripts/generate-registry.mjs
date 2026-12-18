@@ -179,7 +179,7 @@ function emitRegistry(components, demos, examples, bricks, icons) {
 }
 
 function variantImport(dir, component, variant) {
-  return `import('@repo/ui/${dir.replace(/^src\//, '')}/${component}/${variant}').then((m) => m.${pascal(variant)})`;
+  return `import('@nachui/ui/${dir.replace(/^src\//, '')}/${component}/${variant}').then((m) => m.${pascal(variant)})`;
 }
 
 function emitDemoComponents(demos) {
@@ -225,7 +225,7 @@ function emitExampleComponents(examples) {
 function emitIconComponents(icons) {
   const lines = [];
   for (const icon of icons) {
-    lines.push(`import { ${pascal(icon)}Icon } from '@repo/ui/icons/${icon}';`);
+    lines.push(`import { ${pascal(icon)}Icon } from '@nachui/ui/icons/${icon}';`);
   }
   lines.push('');
   lines.push(
@@ -309,7 +309,7 @@ function main() {
 
   console.error('generate-registry FAILED: these files do not match the filesystem:\n');
   for (const target of stale) console.error(`  ${target}`);
-  console.error('\nRun `pnpm --filter @repo/ui generate:registry` and commit the result.\n');
+  console.error('\nRun `pnpm --filter @nachui/ui generate:registry` and commit the result.\n');
   process.exit(1);
 }
 

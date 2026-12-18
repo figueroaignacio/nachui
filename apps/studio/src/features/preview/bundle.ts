@@ -1,4 +1,4 @@
-import { CATALOG_DIRS } from '@repo/ai/studio-paths';
+import { CATALOG_DIRS } from '@nachui/ai/studio-paths';
 import { init, parse } from 'es-module-lexer/js';
 import { transform } from 'sucrase';
 

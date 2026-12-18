@@ -7,7 +7,7 @@ import {
   InvalidSlugError,
   isValidSlug,
   NotFoundError,
-} from '@repo/registry-client';
+} from '@nachui/registry-client';
 
 import { DOC_LOCALES, type ComponentLookup, type DocPage, type NachuiSources } from './sources';
 

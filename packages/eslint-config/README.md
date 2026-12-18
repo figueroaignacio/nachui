@@ -1,4 +1,4 @@
-# ESLint Configuration (@repo/eslint-config)
+# ESLint Configuration (@nachui/eslint-config)
 
 [English] | [Español](./README.es.md)
 
@@ -9,7 +9,7 @@ Unified linting rules and code style enforcement across all NachUI packages and 
 To use in a workspace, create an `eslint.config.mjs` file:
 
 ```javascript
-import { nextJsConfig } from '@repo/eslint-config/next-js';
+import { nextJsConfig } from '@nachui/eslint-config/next-js';
 
 export default nextJsConfig;
 ```

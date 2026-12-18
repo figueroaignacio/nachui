@@ -3,7 +3,7 @@
 import { FittedDemo, useDemo } from '@/components/common/live-demo';
 import { NavBadge } from '@/components/common/nav-badge';
 import { Link } from '@/i18n/navigation';
-import { cn } from '@repo/ui/lib/cn';
+import { cn } from '@nachui/ui/lib/cn';
 import * as React from 'react';
 import type { CatalogEntry } from '../lib/catalog';
 import { TileArrow, tileClassName, tileFooterClassName, tileStageClassName } from './tile-parts';

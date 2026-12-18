@@ -1,4 +1,4 @@
-import { DEMO_REGISTRY } from '@repo/ui/registry';
+import { DEMO_REGISTRY } from '@nachui/ui/registry';
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { fromRepoRoot } from '@/lib/repo-root';

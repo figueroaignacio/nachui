@@ -322,7 +322,7 @@ for (const guide of INSTALL_GUIDES) {
 }
 
 if (stale.length > 0) {
-  console.error('Token outputs are out of date. Run `pnpm --filter @repo/ui tokens` and commit:');
+  console.error('Token outputs are out of date. Run `pnpm --filter @nachui/ui tokens` and commit:');
   for (const file of stale) console.error(`  ${file}`);
   process.exit(1);
 }

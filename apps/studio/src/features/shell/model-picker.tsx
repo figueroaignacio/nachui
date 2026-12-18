@@ -1,6 +1,6 @@
 'use client';
 
-import { ModelSelector } from '@repo/ui/ai/model-selector';
+import { ModelSelector } from '@nachui/ui/ai/model-selector';
 import type { StudioModel } from '@/lib/types';
 
 export function ModelPicker({

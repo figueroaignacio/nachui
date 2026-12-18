@@ -6,7 +6,7 @@ import { ICON_CATALOG } from '@/features/icons/lib/icons';
 import { Link } from '@/i18n/navigation';
 import { ContentRepository } from '@/lib/content-repository';
 import { getDocsSections } from '@/lib/docs-navigation';
-import { ArrowRightIcon } from '@repo/ui/icons/arrow-right';
+import { ArrowRightIcon } from '@nachui/ui/icons/arrow-right';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 const PICKS = [

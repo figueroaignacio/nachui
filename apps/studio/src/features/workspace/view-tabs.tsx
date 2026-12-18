@@ -1,7 +1,7 @@
 'use client';
 
-import { springs, still } from '@repo/ui/lib/motion';
-import { cn } from '@repo/ui/lib/cn';
+import { springs, still } from '@nachui/ui/lib/motion';
+import { cn } from '@nachui/ui/lib/cn';
 import { motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 

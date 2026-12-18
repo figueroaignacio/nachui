@@ -1,5 +1,5 @@
-import { Skeleton } from '@repo/ui/components/skeleton';
-import { cn } from '@repo/ui/lib/cn';
+import { Skeleton } from '@nachui/ui/components/skeleton';
+import { cn } from '@nachui/ui/lib/cn';
 
 const FILTER_WIDTHS = ['w-20', 'w-36', 'w-36', 'w-28'];
 const TILES = Array.from({ length: 6 }, (_, index) => index);

@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { CATALOG_DIRS, type CatalogDir } from '@repo/ai/studio-paths';
+import { CATALOG_DIRS, type CatalogDir } from '@nachui/ai/studio-paths';
 
 const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

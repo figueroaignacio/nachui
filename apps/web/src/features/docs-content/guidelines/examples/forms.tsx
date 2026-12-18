@@ -3,11 +3,11 @@
 import { useMemo, useState } from 'react';
 import { z } from 'zod';
 
-import { Button } from '@repo/ui/components/button';
-import { Field } from '@repo/ui/components/field';
-import { Form } from '@repo/ui/components/form';
-import { Input } from '@repo/ui/components/input';
-import { Textarea } from '@repo/ui/components/textarea';
+import { Button } from '@nachui/ui/components/button';
+import { Field } from '@nachui/ui/components/field';
+import { Form } from '@nachui/ui/components/form';
+import { Input } from '@nachui/ui/components/input';
+import { Textarea } from '@nachui/ui/components/textarea';
 
 import { useCopy } from './use-copy';
 

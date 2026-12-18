@@ -1,5 +1,5 @@
-import { Skeleton } from '@repo/ui/components/skeleton';
-import { cn } from '@repo/ui/lib/cn';
+import { Skeleton } from '@nachui/ui/components/skeleton';
+import { cn } from '@nachui/ui/lib/cn';
 import { COPY } from '@/lib/copy';
 
 export function PageSkeleton({ sidebarOpen = true }: { sidebarOpen?: boolean }) {

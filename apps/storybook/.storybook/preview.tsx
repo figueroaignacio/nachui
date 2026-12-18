@@ -3,7 +3,7 @@ import './preview.css';
 import type { Decorator, Preview } from '@storybook/react-vite';
 import * as React from 'react';
 
-import { PLAYBACK_EVENT } from '@repo/ui/lib/use-playback';
+import { PLAYBACK_EVENT } from '@nachui/ui/lib/use-playback';
 
 function PlaybackStage({ children }: { children: React.ReactNode }) {
   const ref = React.useRef<HTMLDivElement>(null);

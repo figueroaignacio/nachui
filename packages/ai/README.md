@@ -34,7 +34,7 @@ All AI interactions are validated using Zod schemas, ensuring that the documenta
 As a workspace dependency:
 
 ```typescript
-import { google } from '@repo/ai/providers';
+import { google } from '@nachui/ai/providers';
 import { generateText } from 'ai';
 
 const result = await generateText({

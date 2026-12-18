@@ -1,13 +1,13 @@
-import defaultDark from '@repo/ui/tokens/themes/default/dark.tokens.json';
-import defaultLight from '@repo/ui/tokens/themes/default/light.tokens.json';
-import googleDark from '@repo/ui/tokens/themes/google/dark.tokens.json';
-import googleLight from '@repo/ui/tokens/themes/google/light.tokens.json';
-import microsoftDark from '@repo/ui/tokens/themes/microsoft/dark.tokens.json';
-import microsoftLight from '@repo/ui/tokens/themes/microsoft/light.tokens.json';
-import mrRobotDark from '@repo/ui/tokens/themes/mr-robot/dark.tokens.json';
-import mrRobotLight from '@repo/ui/tokens/themes/mr-robot/light.tokens.json';
-import nachuiDark from '@repo/ui/tokens/themes/nachui/dark.tokens.json';
-import nachuiLight from '@repo/ui/tokens/themes/nachui/light.tokens.json';
+import defaultDark from '@nachui/ui/tokens/themes/default/dark.tokens.json';
+import defaultLight from '@nachui/ui/tokens/themes/default/light.tokens.json';
+import googleDark from '@nachui/ui/tokens/themes/google/dark.tokens.json';
+import googleLight from '@nachui/ui/tokens/themes/google/light.tokens.json';
+import microsoftDark from '@nachui/ui/tokens/themes/microsoft/dark.tokens.json';
+import microsoftLight from '@nachui/ui/tokens/themes/microsoft/light.tokens.json';
+import mrRobotDark from '@nachui/ui/tokens/themes/mr-robot/dark.tokens.json';
+import mrRobotLight from '@nachui/ui/tokens/themes/mr-robot/light.tokens.json';
+import nachuiDark from '@nachui/ui/tokens/themes/nachui/dark.tokens.json';
+import nachuiLight from '@nachui/ui/tokens/themes/nachui/light.tokens.json';
 
 import type { ThemeTokens, TokenGroup } from './tokens';
 

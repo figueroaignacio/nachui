@@ -1,5 +1,5 @@
 import { ArrayMaxSize, ArrayNotEmpty, IsArray, IsObject } from 'class-validator';
-import { CHAT_LIMITS } from '@repo/ai';
+import { CHAT_LIMITS } from '@nachui/ai';
 
 export class CreateChatDto {
   @IsArray()

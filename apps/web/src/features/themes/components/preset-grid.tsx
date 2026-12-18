@@ -1,6 +1,6 @@
-import { Button } from '@repo/ui/components/button';
-import { Input } from '@repo/ui/components/input';
-import { cn } from '@repo/ui/lib/cn';
+import { Button } from '@nachui/ui/components/button';
+import { Input } from '@nachui/ui/components/input';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 
 import type { PresetName, ThemePreset } from '../lib/presets';

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { CATALOG_DIR_FAMILY, catalogSlug, type CatalogDir } from '@repo/ai/studio-core';
+import { CATALOG_DIR_FAMILY, catalogSlug, type CatalogDir } from '@nachui/ai/studio-core';
 import { RegistryRepository } from '../registry/registry.repository';
 
 const TTL_MS = 5 * 60 * 1000;

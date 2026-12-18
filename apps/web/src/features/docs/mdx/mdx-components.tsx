@@ -1,10 +1,10 @@
 import { IconCatalog } from '@/features/icons/components/icon-catalog';
 import { DocsFaq } from '../components/docs-faq';
-import { Callout } from '@repo/ui/components/callout';
-import { Steps } from '@repo/ui/components/steps';
-import { AlertTriangleIcon } from '@repo/ui/icons/alert-triangle';
-import { cn } from '@repo/ui/lib/cn';
-import { Command } from '@repo/ui/components/command';
+import { Callout } from '@nachui/ui/components/callout';
+import { Steps } from '@nachui/ui/components/steps';
+import { AlertTriangleIcon } from '@nachui/ui/icons/alert-triangle';
+import { cn } from '@nachui/ui/lib/cn';
+import { Command } from '@nachui/ui/components/command';
 import { isValidElement } from 'react';
 import { CodeBlockWrapper } from './code-block-wrapper';
 import { CodeBlock } from '@/components/mdx/codeblock';

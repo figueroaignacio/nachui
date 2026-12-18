@@ -1,7 +1,7 @@
 'use client';
 
-import { Suggestion } from '@repo/ui/ai/suggestion';
-import { Typography } from '@repo/ui/components/typography';
+import { Suggestion } from '@nachui/ui/ai/suggestion';
+import { Typography } from '@nachui/ui/components/typography';
 import { useTranslations } from 'next-intl';
 
 interface ChatSuggestionsProps {

@@ -1,4 +1,4 @@
-import { cn } from '@repo/ui/lib/cn';
+import { cn } from '@nachui/ui/lib/cn';
 
 type PageFrameProps = {
   children: React.ReactNode;

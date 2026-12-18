@@ -1,5 +1,5 @@
-import dark from '@repo/ui/tokens/themes/nachui/dark.tokens.json';
-import light from '@repo/ui/tokens/themes/nachui/light.tokens.json';
+import dark from '@nachui/ui/tokens/themes/nachui/dark.tokens.json';
+import light from '@nachui/ui/tokens/themes/nachui/light.tokens.json';
 
 import { colorGroups, colorMap, shadowMap, type DtcgDimension, type TokenTree } from './tokens';
 

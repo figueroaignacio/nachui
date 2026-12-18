@@ -5,7 +5,7 @@ export {
   type RegistryEntry,
   type RegistryItem,
   type ThemeAssets,
-} from '@repo/registry-client';
+} from '@nachui/registry-client';
 export {
   CATALOG_TTL_MS,
   createDocsCatalog,

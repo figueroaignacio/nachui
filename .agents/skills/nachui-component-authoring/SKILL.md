@@ -36,7 +36,7 @@ Load when a component, layout primitive, AI element or hybrid is created or rewo
 1. Read the closest existing component and its tests.
 2. Write `<name>.tsx` per `references/api.md`.
 3. Write `<name>.test.tsx` and `<name>.browser.test.tsx` per `references/testing.md`.
-4. Add demos in `packages/ui/src/demos/<name>/` and run `pnpm --filter @repo/ui generate:registry`.
+4. Add demos in `packages/ui/src/demos/<name>/` and run `pnpm --filter @nachui/ui generate:registry`.
 5. Write `elements/<family>/<name>.mdx` in en and es and the nav entries per `references/docs.md`.
 6. Look at the page on the dev server (see `nachui-frontend-engineering` workflow).
 7. Run the closing checks and, when the user has DB access, the registry sync (`references/distribution.md`).

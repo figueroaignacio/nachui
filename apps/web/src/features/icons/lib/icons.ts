@@ -1,4 +1,4 @@
-import type { IconName } from '@repo/ui/registry';
+import type { IconName } from '@nachui/ui/registry';
 
 export const ICON_CATEGORIES = [
   'arrows',

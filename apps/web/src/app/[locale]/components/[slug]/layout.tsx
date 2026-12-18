@@ -1,5 +1,5 @@
 import { GallerySidebar } from '@/features/gallery/components/gallery-sidebar';
-import { Grid } from '@repo/ui/layout/grid';
+import { Grid } from '@nachui/ui/layout/grid';
 
 export default function ComponentsLayout({ children }: { children: React.ReactNode }) {
   return (

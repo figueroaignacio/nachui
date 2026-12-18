@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import { FAMILY_DIRS, installPath, InvalidSlugError, splitSlug } from '@repo/registry-client';
+import { FAMILY_DIRS, installPath, InvalidSlugError, splitSlug } from '@nachui/registry-client';
 
 export {
   FAMILY_DIRS,
@@ -9,7 +9,7 @@ export {
   isValidSlug,
   splitSlug,
   SUPPORT_FAMILIES,
-} from '@repo/registry-client';
+} from '@nachui/registry-client';
 
 export function candidateFiles(slug: string, baseDir: string): { slug: string; path: string }[] {
   const { family, name } = splitSlug(slug);

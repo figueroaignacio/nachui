@@ -3,7 +3,7 @@ import type { Env } from '../../config/env';
 import type { RegistryRepository } from '../registry/registry.repository';
 import { McpSources } from './mcp.sources';
 
-jest.mock('@repo/db', () => ({ db: {}, sql: () => '' }));
+jest.mock('@nachui/db', () => ({ db: {}, sql: () => '' }));
 
 function config(values: Partial<Env>) {
   return {

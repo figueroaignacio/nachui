@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { db, sql } from '@repo/db';
+import { db, sql } from '@nachui/db';
 
 export type DatabaseStatus =
   | { status: 'up'; latencyMs: number }

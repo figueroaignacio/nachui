@@ -4,7 +4,7 @@ import { Logo } from '@/components/common/logo';
 import { Link } from '@/i18n/navigation';
 import { GITHUB_ISSUES_URL, GITHUB_REPO_URL } from '@/lib/domains';
 import { isHiddenProductLink } from '@/lib/hidden-product-links';
-import { cn } from '@repo/ui/lib/cn';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 import { focusRing } from '@/lib/styles';
 

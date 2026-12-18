@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from '@repo/ui/lib/cn';
+import { cn } from '@nachui/ui/lib/cn';
 import * as React from 'react';
 import type { ProjectFiles } from '@/lib/types';
 import { CodePanel } from './code-panel';

@@ -13,7 +13,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import type { StudioUser } from '@repo/db';
+import type { StudioUser } from '@nachui/db';
 import type { Request, Response } from 'express';
 import { CurrentUser, SessionGuard } from '../auth/session.guard';
 import { StudioService } from './studio.service';

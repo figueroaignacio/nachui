@@ -2,7 +2,7 @@ import { DatabaseHealth } from './database-health';
 
 const execute = jest.fn<Promise<unknown>, [unknown]>();
 
-jest.mock('@repo/db', () => ({
+jest.mock('@nachui/db', () => ({
   db: { execute: (query: unknown) => execute(query) },
   sql: (strings: TemplateStringsArray) => strings.join(''),
 }));

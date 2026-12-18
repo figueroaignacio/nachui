@@ -1,8 +1,8 @@
 'use client';
 
-import { SparklesIcon } from '@repo/ui/icons/sparkles';
-import { Button } from '@repo/ui/components/button';
-import { cn } from '@repo/ui/lib/cn';
+import { SparklesIcon } from '@nachui/ui/icons/sparkles';
+import { Button } from '@nachui/ui/components/button';
+import { cn } from '@nachui/ui/lib/cn';
 import { motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import type { TextSelection } from '../hooks/use-text-selection';

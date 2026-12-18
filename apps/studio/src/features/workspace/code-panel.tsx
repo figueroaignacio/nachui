@@ -1,7 +1,7 @@
 'use client';
 
-import { CodeBlock } from '@repo/ui/ai/code-block';
-import { FileTree } from '@repo/ui/ai/file-tree';
+import { CodeBlock } from '@nachui/ui/ai/code-block';
+import { FileTree } from '@nachui/ui/ai/file-tree';
 import * as React from 'react';
 import type { ProjectFiles } from '@/lib/types';
 import { installCommand } from './install-command';

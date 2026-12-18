@@ -1,8 +1,8 @@
-import { Button } from '@repo/ui/components/button';
-import { Input } from '@repo/ui/components/input';
-import { SearchIcon } from '@repo/ui/icons/search';
-import { XIcon } from '@repo/ui/icons/x';
-import { cn } from '@repo/ui/lib/cn';
+import { Button } from '@nachui/ui/components/button';
+import { Input } from '@nachui/ui/components/input';
+import { SearchIcon } from '@nachui/ui/icons/search';
+import { XIcon } from '@nachui/ui/icons/x';
+import { cn } from '@nachui/ui/lib/cn';
 
 interface SearchInputProps {
   value: string;

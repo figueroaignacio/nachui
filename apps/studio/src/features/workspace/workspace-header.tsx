@@ -1,10 +1,10 @@
 'use client';
 
-import { Button } from '@repo/ui/components/button';
-import { DropdownMenu } from '@repo/ui/components/dropdown-menu';
-import { Sidebar } from '@repo/ui/components/sidebar';
-import { ChevronDownIcon } from '@repo/ui/icons/chevron-down';
-import { UploadIcon } from '@repo/ui/icons/upload';
+import { Button } from '@nachui/ui/components/button';
+import { DropdownMenu } from '@nachui/ui/components/dropdown-menu';
+import { Sidebar } from '@nachui/ui/components/sidebar';
+import { ChevronDownIcon } from '@nachui/ui/icons/chevron-down';
+import { UploadIcon } from '@nachui/ui/icons/upload';
 import Link from 'next/link';
 import * as React from 'react';
 import { LogoMark } from '@/features/shell/logo';

@@ -1,4 +1,4 @@
-import { components, db, eq, inArray, type ComponentFamily } from '@repo/db';
+import { components, db, eq, inArray, type ComponentFamily } from '@nachui/db';
 import { COMPONENT_FAMILY } from '../packages/ui/src/lib/registry';
 
 const APPLY = process.argv.includes('--apply');

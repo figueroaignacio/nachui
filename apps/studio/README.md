@@ -13,9 +13,9 @@ Describe a screen and an agent builds it with NachUI components only. You watch 
 
 1. Create a GitHub OAuth app. Callback URL: `http://localhost:3001/api/v1/auth/github/callback`.
 2. In `apps/api/.env` set `STUDIO_URL=http://localhost:3002`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` and `STUDIO_SECRET` (32 or more random characters). `STUDIO_DAILY_LIMIT` defaults to 20 generations per account.
-3. Apply the migration: `pnpm --filter @repo/db db:migrate`.
+3. Apply the migration: `pnpm --filter @nachui/db db:migrate`.
 4. Copy `apps/studio/.env.example` to `apps/studio/.env.local`.
-5. `pnpm --filter api dev` and `pnpm --filter studio dev`, then open http://localhost:3002.
+5. `pnpm --filter @nachui/api dev` and `pnpm --filter @nachui/studio dev`, then open http://localhost:3002.
 
 `/example` shows a finished project without signing in, and works without the API.
 

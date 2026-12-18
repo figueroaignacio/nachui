@@ -1,12 +1,12 @@
 'use client';
 
-import { Progress } from '@repo/ui/components/progress';
-import { Sidebar, useSidebar } from '@repo/ui/components/sidebar';
-import { Spinner } from '@repo/ui/components/spinner';
-import { LayoutGridIcon } from '@repo/ui/icons/layout-grid';
-import { LayoutGridFilledIcon } from '@repo/ui/icons/layout-grid-filled';
-import { PlusIcon } from '@repo/ui/icons/plus';
-import { SearchIcon } from '@repo/ui/icons/search';
+import { Progress } from '@nachui/ui/components/progress';
+import { Sidebar, useSidebar } from '@nachui/ui/components/sidebar';
+import { Spinner } from '@nachui/ui/components/spinner';
+import { LayoutGridIcon } from '@nachui/ui/icons/layout-grid';
+import { LayoutGridFilledIcon } from '@nachui/ui/icons/layout-grid-filled';
+import { PlusIcon } from '@nachui/ui/icons/plus';
+import { SearchIcon } from '@nachui/ui/icons/search';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as React from 'react';

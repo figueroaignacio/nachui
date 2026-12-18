@@ -5,16 +5,16 @@ import { useTranslations } from 'next-intl';
 import type { BrickSourceFile } from '@/features/bricks/lib/get-brick-source';
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard';
 import { useTabState } from '@/hooks/use-tab-state';
-import { Button } from '@repo/ui/components/button';
-import { Callout } from '@repo/ui/components/callout';
-import { Tabs } from '@repo/ui/components/tabs';
-import { ToggleGroup } from '@repo/ui/components/toggle-group';
-import { Tooltip } from '@repo/ui/components/tooltip';
-import { CheckIcon } from '@repo/ui/icons/check';
-import { CopyIcon } from '@repo/ui/icons/copy';
-import { MonitorIcon } from '@repo/ui/icons/monitor';
-import { SmartphoneIcon } from '@repo/ui/icons/smartphone';
-import { cn } from '@repo/ui/lib/cn';
+import { Button } from '@nachui/ui/components/button';
+import { Callout } from '@nachui/ui/components/callout';
+import { Tabs } from '@nachui/ui/components/tabs';
+import { ToggleGroup } from '@nachui/ui/components/toggle-group';
+import { Tooltip } from '@nachui/ui/components/tooltip';
+import { CheckIcon } from '@nachui/ui/icons/check';
+import { CopyIcon } from '@nachui/ui/icons/copy';
+import { MonitorIcon } from '@nachui/ui/icons/monitor';
+import { SmartphoneIcon } from '@nachui/ui/icons/smartphone';
+import { cn } from '@nachui/ui/lib/cn';
 import { BrickCodeViewer } from './brick-code-viewer';
 
 interface BrickPreviewProps {

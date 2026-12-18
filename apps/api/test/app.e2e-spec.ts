@@ -10,7 +10,7 @@ import { AppService } from '../src/app.service';
 import { AllExceptionsFilter } from '../src/common/filters/all-exceptions.filter';
 import { DatabaseHealth, type DatabaseStatus } from '../src/common/health/database-health';
 
-jest.mock('@repo/db', () => ({ db: {}, sql: () => '' }));
+jest.mock('@nachui/db', () => ({ db: {}, sql: () => '' }));
 
 describe('App (e2e)', () => {
   let app: INestApplication<App>;

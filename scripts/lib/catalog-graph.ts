@@ -128,7 +128,7 @@ export function buildCatalogGraph(options: {
       if (!isRelativeSpecifier(specifier)) {
         const pkg = npmPackageName(specifier);
         if (!pkg) continue;
-        if (pkg.startsWith('@repo/')) {
+        if (pkg.startsWith('@nachui/')) {
           errors.push(`${file}: imports the workspace package ${pkg}, which users cannot install`);
           continue;
         }

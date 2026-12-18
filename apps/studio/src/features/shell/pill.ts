@@ -1,5 +1,5 @@
-import { buttonVariants } from '@repo/ui/components/button';
-import { cn } from '@repo/ui/lib/cn';
+import { buttonVariants } from '@nachui/ui/components/button';
+import { cn } from '@nachui/ui/lib/cn';
 
 type Options = Parameters<typeof buttonVariants>[0];
 

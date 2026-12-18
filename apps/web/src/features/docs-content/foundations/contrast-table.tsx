@@ -1,4 +1,4 @@
-import { Badge } from '@repo/ui/components/badge';
+import { Badge } from '@nachui/ui/components/badge';
 
 import { darkColors, lightColors, type Locale } from './theme';
 import { formatColor, formatRatio, measurePairs, type Grade, type MeasuredPair } from './tokens';

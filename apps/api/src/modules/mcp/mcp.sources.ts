@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { Component } from '@repo/db';
+import type { Component } from '@nachui/db';
 import {
   createDocsCatalog,
   type ComponentLookup,

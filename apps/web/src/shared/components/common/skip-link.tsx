@@ -1,4 +1,4 @@
-import { ArrowDownIcon } from '@repo/ui/icons/arrow-down';
+import { ArrowDownIcon } from '@nachui/ui/icons/arrow-down';
 import { getTranslations } from 'next-intl/server';
 
 export async function SkipLink() {

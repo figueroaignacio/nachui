@@ -1,5 +1,5 @@
 {
-  "extends": "@repo/typescript-config/react-library.json",
+  "extends": "@nachui/typescript-config/react-library.json",
   "compilerOptions": {
     "declaration": false,
     "declarationMap": false,

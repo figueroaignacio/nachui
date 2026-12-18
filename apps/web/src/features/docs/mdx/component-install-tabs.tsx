@@ -1,5 +1,5 @@
-import { Typography } from '@repo/ui/components/typography';
-import { Steps } from '@repo/ui/components/steps';
+import { Typography } from '@nachui/ui/components/typography';
+import { Steps } from '@nachui/ui/components/steps';
 import { useTranslations } from 'next-intl';
 import { ComponentInstallTabsClient } from './component-install-tabs-client';
 import { ComponentSource } from './component-source';

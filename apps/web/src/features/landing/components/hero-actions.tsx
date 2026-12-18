@@ -1,9 +1,9 @@
 'use client';
 
 import { Link } from '@/i18n/navigation';
-import { buttonVariants } from '@repo/ui/components/button';
-import { ArrowRightIcon } from '@repo/ui/icons/arrow-right';
-import { cn } from '@repo/ui/lib/cn';
+import { buttonVariants } from '@nachui/ui/components/button';
+import { ArrowRightIcon } from '@nachui/ui/icons/arrow-right';
+import { cn } from '@nachui/ui/lib/cn';
 
 export interface HeroAction {
   href: string;

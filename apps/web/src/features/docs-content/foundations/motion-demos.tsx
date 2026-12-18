@@ -1,8 +1,15 @@
 'use client';
 
-import { Button } from '@repo/ui/components/button';
-import { cn } from '@repo/ui/lib/cn';
-import { floatingOrigin, floatingVariants, reveal, springs, still, tap } from '@repo/ui/lib/motion';
+import { Button } from '@nachui/ui/components/button';
+import { cn } from '@nachui/ui/lib/cn';
+import {
+  floatingOrigin,
+  floatingVariants,
+  reveal,
+  springs,
+  still,
+  tap,
+} from '@nachui/ui/lib/motion';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 

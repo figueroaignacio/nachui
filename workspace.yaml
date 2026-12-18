@@ -89,7 +89,7 @@ team:                                   # who holds each role (ENT-24): per GitH
     roles: [product-manager, engineer, product-designer, frontend-engineer, design-engineer, user-researcher, accessibility-specialist, qa-engineer, content-designer, brand-designer, design-systems-engineer, performance-analyst]
 
 views:                                  # files in the code a view reads instead of a spec table (ENT-02)
-  data-model: { path: packages/db/schema.sql, format: sql, schemas: [public] }   # written by pnpm --filter @repo/db db:export from the Drizzle schema (DEC-39)
+  data-model: { path: packages/db/schema.sql, format: sql, schemas: [public] }   # written by pnpm --filter @nachui/db db:export from the Drizzle schema (DEC-39)
 #  security:
 #    permissions: { path: <path>, format: toml }   # role → action → yes · group · own · no
 #    policies: { path: <migrations dir>, format: sql }  # each CREATE POLICY … ON <table>

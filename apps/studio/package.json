@@ -1,5 +1,5 @@
 {
-  "name": "studio",
+  "name": "@nachui/studio",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@ai-sdk/react": "catalog:",
-    "@repo/ai": "workspace:*",
+    "@nachui/ai": "workspace:*",
     "ai": "catalog:",
     "class-variance-authority": "catalog:",
     "es-module-lexer": "^3.0.4",
@@ -23,8 +23,8 @@
     "sucrase": "^3.35.1"
   },
   "devDependencies": {
-    "@repo/eslint-config": "workspace:*",
-    "@repo/ui": "workspace:*",
+    "@nachui/eslint-config": "workspace:*",
+    "@nachui/ui": "workspace:*",
     "@tailwindcss/postcss": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",

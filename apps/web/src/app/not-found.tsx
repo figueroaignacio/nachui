@@ -1,8 +1,8 @@
 'use client';
 
-import { buttonVariants } from '@repo/ui/components/button';
-import { Empty } from '@repo/ui/components/empty';
-import { Flex } from '@repo/ui/layout/flex';
+import { buttonVariants } from '@nachui/ui/components/button';
+import { Empty } from '@nachui/ui/components/empty';
+import { Flex } from '@nachui/ui/layout/flex';
 import Link from 'next/link';
 
 export default function GlobalNotFound() {

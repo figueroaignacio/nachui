@@ -1,5 +1,5 @@
 {
-  "name": "@repo/db",
+  "name": "@nachui/db",
   "version": "1.0.0",
   "description": "",
   "main": "./dist/index.js",
@@ -31,8 +31,8 @@
     "postgres": "^3.4.9"
   },
   "devDependencies": {
-    "@repo/eslint-config": "workspace:*",
-    "@repo/typescript-config": "workspace:*",
+    "@nachui/eslint-config": "workspace:*",
+    "@nachui/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "drizzle-kit": "^0.31.10",
     "eslint": "catalog:",

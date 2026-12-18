@@ -1,5 +1,5 @@
 {
-  "name": "@repo/ai",
+  "name": "@nachui/ai",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -57,14 +57,14 @@
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.34",
-    "@repo/db": "workspace:*",
+    "@nachui/db": "workspace:*",
     "ai": "catalog:",
     "typescript": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@repo/eslint-config": "workspace:*",
-    "@repo/typescript-config": "workspace:*",
+    "@nachui/eslint-config": "workspace:*",
+    "@nachui/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "dotenv": "catalog:",

@@ -27,7 +27,7 @@ Load when writing or editing anything under `apps/web/src/content/docs/`, adding
 | --- | --- |
 | A page explains a visual | Add a table or list with the same values |
 | A new section folder under `docs/{en,es}/` | Add nav in both `docs.json` files and a `section(...)` line in `llms.txt/route.ts` |
-| Content changes the assistant should know | Note that `pnpm --filter @repo/ai ingest` must run (needs env files); don't run it without them |
+| Content changes the assistant should know | Note that `pnpm --filter @nachui/ai ingest` must run (needs env files); don't run it without them |
 
 ## Execution Steps
 

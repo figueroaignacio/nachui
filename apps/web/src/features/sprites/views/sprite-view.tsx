@@ -1,8 +1,8 @@
 import { CopyButton } from '@/components/mdx/copy-button';
 import { Link } from '@/i18n/navigation';
-import { Command } from '@repo/ui/components/command';
-import { Frame } from '@repo/ui/components/frame';
-import { Sprite, type SpriteState } from '@repo/ui/components/sprite';
+import { Command } from '@nachui/ui/components/command';
+import { Frame } from '@nachui/ui/components/frame';
+import { Sprite, type SpriteState } from '@nachui/ui/components/sprite';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { findMember } from '../lib/cast';

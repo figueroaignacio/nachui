@@ -2,7 +2,7 @@ import fs from 'fs/promises';
 import path from 'path';
 
 import { fromRepoRoot } from '@/lib/repo-root';
-import { BRICK_REGISTRY } from '@repo/ui/registry';
+import { BRICK_REGISTRY } from '@nachui/ui/registry';
 
 type BrickCategoryKey = keyof typeof BRICK_REGISTRY;
 

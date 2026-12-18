@@ -1,11 +1,11 @@
 'use client';
 
 import { Link } from '@/i18n/navigation';
-import { Frame } from '@repo/ui/components/frame';
-import { ArrowUpRightIcon } from '@repo/ui/icons/arrow-up-right';
-import { ChevronLeftIcon } from '@repo/ui/icons/chevron-left';
-import { Grid } from '@repo/ui/layout/grid';
-import { cn } from '@repo/ui/lib/cn';
+import { Frame } from '@nachui/ui/components/frame';
+import { ArrowUpRightIcon } from '@nachui/ui/icons/arrow-up-right';
+import { ChevronLeftIcon } from '@nachui/ui/icons/chevron-left';
+import { Grid } from '@nachui/ui/layout/grid';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 import { getGalleryComponent, humanize, isFloating } from '../lib/gallery-registry';
 import { useDocsItems } from '../lib/use-docs-items';

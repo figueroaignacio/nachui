@@ -1,8 +1,8 @@
 'use client';
 
-import { Attachments } from '@repo/ui/ai/attachments';
-import { FileIcon } from '@repo/ui/icons/file';
-import { cn } from '@repo/ui/lib/cn';
+import { Attachments } from '@nachui/ui/ai/attachments';
+import { FileIcon } from '@nachui/ui/icons/file';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 
 interface ChatAttachmentProps {

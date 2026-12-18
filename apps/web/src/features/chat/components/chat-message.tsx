@@ -2,10 +2,10 @@
 
 import { Link } from '@/i18n/navigation';
 import type { Message } from '@/lib/definitions';
-import { Actions } from '@repo/ui/ai/actions';
-import { Sources } from '@repo/ui/ai/sources';
-import { Bubble } from '@repo/ui/components/bubble';
-import { RefreshIcon } from '@repo/ui/icons/refresh';
+import { Actions } from '@nachui/ui/ai/actions';
+import { Sources } from '@nachui/ui/ai/sources';
+import { Bubble } from '@nachui/ui/components/bubble';
+import { RefreshIcon } from '@nachui/ui/icons/refresh';
 import { useTranslations } from 'next-intl';
 import { ChatAttachment } from './chat-attachment';
 import { ChatExplanationRequest } from './chat-explanation-request';

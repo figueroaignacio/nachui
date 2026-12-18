@@ -1,6 +1,6 @@
 'use client';
 
-import { reveal, springs } from '@repo/ui/lib/motion';
+import { reveal, springs } from '@nachui/ui/lib/motion';
 import { useReducedMotion, type Variants } from 'motion/react';
 
 const STAGGER = 0.035;

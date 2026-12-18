@@ -7,7 +7,7 @@ import {
   installPath,
   resolveTree,
   type RegistryItem,
-} from '@repo/registry-client';
+} from '@nachui/registry-client';
 
 import { version } from '../package.json';
 import {

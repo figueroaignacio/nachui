@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import type { RegistryItem } from '@repo/registry-client';
+import type { RegistryItem } from '@nachui/registry-client';
 
 import { installPath, resolveInside } from './layout.js';
 

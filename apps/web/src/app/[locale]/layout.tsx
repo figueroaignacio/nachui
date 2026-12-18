@@ -10,7 +10,7 @@ import { Providers } from '@/components/providers';
 import { routing } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/constants';
 import { getAbsoluteUrl, getAssetUrl } from '@/lib/domains';
-import { SPRITE_CSS } from '@repo/ui/components/sprite';
+import { SPRITE_CSS } from '@nachui/ui/components/sprite';
 import { getSidebarPreviews } from '@/lib/sidebar-previews';
 import { SIDEBAR_STATE_SCRIPT } from '@/features/navigation/lib/sidebar-state';
 import { ContentRepository } from '@/lib/content-repository';

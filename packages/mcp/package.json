@@ -55,9 +55,9 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@repo/eslint-config": "workspace:*",
-    "@repo/registry-client": "workspace:*",
-    "@repo/typescript-config": "workspace:*",
+    "@nachui/eslint-config": "workspace:*",
+    "@nachui/registry-client": "workspace:*",
+    "@nachui/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "eslint": "catalog:",
     "tsup": "catalog:",

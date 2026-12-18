@@ -3,7 +3,7 @@ import kleur from 'kleur';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { api } from '@repo/registry-client';
+import { api } from '@nachui/registry-client';
 
 import { CONFIG_FILE, readConfig } from '../lib/config.js';
 import { CancelledError, reportError, UserError } from '../lib/errors.js';

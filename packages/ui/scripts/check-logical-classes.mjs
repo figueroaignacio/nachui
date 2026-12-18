@@ -47,7 +47,7 @@ if (fix) {
 } else if (problems.length > 0) {
   console.error('Physical Tailwind classes found. Use the logical version (ms, pe, start, end):');
   for (const problem of problems) console.error(`  ${problem}`);
-  console.error('\nRun `pnpm --filter @repo/ui check:logical --fix` to rewrite them.');
+  console.error('\nRun `pnpm --filter @nachui/ui check:logical --fix` to rewrite them.');
   process.exit(1);
 } else {
   console.log('check-logical-classes: no physical classes in catalog source.');

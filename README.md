@@ -46,17 +46,17 @@ The [llms.txt guide](https://nachui.tech/en/docs/concepts/llms-txt) shows how to
 
 pnpm + Turborepo monorepo.
 
-| Path                         | Filter                    | What it is                                                                     |
-| :--------------------------- | :------------------------ | :----------------------------------------------------------------------------- |
-| `apps/web`                   | `web`                     | The docs site. Next.js 16, next-intl (`en`/`es`), MDX via content-collections. |
-| `apps/api`                   | `api`                     | NestJS server (port 3001). Serves the registry, themes and the chat assistant. |
-| `packages/ui`                | `@repo/ui`                | The components themselves, plus demos, icons and their tests.                  |
-| `packages/ai`                | `@repo/ai`                | The docs assistant: Vercel AI SDK + Gemini, prompts and the RAG ingest script. |
-| `packages/db`                | `@repo/db`                | Drizzle ORM + Postgres schema and migrations.                                  |
-| `packages/cli`               | `nachui`                  | The published `nachui` CLI.                                                    |
-| `packages/eslint-config`     | `@repo/eslint-config`     | Shared ESLint config.                                                          |
-| `packages/typescript-config` | `@repo/typescript-config` | Shared strict tsconfig presets.                                                |
-| `scripts`                    |                           | `registry:sync`, which pushes component source into Postgres.                  |
+| Path                         | Filter                      | What it is                                                                     |
+| :--------------------------- | :-------------------------- | :----------------------------------------------------------------------------- |
+| `apps/web`                   | `web`                       | The docs site. Next.js 16, next-intl (`en`/`es`), MDX via content-collections. |
+| `apps/api`                   | `api`                       | NestJS server (port 3001). Serves the registry, themes and the chat assistant. |
+| `packages/ui`                | `@nachui/ui`                | The components themselves, plus demos, icons and their tests.                  |
+| `packages/ai`                | `@nachui/ai`                | The docs assistant: Vercel AI SDK + Gemini, prompts and the RAG ingest script. |
+| `packages/db`                | `@nachui/db`                | Drizzle ORM + Postgres schema and migrations.                                  |
+| `packages/cli`               | `nachui`                    | The published `nachui` CLI.                                                    |
+| `packages/eslint-config`     | `@nachui/eslint-config`     | Shared ESLint config.                                                          |
+| `packages/typescript-config` | `@nachui/typescript-config` | Shared strict tsconfig presets.                                                |
+| `scripts`                    |                             | `registry:sync`, which pushes component source into Postgres.                  |
 
 ## Local development
 
@@ -64,7 +64,7 @@ You need Node >= 22.22.1 and pnpm 9.
 
 ```bash
 pnpm install
-pnpm --filter web dev    # just the docs site, enough for component work
+pnpm --filter @nachui/web dev    # just the docs site, enough for component work
 pnpm dev                 # everything, including the API
 ```
 
@@ -85,7 +85,7 @@ The CLI needs nothing at build time. To point it at another API, set `NACHUI_API
 
 ### The registry
 
-`packages/ui/scripts/generate-registry.mjs` scans the component, demo, example, brick and icon folders and writes the registry files the docs import. After adding or renaming one of those, run `pnpm --filter @repo/ui generate:registry`; the web build fails if the generated files are stale.
+`packages/ui/scripts/generate-registry.mjs` scans the component, demo, example, brick and icon folders and writes the registry files the docs import. After adding or renaming one of those, run `pnpm --filter @nachui/ui generate:registry`; the web build fails if the generated files are stale.
 
 ## Tests and checks
 

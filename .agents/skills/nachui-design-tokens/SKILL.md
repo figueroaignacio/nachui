@@ -31,9 +31,9 @@ Load when a design token changes, a theme preset is added or fixed, a contrast p
 ## Execution Steps
 
 1. Edit the JSON (`references/pipeline.md` for the shape).
-2. Run `pnpm --filter @repo/ui tokens`.
-3. Run `pnpm --filter @repo/ui exec vitest run --project unit scripts` (contrast for every theme and for `globals.css`).
-4. Run `pnpm --filter @repo/ui check:tokens`, then `pnpm --filter web exec vitest run src/features/themes` (the `/themes` formatter must still match the API stylesheets).
+2. Run `pnpm --filter @nachui/ui tokens`.
+3. Run `pnpm --filter @nachui/ui exec vitest run --project unit scripts` (contrast for every theme and for `globals.css`).
+4. Run `pnpm --filter @nachui/ui check:tokens`, then `pnpm --filter @nachui/web exec vitest run src/features/themes` (the `/themes` formatter must still match the API stylesheets).
 5. Look at the change on the docs site in light and dark (`/en/docs/foundations/color`, `/en/themes`).
 
 ## Output Contract

@@ -1,4 +1,4 @@
-import { COMPONENT_FAMILY } from '@repo/ui/registry';
+import { COMPONENT_FAMILY } from '@nachui/ui/registry';
 import type * as React from 'react';
 import { EXAMPLE_COMPONENTS } from '@/generated/example-registry';
 

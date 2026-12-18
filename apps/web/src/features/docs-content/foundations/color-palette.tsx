@@ -1,4 +1,4 @@
-import { cn } from '@repo/ui/lib/cn';
+import { cn } from '@nachui/ui/lib/cn';
 
 import { darkColors, lightColors, lightGroups, type Locale } from './theme';
 import { formatColor, tailwindUtility, type DtcgColor } from './tokens';

@@ -2,7 +2,7 @@
 
 ## Pages and demos
 
-- Run `pnpm --filter web dev` and capture from http://localhost:3000. Every component has a page at `/<locale>/docs/elements/<family>/<name>` with each demo rendered by `ComponentPreview`.
+- Run `pnpm --filter @nachui/web dev` and capture from http://localhost:3000. Every component has a page at `/<locale>/docs/elements/<family>/<name>` with each demo rendered by `ComponentPreview`.
 - Use Playwright from `packages/ui`, where it is installed: `createRequire(process.cwd() + '/package.json')('playwright')`. Keep scripts and images in the session scratchpad, never in the repo.
 - Widths: 1440 and 390 for everything; spot-check 768. Locales: `en`, then `es` for copy findings. Theme: light, then dark with `localStorage['theme-preference'] = 'dark'` set through `page.addInitScript` before navigating.
 - RTL: set `dir="rtl"` on the demo's wrapper with `page.evaluate` before capturing a horizontal widget.

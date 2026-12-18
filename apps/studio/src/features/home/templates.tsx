@@ -1,4 +1,4 @@
-import { cn } from '@repo/ui/lib/cn';
+import { cn } from '@nachui/ui/lib/cn';
 
 export type Template = { title: string; prompt: string; kind: Thumb };
 type Thumb = 'dashboard' | 'pricing' | 'settings' | 'auth';

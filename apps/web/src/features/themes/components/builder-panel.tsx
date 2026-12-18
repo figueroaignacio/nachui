@@ -1,7 +1,7 @@
 import { useId } from 'react';
-import { Badge } from '@repo/ui/components/badge';
-import { Button } from '@repo/ui/components/button';
-import { Slider } from '@repo/ui/components/slider';
+import { Badge } from '@nachui/ui/components/badge';
+import { Button } from '@nachui/ui/components/button';
+import { Slider } from '@nachui/ui/components/slider';
 import { useTranslations } from 'next-intl';
 
 import { AA_NORMAL_TEXT } from '../lib/color';

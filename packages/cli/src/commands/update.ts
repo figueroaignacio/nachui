@@ -3,7 +3,7 @@ import kleur from 'kleur';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { api, collectNpmDependencies, resolveTree } from '@repo/registry-client';
+import { api, collectNpmDependencies, resolveTree } from '@nachui/registry-client';
 
 import { reportError, UserError } from '../lib/errors.js';
 import { planFiles, writeFileSafely } from '../lib/files.js';

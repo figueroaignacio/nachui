@@ -25,4 +25,4 @@ All of them read the `docs` collection built by content-collections from `apps/w
 - `node apps/web/scripts/check-navigation.mjs`: nav hrefs resolve to published pages, locale parity, badges, unquoted `: ` in frontmatter.
 - `node apps/web/scripts/check-locales.mjs`: message keys match across locales.
 - `node apps/web/scripts/check-demos.mjs`: demos referenced by pages resolve and keep their imports pasteable.
-- `pnpm --filter web exec vitest run src/features/docs`: rewrite of demo imports and docs helpers.
+- `pnpm --filter @nachui/web exec vitest run src/features/docs`: rewrite of demo imports and docs helpers.

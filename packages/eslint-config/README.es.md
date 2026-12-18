@@ -1,4 +1,4 @@
-# Configuración de ESLint (@repo/eslint-config)
+# Configuración de ESLint (@nachui/eslint-config)
 
 [English](./README.md) | [Español]
 
@@ -9,7 +9,7 @@ Reglas de linting unificadas y cumplimiento del estilo de código en todos los p
 Para usar en un espacio de trabajo, crea un archivo `eslint.config.mjs`:
 
 ```javascript
-import { nextJsConfig } from '@repo/eslint-config/next-js';
+import { nextJsConfig } from '@nachui/eslint-config/next-js';
 
 export default nextJsConfig;
 ```

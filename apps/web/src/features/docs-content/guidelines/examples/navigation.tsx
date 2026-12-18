@@ -1,13 +1,13 @@
 'use client';
 
-import { Button } from '@repo/ui/components/button';
-import { DropdownMenu } from '@repo/ui/components/dropdown-menu';
-import { Tabs } from '@repo/ui/components/tabs';
-import { ChevronDownIcon } from '@repo/ui/icons/chevron-down';
-import { CopyIcon } from '@repo/ui/icons/copy';
-import { MoreHorizontalIcon } from '@repo/ui/icons/more-horizontal';
-import { PencilIcon } from '@repo/ui/icons/pencil';
-import { TrashIcon } from '@repo/ui/icons/trash';
+import { Button } from '@nachui/ui/components/button';
+import { DropdownMenu } from '@nachui/ui/components/dropdown-menu';
+import { Tabs } from '@nachui/ui/components/tabs';
+import { ChevronDownIcon } from '@nachui/ui/icons/chevron-down';
+import { CopyIcon } from '@nachui/ui/icons/copy';
+import { MoreHorizontalIcon } from '@nachui/ui/icons/more-horizontal';
+import { PencilIcon } from '@nachui/ui/icons/pencil';
+import { TrashIcon } from '@nachui/ui/icons/trash';
 
 import { useCopy } from './use-copy';
 

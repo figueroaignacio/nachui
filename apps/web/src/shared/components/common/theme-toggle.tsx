@@ -1,9 +1,9 @@
 'use client';
 
-import { Button } from '@repo/ui/components/button';
-import { MoonIcon } from '@repo/ui/icons/moon';
-import { SunIcon } from '@repo/ui/icons/sun';
-import { cn } from '@repo/ui/lib/cn';
+import { Button } from '@nachui/ui/components/button';
+import { MoonIcon } from '@nachui/ui/icons/moon';
+import { SunIcon } from '@nachui/ui/icons/sun';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'nach-themes';
 

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { and, db, eq, gt, studioSessions, studioUsers, type StudioUser } from '@repo/db';
+import { and, db, eq, gt, studioSessions, studioUsers, type StudioUser } from '@nachui/db';
 
 export type GithubProfile = {
   githubId: string;

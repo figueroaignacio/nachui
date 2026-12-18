@@ -194,7 +194,7 @@ describe('buildCatalogGraph', () => {
   it('reports unresolvable imports, workspace packages and wrong extensions', () => {
     const graph = graphFor(
       {
-        'components/a.tsx': "import { x } from './missing';\nimport { y } from '@repo/ui';",
+        'components/a.tsx': "import { x } from './missing';\nimport { y } from '@nachui/ui';",
         'components/b.tsx': "import { z } from '../lib/jsx-helper';",
         'lib/jsx-helper.tsx': '',
       },
@@ -203,7 +203,7 @@ describe('buildCatalogGraph', () => {
 
     assert.equal(graph.errors.length, 3);
     assert.match(graph.errors.join('\n'), /cannot resolve '\.\/missing'/);
-    assert.match(graph.errors.join('\n'), /workspace package @repo\/ui/);
+    assert.match(graph.errors.join('\n'), /workspace package @nachui\/ui/);
     assert.match(graph.errors.join('\n'), /lib family must use \.ts/);
   });
 });

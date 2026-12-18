@@ -2,57 +2,57 @@ import dynamic from 'next/dynamic';
 
 export const EXAMPLE_COMPONENTS: Record<string, Record<string, React.ComponentType>> = {
   accordion: {
-    icons: dynamic(() => import('@repo/ui/examples/accordion/icons').then((m) => m.Icons)),
+    icons: dynamic(() => import('@nachui/ui/examples/accordion/icons').then((m) => m.Icons)),
   },
   avatar: {
-    team: dynamic(() => import('@repo/ui/examples/avatar/team').then((m) => m.Team)),
+    team: dynamic(() => import('@nachui/ui/examples/avatar/team').then((m) => m.Team)),
   },
   badge: {
-    statuses: dynamic(() => import('@repo/ui/examples/badge/statuses').then((m) => m.Statuses)),
+    statuses: dynamic(() => import('@nachui/ui/examples/badge/statuses').then((m) => m.Statuses)),
   },
   bubble: {
-    attachments: dynamic(() => import('@repo/ui/examples/bubble/attachments').then((m) => m.Attachments)),
+    attachments: dynamic(() => import('@nachui/ui/examples/bubble/attachments').then((m) => m.Attachments)),
   },
   button: {
-    toolbar: dynamic(() => import('@repo/ui/examples/button/toolbar').then((m) => m.Toolbar)),
+    toolbar: dynamic(() => import('@nachui/ui/examples/button/toolbar').then((m) => m.Toolbar)),
   },
   card: {
-    stats: dynamic(() => import('@repo/ui/examples/card/stats').then((m) => m.Stats)),
+    stats: dynamic(() => import('@nachui/ui/examples/card/stats').then((m) => m.Stats)),
   },
   'context-menu': {
-    'track-list': dynamic(() => import('@repo/ui/examples/context-menu/track-list').then((m) => m.TrackList)),
+    'track-list': dynamic(() => import('@nachui/ui/examples/context-menu/track-list').then((m) => m.TrackList)),
   },
   dialog: {
-    confirm: dynamic(() => import('@repo/ui/examples/dialog/confirm').then((m) => m.Confirm)),
+    confirm: dynamic(() => import('@nachui/ui/examples/dialog/confirm').then((m) => m.Confirm)),
   },
   empty: {
-    inbox: dynamic(() => import('@repo/ui/examples/empty/inbox').then((m) => m.Inbox)),
+    inbox: dynamic(() => import('@nachui/ui/examples/empty/inbox').then((m) => m.Inbox)),
   },
   'file-upload': {
-    documents: dynamic(() => import('@repo/ui/examples/file-upload/documents').then((m) => m.Documents)),
+    documents: dynamic(() => import('@nachui/ui/examples/file-upload/documents').then((m) => m.Documents)),
   },
   frame: {
-    nested: dynamic(() => import('@repo/ui/examples/frame/nested').then((m) => m.Nested)),
+    nested: dynamic(() => import('@nachui/ui/examples/frame/nested').then((m) => m.Nested)),
   },
   'icon-tile': {
-    'feature-list': dynamic(() => import('@repo/ui/examples/icon-tile/feature-list').then((m) => m.FeatureList)),
+    'feature-list': dynamic(() => import('@nachui/ui/examples/icon-tile/feature-list').then((m) => m.FeatureList)),
   },
   input: {
-    'sign-in': dynamic(() => import('@repo/ui/examples/input/sign-in').then((m) => m.SignIn)),
+    'sign-in': dynamic(() => import('@nachui/ui/examples/input/sign-in').then((m) => m.SignIn)),
   },
   message: {
-    assistant: dynamic(() => import('@repo/ui/examples/message/assistant').then((m) => m.Assistant)),
+    assistant: dynamic(() => import('@nachui/ui/examples/message/assistant').then((m) => m.Assistant)),
   },
   pagination: {
-    table: dynamic(() => import('@repo/ui/examples/pagination/table').then((m) => m.Table)),
+    table: dynamic(() => import('@nachui/ui/examples/pagination/table').then((m) => m.Table)),
   },
   switch: {
-    preferences: dynamic(() => import('@repo/ui/examples/switch/preferences').then((m) => m.Preferences)),
+    preferences: dynamic(() => import('@nachui/ui/examples/switch/preferences').then((m) => m.Preferences)),
   },
   tabs: {
-    settings: dynamic(() => import('@repo/ui/examples/tabs/settings').then((m) => m.Settings)),
+    settings: dynamic(() => import('@nachui/ui/examples/tabs/settings').then((m) => m.Settings)),
   },
   timeline: {
-    deployments: dynamic(() => import('@repo/ui/examples/timeline/deployments').then((m) => m.Deployments)),
+    deployments: dynamic(() => import('@nachui/ui/examples/timeline/deployments').then((m) => m.Deployments)),
   },
 };

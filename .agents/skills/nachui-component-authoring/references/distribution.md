@@ -2,14 +2,14 @@
 
 ## Registry files
 
-`pnpm --filter @repo/ui generate:registry` runs `packages/ui/scripts/generate-registry.mjs`, which scans the families listed in `packages/ui/families.json` and writes:
+`pnpm --filter @nachui/ui generate:registry` runs `packages/ui/scripts/generate-registry.mjs`, which scans the families listed in `packages/ui/families.json` and writes:
 
 - `packages/ui/src/lib/registry.ts`
 - `apps/web/src/generated/demo-registry.tsx`
 - `apps/web/src/generated/example-registry.tsx`
 - `apps/web/src/generated/icon-registry.tsx`
 
-Never edit them by hand. `pnpm --filter @repo/ui check:registry` fails when they are stale.
+Never edit them by hand. `pnpm --filter @nachui/ui check:registry` fails when they are stale.
 
 ## How the CLI installs it
 
@@ -25,8 +25,8 @@ pnpm checks                                   # tokens, registry, comments, logi
 pnpm check-types
 pnpm lint
 pnpm test
-pnpm --filter @repo/ui test:browser           # when behaviour changed
-pnpm turbo run build --filter=web             # when docs or routes changed
+pnpm --filter @nachui/ui test:browser           # when behaviour changed
+pnpm turbo run build --filter=@nachui/web             # when docs or routes changed
 ```
 
 A red result goes in the report with its output. Fix it; never weaken a check to make it pass.
