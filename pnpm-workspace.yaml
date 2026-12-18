@@ -9,3 +9,31 @@ allowBuilds:
   '@swc/core': true
   esbuild: true
   unrs-resolver: true
+
+catalog:
+  '@ai-sdk/react': '^4.0.55'
+  '@eslint/js': '^10.0.1'
+  '@modelcontextprotocol/sdk': '^1.32.2'
+  '@tailwindcss/postcss': '^4.3.3'
+  '@types/node': '^26.1.2'
+  '@types/react': '^19.2.18'
+  '@types/react-dom': '^19.2.4'
+  '@vitejs/plugin-react': '^6.0.2'
+  '@vitest/coverage-v8': '^4.1.8'
+  'ai': '^7.0.52'
+  'class-variance-authority': '^0.7.1'
+  'dotenv': '^17.4.2'
+  'eslint': '^10.4.1'
+  'motion': '^12.43.0'
+  'next': 16.3.0
+  'prettier': '^3.8.4'
+  'react': 19.2.8
+  'react-dom': 19.2.8
+  'tailwindcss': '^4.3.3'
+  'ts-node': '^10.9.2'
+  'tsup': '^8.5.1'
+  'tsx': '^4.22.4'
+  'typescript': '^6.0.3'
+  'typescript-eslint': '^8.61.0'
+  'vitest': '^4.1.8'
+  'zod': '^4.4.3'

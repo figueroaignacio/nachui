@@ -11,8 +11,8 @@
     "check-types": "pnpm run generate && tsc --noEmit"
   },
   "dependencies": {
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react": "catalog:",
+    "react-dom": "catalog:"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
@@ -22,13 +22,13 @@
     "@storybook/addon-docs": "^10.6.8",
     "@storybook/react-vite": "^10.6.8",
     "@tailwindcss/vite": "^4.3.3",
-    "@types/node": "^26.1.2",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
-    "@vitejs/plugin-react": "^6.0.2",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
     "storybook": "^10.6.8",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
     "vite": "^8.2.0"
   }
 }
