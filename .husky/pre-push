@@ -14,7 +14,7 @@ if [ -n "$head" ] && [ "$head" != "$base" ]; then
   $pedd branch check --head "$head" --target "$base" || exit 1
 fi
 if git rev-parse --verify --quiet "origin/$base" >/dev/null; then
-  $pedd check --against "origin/$base" || exit 1
+  $pedd check --only size,status,criteria,locked,diagrams,screens,items,business,loose,team,commits --against "origin/$base" || exit 1
 else
-  $pedd check || exit 1
+  $pedd check --only size,status,criteria,locked,diagrams,screens,items,business,loose,team,commits || exit 1
 fi

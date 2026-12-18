@@ -15,6 +15,9 @@
     "registry:sync": "tsx --env-file=packages/db/.env scripts/sync-registry.ts",
     "registry:migrate-slugs": "tsx --env-file=packages/db/.env scripts/migrate-slugs.ts",
     "test:scripts": "tsx --test scripts/lib/catalog-graph.test.ts",
+    "check": "node scripts/check-size.mjs && pnpm checks",
+    "check:links": "node scripts/check-links.mjs",
+    "check:size": "node scripts/check-size.mjs",
     "checks": "pnpm --filter @repo/ui checks && pnpm --filter web checks"
   },
   "lint-staged": {
