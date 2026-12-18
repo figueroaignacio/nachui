@@ -5,11 +5,6 @@ import type { RegistryItem } from '@repo/registry-client';
 
 import { installPath, resolveInside } from './layout.js';
 
-/**
- * - `create`: nothing on disk yet.
- * - `unchanged`: the file on disk already matches the registry.
- * - `conflict`: a different file is in the way; only written with consent.
- */
 export type FileState = 'create' | 'unchanged' | 'conflict';
 
 export interface PlannedFile {
@@ -29,7 +24,6 @@ export function fileState(absolutePath: string, code: string): FileState {
   return normalizeNewlines(current) === normalizeNewlines(code) ? 'unchanged' : 'conflict';
 }
 
-/** Where each item goes and whether something is already there. */
 export function planFiles(items: RegistryItem[], cwd: string, baseDir: string): PlannedFile[] {
   return items.map((item) => {
     const relativePath = installPath(item, baseDir);

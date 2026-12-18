@@ -11,7 +11,6 @@ export function randomToken(bytes = 32): string {
   return randomBytes(bytes).toString('base64url');
 }
 
-/** Sessions are stored by hash, so a leaked table cannot be replayed as cookies. */
 export function hashToken(token: string): string {
   return createHash('sha256').update(token).digest('hex');
 }
@@ -20,7 +19,6 @@ function keyFrom(secret: string, purpose: string): Buffer {
   return createHash('sha256').update(`${purpose}:${secret}`).digest();
 }
 
-/** AES-256-GCM, used for the GitHub token that opens pull requests. */
 export function encrypt(text: string, secret: string): string {
   const iv = randomBytes(12);
   const cipher = createCipheriv('aes-256-gcm', keyFrom(secret, 'encrypt'), iv);
@@ -54,7 +52,6 @@ function sign(value: string, secret: string): string {
   return createHmac('sha256', keyFrom(secret, 'state')).update(value).digest('base64url');
 }
 
-/** Signed, expiring OAuth state, so the callback only accepts what this API sent. */
 export function signState(payload: Record<string, unknown>, secret: string, ttlMs: number): string {
   const body = Buffer.from(JSON.stringify({ ...payload, exp: Date.now() + ttlMs })).toString(
     'base64url',

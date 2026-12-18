@@ -35,7 +35,6 @@ export const SERVER_NAME = 'nachui';
 export const SERVER_VERSION: string = version;
 
 export type NachuiServerOptions = {
-  /** Origin used for the links in tool results, `https://nachui.tech` by default. */
   siteUrl: string;
 };
 
@@ -92,7 +91,6 @@ function pathOf(item: RegistryItem, baseDir: string): string {
   }
 }
 
-/** `concepts/mcp` groups under `concepts`, `elements/ui/button` under `elements/ui`. */
 function groupOf(slug: string): string {
   const parts = slug.split('/');
   if (parts.length < 2) return 'getting started';

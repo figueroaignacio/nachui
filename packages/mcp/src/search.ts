@@ -27,7 +27,6 @@ function stem(term: string): string {
   return term;
 }
 
-/** Lowercase, accent-free, stop words out, light plural stemming for en and es. */
 export function tokenize(text: string): string[] {
   return fold(text)
     .split(/[^\p{L}\p{N}]+/u)
@@ -200,7 +199,6 @@ export class DocsIndex {
 
 const cache = new WeakMap<DocPage[], DocsIndex>();
 
-/** One index per catalog snapshot; a refreshed catalog builds a new one. */
 export function indexFor(docs: DocPage[]): DocsIndex {
   let index = cache.get(docs);
   if (!index) {

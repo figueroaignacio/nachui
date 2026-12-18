@@ -18,7 +18,6 @@ export function detectPackageManager(cwd: string = process.cwd()): PackageManage
 const PACKAGE_NAME = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/;
 const PACKAGE_VERSION = /^[\^~]?[a-zA-Z0-9][a-zA-Z0-9.*+-]*$/;
 
-/** `motion@^12` gives `{ name: 'motion', version: '^12' }`. */
 export function splitPackageSpec(spec: string): { name: string; version: string | null } {
   const at = spec.indexOf('@', 1);
   return at === -1
@@ -26,11 +25,6 @@ export function splitPackageSpec(spec: string): { name: string; version: string 
     : { name: spec.slice(0, at), version: spec.slice(at + 1) };
 }
 
-/**
- * Whether a dependency name from the registry is a plain npm package, with an
- * optional version or tag. Anything else (shell syntax, paths, URLs, git
- * specs) is refused before it reaches a package manager.
- */
 export function isValidPackageSpec(spec: string): boolean {
   if (typeof spec !== 'string' || spec.length === 0) return false;
 
@@ -48,7 +42,6 @@ export function partitionPackageSpecs(specs: string[]): { valid: string[]; inval
   return { valid, invalid };
 }
 
-/** Packages not yet in the project's dependencies or devDependencies. */
 export function missingPackages(specs: string[], cwd: string = process.cwd()): string[] {
   const pkgPath = path.join(cwd, 'package.json');
   if (!fs.existsSync(pkgPath)) return specs;
@@ -79,17 +72,11 @@ export function getInstallArgs(
   return { command: agent, args: ['add', ...dependencies] };
 }
 
-/** The command a person would type, like `pnpm add motion`. */
 export function installCommand(agent: PackageManager, dependencies: string[]): string {
   const { command, args } = getInstallArgs(agent, dependencies);
   return [command, ...args].join(' ');
 }
 
-/**
- * Runs the package manager without a shell, so a package name can never be
- * read as a command. Windows needs a shell to start `.cmd` shims; the names
- * are validated first, so they hold no shell syntax there either.
- */
 export function installPackages(dependencies: string[], cwd: string = process.cwd()): void {
   const invalid = dependencies.filter((dep) => !isValidPackageSpec(dep));
   if (invalid.length > 0) {

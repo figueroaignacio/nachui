@@ -6,11 +6,6 @@ export interface SpinnerMessages<T> {
   failure: string;
 }
 
-/**
- * Runs one step under a spinner. The success line only prints when the step
- * worked; a failure stops the spinner with the failure line and rethrows.
- * Clack animates its own dots, so the trailing `…` is left to it.
- */
 export async function withSpinner<T>(
   messages: SpinnerMessages<T>,
   run: () => Promise<T>,

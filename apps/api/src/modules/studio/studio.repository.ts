@@ -83,7 +83,6 @@ export class StudioRepository {
     return version ?? null;
   }
 
-  /** Saves the next version and points the project at it, in one transaction. */
   async addVersion(input: {
     projectId: string;
     files: StudioFiles;
@@ -154,7 +153,6 @@ export class StudioRepository {
     return row ?? { generations: 0, tokens: 0 };
   }
 
-  /** Counts one generation and returns the new total for the day. */
   async addGeneration(userId: string, day: string): Promise<number> {
     const [row] = await db
       .insert(studioUsage)

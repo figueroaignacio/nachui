@@ -33,7 +33,6 @@ function bodyOf(exception: unknown): Record<string, unknown> {
   return { message: exception.message };
 }
 
-/** Replaces the framework's default texts with words a person can act on. */
 function plainMessage(status: number, message: unknown): unknown {
   if (typeof message !== 'string') return message;
   if (status === 429 && /^ThrottlerException\b/.test(message)) return TOO_MANY_REQUESTS_MESSAGE;

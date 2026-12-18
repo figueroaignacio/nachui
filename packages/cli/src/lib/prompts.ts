@@ -13,7 +13,6 @@ import {
 } from './package-manager.js';
 import { formatList, plural } from './text.js';
 
-/** Asks a yes/no question; a cancelled prompt (Ctrl+C) aborts the command. */
 export async function confirmOrCancel(message: string, initialValue: boolean): Promise<boolean> {
   const answer = await p.confirm({ message, initialValue });
   if (p.isCancel(answer)) throw new CancelledError();
@@ -51,10 +50,6 @@ export interface WriteSummary {
   skipped: string[];
 }
 
-/**
- * Writes the planned files. A file that differs from the registry is only
- * replaced with `--overwrite` or an explicit yes; `--yes` alone keeps it.
- */
 export async function writePlannedFiles(
   plan: PlannedFile[],
   options: WriteOptions,
@@ -94,10 +89,6 @@ export async function writePlannedFiles(
   return summary;
 }
 
-/**
- * Lists what happened to each file. `howToReplace` gets the number of kept
- * files and says how to replace them with the command that was run.
- */
 export function reportWrites(summary: WriteSummary, howToReplace: (count: number) => string): void {
   const lines = [
     ...summary.written.map((f) => `${kleur.green('+')} ${f}`),
@@ -112,10 +103,6 @@ export function reportWrites(summary: WriteSummary, howToReplace: (count: number
   }
 }
 
-/**
- * Checks the npm packages the installed files import and offers to install
- * the missing ones. Names that are not plain npm packages are never run.
- */
 export async function ensurePackages(
   specs: string[],
   options: { yes?: boolean; cwd: string },

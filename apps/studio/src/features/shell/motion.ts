@@ -6,7 +6,6 @@ import { useReducedMotion, type Variants } from 'motion/react';
 const STAGGER = 0.035;
 const STAGGER_CAP = 9;
 
-/** Pops into focus: blur and a small scale on the way in, settling with the smooth spring. */
 export const focusIn: Variants = {
   hidden: { opacity: 0, y: 10, scale: 0.97, filter: 'blur(6px)' },
   visible: (index: number = 0) => ({
@@ -23,7 +22,6 @@ export const focusIn: Variants = {
   }),
 };
 
-/** Larger surfaces, like the rendered preview, arrive on the gentle spring. */
 export const landIn: Variants = {
   hidden: { opacity: 0, scale: 0.96, filter: 'blur(6px)' },
   visible: {

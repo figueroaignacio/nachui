@@ -12,7 +12,6 @@ const SUPPORT_FAMILIES = new Set(['lib', 'hooks']);
 
 type CatalogRow = { slug: string; registryDependencies: string[] };
 
-/** Where the CLI installs a registry item, so exports and the CLI agree. */
 export function installPath(slug: string, baseDir: string): string {
   const [family = 'ui', name = slug] = slug.includes('/') ? slug.split('/') : ['ui', slug];
   const dir = FAMILY_DIR[family] ?? family;
@@ -21,17 +20,12 @@ export function installPath(slug: string, baseDir: string): string {
   return [base, dir, `${name}${extension}`].filter(Boolean).join('/');
 }
 
-/** Import path a slug is reached by from a screen, `ui/card` → `components/card`. */
 export function importPathOf(slug: string): string | null {
   const [family, name] = slug.split('/');
   const dir = family ? FAMILY_DIR[family] : undefined;
   return dir && name ? `${dir}/${name}` : null;
 }
 
-/**
- * The registry as the Studio sees it, cached for a few minutes: what can be
- * imported, the source of each file and the dependencies to ship with it.
- */
 @Injectable()
 export class CatalogService {
   private rows: { at: number; value: Promise<Map<string, CatalogRow>> } | null = null;
@@ -77,7 +71,6 @@ export class CatalogService {
     return value;
   }
 
-  /** The slugs plus everything they import, the same closure the CLI installs. */
   async closure(slugs: string[]): Promise<string[]> {
     const rows = await this.all();
     const seen = new Set<string>();

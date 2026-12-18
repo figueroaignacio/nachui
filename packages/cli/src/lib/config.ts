@@ -17,10 +17,6 @@ export type NachuiConfig = z.infer<typeof configSchema> & { baseDir: string };
 
 export class ConfigError extends Error {}
 
-/**
- * `baseDir` is where the catalog folders (`components/`, `lib/`, ...) live,
- * relative to the project root. It must stay inside the project.
- */
 export function normalizeBaseDir(value: string): string {
   const trimmed = value.trim().replace(/\\/g, '/');
   if (trimmed === '') return '.';
@@ -63,10 +59,6 @@ function configProblem(path: PropertyKey[]): string {
     : `${CONFIG_FILE} has a problem in "${field}". ${FIX_HINT}`;
 }
 
-/**
- * Validates a parsed `nachui.json`. Files written by nachui 2.0.0 have no
- * `baseDir` and carry `aliases` instead; they read as `baseDir: "src"`.
- */
 export function parseConfig(raw: unknown): NachuiConfig {
   const result = configSchema.safeParse(raw);
 
@@ -80,7 +72,6 @@ export function parseConfig(raw: unknown): NachuiConfig {
   };
 }
 
-/** The project's config, or null when there is no `nachui.json`. */
 export function readConfig(cwd: string): NachuiConfig | null {
   const file = path.join(cwd, CONFIG_FILE);
   if (!fs.existsSync(file)) return null;

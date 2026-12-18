@@ -2,7 +2,6 @@ import { ALLOWED_PACKAGES, PROJECT_LIMITS } from './paths.js';
 
 export const MAX_FIX_ATTEMPTS = 3;
 
-/** Studio's system prompt, with the files the project already has. */
 export function buildStudioPrompt(files: string[]): string {
   const current =
     files.length === 0

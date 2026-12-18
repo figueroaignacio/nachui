@@ -1,18 +1,7 @@
 import path from 'node:path';
 
-/**
- * Pure helpers behind `sync-registry.ts`. Nothing here touches the database or
- * the filesystem directly, so the import graph can be unit tested.
- *
- * Paths are POSIX and relative to `packages/ui/src`, for example
- * `components/button.tsx` or `lib/cn.ts`. The CLI writes every item at
- * `<baseDir>/<dir>/<file>`, so these are also the paths users end up with.
- */
-
-/** Maps a catalog directory (`components`) to its registry family (`ui`). */
 export type DirFamilies = ReadonlyMap<string, string>;
 
-/** Families whose files are plain modules (`.ts`) rather than components (`.tsx`). */
 export const MODULE_FAMILIES: ReadonlySet<string> = new Set(['lib', 'hooks']);
 
 export interface CatalogItem {
@@ -33,7 +22,6 @@ const STATIC_IMPORT = /^\s*(?:import|export)\b[^;'"]*?\bfrom\s*['"]([^'"\n]+)['"
 const SIDE_EFFECT_IMPORT = /^\s*import\s*['"]([^'"\n]+)['"]/gm;
 const DYNAMIC_IMPORT = /\bimport\(\s*['"]([^'"\n]+)['"]\s*\)/g;
 
-/** Every module specifier a file imports or re-exports, in source order, deduped. */
 export function parseImportSpecifiers(code: string): string[] {
   const found: string[] = [];
 
@@ -50,11 +38,6 @@ export function isRelativeSpecifier(specifier: string): boolean {
   return specifier === '.' || specifier === '..' || /^\.\.?\//.test(specifier);
 }
 
-/**
- * The npm package a bare specifier belongs to, or null when it is relative or
- * a Node builtin. `motion/react` gives `motion`, `@scope/pkg/sub` gives
- * `@scope/pkg`.
- */
 export function npmPackageName(specifier: string): string | null {
   if (isRelativeSpecifier(specifier) || specifier.startsWith('/')) return null;
   if (specifier.startsWith('node:')) return null;
@@ -68,11 +51,6 @@ export function npmPackageName(specifier: string): string | null {
   return parts[0] || null;
 }
 
-/**
- * Resolves a relative import the way a bundler would: the exact path when it
- * has an extension, then `.ts`, `.tsx`, `/index.ts` and `/index.tsx`.
- * Returns null when nothing exists or the import leaves `src`.
- */
 export function resolveRelativeImport(
   fromFile: string,
   specifier: string,
@@ -89,10 +67,6 @@ export function resolveRelativeImport(
   return candidates.find(exists) ?? null;
 }
 
-/**
- * The registry slug for a catalog file. Only flat files directly inside a
- * known directory have one: `components/button.tsx` is `ui/button`.
- */
 export function slugForFile(file: string, dirFamilies: DirFamilies): string | null {
   const segments = file.split('/');
   if (segments.length !== 2) return null;
@@ -107,22 +81,11 @@ export function slugForFile(file: string, dirFamilies: DirFamilies): string | nu
   return `${family}/${name}`;
 }
 
-/**
- * The CLI cannot see file extensions, it derives them from the family. A file
- * that breaks the convention would install under the wrong name, so it is
- * reported instead of synced.
- */
 export function extensionMatchesFamily(file: string, family: string): boolean {
   const wantsModule = MODULE_FAMILIES.has(family);
   return wantsModule ? file.endsWith('.ts') : file.endsWith('.tsx');
 }
 
-/**
- * Walks the catalog from the seed files (every component) through their
- * relative imports, so shared helpers such as `lib/cn` or a hook become
- * registry items as soon as one component reaches them. Each file is visited
- * once, so import cycles terminate.
- */
 export function buildCatalogGraph(options: {
   seeds: string[];
   dirFamilies: DirFamilies;
@@ -205,7 +168,6 @@ export function buildCatalogGraph(options: {
   };
 }
 
-/** Rows in the database that no longer have a source file. */
 export function findStaleSlugs(dbSlugs: string[], syncedSlugs: Iterable<string>): string[] {
   const synced = new Set(syncedSlugs);
   return dbSlugs.filter((slug) => !synced.has(slug)).sort();

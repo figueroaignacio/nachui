@@ -8,7 +8,6 @@ export const QUERY_TASK_TYPE = 'RETRIEVAL_QUERY';
 
 const embeddingModel = google.embeddingModel(EMBEDDING_MODEL_ID);
 
-/** Embeds a search query. Gemini tunes the vector for the retrieval side. */
 export async function embedQuery(text: string): Promise<number[]> {
   const { embedding } = await embed({
     model: embeddingModel,
@@ -20,7 +19,6 @@ export async function embedQuery(text: string): Promise<number[]> {
   return embedding;
 }
 
-/** Embeds documentation chunks for storage. Pairs with `embedQuery`. */
 export async function embedDocuments(texts: string[]): Promise<number[][]> {
   const { embeddings } = await embedMany({
     model: embeddingModel,

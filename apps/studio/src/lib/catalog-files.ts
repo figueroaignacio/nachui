@@ -12,7 +12,6 @@ export function isCatalogDir(value: string): value is CatalogDir {
   return (CATALOG_DIRS as readonly string[]).includes(value);
 }
 
-/** Source of `packages/ui/src/<dir>/<name>.tsx|ts`, the same files the registry ships. */
 export async function readCatalogFile(
   dir: string,
   name: string,
@@ -30,7 +29,6 @@ export async function readCatalogFile(
   return null;
 }
 
-/** The NachUI stylesheet without the lines only a build step understands. */
 export async function readPreviewCss(): Promise<string> {
   const css = await readFile(path.join(uiSource(), 'css/globals.css'), 'utf8');
   return css

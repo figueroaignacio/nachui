@@ -4,7 +4,6 @@ const key = (projectId: string) => `studio:pending:${projectId}`;
 
 export type PendingPrompt = { text: string; model: StudioModel };
 
-/** The first prompt travels from the home page to the new project without touching the URL. */
 export function savePendingPrompt(projectId: string, prompt: PendingPrompt): void {
   try {
     sessionStorage.setItem(key(projectId), JSON.stringify(prompt));

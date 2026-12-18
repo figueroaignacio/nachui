@@ -40,7 +40,6 @@ export function serializeCookie(name: string, value: string, options: CookieOpti
     .join('; ');
 }
 
-/** Only a path inside the Studio, never another host. */
 export function safeNextPath(value: unknown): string {
   if (typeof value !== 'string') return '/';
   if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return '/';

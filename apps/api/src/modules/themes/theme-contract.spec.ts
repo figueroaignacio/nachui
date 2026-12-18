@@ -56,8 +56,6 @@ describe('theme contract', () => {
       expect(css).not.toMatch(/@config\b|@tailwind\b/);
     });
 
-    // Installed components use utilities like `bg-success-surface`; a theme
-    // without the mapping renders them unstyled.
     it('maps every color and shadow utility the components use', () => {
       const mapped = new Set(utilityMappings(css));
       const missing = utilityMappings(uiGlobals).filter((name) => !mapped.has(name));
@@ -70,8 +68,6 @@ describe('theme contract', () => {
       expect(missing).toEqual([]);
     });
 
-    // A theme that inherits the base palette for even one token is the bug
-    // this suite exists to catch, so an empty block counts as a failure.
     it.each([':root', '.dark'] as const)('has a non-empty %s block', (selector) => {
       expect(declaredIn(css, selector).size).toBeGreaterThan(0);
     });

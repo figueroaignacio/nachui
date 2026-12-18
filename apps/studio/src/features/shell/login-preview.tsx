@@ -6,7 +6,6 @@ const SCENES = [
   { prompt: 'Account settings with a side menu', kind: 'settings' },
 ] as const;
 
-/** A loop of prompts turning into screens. Pure CSS, so it runs on the server rendered page. */
 export function LoginPreview() {
   return (
     <div aria-hidden="true" className="flex w-full max-w-[520px] flex-col gap-4">

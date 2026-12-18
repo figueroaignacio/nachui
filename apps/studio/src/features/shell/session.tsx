@@ -32,7 +32,6 @@ type State =
   | { status: 'ready'; user: StudioUser }
   | { status: 'error'; message: string };
 
-/** Loads the signed in user, or sends the browser to /login and back here after. */
 export function SessionProvider({
   children,
   fallback,

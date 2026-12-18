@@ -32,7 +32,6 @@ const catalogSchema = z.union([
   z.object({ docs: z.array(catalogDocSchema) }).transform((body) => body.docs),
 ]);
 
-/** The docs site origin, overridable with `NACHUI_SITE_URL` for local or self-hosted docs. */
 export function siteUrl(env: NodeJS.ProcessEnv = process.env): string {
   const raw = env.NACHUI_SITE_URL?.trim() || DEFAULT_SITE_URL;
 
@@ -80,10 +79,6 @@ export type DocsCatalogOptions = {
   now?: () => number;
 };
 
-/**
- * Fetches `GET /api/docs` once and keeps it for `ttlMs`. Concurrent callers
- * share one request, and a failed refresh keeps serving the last good copy.
- */
 export function createDocsCatalog(options: DocsCatalogOptions): () => Promise<DocPage[]> {
   const ttl = options.ttlMs ?? CATALOG_TTL_MS;
   const now = options.now ?? Date.now;
@@ -152,10 +147,6 @@ async function lookup(slug: string): Promise<ComponentLookup> {
   }
 }
 
-/**
- * Sources for the published package: the registry API (`NACHUI_API_URL`) and
- * the docs site (`NACHUI_SITE_URL`), both public and read-only.
- */
 export function createHttpSources(options: { siteUrl?: string } = {}): NachuiSources {
   const listDocs = createDocsCatalog({ url: options.siteUrl ?? siteUrl() });
 

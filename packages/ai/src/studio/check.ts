@@ -23,7 +23,6 @@ export type StudioCheckResult = {
   diagnostics: StudioDiagnostic[];
 };
 
-/** Source of a catalog file, `('components', 'card')`, or null when it does not exist. */
 export type CatalogSourceLookup = (dir: CatalogDir, name: string) => Promise<string | null>;
 
 export const MAX_DIAGNOSTICS = 20;
@@ -129,7 +128,6 @@ function hasDefaultModifier(node: ts.Node): boolean {
   );
 }
 
-/** Every name a module exports, `default` included. */
 export function collectExports(path: string, code: string): Set<string> {
   const source = parse(path, code);
   const names = new Set<string>();
@@ -180,11 +178,6 @@ function missingNames(wanted: string[], available: Set<string>): string[] {
   return wanted.filter((name) => !available.has(name));
 }
 
-/**
- * Checks what a bundler and a reviewer would catch before the preview runs:
- * syntax, imports that point nowhere or outside NachUI, names a file does not
- * export, and a screen to render. It does not type check against props.
- */
 export async function checkProject(
   files: StudioFiles,
   getCatalogSource: CatalogSourceLookup,
@@ -320,7 +313,6 @@ export async function checkProject(
   };
 }
 
-/** NachUI files the project imports directly, as `{ dir, name }`, without repeats. */
 export function projectCatalogImports(
   files: StudioFiles,
 ): Array<{ dir: CatalogDir; name: string }> {

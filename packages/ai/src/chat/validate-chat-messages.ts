@@ -2,11 +2,6 @@ import { safeValidateUIMessages } from 'ai';
 import { z } from 'zod';
 import type { NachUIAgentUIMessage, NachUITools } from '../agent.js';
 
-/**
- * Abuse ceilings for a replayed chat thread. The client sends the whole thread
- * on every turn, so these are generous for a real conversation and only stop
- * clients that hand the model an unbounded or forged transcript.
- */
 export const CHAT_LIMITS = {
   maxMessages: 200,
   maxPartsPerMessage: 100,
@@ -94,11 +89,6 @@ function checkShape(messages: unknown, toolNames: ReadonlySet<string>): string |
   return null;
 }
 
-/**
- * Validates a client supplied thread before it reaches the model: only user and
- * assistant roles, only part types this agent emits, bounded text, and tool
- * parts checked against the real tool input and output schemas.
- */
 export async function validateChatMessages(
   messages: unknown,
   tools: NachUITools,

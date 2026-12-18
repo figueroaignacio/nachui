@@ -1,19 +1,3 @@
-/**
- * Pushes the component catalog into the registry table the API and CLI serve.
- *
- *   pnpm registry:sync                 upsert every item, report stale rows
- *   pnpm registry:sync --prune         also delete stale qualified rows
- *   pnpm registry:sync --dry-run       print the plan, touch nothing
- *
- * Items are every component under the family directories plus whatever they
- * reach through relative imports (`lib/cn`, `lib/motion`, hooks, sibling
- * components). Each item records those relative imports as
- * `registryDependencies`, which the CLI installs alongside it.
- *
- * Any error (an unresolvable import, a failed upsert) exits non-zero after
- * the run, so CI and humans notice.
- */
-
 import type { ComponentFamily } from '@repo/db';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,7 +9,6 @@ const DRY_RUN = process.argv.includes('--dry-run');
 
 const UI_SRC = path.resolve(process.cwd(), 'packages/ui/src');
 
-/** `src/components` becomes `components`, relative to `packages/ui/src`. */
 function srcDir(codeDir: string): string {
   return codeDir.replace(/^src\//, '');
 }
@@ -35,7 +18,6 @@ const SEED_FAMILIES: Array<{ family: string; dir: string }> = [
   { family: 'icons', dir: srcDir(ICONS_DIR) },
 ];
 
-/** Support directories: synced only when a component imports from them. */
 const SUPPORT_FAMILIES = [
   { family: 'lib', dir: 'lib' },
   { family: 'hooks', dir: 'hooks' },
@@ -99,8 +81,6 @@ async function main() {
 
   for (const item of graph.items) {
     const code = fs.readFileSync(path.join(UI_SRC, item.file), 'utf8');
-    // The schema narrows `type` to the component families, but the column is
-    // plain text and support items (lib, hooks) live in it too.
     const type = item.family as ComponentFamily;
     const values = {
       name: item.name,

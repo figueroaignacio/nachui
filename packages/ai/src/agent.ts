@@ -17,10 +17,6 @@ export type NachUITools = {
   getComponentCode: GetComponentCodeTool;
 };
 
-/**
- * Data access the agent's tools run against. The host (the API) provides it,
- * so tool calls never loop back over HTTP.
- */
 export type NachUIAgentDeps = {
   searchKnowledgeBase: SearchKnowledgeBase;
   getComponent: GetComponent;

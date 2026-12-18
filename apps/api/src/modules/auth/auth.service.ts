@@ -68,7 +68,6 @@ export class AuthService {
     return `${this.settings.studioUrl.replace(/\/$/, '')}${safeNextPath(path)}`;
   }
 
-  /** Where to send the browser, and the nonce to keep in a short cookie. */
   authorizeUrl(purpose: OAuthPurpose, next: unknown): { url: string; nonce: string } {
     const { githubClientId, secret } = this.settings;
     const nonce = randomToken(16);
@@ -127,11 +126,6 @@ export class AuthService {
     return { kind: 'login', sessionToken, redirect: this.studioUrl(state.next) };
   }
 
-  /**
-   * Where a failed callback sends the browser. A failed repository connect goes back to the page
-   * that asked for it, with `repos=<reason>`, since the person is still signed in. Anything else
-   * goes to the sign in page.
-   */
   failureRedirect(state: unknown, reason: CallbackFailure, signedIn: boolean): string {
     const parsed =
       this.enabled && typeof state === 'string'

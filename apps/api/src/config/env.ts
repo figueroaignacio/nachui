@@ -44,11 +44,6 @@ export type StudioConfig = {
   dailyLimit: number;
 };
 
-/**
- * The Studio is optional: without its four variables the API boots as before
- * and the Studio routes answer 503. Setting only some of them is a mistake,
- * so validation fails and names the missing ones.
- */
 export function studioConfig(env: Env): StudioConfig | null {
   const present = STUDIO_KEYS.filter((key) => env[key] !== undefined);
   if (present.length === 0) return null;
@@ -78,7 +73,6 @@ const checkedSchema = envSchema.superRefine((env, ctx) => {
   }
 });
 
-/** `ConfigModule` validator: the api refuses to boot with a broken env. */
 export function validateEnv(config: Record<string, unknown>): Env {
   const result = checkedSchema.safeParse(config);
 

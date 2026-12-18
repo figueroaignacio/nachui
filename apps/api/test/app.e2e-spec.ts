@@ -12,11 +12,6 @@ import { DatabaseHealth, type DatabaseStatus } from '../src/common/health/databa
 
 jest.mock('@repo/db', () => ({ db: {}, sql: () => '' }));
 
-/**
- * Boots the HTTP shell (prefix, pipes, filter, throttler) around the root
- * controller with the database stubbed, so it runs without Postgres or Gemini.
- * The chat module is left out because jest cannot load the ESM-only `ai`.
- */
 describe('App (e2e)', () => {
   let app: INestApplication<App>;
   const check = jest.fn<Promise<DatabaseStatus>, []>();

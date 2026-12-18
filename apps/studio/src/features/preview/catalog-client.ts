@@ -1,6 +1,5 @@
 const cache = new Map<string, Promise<{ path: string; code: string } | null>>();
 
-/** NachUI sources for the preview, served by this app from packages/ui. */
 export function loadCatalogFile(dir: string, name: string) {
   const key = `${dir}/${name}`;
   let pending = cache.get(key);

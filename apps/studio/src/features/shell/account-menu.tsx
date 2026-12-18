@@ -16,7 +16,6 @@ export function initials(name: string): string {
     .join('');
 }
 
-/** The account row at the bottom of the sidebar, or just the avatar when it is collapsed. */
 export function AccountMenu({ compact = false }: { compact?: boolean }) {
   const { user, signOut } = useSession();
   const router = useRouter();

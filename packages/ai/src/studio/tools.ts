@@ -14,7 +14,6 @@ import { checkProject, type CatalogSourceLookup, type StudioCheckResult } from '
 import { PROJECT_LIMITS } from './paths.js';
 import type { StudioWorkspace } from './workspace.js';
 
-/** Data access the Studio tools run against. The API provides it. */
 export type StudioAgentDeps = {
   searchKnowledgeBase: SearchKnowledgeBase;
   getComponent: GetComponent;

@@ -1,12 +1,3 @@
-/**
- * Where generated files may live and how their imports resolve.
- *
- * A Studio project mirrors the layout the installation guide recommends:
- * NachUI files sit in `components/`, `ai/`, `lib/` and friends, and the
- * generated screen lives in `screens/`, so `../components/card` resolves the
- * same way in the preview, in the checks and in the user's repo.
- */
-
 export const SCREENS_DIR = 'screens';
 
 export const CATALOG_DIRS = [
@@ -21,7 +12,6 @@ export const CATALOG_DIRS = [
 
 export type CatalogDir = (typeof CATALOG_DIRS)[number];
 
-/** Registry family of each catalog directory, as `registry:sync` names them. */
 export const CATALOG_DIR_FAMILY: Record<CatalogDir, string> = {
   components: 'ui',
   layout: 'layout',
@@ -32,7 +22,6 @@ export const CATALOG_DIR_FAMILY: Record<CatalogDir, string> = {
   hooks: 'hooks',
 };
 
-/** npm packages generated code may import. Everything a catalog file needs, plus React. */
 export const ALLOWED_PACKAGES = [
   'react',
   'react-dom',
@@ -57,7 +46,6 @@ const FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.(tsx|ts)$/;
 
 export type PathResult = { ok: true; path: string } | { ok: false; reason: string };
 
-/** Accepts `screens/billing-page.tsx` and nested parts; rejects anything else. */
 export function normalizeProjectPath(input: string): PathResult {
   const path = input.trim().replace(/^\.\//, '').replace(/^\/+/, '');
 
@@ -96,7 +84,6 @@ export function normalizeProjectPath(input: string): PathResult {
   return { ok: true, path };
 }
 
-/** A top-level file in `screens/` is a screen the preview can render. */
 export function isScreenPath(path: string): boolean {
   const segments = path.split('/');
   return segments.length === 2 && segments[0] === SCREENS_DIR;
@@ -121,7 +108,6 @@ function isCatalogDir(value: string): value is CatalogDir {
   return (CATALOG_DIRS as readonly string[]).includes(value);
 }
 
-/** Resolves an import written in `from` the way a bundler would in the mirrored layout. */
 export function resolveImport(from: string, specifier: string): ImportTarget {
   if (!specifier.startsWith('.')) {
     if (specifier.startsWith('next/') || specifier === 'next') {
@@ -172,12 +158,10 @@ export function resolveImport(from: string, specifier: string): ImportTarget {
   return { kind: 'unknown', reason: `Nothing lives at ${resolved}.` };
 }
 
-/** Registry slug of a catalog file, `components/card` → `ui/card`. */
 export function catalogSlug(dir: CatalogDir, name: string): string {
   return `${CATALOG_DIR_FAMILY[dir]}/${name}`;
 }
 
-/** Project files that an import base can point at, in resolution order. */
 export function projectCandidates(base: string): string[] {
   return [`${base}.tsx`, `${base}.ts`, `${base}/index.tsx`, `${base}/index.ts`];
 }

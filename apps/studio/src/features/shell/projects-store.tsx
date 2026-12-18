@@ -20,7 +20,6 @@ export function useProjects(): ProjectsValue {
   return value;
 }
 
-/** The signed in user's projects, shared by the sidebar, the home page and the projects page. */
 export function ProjectsProvider({ children }: { children: React.ReactNode }) {
   const [projects, setProjects] = React.useState<ProjectSummary[] | null>(null);
   const [failed, setFailed] = React.useState(false);

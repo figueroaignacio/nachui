@@ -33,7 +33,6 @@ async function fetchDocs(frontendUrl: string): Promise<CatalogDoc[]> {
   return parseDocsCatalog(await res.json());
 }
 
-/** Embeds in small batches with a pause in between to stay under Gemini's rate limit. */
 async function embedInBatches(texts: string[]): Promise<number[][]> {
   const results: number[][] = [];
   const totalBatches = Math.ceil(texts.length / EMBED_BATCH_SIZE);
@@ -82,7 +81,6 @@ async function readStoredState(doc: CatalogDoc) {
   };
 }
 
-/** Embeds first, then swaps the doc's chunks in one transaction. */
 async function ingestDoc(doc: CatalogDoc): Promise<'skipped' | number> {
   const chunks = chunkDocument(doc.raw, EMBEDDING_SETTINGS.maxChunkSize);
   const contentHash = hashDocContent(doc, EMBEDDING_SETTINGS);
@@ -143,7 +141,6 @@ async function ingestDoc(doc: CatalogDoc): Promise<'skipped' | number> {
   return rows.length;
 }
 
-/** Deletes chunks of docs that are no longer in the published catalog. */
 async function purgeRemovedDocs(docs: CatalogDoc[]): Promise<number> {
   const live = new Set(docs.map(docKey));
   const stored = await db

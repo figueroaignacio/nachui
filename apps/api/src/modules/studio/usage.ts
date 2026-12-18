@@ -1,4 +1,3 @@
-/** Usage resets at midnight UTC, the same instant for everyone. */
 export function utcDay(now: Date = new Date()): string {
   return now.toISOString().slice(0, 10);
 }
@@ -15,7 +14,6 @@ export function isUuid(value: string): boolean {
 
 const BASE_DIR = /^[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*$/;
 
-/** Folder in the user's repo that mirrors `src/`; empty means the repo root. */
 export function normalizeBaseDir(value: unknown): string | null {
   if (value === undefined || value === null) return 'src';
   if (typeof value !== 'string') return null;

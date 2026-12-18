@@ -24,7 +24,6 @@ function stopped(): ChatFailure {
   };
 }
 
-/** The transport puts the response body in the error message; read it back. */
 export function readChatError(error: Error | undefined): ChatFailure | null {
   if (!error) return null;
   let data: ErrorBody;

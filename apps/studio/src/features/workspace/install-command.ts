@@ -3,7 +3,6 @@ import type { ProjectFiles } from '@/lib/types';
 
 const IMPORT = /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]/g;
 
-/** `npx nachui add ...` with every NachUI file the project imports directly. */
 export function installCommand(files: ProjectFiles): string | null {
   const slugs = new Set<string>();
   for (const [path, code] of Object.entries(files)) {

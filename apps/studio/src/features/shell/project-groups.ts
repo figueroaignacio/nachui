@@ -10,7 +10,6 @@ function startOfDay(time: number): number {
   return date.getTime();
 }
 
-/** Splits projects, newest first, into the date buckets the sidebar shows. */
 export function groupProjects(projects: ProjectSummary[], now = Date.now()): ProjectGroup[] {
   const today = startOfDay(now);
   const buckets: ProjectGroup[] = [

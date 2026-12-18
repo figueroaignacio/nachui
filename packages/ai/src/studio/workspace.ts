@@ -6,10 +6,6 @@ export type WriteResult =
   | { ok: true; path: string; lines: number; created: boolean }
   | { ok: false; message: string };
 
-/**
- * The files of one project while a turn runs. Tools write here; the API saves
- * a new version from `snapshot()` when the turn changed something.
- */
 export class StudioWorkspace {
   private readonly files: Map<string, string>;
   private dirty = false;

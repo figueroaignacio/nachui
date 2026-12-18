@@ -4,7 +4,6 @@ import type { RegistryEntry } from './sources';
 
 export const FAMILIES = Object.keys(FAMILY_DIRS) as [string, ...string[]];
 
-/** `ui/button` is `ui`; rows that predate qualified slugs carry it in `type`. */
 export function familyOf(entry: { slug: string; type?: string | null }): string {
   const [family, name] = entry.slug.split('/');
   return name === undefined ? (entry.type ?? 'ui') : (family ?? 'ui');
@@ -18,7 +17,6 @@ export function isSupportFamily(family: string): boolean {
   return SUPPORT_FAMILIES.has(family);
 }
 
-/** A fence longer than any backtick run inside the code, so it never closes early. */
 export function fenced(code: string, language: string): string {
   const longest = Math.max(0, ...(code.match(/`+/g) ?? []).map((run) => run.length));
   const fence = '`'.repeat(Math.max(3, longest + 1));
@@ -43,7 +41,6 @@ function distance(a: string, b: string): number {
   return row[b.length] ?? 0;
 }
 
-/** Close names for a slug that does not exist, best first. */
 export function suggestComponents(input: string, entries: RegistryEntry[], limit = 5): string[] {
   const wanted = input.trim().toLowerCase().split('/').pop() ?? '';
   if (!wanted) return [];

@@ -16,8 +16,6 @@ import { ThemesModule } from './modules/themes/themes.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
-    // Generous global ceiling; the expensive LLM endpoint declares its own
-    // stricter limit in ChatController.
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
     RegistryModule,
     ThemesModule,

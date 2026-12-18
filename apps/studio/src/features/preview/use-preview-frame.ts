@@ -22,10 +22,6 @@ function useDarkMode(): boolean {
   return dark;
 }
 
-/**
- * Drives the sandboxed preview: builds the document once, waits for the frame
- * to say it is ready, then sends a fresh bundle whenever the files change.
- */
 export function usePreviewFrame(files: SourceFiles) {
   const frameRef = React.useRef<HTMLIFrameElement>(null);
   const dark = useDarkMode();

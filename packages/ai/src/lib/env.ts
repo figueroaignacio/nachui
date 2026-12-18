@@ -7,7 +7,6 @@ const ingestEnvSchema = z.object({
 
 export type IngestEnv = z.infer<typeof ingestEnvSchema>;
 
-/** Env the ingest script needs. `POSTGRES_URL` is checked by `@repo/db`. */
 export function getIngestEnv(source: NodeJS.ProcessEnv = process.env): IngestEnv {
   const result = ingestEnvSchema.safeParse(source);
   if (!result.success) {

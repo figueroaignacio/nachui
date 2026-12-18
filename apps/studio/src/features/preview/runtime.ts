@@ -1,6 +1,5 @@
 import { MODULE_PREFIX } from './bundle';
 
-/** Versions the preview loads from esm.sh, matching what packages/ui is built with. */
 export const PREVIEW_PINS = {
   react: '19.2.8',
   motion: '12.43.0',
@@ -84,7 +83,6 @@ window.addEventListener('message', async (event) => {
 post({ type: 'ready' });
 `;
 
-/** The whole preview document. It runs in a sandboxed frame with an opaque origin. */
 export function previewDocument(css: string, dark: boolean): string {
   return `<!doctype html>
 <html lang="en"${dark ? ' class="dark"' : ''}>

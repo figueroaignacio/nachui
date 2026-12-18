@@ -39,7 +39,6 @@ export function isBranchName(value: string): boolean {
   );
 }
 
-/** The few GitHub endpoints the Studio needs, over plain fetch. */
 @Injectable()
 export class GithubClient {
   private async request<T>(
@@ -131,7 +130,6 @@ export class GithubClient {
     }
   }
 
-  /** Branch from `base`, commit every file in one tree and open the pull request. */
   async openPullRequest(
     token: string,
     options: {

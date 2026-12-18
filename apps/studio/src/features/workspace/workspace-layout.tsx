@@ -21,10 +21,6 @@ const MOBILE_VIEWS = [
   { value: 'code', label: 'Code' },
 ] as const;
 
-/**
- * Chat on the left, preview or code on the right. On phones one view shows at a time and the
- * switch sits in the header, so `header` receives it to place at its end.
- */
 export function WorkspaceLayout({
   header,
   chat,

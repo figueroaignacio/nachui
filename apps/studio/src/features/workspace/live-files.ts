@@ -14,10 +14,6 @@ function asTool(part: unknown): ToolLike | null {
     : null;
 }
 
-/**
- * The saved files with whatever the running turn already wrote on top, so the
- * preview follows the agent file by file instead of waiting for the end.
- */
 export function liveFiles(saved: ProjectFiles, message: UIMessage | undefined): ProjectFiles {
   if (!message || message.role !== 'assistant') return saved;
   let files = saved;

@@ -4,12 +4,10 @@ const relative = new Intl.RelativeTimeFormat('en-US', { numeric: 'auto' });
 
 export const MESSAGE_MAX_CHARS = 8_000;
 
-/** A number with its noun, through the plural rules: "1 line", "2 lines". */
 export function count(value: number, one: string, other: string): string {
   return `${numbers.format(value)} ${plural.select(value) === 'one' ? one : other}`;
 }
 
-/** The time the daily generations come back, in the reader's own time zone. */
 export function resetTime(iso: string | undefined): string | null {
   if (!iso) return null;
   const date = new Date(iso);
@@ -39,7 +37,6 @@ export function resetsLabel(resetsAt: string | undefined): string {
   return time ? `Resets at ${time}.` : 'Resets once a day.';
 }
 
-/** "5 minutes ago", "yesterday", or the date once it is more than a week old. */
 export function relativeTime(iso: string, now = Date.now()): string {
   const seconds = Math.round((new Date(iso).getTime() - now) / 1000);
   const elapsed = Math.abs(seconds);
@@ -61,7 +58,6 @@ const TOOL_LABELS: Record<string, string> = {
   runChecks: 'Run checks',
 };
 
-/** The plain name of an agent tool, for the steps shown in the chat. */
 export function toolLabel(name: string): string {
   const known = TOOL_LABELS[name];
   if (known) return known;

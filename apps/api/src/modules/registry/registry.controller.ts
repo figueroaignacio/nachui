@@ -17,18 +17,11 @@ export class RegistryController {
     return await this.registryRepository.findAll();
   }
 
-  /**
-   * Qualified lookup, `GET /registry/ui/button`.
-   *
-   * Declared before the single-segment route so Nest matches the more specific
-   * pattern first.
-   */
   @Get(':family/:name')
   async findQualified(@Param('family') family: string, @Param('name') name: string) {
     return this.resolveOrThrow(`${family}/${name}`);
   }
 
-  /** Short lookup, `GET /registry/button`, kept for the published CLI. */
   @Get(':slug')
   async findOne(@Param('slug') slug: string) {
     return this.resolveOrThrow(slug);

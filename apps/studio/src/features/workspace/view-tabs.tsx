@@ -5,7 +5,6 @@ import { cn } from '@repo/ui/lib/cn';
 import { motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 
-/** A segmented switch whose highlight slides to the chosen view. */
 export function ViewTabs<T extends string>({
   value,
   onValueChange,

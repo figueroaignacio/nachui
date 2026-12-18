@@ -1,16 +1,11 @@
 import type { DocLocale, DocPage } from './sources';
 
-/** The docs home has an empty slug; tools and URIs call it `index`. */
 export const INDEX_SLUG = 'index';
 
 export function displaySlug(slug: string): string {
   return slug === '' ? INDEX_SLUG : slug;
 }
 
-/**
- * Accepts what an agent is likely to paste: `concepts/mcp`, `/docs/concepts/mcp`,
- * `en/docs/concepts/mcp.md`, a full docs URL or `index`. Returns the bare slug.
- */
 export function normalizeDocSlug(input: string): string {
   let value = input.trim();
 
@@ -37,10 +32,6 @@ export type DocLookup =
   | { status: 'ambiguous'; candidates: string[] }
   | { status: 'not-found' };
 
-/**
- * Exact slug first, then a unique page whose slug ends with the input, so
- * `button` finds `elements/ui/button` and `mcp` finds `concepts/mcp`.
- */
 export function findDoc(docs: DocPage[], input: string, locale: DocLocale): DocLookup {
   const slug = normalizeDocSlug(input);
   const pages = docs.filter((doc) => doc.locale === locale);
@@ -64,7 +55,6 @@ export function docUrl(siteUrl: string, doc: Pick<DocPage, 'slug' | 'locale'>, a
   return `${siteUrl}/${doc.locale}/docs${path}${anchor ? `#${anchor}` : ''}`;
 }
 
-/** The same markdown the site serves at `<docs url>.md`. */
 export function docMarkdown(doc: DocPage): string {
   const description = doc.description ? `> ${doc.description}\n\n` : '';
   return `# ${doc.title}\n\n${description}${doc.raw.trim()}\n`;
@@ -88,7 +78,6 @@ function headingText(markdown: string): string {
     .trim();
 }
 
-/** github-slugger rules, which `rehype-slug` uses for the site's heading ids. */
 function slugify(text: string): string {
   return text
     .toLowerCase()
@@ -96,10 +85,6 @@ function slugify(text: string): string {
     .replace(/\s/g, '-');
 }
 
-/**
- * Splits a page at its `##` and `###` headings, ignoring `#` inside code
- * fences. The first section is the text before the first heading.
- */
 export function splitSections(raw: string): DocSection[] {
   const sections: DocSection[] = [];
   const seen = new Map<string, number>();
@@ -136,7 +121,6 @@ export function splitSections(raw: string): DocSection[] {
   return sections.filter((section) => section.heading !== null || section.text.trim() !== '');
 }
 
-/** A heading's section plus its `###` children, for `get_doc` with `section`. */
 export function extractSection(doc: DocPage, query: string): string | null {
   const sections = splitSections(doc.raw);
   const wanted = query.trim().replace(/^#/, '').toLowerCase();
@@ -161,7 +145,6 @@ export function sectionHeadings(doc: DocPage): string[] {
     .map((section) => `${'#'.repeat(section.depth)} ${section.heading}`);
 }
 
-/** Where a component's docs page lives, when the catalog has one. */
 export function componentDocSlug(componentSlug: string): string | null {
   const [family, name] = componentSlug.split('/');
   if (!family || !name) return null;

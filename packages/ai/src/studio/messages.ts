@@ -25,10 +25,6 @@ export type StudioMessageResult =
   | { success: true; message: StudioUserMessage }
   | { success: false; reason: 'too_long' | 'invalid'; error: string };
 
-/**
- * The Studio keeps the thread in the database, so a client only ever sends the
- * new user message. Anything else in the payload is rejected.
- */
 export function parseStudioUserMessage(input: unknown): StudioMessageResult {
   const result = userMessageSchema.safeParse(input);
   if (!result.success) {
@@ -44,7 +40,6 @@ export function parseStudioUserMessage(input: unknown): StudioMessageResult {
   return { success: true, message: result.data };
 }
 
-/** First words of the first prompt, used to name a new project. */
 export function projectNameFromPrompt(prompt: string): string {
   const words = prompt
     .replace(/\s+/g, ' ')

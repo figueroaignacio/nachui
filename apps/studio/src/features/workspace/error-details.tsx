@@ -3,7 +3,6 @@
 import * as React from 'react';
 import { COPY } from '@/lib/copy';
 
-/** The raw diagnostic, kept behind a toggle so the plain summary reads first. */
 export function ErrorDetails({ details }: { details: string }) {
   const [open, setOpen] = React.useState(false);
   const id = React.useId();

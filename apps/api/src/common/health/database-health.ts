@@ -9,7 +9,6 @@ const DEFAULT_TIMEOUT_MS = 2_000;
 
 @Injectable()
 export class DatabaseHealth {
-  /** Runs `select 1` and reports honestly, giving up after `timeoutMs`. */
   async check(timeoutMs = DEFAULT_TIMEOUT_MS): Promise<DatabaseStatus> {
     const startedAt = Date.now();
     let timer: NodeJS.Timeout | undefined;

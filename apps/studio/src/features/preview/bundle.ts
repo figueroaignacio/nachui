@@ -36,7 +36,6 @@ function dirname(path: string): string {
   return index === -1 ? '' : path.slice(0, index);
 }
 
-/** Joins a relative specifier onto the importing file, or null when it leaves the root. */
 export function joinRelative(from: string, specifier: string): string | null {
   const parts = dirname(from).split('/').filter(Boolean);
   for (const segment of specifier.split('/')) {
@@ -66,11 +65,6 @@ function compile(path: string, code: string): string {
   }
 }
 
-/**
- * Turns the project and the NachUI files it reaches into ES modules the
- * preview frame can load one by one. Relative imports become placeholders the
- * frame swaps for blob URLs; packages stay bare for its import map.
- */
 export async function bundleProject(
   files: SourceFiles,
   entryPath: string,
@@ -160,7 +154,6 @@ export async function bundleProject(
   };
 }
 
-/** The screen the preview renders: the first top-level file in screens/. */
 export function pickEntry(files: SourceFiles): string | null {
   const screens = Object.keys(files)
     .filter((path) => /^screens\/[^/]+\.(tsx|ts)$/.test(path))

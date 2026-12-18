@@ -21,7 +21,6 @@ export type KnowledgeBaseSearchParams = {
   topK: number;
 };
 
-/** Data access the tool needs. The API wires it to its RAG service. */
 export type SearchKnowledgeBase = (
   params: KnowledgeBaseSearchParams,
 ) => Promise<KnowledgeBaseResult[]>;

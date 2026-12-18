@@ -7,14 +7,12 @@ export type ComponentSource = {
   dependencies?: string[] | null;
 };
 
-/** What a registry lookup found. Ambiguity is a result, not an error. */
 export type ComponentLookup =
   | { status: 'found'; component: ComponentSource }
   | { status: 'not-found' }
   | { status: 'invalid' }
   | { status: 'ambiguous'; candidates: string[] };
 
-/** Data access the tool needs. The API wires it to its registry repository. */
 export type GetComponent = (name: string) => Promise<ComponentLookup>;
 
 const inputSchema = z.object({

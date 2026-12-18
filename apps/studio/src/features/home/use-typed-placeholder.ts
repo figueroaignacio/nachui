@@ -8,7 +8,6 @@ const DELETE_MS = 16;
 const HOLD_MS = 1800;
 const GAP_MS = 300;
 
-/** Types each line out and deletes it again, to show what kind of prompt works. */
 export function useTypedPlaceholder(lines: readonly string[], paused: boolean): string {
   const reduced = useReducedMotion();
   const [state, setState] = React.useState({ index: 0, length: 0, deleting: false });

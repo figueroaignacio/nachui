@@ -29,11 +29,6 @@ function toEntry(row: RegistryRow): RegistryEntry {
   };
 }
 
-/**
- * The MCP server's data, read in process: the registry from Postgres, themes
- * from disk and the docs catalog from the web app, cached like the published
- * package does.
- */
 @Injectable()
 export class McpSources implements NachuiSources {
   private readonly logger = new Logger(McpSources.name);
@@ -51,10 +46,6 @@ export class McpSources implements NachuiSources {
     this.docs = createDocsCatalog({ url: this.siteUrl });
   }
 
-  /**
-   * Tool results reach whoever calls the public endpoint, so a database or
-   * filesystem failure is logged here and answered with a plain message.
-   */
   private async guard<T>(what: string, run: () => Promise<T>): Promise<T> {
     try {
       return await run();

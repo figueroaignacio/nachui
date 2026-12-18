@@ -7,14 +7,12 @@ import { ConfigError } from './config.js';
 import { InvalidSlugError } from './layout.js';
 import { formatList, ISSUES_URL, plural } from './text.js';
 
-/** A cancelled prompt (Ctrl+C). `saved` lists what was written before it. */
 export class CancelledError extends Error {
   constructor(readonly saved: string[] = []) {
     super('Cancelled.');
   }
 }
 
-/** An expected failure whose message already says what to do. */
 export class UserError extends Error {}
 
 function cancelMessage(saved: string[]): string {
@@ -53,10 +51,6 @@ function describe(error: unknown): string {
   return `The CLI stopped on an error it didn't expect: ${message}\nIf it happens again, report it at ${ISSUES_URL}.`;
 }
 
-/**
- * Prints a failure the user can act on and sets a non-zero exit code.
- * `saved` is what the command wrote before it stopped.
- */
 export function reportError(error: unknown, saved: string[] = []): void {
   process.exitCode = 1;
 

@@ -50,7 +50,6 @@ const THEME_LABELS: Record<string, string> = {
   'mr-robot': 'Mr. Robot',
 };
 
-/** The name people know a theme by: `mr-robot` is `Mr. Robot`. */
 export function themeLabel(theme: string): string {
   return (
     THEME_LABELS[theme] ??
@@ -89,11 +88,6 @@ export async function chooseTheme(
 
 type TokensResult = 'created' | 'replaced-tokens' | 'replaced-styles' | 'appended';
 
-/**
- * Puts the theme tokens into the stylesheet. A second run replaces the
- * previous tokens after the marker. Existing styles are only discarded when
- * the user says so; the default keeps them and appends the tokens.
- */
 async function writeTokens(
   cwd: string,
   cssPath: string,

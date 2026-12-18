@@ -19,7 +19,6 @@ export class ChatService {
     });
   }
 
-  /** Rejects forged or oversized threads with a 400 before any model call. */
   async validateMessages(messages: unknown): Promise<NachUIAgentUIMessage[]> {
     const result = await validateChatMessages(messages, this.agent.tools);
 

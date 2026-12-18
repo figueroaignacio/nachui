@@ -4,12 +4,6 @@ import type { Request, Response } from 'express';
 import { createNachuiServer } from 'nachui-mcp';
 import { McpSources } from './mcp.sources';
 
-/**
- * The NachUI MCP server over Streamable HTTP, for clients that take a URL
- * instead of a command. Stateless: every POST builds a server, answers the
- * JSON-RPC message in it and closes, which suits serverless hosting. The
- * tools are the same as `npx nachui-mcp`, all read-only.
- */
 @Controller('mcp')
 export class McpController {
   constructor(private readonly sources: McpSources) {}
@@ -31,7 +25,6 @@ export class McpController {
     await transport.handleRequest(req, res, req.body);
   }
 
-  /** No sessions and no server-sent stream, so GET and DELETE have nothing to do. */
   @All()
   @HttpCode(405)
   methodNotAllowed(@Res({ passthrough: true }) res: Response) {

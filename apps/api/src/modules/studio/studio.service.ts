@@ -55,7 +55,6 @@ export const MESSAGE_TOO_LONG = `Messages can be up to ${STUDIO_MESSAGE_LIMITS.m
 export const MESSAGE_UNREADABLE =
   "Studio couldn't read that message. Reload the page and send it again.";
 
-/** The saved thread up to a message sent again, so a retry replaces the failed turn. */
 export function threadBefore<T>(thread: T[], messageId: string): T[] {
   const index = thread.findIndex(
     (message) =>
@@ -167,7 +166,6 @@ export class StudioService {
     await this.repository.deleteProject(project.id);
   }
 
-  /** Restoring never deletes: it saves the old files as the newest version. */
   async restore(user: StudioUser, id: string, number: unknown) {
     const project = await this.requireProject(user, id);
     const value = typeof number === 'number' ? number : Number(number);

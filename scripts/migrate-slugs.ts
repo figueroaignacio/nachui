@@ -1,32 +1,3 @@
-/**
- * Data migration between bare and qualified component slugs.
- *
- *   button -> ui/button      type 'ui'
- *   stack  -> layout/stack   type 'layout'
- *
- * There is no DDL here. `slug` and `type` are both `text` in Postgres; the
- * union in the schema only narrows them in TypeScript. This rewrites data, so
- * it refuses to touch anything unless you pass --apply.
- *
- *   pnpm registry:migrate-slugs                    print the plan, change nothing
- *   pnpm registry:migrate-slugs --apply            qualify the slugs
- *   pnpm registry:migrate-slugs --revert --apply   strip them back to bare names
- *   pnpm registry:migrate-slugs --apply --prune    also delete bare rows with no component on disk
- *
- * A bare row whose qualified slug already exists (the sync wrote it) is a
- * duplicate: renaming it would break the unique slug, and the API resolves the
- * bare name to the qualified row first, so it is deleted instead.
- *
- * Order matters when deploying: an API that only does an exact slug lookup
- * cannot serve `button` once the row is `ui/button`, so it has to ship the
- * two-form resolver *before* this runs. --revert is the lever for when that
- * order gets inverted, and it puts the registry back the way the deployed API
- * expects it.
- *
- * Safe to run twice in either direction: rows already in the target shape are
- * skipped, so an interrupted run finishes by re-running.
- */
-
 import { components, db, eq, inArray, type ComponentFamily } from '@repo/db';
 import { COMPONENT_FAMILY } from '../packages/ui/src/lib/registry';
 
@@ -61,8 +32,6 @@ async function main() {
         continue;
       }
 
-      // The family stays on the row. Nothing reads `type` yet, and keeping it
-      // means a re-apply does not have to work it out again.
       plan.push({
         id: row.id,
         from: row.slug,
@@ -82,9 +51,6 @@ async function main() {
       | ComponentFamily
       | undefined;
 
-    // A row with no component on disk cannot be classified. Renaming it to a
-    // guessed family would invent a component that does not exist, so it is
-    // reported instead.
     if (!family) {
       unknown.push({ id: row.id, slug: row.slug });
       continue;
