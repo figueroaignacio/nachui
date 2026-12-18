@@ -96,7 +96,7 @@ Skills for this repo live in `.agents/skills/<name>/` (symlinked from `.claude/s
 - Files: kebab-case components (`mobile-menu.tsx`), shared catalog hooks in `packages/ui/src/lib` prefixed `use` (there is no `src/hooks`), tests colocated with `.test.ts(x)` suffix.
 - Import order: platform (react, next/_) → third-party → workspace aliases (@repo/_, @/\*) → relative, blank line between groups, `import type` for type-only imports.
 - `apps/web/src/proxy.ts` is the next-intl middleware; app routes live under `src/app/[locale]/`, feature code under `src/features/<name>/{components,hooks,lib,store,views}`, shared UI under `src/shared/` (imported as `@/components`, `@/hooks`, `@/lib`), generated registries under `src/generated/`. Features depend on each other one way only: `shell` composes `navigation` and `search`, `docs` uses `navigation` and `docs-content` (the Foundations and Guidelines widgets).
-- User-facing copy (docs, landing, READMEs, component defaults, Studio, CLI and API messages) should read human-written: no em dashes, no AI-sounding boilerplate. It follows `/docs/guidelines/writing` and names things as `docs/glossary.md` does; Spanish copy uses voseo.
+- User-facing copy (docs, landing, READMEs, component defaults, Studio, CLI and API messages) should read human-written: no em dashes, no AI-sounding boilerplate. It follows `/docs/guidelines/writing` and names things as `spec/foundations/glossary.md` does; Spanish copy uses voseo.
 - Secrets go in the per-package `.env` files listed above; never commit populated ones.
 
 <!-- pedd -->
