@@ -1,0 +1,9 @@
+{
+  "name": "@repo/brand",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Lift logo, icons, OG cards and animated SVGs, with the tools that generate them",
+  "scripts": {
+    "generate": "sh tools/build.sh"
+  }
+}
