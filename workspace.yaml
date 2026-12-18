@@ -21,6 +21,7 @@ components:                             # each app and package, its path, and th
   - { path: apps/studio, modules: [] }
   - { path: apps/web, modules: [] }
   - { path: packages/ai, modules: [] }
+  - { path: packages/brand, modules: [] }
   - { path: packages/cli, modules: [] }
   - { path: packages/db, modules: [] }
   - { path: packages/eslint-config, modules: [] }
