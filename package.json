@@ -2,7 +2,7 @@
   "name": "nachui",
   "version": "1.0.1",
   "private": true,
-  "packageManager": "pnpm@9.0.0",
+  "packageManager": "pnpm@11.29.1",
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
