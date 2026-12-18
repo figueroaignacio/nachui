@@ -1,10 +1,10 @@
 # AGENTS.md
 
-This file provides guidance to coding agents (Codex, Cursor, Copilot and others) when working with code in this repository.
+This file provides guidance to coding agents (Claude Code, Codex, Cursor, Copilot and others) when working with code in this repository.
 
 NachUI is a copy-paste, dependency-free React component library plus its documentation site. The docs are deliberately AI-readable: every page is also served as markdown (`/llms.txt`, `.md` suffix on docs URLs, `/api/docs` JSON catalog).
 
-Note: `CLAUDE.md` carries the same guidance for Claude Code. Keep the two files in sync: when you change one, change the other.
+Note: `CLAUDE.md` only imports this file (`@AGENTS.md`), so there is one set of instructions to edit.
 
 ## Workspace layout
 

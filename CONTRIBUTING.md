@@ -34,7 +34,7 @@ Icons work a bit differently: one file per icon in `packages/ui/src/icons/` and 
 - **`'use client'`** only when you need hooks or DOM APIs.
 - **Copy.** Docs and UI text should read like a person wrote it. No em dashes or en dashes.
 
-[CLAUDE.md](./CLAUDE.md) has the longer version, and [DESIGN.md](./DESIGN.md) has the visual rules.
+[AGENTS.md](./AGENTS.md) has the longer version, and [DESIGN.md](./DESIGN.md) has the visual rules.
 
 ## Commits
 
