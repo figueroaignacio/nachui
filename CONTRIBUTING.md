@@ -4,7 +4,7 @@ Thanks for wanting to help. NachUI is a side project I keep up on my own, so sma
 
 ## Setup
 
-You need Node >= 22.22.1 and pnpm 9.
+You need Node >= 22.22.1 and pnpm 11.
 
 ```bash
 pnpm install

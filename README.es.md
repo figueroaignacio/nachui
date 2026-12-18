@@ -60,7 +60,7 @@ Monorepo con pnpm y Turborepo.
 
 ## Desarrollo local
 
-Necesitás Node >= 22.22.1 y pnpm 9.
+Necesitás Node >= 22.22.1 y pnpm 11.
 
 ```bash
 pnpm install

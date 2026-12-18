@@ -8,7 +8,7 @@ Note: `CLAUDE.md` only imports this file (`@AGENTS.md`), so there is one set of 
 
 ## Workspace layout
 
-pnpm 9 + Turborepo monorepo, Node >= 18. Scope commands with `pnpm --filter <name>` instead of `cd`.
+pnpm 11 + Turborepo monorepo, Node >= 22.22.1. Versions shared by two or more packages come from the catalog in `pnpm-workspace.yaml` (`catalog:`). Scope commands with `pnpm --filter <name>` instead of `cd`.
 
 - `apps/web` (filter: `@nachui/web`): Next.js 16 App Router docs site. next-intl (`en`/`es` locales), MDX via @content-collections, Tailwind CSS v4.
 - `apps/api` (filter: `@nachui/api`): NestJS server (default port 3001). Modules: `chat`, `mcp`, `rag`, `registry`, `themes`, plus `auth`, `github` and `studio` for NachUI Studio (off unless its env is set). Env is validated with zod at boot (`apps/api/.env.example`).
