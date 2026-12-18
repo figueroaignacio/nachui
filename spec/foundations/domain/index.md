@@ -1,7 +1,7 @@
 ---
 title: Domain
 description: Every concept the product is made of, each defined once
-owner: <owner>
+owner: figueroaignacio
 version: "1.7"
 updated: "2026-12-14"
 source: spec/foundations/domain/index.md@1.7

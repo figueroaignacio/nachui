@@ -1,7 +1,7 @@
 ---
 title: Open
 description: How questions, ideas and the roadmap are written
-owner: <owner>
+owner: figueroaignacio
 version: "1.4"
 updated: "2026-12-18"
 source: spec/open/README.md@1.7

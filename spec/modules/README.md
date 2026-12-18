@@ -1,7 +1,7 @@
 ---
 title: Modules
 description: How a module and its PRDs are written
-owner: <owner>
+owner: figueroaignacio
 version: "1.7"
 updated: "2026-12-16"
 source: spec/modules/README.md@2.2

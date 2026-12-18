@@ -1,7 +1,7 @@
 ---
 title: Rules
 description: How rules are written
-owner: <owner>
+owner: figueroaignacio
 version: "1.9"
 updated: "2026-12-07"
 source: spec/foundations/rules/README.md@1.17

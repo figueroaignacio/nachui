@@ -1,7 +1,7 @@
 ---
 title: Screen map
 description: The product as its users find it — section, screen, module, tabs, permission, and where each role lands; the modules are cut from it
-owner: <owner>
+owner: figueroaignacio
 version: "0.1"
 updated: "2026-12-06"
 source: spec/foundations/architecture/screens.md@1.1

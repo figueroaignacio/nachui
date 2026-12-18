@@ -1,7 +1,7 @@
 ---
 title: Glossary
 description: What each thing is called, and the names no longer used
-owner: <owner>
+owner: figueroaignacio
 version: "1.0"
 updated: "2026-11-20"
 source: spec/foundations/glossary.md

@@ -1,7 +1,7 @@
 ---
 title: Spec
 description: The specification of this product, and the order to read it in
-owner: <owner>
+owner: figueroaignacio
 version: "1.3"
 updated: "2026-12-18"
 source: spec/README.md
@@ -9,7 +9,7 @@ source: spec/README.md
 
 # Spec
 
-The specification of **<project>**: the single source of truth, and everything derived from it (code,
+The specification of **NachUI**: the single source of truth, and everything derived from it (code,
 mockups, tests, API Reference, Help Center, tasks) knows whether it is still up to date. It follows
 the format of [OpenPEDD](https://github.com/openpedd/openpedd).
 

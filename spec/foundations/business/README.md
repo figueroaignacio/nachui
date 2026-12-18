@@ -1,7 +1,7 @@
 ---
 title: Business
 description: How business documents are written — what we decided about the product as a business
-owner: <owner>
+owner: figueroaignacio
 version: "1.0"
 updated: "2026-11-20"
 source: spec/foundations/business/README.md@1.0

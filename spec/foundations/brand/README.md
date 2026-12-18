@@ -1,7 +1,7 @@
 ---
 title: Brand System
 description: What the product's screens are made of — its palette, scales, tokens, catalog and patterns
-owner: <owner>
+owner: figueroaignacio
 version: "1.6"
 updated: "2026-12-18"
 source: spec/foundations/brand/README.md@1.6

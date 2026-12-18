@@ -1,7 +1,7 @@
 ---
 title: Brand Guidelines
 description: How a product's Brand Guidelines are written — what the brand is and how it is used anywhere, part by part, where each value lives and the tool that checks it
-owner: <owner>
+owner: figueroaignacio
 version: "1.1"
 updated: "2026-12-02"
 source: spec/foundations/brand/guidelines.md@1.1

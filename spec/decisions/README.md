@@ -1,7 +1,7 @@
 ---
 title: Decisions
 description: How decisions and architecture decisions are written
-owner: <owner>
+owner: figueroaignacio
 version: "1.1"
 updated: "2026-11-22"
 source: spec/decisions/README.md@1.2

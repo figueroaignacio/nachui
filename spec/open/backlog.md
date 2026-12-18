@@ -1,7 +1,7 @@
 ---
 title: Backlog
 description: What was agreed and is not written in the spec yet
-owner: <owner>
+owner: figueroaignacio
 version: "1.0"
 updated: "2026-11-20"
 source: spec/open/backlog.md

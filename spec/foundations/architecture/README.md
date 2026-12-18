@@ -1,7 +1,7 @@
 ---
 title: Architecture
 description: How architecture documents are written
-owner: <owner>
+owner: figueroaignacio
 version: "1.7"
 updated: "2026-12-08"
 source: spec/foundations/architecture/README.md@1.23

@@ -1,7 +1,7 @@
 ---
 title: Artifacts
 description: Every artifact of an OpenPEDD project — what it defines, where it lives, who writes it and how
-owner: <owner>
+owner: figueroaignacio
 version: "1.4"
 updated: "2026-12-03"
 source: spec/foundations/artifacts.md@2.1
