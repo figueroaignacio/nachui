@@ -14,9 +14,9 @@
     "./hybrids/*": "./src/hybrids/*.tsx",
     "./icons/*": "./src/icons/*.tsx",
     "./registry": "./src/lib/registry.ts",
-    "./src/demos/*/*": "./src/demos/*/*.tsx",
-    "./src/bricks/*/*": "./src/bricks/*/*.tsx",
-    "./src/*": "./src/*",
+    "./demos/*": "./src/demos/*.tsx",
+    "./examples/*": "./src/examples/*.tsx",
+    "./bricks/*": "./src/bricks/*.tsx",
     "./tokens/*": "./tokens/*"
   },
   "typesVersions": {

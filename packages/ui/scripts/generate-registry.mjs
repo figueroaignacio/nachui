@@ -179,7 +179,7 @@ function emitRegistry(components, demos, examples, bricks, icons) {
 }
 
 function variantImport(dir, component, variant) {
-  return `import('@repo/ui/${dir}/${component}/${variant}').then((m) => m.${pascal(variant)})`;
+  return `import('@repo/ui/${dir.replace(/^src\//, '')}/${component}/${variant}').then((m) => m.${pascal(variant)})`;
 }
 
 function emitDemoComponents(demos) {
