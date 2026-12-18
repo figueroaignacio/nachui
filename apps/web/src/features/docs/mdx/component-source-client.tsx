@@ -1,4 +1,3 @@
-// Components
 import { Callout } from '@repo/ui/components/callout';
 import { CodeBlock } from '@/components/mdx/codeblock';
 

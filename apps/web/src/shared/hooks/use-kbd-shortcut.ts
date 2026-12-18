@@ -3,7 +3,6 @@ import { useEffect, useEffectEvent, useSyncExternalStore } from 'react';
 const MODIFIERS = ['mod', 'meta', 'cmd', 'ctrl', 'shift', 'alt'];
 
 interface KbdShortcutOptions {
-  /** Fire even when focus is in an input, textarea, select or contenteditable. */
   allowInEditable?: boolean;
 }
 
@@ -22,17 +21,11 @@ function isEditableTarget(target: EventTarget | null) {
 
 const subscribeNoop = () => () => {};
 
-/** Label for the `mod` key: `⌘` on Apple platforms, `ctrl` elsewhere (and on the server). */
 export function useModKeyLabel() {
   const isMac = useSyncExternalStore(subscribeNoop, isMacPlatform, () => false);
   return isMac ? '⌘' : 'ctrl';
 }
 
-/**
- * Binds a global shortcut. `mod` is Cmd on Apple platforms and Ctrl elsewhere;
- * `ctrl` and `meta`/`cmd` match those exact keys. The callback can return
- * `false` to signal it did nothing, which leaves the browser default intact.
- */
 export function useKbdShortcut(
   keys: string[],
   callback: (e: KeyboardEvent) => boolean | void,

@@ -18,11 +18,6 @@ export type IconEntry = {
   tags: string[];
 };
 
-/**
- * Metadata for the icon set. The drawings live in packages/ui/src/icons, one
- * file each, and stay free of app data; this table is what the catalog page
- * searches and groups by. getIconCatalog() fails the build when the two drift.
- */
 const BASE_CATALOG: IconEntry[] = [
   { name: 'arrow-up', category: 'arrows', tags: ['direction', 'north', 'top'] },
   { name: 'arrow-down', category: 'arrows', tags: ['direction', 'south', 'bottom'] },
@@ -186,10 +181,6 @@ const BASE_CATALOG: IconEntry[] = [
   { name: 'play', category: 'actions', tags: ['start', 'run', 'media', 'demo'] },
 ];
 
-/**
- * Solid twins for active and selected states. Each one shares the category and
- * tags of its outline, so search finds both.
- */
 const FILLED_TWINS = [
   'home-filled',
   'bell-filled',

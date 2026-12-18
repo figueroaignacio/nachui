@@ -31,7 +31,6 @@ export type ThemeAssets = z.infer<typeof themeSchema>;
 
 export class ApiError extends Error {}
 
-/** Thrown when a bare name exists in more than one family. */
 export class AmbiguousComponentError extends ApiError {
   constructor(
     message: string,
@@ -43,7 +42,6 @@ export class AmbiguousComponentError extends ApiError {
 
 export class NotFoundError extends ApiError {}
 
-/** The registry base URL, overridable with `NACHUI_API_URL` for local or self-hosted APIs. */
 export function apiUrl(env: NodeJS.ProcessEnv = process.env): string {
   const raw = env.NACHUI_API_URL?.trim() || DEFAULT_API_URL;
 

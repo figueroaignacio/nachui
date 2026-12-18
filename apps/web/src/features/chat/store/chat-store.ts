@@ -9,10 +9,8 @@ interface PendingMessage {
 }
 
 interface ChatStore {
-  /** The engine (useChat) is lazy: it mounts once this flips to true. */
   isActivated: boolean;
   activate: () => void;
-  /** A message sent before the engine was ready, flushed once it hydrates. */
   pendingMessage: PendingMessage | null;
   takePendingMessage: () => PendingMessage | null;
 
@@ -26,7 +24,6 @@ interface ChatStore {
   isStreaming: boolean;
   activeTool: ToolName | null;
   errorCode: ChatErrorCode | null;
-  /** The last answer was cut short with the stop button. */
   wasStopped: boolean;
 
   attachment: string | null;
@@ -70,7 +67,6 @@ export const useChatStore = create<ChatStore>((set, get) => ({
   setAttachment: (attachment) => set({ attachment }),
   attachSelection: (text) => set({ attachment: text, isOpen: true, isActivated: true }),
 
-  // Placeholders until the engine mounts and syncs the real actions.
   sendMessage: async (content, quote) => {
     set({ pendingMessage: { content, quote }, isActivated: true });
   },

@@ -3,7 +3,7 @@
 import { useTabState } from '@/hooks/use-tab-state';
 import { Tabs } from '@repo/ui/components/tabs';
 import { useTranslations } from 'next-intl';
-import { Command } from '@repo/ui/src/components/command';
+import { Command } from '@repo/ui/components/command';
 import type { ReactNode } from 'react';
 
 interface ComponentInstallTabsClientProps {
@@ -21,7 +21,6 @@ const CLI_COMMANDS = {
 type Manager = keyof typeof CLI_COMMANDS;
 const MANAGERS: Manager[] = ['pnpm', 'npm', 'yarn', 'bun'];
 
-// The CLI is still being built. Flip this back on once `nachui add` ships.
 const CLI_ENABLED = false;
 
 type Method = 'cli' | 'manual';

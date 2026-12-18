@@ -1,13 +1,4 @@
-/**
- * Fails the build when interface copy breaks the rules on the Writing page
- * (/docs/guidelines/writing): three dots instead of the ellipsis character,
- * dashes, exclamation marks, the phrases the page bans, tú forms in the
- * Spanish copy (the docs use voseo), and a count before a plural noun with no
- * ICU plural rule ("Search {count} components" renders "Search 1 components").
- */
-
 /* global console, process */
-
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

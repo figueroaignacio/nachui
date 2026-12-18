@@ -356,7 +356,6 @@
   }
 }
 
-/* Editorial utility classes */
 .section-label {
   @apply text-muted-foreground font-mono text-[11px];
 }

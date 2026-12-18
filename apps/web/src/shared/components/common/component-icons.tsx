@@ -37,10 +37,6 @@ import { UserCircleIcon } from '@repo/ui/icons/user-circle';
 
 type IconComponentProps = React.SVGProps<SVGSVGElement> & { size?: number | string };
 
-/**
- * Maps a docs slug (the last segment of its href) to the icon shown in the
- * components grid. Anything without an entry falls back to FALLBACK_ICON.
- */
 type IconComponent = React.ComponentType<IconComponentProps>;
 
 const COMPONENT_ICONS: Record<string, IconComponent> = {
@@ -78,7 +74,6 @@ const COMPONENT_ICONS: Record<string, IconComponent> = {
   tooltip: HelpCircleIcon,
   typography: TypeIcon,
 
-  // Layout primitives
   flex: DistributeHorizontalIcon,
   stack: LayersIcon,
   grid: GridIcon,

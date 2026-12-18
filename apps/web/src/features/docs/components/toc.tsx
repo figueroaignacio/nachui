@@ -1,9 +1,9 @@
 'use client';
 
-import { useMounted } from '@/hooks/use-mounted';
 import { Separator } from '@repo/ui/components/separator';
 import { Skeleton } from '@repo/ui/components/skeleton';
 import { scrollFadeStyle, useScrollEdges } from '@repo/ui/lib/scroll-hint';
+import { useIsClient } from '@repo/ui/lib/overlay';
 import { motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
@@ -49,7 +49,6 @@ function TocSkeleton() {
 }
 
 type TocPanelProps = TocProps & {
-  /** Rendered under the tree, inside the sticky rail. */
   footer?: React.ReactNode;
 };
 
@@ -70,7 +69,7 @@ export function Toc({ toc, footer }: TocPanelProps) {
     return ids;
   }, [toc]);
   const activeHeading = useActiveItem(itemIds);
-  const mounted = useMounted();
+  const mounted = useIsClient();
   const t = useTranslations('components.toc');
   const { track: trackToc, edges: tocEdges } = useScrollEdges<HTMLDivElement>('y');
 

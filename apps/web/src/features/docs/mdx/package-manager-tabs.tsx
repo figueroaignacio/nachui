@@ -3,7 +3,7 @@
 import { useTabState } from '@/hooks/use-tab-state';
 import { Tabs } from '@repo/ui/components/tabs';
 import { useTranslations } from 'next-intl';
-import { Command } from '@repo/ui/src/components/command';
+import { Command } from '@repo/ui/components/command';
 import { PackageManagerIcons } from './package-manager-icons';
 
 type Manager = 'npm' | 'pnpm' | 'yarn' | 'bun';

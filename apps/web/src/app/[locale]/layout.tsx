@@ -1,7 +1,7 @@
 import '@/app/globals.css';
 import { SkipLink } from '@/components/common/skip-link';
 import { ThemeInitScript } from '@/components/common/theme-init-script';
-import { AiChat } from '@/features/chat/containers/ai-chat';
+import { AiChat } from '@/features/chat/components/ai-chat';
 import { Footer } from '@/components/layout/footer';
 import { PageFrame } from '@/components/layout/page-frame';
 import { AppIndent } from '@/features/shell/components/app-indent';
@@ -11,8 +11,8 @@ import { routing } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/constants';
 import { getAbsoluteUrl, getAssetUrl } from '@/lib/domains';
 import { SPRITE_CSS } from '@repo/ui/components/sprite';
-import { getSidebarPreviews } from '@/features/docs/lib/sidebar-previews';
-import { SIDEBAR_STATE_SCRIPT } from '@/features/docs/lib/sidebar-state';
+import { getSidebarPreviews } from '@/lib/sidebar-previews';
+import { SIDEBAR_STATE_SCRIPT } from '@/features/navigation/lib/sidebar-state';
 import { ContentRepository } from '@/lib/content-repository';
 import { fontCode, fontHeading, fontSans, fontSerif } from '@/lib/font';
 import { Analytics } from '@vercel/analytics/next';
@@ -95,9 +95,6 @@ export default async function RootLayout({ children, params }: LocaleLayoutProps
               </PageFrame>
               <Footer />
             </AppIndent>
-            {/* Mounted app-wide: the landing section and the docs pages share
-                the same assistant. Only the launcher is eager; the engine and
-                window load on first use. */}
             <AiChat />
           </Providers>
         </NextIntlClientProvider>

@@ -22,7 +22,7 @@
       "prettier --write"
     ],
     "*.{js,jsx,mjs,cjs,ts,tsx}": [
-      "eslint --max-warnings 0 --fix",
+      "eslint --max-warnings 0 --no-warn-ignored --fix",
       "prettier --write"
     ]
   },

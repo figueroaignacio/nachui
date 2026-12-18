@@ -9,7 +9,7 @@ import { GITHUB_REPO_URL, getAbsoluteUrl } from '@/lib/domains';
 import { Callout } from '@repo/ui/components/callout';
 import { Stack } from '@repo/ui/layout/stack';
 import { COMPONENT_REGISTRY } from '@repo/ui/registry';
-import { Container } from '@repo/ui/src/layout/container';
+import { Container } from '@repo/ui/layout/container';
 import { cn } from '@repo/ui/lib/cn';
 import type { Doc } from 'content-collections';
 import { useTranslations } from 'next-intl';
@@ -25,8 +25,6 @@ export function DocView({ doc }: DocViewProps) {
   const t = useTranslations('docs');
   const badge = findDocItem(getDocsSections(t), currentPath)?.badge;
   const docUrl = getAbsoluteUrl(doc.locale || 'en', `/docs/${doc.slugAsParams}`);
-  // Element pages are named after their registry entry, so the last slug
-  // segment resolves to the component's source file. Other pages get nothing.
   const componentPath =
     COMPONENT_REGISTRY[doc.slugAsParams.split('/').at(-1) as keyof typeof COMPONENT_REGISTRY];
   const sourceUrl = componentPath ? `${GITHUB_REPO_URL}/blob/main/${componentPath}` : undefined;

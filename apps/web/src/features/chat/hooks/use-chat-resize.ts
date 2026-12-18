@@ -5,9 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 const STORAGE_KEY = 'nachui-chat-width';
 const MIN_WIDTH = 320;
 const MAX_WIDTH = 672;
-/** The page keeps at least this much room next to the panel. */
 const MIN_CONTENT = 780;
-/** Matches the `--chat-width` defaults in globals.css (24rem, 28rem from 96rem up). */
 const WIDE_VIEWPORT = 1536;
 
 function defaultWidth(viewport: number) {
@@ -48,13 +46,6 @@ function setChatWidthVar(width: number | null) {
 
 const toPercent = (px: number, viewport: number) => (px / viewport) * 100;
 
-/**
- * Sizes for the `Resizable` group that docks the chat. The group works in
- * percentages of the viewport, while the stored width and the `--chat-width`
- * custom property (which pushes the page) stay in pixels, so the panel keeps
- * its width when the window changes size. The group remounts on viewport
- * changes and on reset to pick up a new default size.
- */
 export function useChatResize() {
   const [viewport, setViewport] = useState(() => window.innerWidth);
   const [resetCount, setResetCount] = useState(0);

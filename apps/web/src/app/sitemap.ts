@@ -11,7 +11,6 @@ type SitemapEntry = MetadataRoute.Sitemap[number];
 interface EntryOptions {
   changeFrequency: SitemapEntry['changeFrequency'];
   priority: number;
-  /** Only set when the real date is known; a build timestamp tells crawlers nothing. */
   lastModified?: Date;
 }
 

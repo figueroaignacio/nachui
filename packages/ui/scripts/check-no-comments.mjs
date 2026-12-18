@@ -1,18 +1,3 @@
-/**
- * Fails when catalog source carries comments.
- *
- * Component, demo, example, brick and icon files are shown verbatim on the
- * docs site and installed as-is by the CLI, so they stay comment-free
- * (DESIGN.md). Tests are not shown anywhere and are skipped.
- *
- * Comments are found with the TypeScript parser rather than a regex, so `//`
- * inside strings, URLs, template literals, regexes and JSX text is never
- * reported, while `{/* *\/}` in JSX and eslint-disable directives are.
- *
- * Usage:
- *   node scripts/check-no-comments.mjs
- */
-
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,12 +26,6 @@ function walk(dir) {
   return files;
 }
 
-/**
- * Every comment in a TSX source, with its 1-based line. Each comment is
- * trivia in front of some token, so asking every token for the comments
- * before it (both the same-line "trailing" ones and the "leading" ones on the
- * lines above) finds them all. JSX text is skipped because it is content.
- */
 export function findComments(text, fileName = 'source.tsx') {
   const source = ts.createSourceFile(
     fileName,

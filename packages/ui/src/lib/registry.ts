@@ -1,8 +1,3 @@
-// GENERATED FILE, DO NOT EDIT.
-// Run `pnpm --filter @repo/ui generate:registry` after adding a component,
-// a demo, a brick or an icon. The build fails if this file is out of date.
-
-/** Families of components, and where each one lives. */
 export const FAMILIES = [
   { id: 'ui', codeDir: 'src/components', docsSegment: 'elements/ui' },
   { id: 'layout', codeDir: 'src/layout', docsSegment: 'elements/layout' },
@@ -120,7 +115,6 @@ export const COMPONENT_REGISTRY = {
   typography: 'packages/ui/src/components/typography.tsx',
 } as const;
 
-/** Which family each component belongs to. */
 export const COMPONENT_FAMILY = {
   accordion: 'ui',
   actions: 'ai',
@@ -725,7 +719,6 @@ export const DEMO_REGISTRY = {
   },
 } as const;
 
-/** Gallery examples: real compositions built with a component, never shown in docs. */
 export const EXAMPLE_REGISTRY = {
   accordion: {
     icons: 'packages/ui/src/examples/accordion/icons.tsx',
@@ -807,7 +800,6 @@ export const BRICK_REGISTRY = {
   },
 } as const;
 
-/** The icon set: one self-contained file per icon, served as the `icons` family. */
 export const ICONS_DIR = 'src/icons';
 export const ICON_REGISTRY = {
   'alert-circle': 'packages/ui/src/icons/alert-circle.tsx',

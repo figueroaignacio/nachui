@@ -31,7 +31,7 @@ Themes today: `nachui` (the site), `default`, `google`, `microsoft`, `mr-robot`.
 - `packages/ui/scripts/contrast.test.ts`: the pairs in `globals.css`, including the 3:1 non-text ones.
 - `apps/api/src/modules/themes/theme-contract.spec.ts`: every theme stylesheet declares the contract.
 - `apps/web/src/features/themes/lib/tokens.test.ts`: the `/themes` builder prints the same CSS as the API files.
-- `apps/web/src/features/docs/mdx/foundations/components.test.ts` asserts the light foreground on background ratio of `nachui`; update that number when it changes.
+- `apps/web/src/features/docs-content/foundations/components.test.ts` asserts the light foreground on background ratio of `nachui`; update that number when it changes.
 
 ## Figma
 

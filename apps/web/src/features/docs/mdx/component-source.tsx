@@ -1,8 +1,6 @@
-// Components
 import { Callout } from '@repo/ui/components/callout';
 import { ComponentSourceClient } from './component-source-client';
 
-// Utils
 import { getComponentSourceCode } from '../lib/get-component-code';
 
 interface ComponentSourceProps {

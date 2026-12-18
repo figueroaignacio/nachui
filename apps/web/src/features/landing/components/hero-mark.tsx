@@ -1,9 +1,5 @@
 import { SYMBOL_BLOCK, SYMBOL_PIECE } from '@/components/common/logo';
 
-/**
- * The Lift mark as the backdrop of the hero: the block in gray with the edge
- * light, the piece in Pino. Its size and place come from `--hero-mark`.
- */
 export function HeroMark() {
   return (
     <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" className="hero-mark">

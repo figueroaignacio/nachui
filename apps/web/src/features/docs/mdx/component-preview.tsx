@@ -1,5 +1,5 @@
 import { CodeBlock } from '@/components/mdx/codeblock';
-import { DEMO_COMPONENTS } from '@/components/mdx/demo-registry';
+import { DEMO_COMPONENTS } from '@/generated/demo-registry';
 import { Callout } from '@repo/ui/components/callout';
 import { getTranslations } from 'next-intl/server';
 import { StagePreview } from '../components/demo-stage';

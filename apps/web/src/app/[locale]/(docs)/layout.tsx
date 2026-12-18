@@ -1,9 +1,8 @@
-import { ChatLauncher } from '@/features/chat/ui/chat-launcher';
-import { DocsIsland } from '@/features/docs/components/docs-island';
-import { Sidebar } from '@/features/docs/components/sidebar';
+import { ChatLauncher } from '@/features/chat/components/chat-launcher';
+import { DocsIsland } from '@/features/navigation/components/docs-island';
+import { Sidebar } from '@/features/navigation/components/sidebar';
 import { Grid } from '@repo/ui/layout/grid';
 
-/** The docs and the catalog share one layout, so the sidebar stays between them. */
 export default function DocsLayout({ children }: { children: React.ReactNode }) {
   return (
     <>

@@ -53,7 +53,6 @@ export async function getBrickSourceCode(
           continue;
         }
 
-        // Only show code-like files in the viewer.
         if (!/\.(ts|tsx|css|mdx)$/.test(entry.name)) continue;
 
         const absoluteFile = path.join(absoluteDir, entryRel);

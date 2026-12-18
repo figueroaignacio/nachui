@@ -1,5 +1,5 @@
 import { NavBadge } from '@/components/common/nav-badge';
-import { DEMO_COMPONENTS } from '@/components/mdx/demo-registry';
+import { DEMO_COMPONENTS } from '@/generated/demo-registry';
 import { DemoStage } from '@/features/docs/components/demo-stage';
 import { DocActions } from '@/features/docs/components/doc-actions';
 import { DocsPagination } from '@/features/docs/components/docs-pagination';
@@ -20,10 +20,6 @@ interface ComponentDocViewProps {
 }
 
 const INSTALL_HEADING = /^#instal/i;
-/**
- * A component page: its first demo on a stage that fills the first screen, and
- * the doc under it. Every other page keeps `DocView`.
- */
 export async function ComponentDocView({ doc, preview }: ComponentDocViewProps) {
   const t = await getTranslations('docs');
   const currentPath = `/docs/${doc.slugAsParams}`;

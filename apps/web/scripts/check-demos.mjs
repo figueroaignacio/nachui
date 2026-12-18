@@ -1,19 +1,4 @@
-/**
- * Fails the build when a demo would be copied out of the docs with an import
- * that does not resolve in the reader's project, or when it would render as
- * `undefined` because it reads a compound component across the server boundary.
- *
- * The docs show demo source after rewriting its relative imports to the alias
- * the CLI installs into (see rewriteDemoImports in
- * src/features/docs/lib/get-component-code.ts). Any import the rewrite does not
- * match is shipped verbatim, so the snippet looks correct and fails on paste.
- *
- * That is how the three spinner demos went out with `@repo/ui/components/...`
- * and the four layout demos with an unrewritten `../../layout/...`.
- *
- * Runs on plain node with no dependencies.
- */
-
+/* global console, process */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,10 +15,6 @@ const UI_SRC = join(UI_ROOT, 'src');
 const DEMOS_ROOT = join(UI_ROOT, DEMOS_DIR);
 const EXAMPLES_ROOT = join(UI_ROOT, EXAMPLES_DIR);
 
-// The family list comes from packages/ui/scripts/families.mjs, the same list
-// the registry generator uses. rewriteDemoImports keeps its own regex over
-// the same directories; when a family is added there, this check flags every
-// demo that imports from it until the rewrite matches too.
 const REWRITTEN_FAMILIES = [...COMPONENT_IMPORT_DIRS, LIB_IMPORT_DIR];
 const COMPONENT_IMPORT = new RegExp(
   `import\\s+\\{([^}]+)\\}\\s+from\\s+['"]\\.\\./\\.\\./(${COMPONENT_IMPORT_DIRS.join('|')})/([^'"]+)['"]`,
@@ -42,16 +23,6 @@ const COMPONENT_IMPORT = new RegExp(
 
 const hasClientDirective = (source) => /^\s*(['"])use client\1/.test(source);
 
-/**
- * ComponentPreview builds `<DemoComponent />` on the server, so a demo with no
- * `'use client'` is a server component. Importing a client component from one
- * is fine, but reading a property off it is not: the import is a client
- * reference, `Tabs.List` on it is undefined, and React fails at prerender with
- * "Element type is invalid", naming neither the demo nor the component.
- *
- * Ten demos hit this at once when their directive was dropped as unnecessary.
- * A demo needs the directive whenever it reaches for a subcomponent.
- */
 function findServerBoundaryReads(source) {
   if (hasClientDirective(source)) return [];
 
@@ -100,8 +71,6 @@ function main() {
     const rel = file.slice(UI_SRC.length + 1);
     const source = readFileSync(file, 'utf8');
 
-    // A default export cannot be imported by the `{ Name as Alias }` form the
-    // demo registry uses for every other demo.
     if (/^export default/m.test(source)) {
       problems.push(`${rel}: uses "export default", the registry expects a named export`);
     }
@@ -122,7 +91,7 @@ function main() {
         continue;
       }
 
-      if (!spec.startsWith('.')) continue; // third party, left as is on purpose
+      if (!spec.startsWith('.')) continue;
 
       const family = spec.match(/^\.\.\/\.\.\/([^/]+)\//)?.[1];
       if (!family || !REWRITTEN_FAMILIES.includes(family)) {

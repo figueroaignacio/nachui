@@ -1,0 +1,94 @@
+import type { DocItem, DocSection, SearchResultItem } from '@/lib/definitions';
+
+const START = 'start';
+const DOCS_ROOT = '/docs';
+
+export interface DocsLink extends DocItem {
+  isOverview?: boolean;
+}
+
+export interface DocsGroup {
+  id: string;
+  title: string;
+  items: DocsLink[];
+}
+
+export interface DocsTree {
+  links: DocsLink[];
+  groups: DocsGroup[];
+}
+
+function introduces(href: string, section: DocSection) {
+  return (
+    href !== DOCS_ROOT &&
+    section.items.every((item) => item.href === href || item.href.startsWith(`${href}/`))
+  );
+}
+
+function groupSections(sections: DocSection[], overview: string): DocsGroup[] {
+  const start = sections.find((section) => section.id === START);
+  const rest = sections.filter((section) => section !== start);
+  const openers = start?.items ?? [];
+
+  const groups = rest.map((section) => {
+    if (section.items.length < 2) return section;
+    const opener = openers.find((item) => introduces(item.href, section));
+    if (!opener) return section;
+    const pages = section.items.filter((item) => item.href !== opener.href);
+    return { ...section, items: [{ ...opener, title: overview, isOverview: true }, ...pages] };
+  });
+
+  if (!start) return groups;
+  const loose = openers.filter((item) => !groups.some((group) => includesPage(group, item.href)));
+  return [{ ...start, items: loose }, ...groups];
+}
+
+function includesPage(group: DocsGroup, href: string) {
+  return group.items.some((item) => item.href === href);
+}
+
+const isLoose = (group: DocsGroup) => group.id === START || group.items.length < 2;
+
+function looseLinks(group: DocsGroup): DocsLink[] {
+  if (group.id === START) return group.items;
+  return group.items.map((item) => ({ ...item, title: group.title }));
+}
+
+export function buildDocsTree(sections: DocSection[], overview: string): DocsTree {
+  const all = groupSections(sections, overview);
+  return {
+    links: all.filter(isLoose).flatMap(looseLinks),
+    groups: all.filter((group) => !isLoose(group)),
+  };
+}
+
+export function getReadingOrder(sections: DocSection[]): DocItem[] {
+  return groupSections(sections, '').flatMap((group) =>
+    isLoose(group)
+      ? looseLinks(group)
+      : group.items.map((item) => (item.isOverview ? { ...item, title: group.title } : item)),
+  );
+}
+
+export function findGroup(tree: DocsTree, pathname: string): DocsGroup | undefined {
+  return (
+    tree.groups.find((group) => includesPage(group, pathname)) ??
+    tree.groups.find((group) =>
+      group.items.some((item) => !item.isOverview && pathname.startsWith(`${item.href}/`)),
+    )
+  );
+}
+
+export function flattenDocsTree({ links, groups }: DocsTree): SearchResultItem[] {
+  return [
+    ...links.map(({ title, href, badge }) => ({ title, href, badge, category: '' })),
+    ...groups.flatMap((group) =>
+      group.items.map(({ title, href, badge, isOverview }) => ({
+        title: isOverview ? group.title : title,
+        category: isOverview ? title : group.title,
+        href,
+        badge,
+      })),
+    ),
+  ];
+}

@@ -5,7 +5,8 @@
     "declarationMap": false,
     "lib": ["es2022"],
     "noEmit": true,
-    "types": ["node"]
+    "types": ["node"],
+    "resolveJsonModule": true
   },
   "include": ["src", "vitest.config.ts"]
 }

@@ -6,7 +6,6 @@ export type TocEntry = {
   items?: TocEntry[];
 };
 
-/** Strips the inline markdown that never survives into a heading's text. */
 function cleanHeadingText(raw: string) {
   return raw
     .replace(/`([^`]*)`/g, '$1')
@@ -16,14 +15,6 @@ function cleanHeadingText(raw: string) {
     .trim();
 }
 
-/**
- * Builds the table of contents straight from the markdown source.
- *
- * It used to ride along with the MDX compilation as a rehype plugin, but
- * `compileMDX` is cached: on a cache hit the plugins never run, the callback
- * never fires, and every document ends up with an empty toc, which is why it
- * only ever appeared on a cold build.
- */
 export function extractToc(content: string): TocEntry[] {
   const slugger = new GithubSlugger();
   const headings: { depth: number; id: string; text: string }[] = [];
@@ -42,7 +33,6 @@ export function extractToc(content: string): TocEntry[] {
     const text = cleanHeadingText(match[2] ?? '');
     if (!text) continue;
 
-    // rehype-slug uses the same slugger, so these ids match the rendered ones.
     headings.push({ depth: match[1]?.length ?? 2, id: slugger.slug(text), text });
   }
 

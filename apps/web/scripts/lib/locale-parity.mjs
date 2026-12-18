@@ -1,9 +1,3 @@
-/**
- * Pure helpers for check-locales.mjs, kept apart so they can be unit tested
- * without touching the file system.
- */
-
-/** Every leaf path in a messages object. Array items are addressed by index. */
 export function flattenKeys(value, prefix = '') {
   if (Array.isArray(value)) {
     if (value.length === 0) return [prefix];
@@ -19,13 +13,6 @@ export function flattenKeys(value, prefix = '') {
   return [prefix];
 }
 
-/**
- * Compares the key sets of each locale against the reference locale and
- * returns one readable line per key that only one side has.
- *
- * @param {Record<string, Record<string, unknown>>} messagesByLocale locale -> namespace -> messages
- * @param {string} reference the locale every other locale is compared against
- */
 export function findLocaleKeyMismatches(messagesByLocale, reference) {
   const problems = [];
   const referenceMessages = messagesByLocale[reference];

@@ -1,6 +1,6 @@
 import { COMPONENT_FAMILY } from '@repo/ui/registry';
 import type * as React from 'react';
-import { EXAMPLE_COMPONENTS } from './example-registry';
+import { EXAMPLE_COMPONENTS } from '@/generated/example-registry';
 
 export interface GalleryExample {
   name: string;

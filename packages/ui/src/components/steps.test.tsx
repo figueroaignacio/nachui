@@ -18,7 +18,6 @@ describe('Steps', () => {
     expect(screen.getByText('Step 2')).toBeInTheDocument();
     expect(screen.getByText('Description 2')).toBeInTheDocument();
 
-    // Ensure the container has the 'steps' class
     expect(screen.getByText('Step 1').parentElement).toHaveClass('steps');
   });
 });

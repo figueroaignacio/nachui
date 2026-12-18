@@ -1,7 +1,7 @@
 import { CatalogTile } from '@/features/catalog/components/catalog-tile';
 import { IconsTile } from '@/features/catalog/components/icons-tile';
 import { buildCatalogGroups, pickCatalogEntries } from '@/features/catalog/lib/catalog';
-import { getSidebarPreviews } from '@/features/docs/lib/sidebar-previews';
+import { getSidebarPreviews } from '@/lib/sidebar-previews';
 import { ICON_CATALOG } from '@/features/icons/lib/icons';
 import { Link } from '@/i18n/navigation';
 import { ContentRepository } from '@/lib/content-repository';
@@ -9,7 +9,6 @@ import { getDocsSections } from '@/lib/docs-navigation';
 import { ArrowRightIcon } from '@repo/ui/icons/arrow-right';
 import { getLocale, getTranslations } from 'next-intl/server';
 
-/** The five pieces shown on the landing, picked to cover both families. */
 const PICKS = [
   '/docs/elements/ai/response',
   '/docs/elements/ai/terminal',

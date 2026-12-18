@@ -18,7 +18,6 @@ type StageMode = 'code' | 'stage';
 interface StageContextValue {
   defaultKey: string;
   mode: StageMode;
-  /** The row that hands the stage demo's source to the code panel. */
   codeOwner: string | null;
   claimCode: (id: string) => () => void;
   codeOutlet: HTMLElement | null;
@@ -26,7 +25,6 @@ interface StageContextValue {
 
 const StageContext = React.createContext<StageContextValue | null>(null);
 
-/** Null outside a component page, where previews keep drawing inline. */
 export function useDemoStage() {
   return React.useContext(StageContext);
 }
@@ -37,16 +35,10 @@ const toolButton =
 const PLAYBACK_EVENT = 'playback:play';
 
 interface PlayButtonProps {
-  /** Where to look for a demo that can play itself through its states. */
   container: HTMLElement | null;
   className?: string;
 }
 
-/**
- * Plays a demo from the start. It only shows up when the demo inside
- * `container` marks itself with `data-playback`, which the animated demos do
- * through `usePlayback`; everything else has nothing to play.
- */
 function PlayButton({ container, className }: PlayButtonProps) {
   const t = useTranslations('docs.stage');
   const [target, setTarget] = React.useState<Element | null>(null);
@@ -90,23 +82,13 @@ function PlayButton({ container, className }: PlayButtonProps) {
 
 interface DemoStageProps {
   title: string;
-  /** Absolute URL of the page, handed to the assistant when asked to explain it. */
   url: string;
-  /** `component/demo` of the demo the server already drew on the stage. */
   defaultKey: string;
   defaultDemo: React.ReactNode;
-  /** Anchor of the installation section in the doc, when the page has one. */
   installHref?: string;
-  /** The documentation column: the page header and its MDX body. */
   children: React.ReactNode;
 }
 
-/**
- * A component page as a workbench. One demo runs on a stage that takes the whole
- * of the first screen, with the doc under it; every other demo is drawn in
- * the doc with its own code. The toolbar opens the code of the stage demo
- * next to it and jumps down to the doc.
- */
 export function DemoStage({
   title,
   url,
@@ -225,21 +207,12 @@ export function DemoStage({
 }
 
 interface StageRowProps {
-  /** `component/demo`, unique on the page. */
   demoKey: string;
   demo: React.ReactNode;
-  /** The highlighted source, collapsed, shown under the demo. */
   code: React.ReactNode;
-  /** The same source in full, for the code panel of the stage demo. */
   fullCode: React.ReactNode;
 }
 
-/**
- * One demo of the page, as the doc lists it: the demo, live, and its source
- * under it. The first row of the demo the stage opens with draws nothing: it
- * only hands its source to the code panel. A page that lists that demo again
- * further down gets it as a normal row.
- */
 export function StageRow({ demoKey, demo, code, fullCode }: StageRowProps) {
   const stage = useDemoStage();
   const [demoBox, setDemoBox] = React.useState<HTMLElement | null>(null);
@@ -276,11 +249,9 @@ export function StageRow({ demoKey, demo, code, fullCode }: StageRowProps) {
 }
 
 interface StagePreviewProps extends StageRowProps {
-  /** What a page without a stage draws instead: the demo inline with its code. */
   fallback: React.ReactNode;
 }
 
-/** A doc preview that becomes a stage row on component pages. */
 export function StagePreview({ fallback, ...row }: StagePreviewProps) {
   return useDemoStage() ? <StageRow {...row} /> : fallback;
 }

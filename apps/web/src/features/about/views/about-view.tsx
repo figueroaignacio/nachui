@@ -75,7 +75,6 @@ export async function AboutView() {
           </div>
           <Separator className="mb-10" />
 
-          {/* ── Prose ── */}
           <div className="text-foreground/80 mb-10 flex flex-col gap-4 text-[15px] leading-relaxed">
             <p>{t('content1')}</p>
             <p>{t('content2')}</p>
@@ -83,7 +82,6 @@ export async function AboutView() {
             <p>{t('content4')}</p>
           </div>
 
-          {/* ── Stats ── */}
           <div
             className="bg-card mb-14 grid grid-cols-4 divide-x overflow-hidden rounded-lg shadow-sm max-sm:grid-cols-2 max-sm:divide-y"
             role="list"
@@ -99,7 +97,6 @@ export async function AboutView() {
             ))}
           </div>
 
-          {/* ── Links ── */}
           <nav className="border-border border-t pt-5" aria-label="External profiles">
             {actions.map((action) => (
               <a

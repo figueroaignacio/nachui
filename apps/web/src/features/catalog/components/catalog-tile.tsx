@@ -8,7 +8,6 @@ import * as React from 'react';
 import type { CatalogEntry } from '../lib/catalog';
 import { TileArrow, tileClassName, tileFooterClassName, tileStageClassName } from './tile-parts';
 
-/** Starts loading a little before the tile scrolls into view. */
 const NEAR_VIEWPORT = '240px';
 
 function useNearViewport<T extends Element>() {
@@ -33,16 +32,10 @@ function useNearViewport<T extends Element>() {
 
 interface CatalogTileProps {
   entry: CatalogEntry;
-  /** Short family tag shown before the arrow, for mixed grids. */
   tag?: string;
   className?: string;
 }
 
-/**
- * One component of the catalog: its default demo running at a reduced scale on
- * a recessed stage, and its name. The whole tile is the link; the demo is a
- * picture here, so it is inert and hidden from assistive tech.
- */
 export function CatalogTile({ entry, tag, className }: CatalogTileProps) {
   const [stageRef, near] = useNearViewport<HTMLDivElement>();
   const demo = useDemo(entry.component, entry.demo, near);

@@ -22,13 +22,11 @@ describe('Tabs', () => {
     const tab1Trigger = screen.getByRole('tab', { name: 'Tab 1' });
     const tab2Trigger = screen.getByRole('tab', { name: 'Tab 2' });
 
-    // Initially Tab 1 is active
     expect(tab1Trigger).toHaveAttribute('aria-selected', 'true');
     expect(tab2Trigger).toHaveAttribute('aria-selected', 'false');
     expect(screen.getByText('Content 1')).toBeInTheDocument();
     expect(screen.queryByText('Content 2')).not.toBeInTheDocument();
 
-    // Click Tab 2
     await userEvent.click(tab2Trigger);
 
     expect(tab1Trigger).toHaveAttribute('aria-selected', 'false');

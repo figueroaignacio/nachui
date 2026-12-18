@@ -1,22 +1,13 @@
 import path from 'node:path';
+import families from '@repo/ui/families.json';
 
-/**
- * Where each registry family lives under `baseDir`. This mirrors
- * `packages/ui/src`, which is what makes a component's relative imports
- * (`../lib/cn`, `../components/button`, `./label`) resolve after install.
- */
-export const FAMILY_DIRS: Readonly<Record<string, string>> = {
-  ui: 'components',
-  layout: 'layout',
-  ai: 'ai',
-  hybrids: 'hybrids',
-  icons: 'icons',
-  lib: 'lib',
-  hooks: 'hooks',
-};
+export const FAMILY_DIRS: Readonly<Record<string, string>> = Object.fromEntries([
+  ...families.families.map((family) => [family.id, family.installDir]),
+  ['icons', families.iconsDir.replace(/^src\//, '')],
+  ...families.supportFamilies.map((family) => [family, family]),
+]);
 
-/** Shared helpers installed as dependencies, not components users pick. */
-export const SUPPORT_FAMILIES: ReadonlySet<string> = new Set(['lib', 'hooks']);
+export const SUPPORT_FAMILIES: ReadonlySet<string> = new Set(families.supportFamilies);
 
 const SEGMENT = /^[a-z0-9-]+$/;
 const SLUG = /^[a-z0-9-]+(\/[a-z0-9-]+)?$/;
@@ -27,7 +18,6 @@ export function isValidSlug(slug: string): boolean {
   return SLUG.test(slug);
 }
 
-/** `ui/button` gives `{ family: 'ui', name: 'button' }`, `button` gives no family. */
 export function splitSlug(slug: string): { family: string | null; name: string } {
   const value = slug.trim().toLowerCase();
   if (!isValidSlug(value)) {
@@ -48,11 +38,6 @@ function familyDir(family: string): string {
   return FAMILY_DIRS[family] ?? family;
 }
 
-/**
- * Project-relative POSIX path an item installs to, for example
- * `src/components/button.tsx` or `src/lib/cn.ts`. Rows that predate qualified
- * slugs carry their family in `type`, and default to `ui`.
- */
 export function installPath(item: { slug: string; type?: string | null }, baseDir: string): string {
   const { family: slugFamily, name } = splitSlug(item.slug);
   const family = slugFamily ?? item.type ?? 'ui';

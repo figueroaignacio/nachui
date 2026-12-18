@@ -1,24 +1,3 @@
-/**
- * Generates the catalogs that describe packages/ui, from the filesystem.
- *
- *   packages/ui/src/lib/registry.ts                        paths
- *   apps/web/src/shared/components/mdx/demo-registry.tsx   lazy demo loaders
- *   apps/web/src/features/gallery/lib/example-registry.tsx lazy gallery examples
- *   apps/web/src/features/icons/lib/icon-registry.tsx      React imports
- *
- * They used to be maintained by hand, with the same keys in the same nested
- * shape, so adding one demo meant three edits and forgetting one failed at
- * runtime instead of at compile time. It had already drifted: DEMO_REGISTRY
- * listed four textarea demos whose files do not exist, and three demo files on
- * disk were in neither catalog.
- *
- * Usage:
- *   node scripts/generate-registry.mjs            write the files
- *   node scripts/generate-registry.mjs --check    fail if they are stale
- *
- * Runs on plain node with no dependencies so it can go in front of a build.
- */
-
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,25 +6,13 @@ import { BRICKS_DIR, DEMOS_DIR, EXAMPLES_DIR, FAMILIES, ICONS_DIR } from './fami
 const UI_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO_ROOT = resolve(UI_ROOT, '../..');
 
-const GENERATED_HEADER = [
-  '// GENERATED FILE, DO NOT EDIT.',
-  '// Run `pnpm --filter @repo/ui generate:registry` after adding a component,',
-  '// a demo, a brick or an icon. The build fails if this file is out of date.',
-  '',
-].join('\n');
-
 const REGISTRY_TARGET = 'packages/ui/src/lib/registry.ts';
-const DEMO_COMPONENTS_TARGET = 'apps/web/src/shared/components/mdx/demo-registry.tsx';
-const EXAMPLE_COMPONENTS_TARGET = 'apps/web/src/features/gallery/lib/example-registry.tsx';
-const ICON_COMPONENTS_TARGET = 'apps/web/src/features/icons/lib/icon-registry.tsx';
+const DEMO_COMPONENTS_TARGET = 'apps/web/src/generated/demo-registry.tsx';
+const EXAMPLE_COMPONENTS_TARGET = 'apps/web/src/generated/example-registry.tsx';
+const ICON_COMPONENTS_TARGET = 'apps/web/src/generated/icon-registry.tsx';
 
 class ScanError extends Error {}
 
-/**
- * Reads a directory under packages/ui. A missing or unreadable directory is
- * a wrong path, not an empty family, so it throws instead of returning [] and
- * quietly writing an empty registry.
- */
 function listDir(relPath) {
   try {
     return readdirSync(join(UI_ROOT, relPath), { withFileTypes: true });
@@ -54,10 +21,9 @@ function listDir(relPath) {
   }
 }
 
-/** Every scan has to find something; an empty result means the layout moved. */
 function nonEmpty(items, what) {
   if (items.length === 0) {
-    throw new ScanError(`found no ${what}. Check the paths in scripts/families.mjs.`);
+    throw new ScanError(`found no ${what}. Check the paths in families.json.`);
   }
   return items;
 }
@@ -134,9 +100,8 @@ function pascal(value) {
 }
 
 function emitRegistry(components, demos, examples, bricks, icons) {
-  const lines = [GENERATED_HEADER];
+  const lines = [];
 
-  lines.push('/** Families of components, and where each one lives. */');
   lines.push('export const FAMILIES = [');
   for (const family of FAMILIES) {
     lines.push(
@@ -151,7 +116,6 @@ function emitRegistry(components, demos, examples, bricks, icons) {
   }
   lines.push('} as const;', '');
 
-  lines.push('/** Which family each component belongs to. */');
   lines.push('export const COMPONENT_FAMILY = {');
   for (const component of components) {
     lines.push(`  ${key(component.name)}: '${component.family}',`);
@@ -170,9 +134,6 @@ function emitRegistry(components, demos, examples, bricks, icons) {
   }
   lines.push('} as const;', '');
 
-  lines.push(
-    '/** Gallery examples: real compositions built with a component, never shown in docs. */',
-  );
   lines.push('export const EXAMPLE_REGISTRY = {');
   for (const example of examples) {
     lines.push(`  ${key(example.component)}: {`);
@@ -195,9 +156,6 @@ function emitRegistry(components, demos, examples, bricks, icons) {
   }
   lines.push('} as const;', '');
 
-  lines.push(
-    '/** The icon set: one self-contained file per icon, served as the `icons` family. */',
-  );
   lines.push("export const ICONS_DIR = 'src/icons';");
   lines.push('export const ICON_REGISTRY = {');
   for (const icon of icons) {
@@ -224,13 +182,8 @@ function variantImport(dir, component, variant) {
   return `import('@repo/ui/${dir}/${component}/${variant}').then((m) => m.${pascal(variant)})`;
 }
 
-/**
- * Demos render inside ComponentPreview, an async server component, so each
- * entry is a loader it awaits. A docs page only loads the demos it shows
- * instead of all of them, and a missing export still fails type-checking.
- */
 function emitDemoComponents(demos) {
-  const lines = [GENERATED_HEADER];
+  const lines = [];
   lines.push('export type DemoLoader = () => Promise<React.ComponentType>;');
   lines.push('');
   lines.push('export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {');
@@ -248,13 +201,8 @@ function emitDemoComponents(demos) {
   return `${lines.join('\n')}\n`;
 }
 
-/**
- * Gallery examples render from client components, so each one is wrapped in
- * next/dynamic: it still server-renders, and a gallery page only ships the
- * chunks of the examples it shows.
- */
 function emitExampleComponents(examples) {
-  const lines = [GENERATED_HEADER];
+  const lines = [];
   lines.push("import dynamic from 'next/dynamic';");
   lines.push('');
   lines.push(
@@ -275,7 +223,7 @@ function emitExampleComponents(examples) {
 }
 
 function emitIconComponents(icons) {
-  const lines = [GENERATED_HEADER];
+  const lines = [];
   for (const icon of icons) {
     lines.push(`import { ${pascal(icon)}Icon } from '@repo/ui/icons/${icon}';`);
   }
@@ -294,8 +242,6 @@ function emitIconComponents(icons) {
 
   return `${lines.join('\n')}\n`;
 }
-
-// ---------------------------------------------------------------- driver
 
 function main() {
   const check = process.argv.includes('--check');

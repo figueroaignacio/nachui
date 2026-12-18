@@ -21,10 +21,6 @@ interface ComponentGridProps {
 
 const cascadeIndex = (index: number) => ({ '--cascade-i': index }) as React.CSSProperties;
 
-/**
- * Dense catalog of components: one icon + name per tile on a muted surface,
- * separated by gaps instead of rules.
- */
 export function ComponentGrid({ items, className }: ComponentGridProps) {
   const t = useTranslations('ui');
   const containerRef = useRef<HTMLDivElement>(null);

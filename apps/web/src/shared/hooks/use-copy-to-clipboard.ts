@@ -2,11 +2,6 @@
 
 import { useCallback, useState } from 'react';
 
-/**
- * Writes text to the clipboard. Pass a promise when the text still has to be
- * fetched: Safari drops the click's user activation across an `await`, so a
- * pending value goes through a `ClipboardItem`, which accepts a promise.
- */
 async function writeToClipboard(value: string | Promise<string>) {
   if (typeof value !== 'string' && typeof ClipboardItem !== 'undefined') {
     const blob = value.then((text) => new Blob([text], { type: 'text/plain' }));

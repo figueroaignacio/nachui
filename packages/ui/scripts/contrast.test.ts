@@ -10,7 +10,6 @@ describe('token contrast', () => {
   });
 
   it('measures a known pair correctly', () => {
-    // Sanity check on the maths itself: black on white is 21:1.
     expect(contrast({ l: 1, c: 0, h: 0 }, { l: 0, c: 0, h: 0 })).toBeCloseTo(21, 0);
   });
 

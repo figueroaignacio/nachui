@@ -8,9 +8,7 @@ const CHANGE_EVENT = 'nachui:tab-state';
 interface TabStateOptions<T extends string> {
   values: readonly T[];
   defaultValue: T;
-  /** Remembers the choice in localStorage under this key, shared by every tab group that uses it. */
   storageKey?: string;
-  /** Mirrors the choice into this query param, so a shared link opens on the same tab. */
   param?: string;
 }
 
@@ -41,11 +39,24 @@ function writeStorage(key: string, value: string) {
   }
 }
 
-/**
- * Tab selection that survives navigation. The query param wins when it holds a
- * known value, then the stored choice, then `defaultValue`. The server and the
- * first client render always use `defaultValue`, so hydration stays stable.
- */
+export function pickTabValue<T extends string>(
+  values: readonly T[],
+  defaultValue: T,
+  candidates: readonly (string | null)[],
+): T {
+  for (const candidate of candidates) {
+    if (values.includes(candidate as T)) return candidate as T;
+  }
+  return defaultValue;
+}
+
+export function withTabParam(href: string, param: string, next: string, defaultValue: string) {
+  const url = new URL(href);
+  if (next === defaultValue) url.searchParams.delete(param);
+  else url.searchParams.set(param, next);
+  return url;
+}
+
 export function useTabState<T extends string>({
   values,
   defaultValue,
@@ -57,17 +68,14 @@ export function useTabState<T extends string>({
     [values],
   );
 
-  const getSnapshot = useCallback(() => {
-    if (param) {
-      const fromUrl = new URLSearchParams(window.location.search).get(param);
-      if (isValue(fromUrl)) return fromUrl;
-    }
-    if (storageKey) {
-      const stored = readStorage(storageKey);
-      if (isValue(stored)) return stored;
-    }
-    return defaultValue;
-  }, [param, storageKey, isValue, defaultValue]);
+  const getSnapshot = useCallback(
+    () =>
+      pickTabValue(values, defaultValue, [
+        param ? new URLSearchParams(window.location.search).get(param) : null,
+        storageKey ? readStorage(storageKey) : null,
+      ]),
+    [values, param, storageKey, defaultValue],
+  );
 
   const value = useSyncExternalStore(subscribe, getSnapshot, () => defaultValue);
 
@@ -76,9 +84,7 @@ export function useTabState<T extends string>({
       if (!isValue(next)) return;
       if (storageKey) writeStorage(storageKey, next);
       if (param) {
-        const url = new URL(window.location.href);
-        if (next === defaultValue) url.searchParams.delete(param);
-        else url.searchParams.set(param, next);
+        const url = withTabParam(window.location.href, param, next, defaultValue);
         window.history.replaceState(window.history.state, '', url);
       }
       window.dispatchEvent(new Event(CHANGE_EVENT));

@@ -10,10 +10,6 @@ interface CodeBlockCollapseProps {
   children: React.ReactNode;
 }
 
-/**
- * The only stateful part of a code block. The highlighted markup arrives as
- * children, already rendered on the server, so expanding never re-tokenizes.
- */
 export function CodeBlockCollapse({
   expandLabel,
   collapseLabel,

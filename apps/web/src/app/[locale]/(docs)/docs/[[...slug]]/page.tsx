@@ -1,4 +1,4 @@
-import { getStagePreview } from '@/features/docs/lib/sidebar-previews';
+import { getStagePreview } from '@/lib/sidebar-previews';
 import { ComponentDocView } from '@/features/docs/views/component-doc-view';
 import { DocView } from '@/features/docs/views/doc-view';
 import type { Locale } from '@/lib/constants';
@@ -97,8 +97,6 @@ export async function generateMetadata({
   };
 }
 
-// Every published doc, in both locales, including the `/docs` index (empty
-// slug). Anything else 404s without rendering on demand.
 export async function generateStaticParams(): Promise<{ slug: string[]; locale: string }[]> {
   if (!Array.isArray(docs)) {
     console.error('docs is not an array!', typeof docs);

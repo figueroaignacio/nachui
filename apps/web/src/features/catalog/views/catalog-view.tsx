@@ -1,4 +1,4 @@
-import { getSidebarPreviews } from '@/features/docs/lib/sidebar-previews';
+import { getSidebarPreviews } from '@/lib/sidebar-previews';
 import { ICON_CATALOG } from '@/features/icons/lib/icons';
 import { ContentRepository } from '@/lib/content-repository';
 import { getDocsSections } from '@/lib/docs-navigation';

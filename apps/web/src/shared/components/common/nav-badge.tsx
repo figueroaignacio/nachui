@@ -8,11 +8,6 @@ const variantByBadge = {
   updated: 'warning',
 } as const;
 
-/**
- * Small status chip next to a navigation link ("New" / "Updated"). Items opt in
- * through the optional `badge` field in locales/{en,es}/docs.json; the labels
- * live under `docs.badges` so both locales share the same enum value.
- */
 export function NavBadge({ badge, className }: { badge?: DocBadge; className?: string }) {
   const t = useTranslations('docs.badges');
 

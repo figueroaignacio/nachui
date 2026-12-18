@@ -30,10 +30,6 @@ function useMergedTrack(
   );
 }
 
-/**
- * A scroller whose edge fades only where more content is waiting, so a row
- * with a hidden scrollbar still reads as one that scrolls.
- */
 export function ScrollFade({
   axis = 'x',
   size,
@@ -59,10 +55,6 @@ type ScrollShadowProps = React.HTMLAttributes<HTMLDivElement> & {
   scrollerRef?: React.Ref<HTMLDivElement>;
 };
 
-/**
- * A vertical scroller that keeps its text legible to the edge: a soft shadow
- * under the top and over the bottom appears only while there is more to see.
- */
 export function ScrollShadow({
   className,
   scrollerClassName,

@@ -1,11 +1,3 @@
-/**
- * Reads the OKLCH tokens out of src/css/globals.css and measures WCAG 2.1
- * contrast between the pairs the components actually render together.
- *
- * Run directly for a report:  pnpm --filter @repo/ui exec tsx scripts/contrast.ts
- * It is also driven by scripts/contrast.test.ts, which is what keeps a
- * regression from landing.
- */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,9 +7,7 @@ export type Oklch = { l: number; c: number; h: number };
 const here = path.dirname(fileURLToPath(import.meta.url));
 const GLOBALS = path.join(here, '..', 'src', 'css', 'globals.css');
 
-/** AA for normal-size text. */
 export const AA = 4.5;
-/** AA for non-text UI, e.g. the outline of a form control (WCAG 1.4.11). */
 export const AA_NON_TEXT = 3;
 
 function srgbToLinear(c: number) {
@@ -55,10 +45,8 @@ export function contrast(a: Oklch, b: Oklch) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/** Tokens of one theme block, keyed without the leading dashes. */
 export function readTokens(block: ':root' | '.dark', file = GLOBALS): Record<string, Oklch> {
   const css = readFileSync(file, 'utf8');
-  // The page-frame layer declares a second :root; the token layer is the first.
   const start = css.indexOf(`${block} {`);
   const end = css.indexOf('\n}', start);
   const body = css.slice(start, end);
@@ -71,27 +59,22 @@ export function readTokens(block: ':root' | '.dark', file = GLOBALS): Record<str
 
 export type Pair = { name: string; fg: string; bg: string; min: number };
 
-/** Every foreground/background combination the components put on screen. */
 export function pairsFor(tokens: Record<string, Oklch>): Pair[] {
   const pairs: Pair[] = [];
   const hues = ['destructive', 'warning', 'success', 'info'] as const;
 
   for (const hue of hues) {
-    // Callout, Badge: text on its own soft surface.
     pairs.push({
       name: `${hue}-text on ${hue}-surface`,
       fg: `${hue}-text`,
       bg: `${hue}-surface`,
       min: AA,
     });
-    // Toast, Spinner: text straight on the canvas.
     pairs.push({ name: `${hue}-text on background`, fg: `${hue}-text`, bg: 'background', min: AA });
     pairs.push({ name: `${hue}-text on card`, fg: `${hue}-text`, bg: 'card', min: AA });
-    // Banner: the solid fill.
     pairs.push({ name: `${hue}-foreground on ${hue}`, fg: `${hue}-foreground`, bg: hue, min: AA });
   }
 
-  // Body and secondary text on every surface it can land on.
   for (const surface of [
     'background',
     'card',
@@ -111,7 +94,6 @@ export function pairsFor(tokens: Record<string, Oklch>): Pair[] {
     pairs.push({ name: `foreground on ${surface}`, fg: 'foreground', bg: surface, min: AA });
   }
 
-  // Syntax colours on the editor surface.
   for (const role of [
     'plain',
     'comment',
@@ -125,7 +107,6 @@ export function pairsFor(tokens: Record<string, Oklch>): Pair[] {
     pairs.push({ name: `code-${role} on code`, fg: `code-${role}`, bg: 'code', min: AA });
   }
 
-  // Control outlines are non-text UI, so the bar is 3:1.
   pairs.push({
     name: 'border-interactive on card',
     fg: 'border-interactive',

@@ -1,17 +1,4 @@
 /* global console, process */
-/**
- * Fails the build when the navigation links to something that does not exist.
- *
- * Two bugs motivated this. /en/docs/installation was a 404 for 48 commits
- * because its frontmatter was missing `published`, and /bricks/Dashboard was a
- * 404 because the nav hardcoded a capitalised slug the registry never emits.
- * Neither breaks the build, neither breaks the types, and both sat in the
- * sidebar of every page on the site.
- *
- * Runs on plain node with no dependencies so it can go in front of `next build`
- * without adding a test runner to this app.
- */
-
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +8,6 @@ const LOCALES = ['en', 'es'];
 const DOCS_ROOT = join(APP_ROOT, 'src/content/docs');
 const BRICKS_REGISTRY = join(APP_ROOT, 'src/features/bricks/lib/bricks-registry.ts');
 
-/** Every href in a locale's navigation data, with where it came from. */
 function collectHrefs(locale) {
   const found = [];
 
@@ -49,7 +35,6 @@ function collectHrefs(locale) {
 
 const VALID_BADGES = new Set(['new', 'updated']);
 
-/** href -> badge for one locale's docs navigation, reporting invalid values. */
 function collectBadges(locale, problems) {
   const badges = new Map();
 
@@ -77,8 +62,6 @@ function collectBadges(locale, problems) {
   return badges;
 }
 
-/** The same item must carry the same badge in every locale, or the chip
- * silently differs per language. */
 function checkBadgeParity(byLocale, problems) {
   const hrefs = new Set(byLocale.flatMap(([, badges]) => [...badges.keys()]));
 
@@ -93,8 +76,6 @@ function checkBadgeParity(byLocale, problems) {
 
 const SECTION_ID = /^[a-z][a-z0-9-]*$/;
 
-/** Code finds docs sections by `id`, never by the translated title, so every
- * section needs one, unique, and in the same order in every locale. */
 function checkSectionIds(problems) {
   const idsByLocale = LOCALES.map((locale) => {
     const docs = JSON.parse(
@@ -132,7 +113,6 @@ function readFrontmatter(filePath) {
   return match ? match[1] : '';
 }
 
-/** Resolves a docs slug to its mdx file, honouring the index.mdx convention. */
 function findDocFile(locale, slug) {
   const base = join(DOCS_ROOT, locale);
   const candidates = slug
@@ -143,7 +123,7 @@ function findDocFile(locale, slug) {
     try {
       if (statSync(candidate).isFile()) return candidate;
     } catch {
-      // next candidate
+      continue;
     }
   }
   return null;
@@ -153,8 +133,6 @@ function readBrickSlugs() {
   const source = readFileSync(BRICKS_REGISTRY, 'utf8');
   const slugs = [...source.matchAll(/^\s*slug:\s*'([^']+)'/gm)].map((m) => m[1]);
 
-  // A regex over source is only safe if it keeps finding entries. Zero matches
-  // means the registry was refactored and this check silently stopped working.
   if (slugs.length === 0) {
     throw new Error(
       `check-navigation: found no brick slugs in ${BRICKS_REGISTRY}. ` +
@@ -181,12 +159,6 @@ function collectDocsWithoutPublishedFlag() {
   return missing;
 }
 
-/**
- * A frontmatter value with an unquoted ": " is not valid YAML. content-collections
- * then drops the page without a word, and its URL turns into a 404 while every
- * nav link still points at the file. That is how /docs/concepts/theming vanished
- * after "NachUI \u2014 semantic tokens" was rewritten as "NachUI: semantic tokens".
- */
 function collectUnquotedColons(problems) {
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -212,7 +184,6 @@ function collectUnquotedColons(problems) {
   walk(DOCS_ROOT);
 }
 
-/** Route groups, like `(docs)`, are folders that do not show in the URL. */
 function hasAppPage(href) {
   const root = join(APP_ROOT, 'src/app/[locale]');
   const groups = readdirSync(root).filter((name) => /^\(.+\)$/.test(name));
@@ -261,8 +232,6 @@ function main() {
         continue;
       }
 
-      // Static app routes (/components, /about, ...) pass when their
-      // page.tsx exists; localised content lives in the messages, not files.
       if (hasAppPage(href)) continue;
 
       unchecked.push(`[${locale}] ${href}  (${source})`);
@@ -276,8 +245,6 @@ function main() {
     problems,
   );
 
-  // Docs that never got linked can still be invisible by accident, so the same
-  // run reports a missing flag anywhere in the collection.
   const missingFlag = collectDocsWithoutPublishedFlag();
 
   if (problems.length === 0 && missingFlag.length === 0) {

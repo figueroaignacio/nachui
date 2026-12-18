@@ -37,7 +37,6 @@ function detailFrom(input: unknown): string | undefined {
   return undefined;
 }
 
-/** The tool calls of an assistant message, in the order the agent made them. */
 export function toChatSteps(parts: UIMessage['parts']): ChatStep[] {
   const steps: ChatStep[] = [];
 
@@ -68,7 +67,6 @@ export function toChatSteps(parts: UIMessage['parts']): ChatStep[] {
   return steps;
 }
 
-/** Every page the searches of a turn found, once each. */
 export function collectSources(steps: ChatStep[]): ChatSourcePage[] {
   const sources: ChatSourcePage[] = [];
   const seen = new Set<string>();

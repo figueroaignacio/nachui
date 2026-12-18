@@ -6,14 +6,12 @@ import { GITHUB_ISSUES_URL, GITHUB_REPO_URL } from '@/lib/domains';
 import { isHiddenProductLink } from '@/lib/hidden-product-links';
 import { cn } from '@repo/ui/lib/cn';
 import { useTranslations } from 'next-intl';
+import { focusRing } from '@/lib/styles';
 
 type NavItem = { title: string; href: string };
 
-const focusRing =
-  'focus-visible:ring-ring focus-visible:ring-offset-background rounded-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none';
-
 const navLink = cn(
-  'text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-[15px] font-medium transition-colors',
+  'text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center rounded-sm text-[15px] font-medium transition-colors',
   focusRing,
 );
 
@@ -44,7 +42,10 @@ export function Footer() {
           <Link
             href="/"
             aria-label={tUi('homeLink')}
-            className={cn('inline-flex min-h-11 items-center self-start md:self-auto', focusRing)}
+            className={cn(
+              'inline-flex min-h-11 items-center self-start rounded-sm md:self-auto',
+              focusRing,
+            )}
           >
             <Logo withText size={26} />
           </Link>

@@ -21,11 +21,6 @@ type HastNode = {
 type CompileMDXOptions = NonNullable<Parameters<typeof compileMDX>[2]>;
 type PluggableList = NonNullable<CompileMDXOptions['rehypePlugins']>;
 
-/**
- * Lifts a fence's `title="..."` meta onto its `<pre>` as `data-title`, the only
- * part of the meta the docs use. Highlighting happens when `Pre` renders, so
- * this is all the build has to do for code blocks.
- */
 function rehypeCodeTitle() {
   return (tree: HastNode) => {
     visit(tree, (node: HastNode) => {
@@ -99,8 +94,6 @@ const docs = defineCollection({
         visible: z.boolean().default(true),
       })
       .default({ visible: true }),
-    // `wide` drops the table of contents and gives the page its column, for
-    // catalog pages like Icons whose body is one interactive browser.
     layout: z.enum(['default', 'wide']).default('default'),
   }),
   transform: async (document, context) => {
@@ -134,9 +127,6 @@ const skills = defineCollection({
     description: z.string(),
     content: z.string(),
   }),
-  // The skills listed on /docs/concepts/skills are the ones the repo itself
-  // uses, read straight from .agents/skills. Only the frontmatter is needed:
-  // the trigger keywords are for agents, the sentence after them is for people.
   transform: (document) => ({
     ...document,
     slug: document.name,

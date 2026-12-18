@@ -1,12 +1,3 @@
-/**
- * Fails when catalog source uses a physical Tailwind class (ml-2, left-0,
- * text-left) instead of its logical twin (ms-2, start-0, text-start), so every
- * component lays out correctly under dir="rtl" without extra work.
- *
- *   node scripts/check-logical-classes.mjs         report and exit 1 on hits
- *   node scripts/check-logical-classes.mjs --fix   rewrite them in place
- */
-
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';

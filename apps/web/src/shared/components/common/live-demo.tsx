@@ -1,6 +1,6 @@
 'use client';
 
-import { DEMO_COMPONENTS } from '@/components/mdx/demo-registry';
+import { DEMO_COMPONENTS } from '@/generated/demo-registry';
 import * as React from 'react';
 
 const loadedDemos = new Map<string, React.ComponentType>();
@@ -15,11 +15,6 @@ interface LoadResult {
   state: DemoState;
 }
 
-/**
- * Loads one demo from the generated registry on the client and keeps it for the
- * rest of the session, so a demo shown in two places is fetched once. Pass
- * `enabled: false` to hold the request until the demo is about to be seen.
- */
 export function useDemo(component: string, demo: string, enabled = true): DemoState {
   const key = `${component}/${demo}`;
   const [result, setResult] = React.useState<LoadResult | null>(null);
@@ -68,19 +63,11 @@ class DemoBoundary extends React.Component<{ children: React.ReactNode }, { fail
 
 interface FittedDemoProps {
   Demo: React.ComponentType;
-  /** Width the demo is laid out at before scaling, close to the docs column. */
   stageWidth?: number;
-  /** Never blow a small demo up past this. */
   maxScale?: number;
-  /** Air kept between the demo and the frame, in px. */
   padding?: number;
 }
 
-/**
- * Renders a demo at docs width and scales it to fill the nearest positioned
- * ancestor, so a small button and a full chat both read well in the same frame.
- * The demo is a picture here: the caller marks the frame `inert`.
- */
 export function FittedDemo({
   Demo,
   stageWidth = 560,

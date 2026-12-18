@@ -1,4 +1,4 @@
-import { CodeBlock } from '@/shared/components/mdx/codeblock';
+import { CodeBlock } from '@/components/mdx/codeblock';
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard';
 import { Button } from '@repo/ui/components/button';
 import { CheckIcon } from '@repo/ui/icons/check';

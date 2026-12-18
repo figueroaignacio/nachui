@@ -8,11 +8,6 @@ import { Typography } from '@repo/ui/components/typography';
 import { Flex } from '@repo/ui/layout/flex';
 import { usePathname } from 'next/navigation';
 
-/**
- * global-error replaces the root layout, so the next-intl provider is gone.
- * The copy comes straight from the pages messages, picked by the URL's
- * locale segment.
- */
 const COPY: Record<Locale, typeof en.globalError> = {
   en: en.globalError,
   es: es.globalError,

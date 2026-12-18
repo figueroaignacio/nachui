@@ -4,7 +4,6 @@ import { cn } from '@repo/ui/lib/cn';
 const FILTER_WIDTHS = ['w-20', 'w-36', 'w-36', 'w-28'];
 const TILES = Array.from({ length: 6 }, (_, index) => index);
 
-/** The catalog while it loads: its header, the filters and the first tiles. */
 export default function CatalogLoading() {
   return (
     <div aria-busy="true" className="mx-auto w-full max-w-[70rem] pt-10 pb-24 sm:pt-14 lg:pt-12">

@@ -14,10 +14,6 @@ type SyncedTabsProps = Omit<
   param?: string;
 };
 
-/**
- * Tabs for docs pages that remember the reader's pick across pages through
- * `storageKey` and can be linked to through `param`.
- */
 export function SyncedTabs({ values, defaultValue, storageKey, param, ...props }: SyncedTabsProps) {
   const [value, setValue] = useTabState({ values, defaultValue, storageKey, param });
   return <Tabs {...props} value={value} onValueChange={setValue} />;

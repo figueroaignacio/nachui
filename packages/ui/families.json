@@ -1,0 +1,29 @@
+{
+  "families": [
+    {
+      "id": "ui",
+      "codeDir": "src/components",
+      "docsSegment": "elements/ui",
+      "installDir": "components"
+    },
+    {
+      "id": "layout",
+      "codeDir": "src/layout",
+      "docsSegment": "elements/layout",
+      "installDir": "layout"
+    },
+    { "id": "ai", "codeDir": "src/ai", "docsSegment": "elements/ai", "installDir": "ai" },
+    {
+      "id": "hybrids",
+      "codeDir": "src/hybrids",
+      "docsSegment": "elements/hybrids",
+      "installDir": "hybrids"
+    }
+  ],
+  "iconsDir": "src/icons",
+  "demosDir": "src/demos",
+  "examplesDir": "src/examples",
+  "bricksDir": "src/bricks",
+  "libDir": "lib",
+  "supportFamilies": ["lib", "hooks"]
+}

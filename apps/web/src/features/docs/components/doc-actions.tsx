@@ -20,13 +20,9 @@ type DocActionsProps = {
   page: string;
   url: string;
   filePath: string;
-  /** Locale-prefixed path to this page's markdown source, fetched on copy. */
   rawPath: string;
-  /** GitHub URL of the component's source file, on element pages. */
   sourceUrl?: string;
-  /** `rail` stacks the buttons to fit the docs sidebar. */
   layout?: 'inline' | 'rail';
-  /** Leave the explain button out, for pages that show it somewhere else. */
   hideExplain?: boolean;
 };
 
@@ -203,7 +199,7 @@ export function DocActions({
 }
 
 const RAIL_ACTION_CLASS =
-  'text-muted-foreground hover:text-foreground flex items-center gap-2.5 rounded-md px-2 py-1 text-left text-xs leading-snug no-underline transition-colors duration-200 outline-none focus-visible:ring-1 [&_svg]:size-3.5 [&_svg]:shrink-0';
+  'text-muted-foreground hover:text-foreground flex items-center gap-2.5 rounded-md px-2 py-1 text-start text-xs leading-snug no-underline transition-colors duration-200 focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none [&_svg]:size-3.5 [&_svg]:shrink-0';
 
 function RailAction({
   href,

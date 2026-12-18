@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { CodeBlock } from '@/shared/components/mdx/codeblock';
+import { CodeBlock } from '@/components/mdx/codeblock';
+import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { Button } from '@repo/ui/components/button';
 import { Dialog } from '@repo/ui/components/dialog';
@@ -17,7 +18,7 @@ import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import type { CatalogIcon } from '../lib/get-icon-catalog';
 import { ICON_CATEGORIES, type IconCategory, iconCliCommand, iconUsageSnippet } from '../lib/icons';
-import { ICON_COMPONENTS } from '../lib/icon-registry';
+import { ICON_COMPONENTS } from '@/generated/icon-registry';
 
 const SIZES = [16, 20, 24, 32] as const;
 const STROKES = [1.5, 2, 2.5] as const;
@@ -123,24 +124,16 @@ function Filters({
 
 function CopyButton({ text, label }: { text: string; label: string }) {
   const t = useTranslations('sections.icons');
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 1500);
-    return () => clearTimeout(timer);
-  }, [copied]);
+  const { isCopied, copyToClipboard } = useCopyToClipboard(2000);
 
   return (
     <Button
       variant="outline"
       size="sm"
-      onClick={() => {
-        void navigator.clipboard?.writeText(text).then(() => setCopied(true));
-      }}
-      leftIcon={copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+      onClick={() => copyToClipboard(text)}
+      leftIcon={isCopied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
     >
-      {copied ? t('copied') : label}
+      {isCopied ? t('copied') : label}
     </Button>
   );
 }

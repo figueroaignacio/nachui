@@ -1,14 +1,3 @@
-/**
- * Finds Tailwind classes that pin layout to a physical side (ml-2, left-0,
- * rounded-r-md, text-left) in catalog source, so components flip on their own
- * under dir="rtl". Used by check-logical-classes.mjs and by its --fix mode.
- *
- * A few physical classes are correct on purpose and stay: safe area insets
- * (they follow the device, not the text), centering with left-1/2 plus a
- * translate, and components whose public API names a physical side (Sheet
- * side="left"). Those live in ALLOWED below, keyed by file.
- */
-
 const PREFIXES = {
   ml: 'ms',
   mr: 'me',

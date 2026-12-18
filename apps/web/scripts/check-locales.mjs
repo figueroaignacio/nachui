@@ -1,9 +1,4 @@
-/**
- * Fails the build when the en and es message files stop having the same keys.
- * A key that only one locale has either renders as a raw key path in the other
- * language or is dead copy that nobody reads.
- */
-
+/* global console, process */
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

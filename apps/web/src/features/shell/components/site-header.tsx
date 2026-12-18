@@ -1,14 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
 import { GitHubIcon } from '@/components/common/github-icon';
 import { LocaleSwitcher } from '@/components/common/locale-switcher';
 import { Logo } from '@/components/common/logo';
 import { ThemeToggle } from '@/components/common/theme-toggle';
 import { useChatStore } from '@/features/chat/store/chat-store';
-import { MobileMenuPanel } from '@/features/docs/components/mobile-menu';
-import { Searcher } from '@/features/docs/components/searcher';
-import type { SidebarPreview } from '@/features/docs/lib/sidebar-previews';
+import { MobileMenuPanel } from '@/features/navigation/components/mobile-menu';
+import { Searcher } from '@/features/search/components/searcher';
+import { useSearchStore } from '@/features/search/store/search-store';
+import type { SidebarPreview } from '@/lib/sidebar-previews';
 import { useModKeyLabel } from '@/hooks/use-kbd-shortcut';
 import { Link, usePathname } from '@/i18n/navigation';
 import { GITHUB_REPO_URL } from '@/lib/domains';
@@ -21,17 +22,11 @@ import { SparklesIcon } from '@repo/ui/icons/sparkles';
 import { cn } from '@repo/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 
-import { useMenuStore } from '../store/menu-store';
+import { useMenuStore } from '@/features/navigation/store/menu-store';
+import { focusRing } from '@/lib/styles';
 
 type NavItem = { title: string; href: string };
 
-/**
- * Lets a control outside the header open the search dialog it owns, like the
- * sidebar of a component page, where the header itself is hidden.
- */
-export const OPEN_SEARCH_EVENT = 'nachui:open-search';
-
-/** Docs tabs match on their full path; anything else matches its whole top-level section. */
 function tabRoot(href: string) {
   return href.startsWith('/docs') ? href : `/${href.split('/')[1] ?? ''}`;
 }
@@ -46,23 +41,13 @@ function findActiveTab(tabs: NavItem[], pathname: string) {
   return best?.href;
 }
 
-/**
- * Every floating piece of the header shares this surface. The header itself is
- * transparent and lets clicks through, so only the pills take the pointer.
- */
 const pill =
   'bg-popover text-popover-foreground pointer-events-auto flex h-11 items-center rounded-full shadow-md';
 
-const focusRing =
-  'focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none';
-
-const roundButton = cn(
-  'text-muted-foreground hover:text-foreground hover:bg-muted inline-flex size-8 items-center justify-center rounded-full transition-colors',
-  focusRing,
-);
+const roundButton =
+  'text-muted-foreground hover:text-foreground hover:bg-muted inline-flex size-8 items-center justify-center rounded-full transition-colors';
 
 interface SiteHeaderProps {
-  /** The first demo of every doc page, for the search preview. */
   previews?: Record<string, SidebarPreview>;
 }
 
@@ -77,13 +62,8 @@ export function SiteHeader({ previews }: SiteHeaderProps) {
   const toggleMenu = useMenuStore((state) => state.toggle);
   const setMenuOpen = useMenuStore((state) => state.setIsOpen);
   const closeMenu = useCallback(() => setMenuOpen(false), [setMenuOpen]);
-  const [searchOpen, setSearchOpen] = useState(false);
-
-  useEffect(() => {
-    const open = () => setSearchOpen(true);
-    window.addEventListener(OPEN_SEARCH_EVENT, open);
-    return () => window.removeEventListener(OPEN_SEARCH_EVENT, open);
-  }, []);
+  const searchOpen = useSearchStore((state) => state.isOpen);
+  const setSearchOpen = useSearchStore((state) => state.setIsOpen);
 
   const tabs = (t.raw('header.tabs') as NavItem[]).filter(
     (item) => !isHiddenProductLink(item.href),

@@ -18,7 +18,6 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={(e) => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark', e)}
       className={cn('text-muted-foreground hover:text-foreground size-8', className)}
     >
-      {/* Both icons and both names render; the active theme decides which pair shows, so server and client markup match. */}
       <span className="dark:hidden">
         <SunIcon size={16} aria-hidden="true" />
         <span className="sr-only">{t('themeDark')}</span>

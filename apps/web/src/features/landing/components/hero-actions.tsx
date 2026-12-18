@@ -11,7 +11,6 @@ export interface HeroAction {
   variant: 'default' | 'secondary';
 }
 
-/** The hero's call-to-action row. A client island because the button styles live in a client module. */
 export function HeroActions({ actions }: { actions: HeroAction[] }) {
   return (
     <div className="mt-6 flex flex-col gap-2 md:mt-7 md:flex-row md:justify-center">

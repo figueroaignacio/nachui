@@ -39,13 +39,11 @@ const SAMPLE = [
 
 interface IconsTileProps {
   caption: string;
-  /** How many of the sample icons to draw; the landing shows fewer. */
   limit?: number;
   tag?: string;
   className?: string;
 }
 
-/** The icon family as one tile: a sample of the set and a link to its page. */
 export function IconsTile({ caption, limit = SAMPLE.length, tag, className }: IconsTileProps) {
   return (
     <Link href="/docs/elements/icons" className={cn(tileClassName, className)}>

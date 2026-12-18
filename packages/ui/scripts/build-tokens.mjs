@@ -1,21 +1,3 @@
-/**
- * Builds every stylesheet that carries theme tokens from the DTCG files in
- * packages/ui/tokens/themes/<theme>/{light,dark}.tokens.json:
- *
- *   - the token blocks and the Tailwind mapping in src/css/globals.css (theme
- *     "nachui", the one the docs site and the components are designed on)
- *   - one complete stylesheet per theme in apps/api/src/modules/themes/css,
- *     which `nachui init` writes into the user's project
- *   - the stylesheet the installation guide asks readers to paste, in both
- *     locales
- *
- * It also fills in the `hex` fallback of every color, so tools that only read
- * sRGB (Figma variables, Tokens Studio) import the same values.
- *
- *   node scripts/build-tokens.mjs           write everything
- *   node scripts/build-tokens.mjs --check   exit 1 if anything is stale
- */
-
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -160,7 +142,6 @@ function fillHex(tree) {
   return changed;
 }
 
-/** Prettier's width: the generated CSS has to survive the commit hook untouched. */
 const PRINT_WIDTH = 100;
 
 function wrapLayers(layers) {

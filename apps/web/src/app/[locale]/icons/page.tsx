@@ -6,7 +6,6 @@ type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-/** Icons moved into the docs; old links keep their search and category. */
 export default async function IconsPage({ params, searchParams }: PageProps) {
   const { locale } = await params;
   const query = new URLSearchParams();

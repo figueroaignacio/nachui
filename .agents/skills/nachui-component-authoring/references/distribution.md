@@ -2,12 +2,12 @@
 
 ## Registry files
 
-`pnpm --filter @repo/ui generate:registry` runs `packages/ui/scripts/generate-registry.mjs`, which scans the families listed in `packages/ui/scripts/families.mjs` and writes:
+`pnpm --filter @repo/ui generate:registry` runs `packages/ui/scripts/generate-registry.mjs`, which scans the families listed in `packages/ui/families.json` and writes:
 
 - `packages/ui/src/lib/registry.ts`
-- `apps/web/src/shared/components/mdx/demo-registry.tsx`
-- `apps/web/src/features/gallery/lib/example-registry.tsx`
-- `apps/web/src/features/icons/lib/icon-registry.tsx`
+- `apps/web/src/generated/demo-registry.tsx`
+- `apps/web/src/generated/example-registry.tsx`
+- `apps/web/src/generated/icon-registry.tsx`
 
 Never edit them by hand. `pnpm --filter @repo/ui check:registry` fails when they are stale.
 

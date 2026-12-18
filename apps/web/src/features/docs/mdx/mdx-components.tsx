@@ -4,7 +4,7 @@ import { Callout } from '@repo/ui/components/callout';
 import { Steps } from '@repo/ui/components/steps';
 import { AlertTriangleIcon } from '@repo/ui/icons/alert-triangle';
 import { cn } from '@repo/ui/lib/cn';
-import { Command } from '@repo/ui/src/components/command';
+import { Command } from '@repo/ui/components/command';
 import { isValidElement } from 'react';
 import { CodeBlockWrapper } from './code-block-wrapper';
 import { CodeBlock } from '@/components/mdx/codeblock';
@@ -34,11 +34,9 @@ import { InlineCode } from '@/components/mdx/inline-code';
 import { PackageManagerTabs } from './package-manager-tabs';
 import { SyncedTabs } from './synced-tabs';
 import { SkillsList } from './skills-list';
-import { foundationsComponents } from './foundations';
-import { guidelinesComponents } from './guidelines';
+import { foundationsComponents } from '@/features/docs-content/foundations';
+import { guidelinesComponents } from '@/features/docs-content/guidelines';
 
-// Tight, quiet scale: headings carry the hierarchy through weight and spacing
-// rather than size jumps or rules, so a page reads as one column of text.
 const headingStyles = {
   h1: 'font-heading mt-2 scroll-m-20 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground lg:text-4xl',
   h2: 'font-heading mt-16 mb-5 scroll-m-20 text-xl leading-tight font-normal tracking-[-0.025em] first:mt-0 text-foreground md:text-2xl',
@@ -162,8 +160,6 @@ export function Pre({ children, 'data-title': title, collapsible }: PreProps) {
   };
   const code = extractCode(childProps.children).trim();
 
-  // Plain-text fences (composition trees, terminal output) are read as a shape,
-  // not stepped through line by line — numbering them just adds noise.
   const isPlainText = PLAIN_TEXT_FENCES.has(language);
 
   return (

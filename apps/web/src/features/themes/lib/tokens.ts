@@ -167,7 +167,6 @@ export function fillHex(tree: TokenGroup) {
   return tree;
 }
 
-/** Prettier's width: the generated CSS has to survive the commit hook untouched. */
 const PRINT_WIDTH = 100;
 
 function wrapLayers(layers: string[]) {

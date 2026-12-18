@@ -7,8 +7,6 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 const nextConfig: NextConfig = {
   typedRoutes: true,
   async rewrites() {
-    // Appending `.md` to a docs URL serves its raw markdown source, which
-    // `llms.txt` links to. Kept as rewrites so the URLs stay under /docs.
     return [
       {
         source: '/:locale(en|es)/docs.md',
@@ -42,8 +40,6 @@ const nextConfig: NextConfig = {
         destination: '/docs/elements/layout/:path*',
         permanent: true,
       },
-      // Skills used to be a section of their own. They are documentation now,
-      // so the old URLs all land on the page that replaced them.
       {
         source: '/:locale(en|es)/skills/:path*',
         destination: '/:locale/docs/concepts/skills',

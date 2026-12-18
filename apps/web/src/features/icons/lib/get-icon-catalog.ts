@@ -9,11 +9,6 @@ export type CatalogIcon = IconEntry & {
   svg: string;
 };
 
-/**
- * Turns the JSX of an icon file into a plain SVG. The icon template is fixed
- * (see docs/plans/icons-catalog.md), so a handful of literal replacements is
- * enough and there is no need to render on the server.
- */
 export function toSvg(code: string): string {
   const start = code.indexOf('<svg');
   const end = code.indexOf('</svg>');
@@ -46,11 +41,6 @@ export function toSvg(code: string): string {
   return `${openTag}\n${children}\n</svg>`;
 }
 
-/**
- * Reads every icon source and joins it with its catalog metadata. Throws when
- * the catalog and packages/ui/src/icons disagree, so a missing or stale entry
- * fails the build instead of silently hiding an icon.
- */
 export async function getIconCatalog(): Promise<CatalogIcon[]> {
   const registryNames: string[] = Object.keys(ICON_REGISTRY).sort((a, b) => a.localeCompare(b));
   const catalogNames: string[] = ICON_CATALOG.map((entry) => entry.name).sort((a, b) =>

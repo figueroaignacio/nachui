@@ -12,11 +12,6 @@ const soft = (chunks: ReactNode) => (
   </span>
 );
 
-/**
- * The headline with real pieces inside the sentence. The `h1` carries the plain
- * text; the drawn line is hidden from assistive tech word by word, so the theme
- * switch inside it stays reachable.
- */
 export function HeroHeadline() {
   const t = useTranslations('sections.home');
 

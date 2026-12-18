@@ -10,7 +10,6 @@ interface HeroThemeSwitchProps {
   label: string;
 }
 
-/** The real switch, sized to sit in the headline and wired to the site theme. */
 export function HeroThemeSwitch({ label }: HeroThemeSwitchProps) {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(

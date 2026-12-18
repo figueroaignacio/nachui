@@ -1,4 +1,4 @@
-import { ScrollFade } from '@/shared/components/scroll-fade';
+import { ScrollFade } from '@/components/scroll-fade';
 import { fontCode } from '@/lib/font';
 import { Frame } from '@repo/ui/components/frame';
 import { cn } from '@repo/ui/lib/cn';
@@ -22,19 +22,12 @@ interface Segment {
   style?: React.CSSProperties;
 }
 
-/**
- * Tokenizes with the same Prism build prism-react-renderer ships, then folds
- * neighbouring tokens of the same color into one span and leaves plain text
- * bare. On the server the markup also travels in the RSC payload, so fewer
- * elements keeps both the HTML and the payload small.
- */
 function highlightLines(code: string, language: string): Segment[][] {
   const lang = language.toLowerCase();
   const grammar = Prism.languages[lang];
   let lines = normalizeTokens([code]);
 
   if (grammar) {
-    // The JSX grammar folds tag text into plain-text in an after-tokenize hook.
     const env = { code, grammar, language: lang, tokens: [] as (string | Prism.Token)[] };
     Prism.hooks.run('before-tokenize', env);
     env.tokens = Prism.tokenize(code, grammar);
@@ -76,12 +69,6 @@ interface CodeBlockProps {
   title?: string;
 }
 
-/**
- * Highlights with Prism wherever it renders. From a server component (MDX,
- * component previews and sources) the tokens are resolved on the server and
- * only the copy and expand islands hydrate. Client callers like the chat or
- * the icon drawer still highlight in the browser.
- */
 export function CodeBlock({
   code,
   language = 'tsx',

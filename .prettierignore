@@ -8,8 +8,6 @@ coverage
 .agents
 pnpm-lock.yaml
 packages/ui/src/lib/registry.ts
-apps/web/src/shared/components/mdx/demo-registry.tsx
-apps/web/src/features/gallery/lib/example-registry.tsx
-apps/web/src/features/icons/lib/icon-registry.tsx
+apps/web/src/generated/*.tsx
 storybook-static
 apps/storybook/src/generated

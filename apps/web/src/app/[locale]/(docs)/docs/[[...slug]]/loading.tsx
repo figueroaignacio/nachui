@@ -11,14 +11,8 @@ const PARAGRAPH_WIDTHS = ['w-full', 'w-11/12', 'w-4/5'];
 const TOC_WIDTHS = ['w-24', 'w-32', 'w-28', 'w-20', 'w-28'];
 const DEMO_WIDTHS = ['w-full', 'w-11/12', 'w-3/4'];
 
-/** Same test the page uses to pick the stage: `/docs/elements/<family>/<name>`. */
 const COMPONENT_PAGE = /^\/docs\/elements\/[^/]+\/[^/]+$/;
 
-/**
- * A component page while it loads: the stage with its title and toolbar
- * in place, and the top of the doc under it. It carries `data-stage-shell`
- * so the header and the sidebar already sit where the real page puts them.
- */
 function StageLoading({ label }: { label: string }) {
   return (
     <div data-stage-shell role="status" aria-busy="true" className="grid min-w-0 gap-2.5">

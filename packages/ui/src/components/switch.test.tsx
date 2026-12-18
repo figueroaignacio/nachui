@@ -6,7 +6,6 @@ import { Switch } from './switch';
 describe('Switch', () => {
   it('renders correctly', () => {
     render(<Switch data-testid="switch" />);
-    // Testing the inner input since it gets the test id usually if passed directly
     expect(screen.getByTestId('switch')).toBeInTheDocument();
   });
 

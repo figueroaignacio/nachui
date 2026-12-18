@@ -1,6 +1,6 @@
 'use client';
 
-import { ScrollFade } from '@/shared/components/scroll-fade';
+import { ScrollFade } from '@/components/scroll-fade';
 import { Input } from '@repo/ui/components/input';
 import { ToggleGroup } from '@repo/ui/components/toggle-group';
 import { SearchIcon } from '@repo/ui/icons/search';
@@ -18,10 +18,6 @@ interface CatalogBrowserProps {
   iconCount: number;
 }
 
-/**
- * The whole catalog on one page: a search field, one filter per family and a
- * grid of live tiles under each family heading.
- */
 export function CatalogBrowser({ groups, iconCount }: CatalogBrowserProps) {
   const t = useTranslations('sections.catalog');
   const [query, setQuery] = useState('');

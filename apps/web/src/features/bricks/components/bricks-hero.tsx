@@ -1,4 +1,4 @@
-import { ScrollFade } from '@/shared/components/scroll-fade';
+import { ScrollFade } from '@/components/scroll-fade';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { BRICK_CATEGORIES } from '../lib/bricks-registry';

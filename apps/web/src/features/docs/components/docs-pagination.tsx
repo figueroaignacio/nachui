@@ -1,4 +1,4 @@
-import { useDocsNavigation } from '@/features/docs/hooks/use-docs-navigation';
+import { useDocsNavigation } from '@/features/navigation/hooks/use-docs-navigation';
 import { Link } from '@/i18n/navigation';
 import { ChevronLeftIcon } from '@repo/ui/icons/chevron-left';
 import { ChevronRightIcon } from '@repo/ui/icons/chevron-right';
