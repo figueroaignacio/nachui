@@ -1,0 +1,20 @@
+#!/bin/sh
+# OpenPEDD's pre-push hook (DEC-54): the checks CI runs, before the push. `pedd init` points git at this
+# folder (core.hooksPath); `git push --no-verify` skips it when you must.
+root=$(git rev-parse --show-toplevel) || exit 0
+cd "$root" || exit 0
+if [ -f .pedd/openpedd/packages/cli/bin/pedd.mjs ]; then pedd="node .pedd/openpedd/packages/cli/bin/pedd.mjs"
+elif command -v pedd >/dev/null 2>&1; then pedd="pedd"
+else echo "pre-push: pedd is not installed, the checks did not run (npm i -g @openpedd/cli)"; exit 0
+fi
+base=$(sed -n '/^branches:/,/^[^ ]/s/^ *base: *\([^ #]*\).*/\1/p' workspace.yaml 2>/dev/null | head -n 1)
+base=${base:-main}
+head=$(git branch --show-current)
+if [ -n "$head" ] && [ "$head" != "$base" ]; then
+  $pedd branch check --head "$head" --target "$base" || exit 1
+fi
+if git rev-parse --verify --quiet "origin/$base" >/dev/null; then
+  $pedd check --against "origin/$base" || exit 1
+else
+  $pedd check || exit 1
+fi

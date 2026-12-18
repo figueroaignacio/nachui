@@ -1,0 +1,33 @@
+{
+  "template": "0.23.0",
+  "files": {
+    ".gitattributes": "75beecd3f8152f832124a26519780a65a402a85eb731ad53b803ff1f14ef1e6c",
+    ".githooks/pre-push": "a9f714834acb55760f362783957468cb49d58dc02abc54002e6f81412ae593b7",
+    ".github/workflows/pedd.yml": "9713dff0b54e702e904fa07629ac09ba2594a2813d16d940d9722c68aba3d317",
+    "AGENTS.md": "24c09ea274762c623d41cbed04e05356031df588f8d27ddc2a4c8850864cd6a9",
+    "scripts/check-links.mjs": "570832b87841d5c9ab86a1599a8fdede120382835d1687c538f662c802a5796c",
+    "scripts/check-size.mjs": "d89d1e8f381572c765e05e5610658069443ae12271512e1d0749b2fdcdf63d3e",
+    "scripts/lib.mjs": "afd588336ce54184dbe13f5bacafef4f3eecd004afb57662cb325ba6c2061328",
+    "spec/changes/archive/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "spec/decisions/README.md": "3e237deb262924b32179038d399f798f19965202b31b002445c331edd7caa944",
+    "spec/foundations/architecture/README.md": "0784680469daef59cf8ac2f91aa8edcb6a00b37d9db6af45377ce585ea5ffd2e",
+    "spec/foundations/architecture/screen-map.md": "89390e8bbefc7c60c5f6f5226289c44161274376975942c4ebb7d0bf66922705",
+    "spec/foundations/artifacts.md": "a9b5b25c16a4ed0d64738a8f7f57457dc5aed2201eebbf6d80ad05188a2a5875",
+    "spec/foundations/brand/guidelines.md": "c1d83ed05ca675ff22bac4e0f838f9d4b8dcfae5a46cdea7e05274ad7f8acac4",
+    "spec/foundations/brand/README.md": "9e5da575f72dbb88a276c05f0c04c71e8ce18458e42397ccf61d45807d2ee834",
+    "spec/foundations/business/README.md": "e88df300b59e9cf6beec61b4095873243519a74132711f26501b9c4fd38934d2",
+    "spec/foundations/business/stages.md": "d26fa6c662c1fb41a2e52f8b3c336664532b6d1b7b6f12abd818e20a424be27d",
+    "spec/foundations/domain/index.md": "68cf7ac12e506144bb6720b22ea78c8ba0aab80d18582848d059fc38aac163c0",
+    "spec/foundations/glossary.md": "11199a019aecabd44b044efc359f912b3302bbe1d868c567b07483fc7a71c343",
+    "spec/foundations/rules/README.md": "c29928e7ba1bfc238b49bd024c08ce6f81a3c314c861ac8bf5efa715bccd6890",
+    "spec/modules/README.md": "4b89de346a0cce2040c30512bc2026c0f515bf111b7a370e6460a5c60099cbe4",
+    "spec/open/backlog.md": "8257279668a9418075b4b4ae3beb8c642df13ebccfdcb45f7e268ba91df7be9e",
+    "spec/open/ideas.md": "f43b9eec12d8a8e1737ef9127f479fab2f3ca5eccabcee9aca09e766f098c9e9",
+    "spec/open/questions.md": "797e9e0098fcdfbce209b47a0a80091f4148647da7a56456c37146ddd599028e",
+    "spec/open/README.md": "0bd2c39f80eed7c08b69ce65c3752b326caa13fb56f7695b2b8ca65196fba596",
+    "spec/open/risks.md": "aeda9b9feebc9503d8d660598d5cbb5eef6fee155757b1c2a742f555b0f98613",
+    "spec/open/roadmap.md": "73f0233951d60b5362c6ea23afe0e9d42b53b165f126ec25f5c7619d21251540",
+    "spec/README.md": "4b7cc5d6503164dbf15b63d47e3b84b362ba9ea722728d9444ecee5c21b616b8",
+    "workspace.yaml": "ddff19d6d156dd951d3250f4ef0b3eb5c53a9f7fedb0e3c02b5fdf3d61006462"
+  }
+}
