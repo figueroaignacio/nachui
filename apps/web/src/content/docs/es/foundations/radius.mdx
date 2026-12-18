@@ -8,7 +8,7 @@ date: 2026-11-13
 locale: es
 ---
 
-Las esquinas en NachUI son suaves: los controles se leen como pastillas y las superficies se curvan como el borde de un dispositivo. Todos los radios salen de un solo token, `--radius`, que vale `1.125rem` (18px) en el tema `nachui`. Si lo cambiás, toda la escala se mueve junta.
+Las esquinas en NachUI son precisas: los controles se redondean apenas, nunca como pastillas, y las superficies suben de a un paso. Todos los radios salen de un solo token, `--radius`, que vale `0.5rem` (8px) en el tema `nachui`. Si lo cambiás, toda la escala se mueve junta.
 
 ## La escala
 
@@ -16,13 +16,13 @@ Las utilidades de radio de Tailwind se derivan de la base con multiplicadores fi
 
 <RadiusScale locale="es" />
 
-| Utilidad      | Fórmula           | Con 1.125rem | Uso                                                         |
-| ------------- | ----------------- | ------------ | ----------------------------------------------------------- |
-| `rounded-sm`  | `--radius * 0.66` | 12px         | Ítems dentro de una superficie: menú, tooltip               |
-| `rounded-md`  | `--radius`        | 18px         | Controles, superficies flotantes, toasts, callouts          |
-| `rounded-lg`  | `--radius * 1.33` | 24px         | Contenedores principales: cards, diálogos                   |
-| `rounded-xl`  | `--radius * 1.66` | 30px         | Solo la pieza más externa: un prompt input suelto, el frame |
-| `rounded-2xl` | `--radius * 2`    | 36px         | Drawers y otros paneles grandes                             |
+| Utilidad      | Fórmula           | Con 0.5rem | Uso                                                         |
+| ------------- | ----------------- | ---------- | ----------------------------------------------------------- |
+| `rounded-sm`  | `--radius * 0.66` | 5px        | Ítems dentro de una superficie: menú, tooltip               |
+| `rounded-md`  | `--radius`        | 8px        | Controles, superficies flotantes, toasts, callouts          |
+| `rounded-lg`  | `--radius * 1.33` | 11px       | Contenedores principales: cards, diálogos                   |
+| `rounded-xl`  | `--radius * 1.66` | 13px       | Solo la pieza más externa: un prompt input suelto, el frame |
+| `rounded-2xl` | `--radius * 2`    | 16px       | Drawers y otros paneles grandes                             |
 
 ```css
 @theme inline {
@@ -34,9 +34,9 @@ Las utilidades de radio de Tailwind se derivan de la base con multiplicadores fi
 }
 ```
 
-Los botones, inputs y triggers de select usan `rounded-md`. Con la base de `nachui` eso es la mitad del alto de un control de 36px, así que se leen como pastillas; un tema con una base más chica, como `microsoft`, los deja más rectos sin tocar ningún componente. `rounded-full` queda para lo que es redondo en todos los temas: avatares, puntos de estado, botones redondos de solo ícono y chips.
+Los botones, inputs y triggers de select usan `rounded-md`. Con la base de `nachui` eso es 8px en un control de 36px; un tema con una base más grande, como `default`, los redondea más y uno con una más chica, como `microsoft`, los deja más rectos, sin tocar ningún componente. `rounded-full` queda para lo que es redondo en todos los temas: avatares, puntos de estado, botones redondos de solo ícono y chips.
 
-El checkbox es la única excepción por debajo de la escala, con `--radius * 0.33` (6px). Con 16px de ancho, `rounded-sm` lo haría parecer un radio.
+El checkbox es la única excepción por debajo de la escala, con `--radius * 0.33` (3px con la base de `nachui`). Con 16px de ancho, `rounded-sm` en un tema con una base grande lo haría parecer un radio.
 
 ## Anidado
 
@@ -44,7 +44,7 @@ Un elemento dentro de otro siempre usa un radio menor que su contenedor. Un men�
 
 Cuánto más chico depende del espacio entre los dos bordes:
 
-- **8px o menos**: restale el espacio al radio de afuera, así las dos curvas quedan paralelas. Un frame (`rounded-xl`, 30px) con `p-1.5` tiene paneles con `rounded-lg` (24px), y el tab activo queda a 3px de su lista, así que usa `calc(var(--radius-md) - 3px)`.
+- **8px o menos**: restale el espacio al radio de afuera, así las dos curvas quedan paralelas. El tab activo queda a 3px de su lista, así que usa `calc(var(--radius-md) - 3px)` y queda paralelo en cualquier tema.
 - **Menos que el radio de afuera**: bajá un paso. Un prompt input dentro de una card o de un panel de chat usa `rounded-md`.
 - **Igual o más que el radio de afuera**: las esquinas ya no se leen juntas, así que el de adentro puede repetir el paso pero nunca subirlo.
 

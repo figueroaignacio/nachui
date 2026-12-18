@@ -171,25 +171,25 @@ Un solo token base gobierna todas las esquinas del sistema.
 
 ```css
 :root {
-  --radius: 1.125rem;
+  --radius: 0.5rem;
 }
 ```
 
 La escala se deriva de ahí, así que cambiar la base reforma toda la app de manera proporcional:
 
-| Utilidad      | Derivación                   | Con el `1.125rem` por defecto |
-| ------------- | ---------------------------- | ----------------------------- |
-| `rounded-sm`  | `calc(var(--radius) * 0.66)` | 12px                          |
-| `rounded-md`  | `var(--radius)`              | 18px                          |
-| `rounded-lg`  | `calc(var(--radius) * 1.33)` | 24px                          |
-| `rounded-xl`  | `calc(var(--radius) * 1.66)` | 30px                          |
-| `rounded-2xl` | `calc(var(--radius) * 2)`    | 36px                          |
+| Utilidad      | Derivación                   | Con el `0.5rem` por defecto |
+| ------------- | ---------------------------- | --------------------------- |
+| `rounded-sm`  | `calc(var(--radius) * 0.66)` | 5px                         |
+| `rounded-md`  | `var(--radius)`              | 8px                         |
+| `rounded-lg`  | `calc(var(--radius) * 1.33)` | 11px                        |
+| `rounded-xl`  | `calc(var(--radius) * 1.66)` | 13px                        |
+| `rounded-2xl` | `calc(var(--radius) * 2)`    | 16px                        |
 
-Para esquinas más filosas en todos lados, bajá la base:
+Para esquinas más suaves en todos lados, subí la base. Con `1.125rem` los botones y los inputs se leen como pastillas:
 
 ```css
 :root {
-  --radius: 0.5rem;
+  --radius: 1.125rem;
 }
 ```
 

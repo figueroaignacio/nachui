@@ -7,7 +7,7 @@ NachUI is a **quiet, soft minimalist** system. Pino, a deep pine green, carries 
 - **Pure light grays** in light mode: a white page (zero chroma) with light gray islands on it and white cards on the islands
 - **Pure neutral grays** in dark mode (zero chroma), stepped so islands, cards and popovers stack clearly on a near-black page
 - **Pino primary**: a deep pine green with near-white text in both modes, a step lighter in dark mode so it lifts off the page. Everything around it stays pure gray, so pine is the only accent color. On white it clears AA as text too (7.4:1), so links, active items and the focus ring use it directly. In dark mode the fill is too dark for text (3.5:1 on the page): accent text and the focus ring take a lighter pine. It stays darker and cooler than `success`, so an action never reads as a status. Unchecked checkboxes and radios take `border-interactive`, not `primary`
-- **Soft, device-like corners** (base 1.125rem): controls read as pills and surfaces curve generously, with a small fixed scale described in section 4
+- **Precise corners** (base 0.5rem): controls are gently rounded, never pills, and surfaces step up one size at a time, with a small fixed scale described in section 4
 - **Relief on every edge**: raised surfaces carry a thin light just inside their edge, sunk ones an inner shadow, so nothing reads as a flat cutout (section 4)
 - **Soft, tokenized elevation** in both modes. Shadows are gentle in light mode and deeper in dark mode, where they do more of the work of separating surfaces
 - **OKLCH everywhere**, so steps between tokens are perceptually even
@@ -119,23 +119,23 @@ All text uses `antialiased` rendering.
 
 ### Radius Scale
 
-The base is `--radius: 1.125rem`. Tailwind's radius utilities are derived from it:
+The base is `--radius: 0.5rem`. Tailwind's radius utilities are derived from it:
 
 | Utility       | Value                    | Use                                                                         |
 | ------------- | ------------------------ | --------------------------------------------------------------------------- |
-| `rounded-sm`  | `--radius * 0.66` (12px) | Items inside a surface: menu items, tooltip                                 |
-| `rounded-md`  | `--radius` (18px)        | Controls (button, input, select trigger), floating surfaces, toast, callout |
-| `rounded-lg`  | `--radius * 1.33` (24px) | Primary containers: card, dialog                                            |
-| `rounded-xl`  | `--radius * 1.66` (30px) | Outermost shells only: a standalone prompt input, the frame                 |
-| `rounded-2xl` | `--radius * 2` (36px)    | Drawer and similar large sheets                                             |
+| `rounded-sm`  | `--radius * 0.66` (5px)  | Items inside a surface: menu items, tooltip                                 |
+| `rounded-md`  | `--radius` (8px)         | Controls (button, input, select trigger), floating surfaces, toast, callout |
+| `rounded-lg`  | `--radius * 1.33` (11px) | Primary containers: card, dialog                                            |
+| `rounded-xl`  | `--radius * 1.66` (13px) | Outermost shells only: a standalone prompt input, the frame                 |
+| `rounded-2xl` | `--radius * 2` (16px)    | Drawer and similar large sheets                                             |
 
-At this base `rounded-md` is half the height of a 36px control, so buttons, inputs and select triggers read as pills. Themes with a smaller base keep them squarer; components never hardcode the pill.
+At this base `rounded-md` is 8px on a 36px control, so buttons, inputs and select triggers read as precise, not as pills. Themes with a bigger base round them further; components never hardcode a shape.
 
-The checkbox sits below the scale at `--radius * 0.33` (6px): at 16px wide, `rounded-sm` would read as a radio.
+The checkbox sits below the scale at `--radius * 0.33` (3px): at 16px wide, `rounded-sm` in a theme with a big base would read as a radio.
 
 `rounded-full` is for avatars, dots, icon buttons and pills that are pills on purpose (the context chip, attachment chips). Nested elements are never rounder than the element that holds them. How much smaller depends on the gap between the two edges:
 
-- Gap of 8px or less: outer radius minus the gap, so the curves run parallel. The frame is `rounded-xl` with `p-1.5` and its panels are `rounded-lg` (30 − 6 = 24).
+- Gap of 8px or less: outer radius minus the gap, so the curves run parallel. The active tab sits 3px inside its list and uses `calc(var(--radius-md) - 3px)`, so it stays parallel in every theme.
 - Gap smaller than the outer radius: one step down the scale. A prompt input docked in a card or a chat panel is `rounded-md`; a confirmation inside a tool card is `rounded-md`.
 - Gap equal to or larger than the outer radius: the corners no longer read together, so the inner element may repeat the step, never go above it. A card in the docs preview stage stays `rounded-lg`.
 
@@ -226,7 +226,7 @@ Every surface anchored to a trigger shares one recipe: `bg-popover text-popover-
 
 NachUI ships its own icon set in `packages/ui/src/icons`, one self-contained React component per file. It is optional: every component takes icons through props, so any library works. The set exists so the catalog, the docs and the demos read as one hand.
 
-The style is rounded and a little chunky: a 2 stroke on a slightly smaller live area, big radii and few details, so an icon still reads at 16px and sits well next to pill-shaped controls.
+The style is rounded and a little chunky: a 2 stroke on a slightly smaller live area, big radii and few details, so an icon still reads at 16px and sits well next to rounded controls.
 
 ### Grid and stroke
 

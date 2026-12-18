@@ -171,25 +171,25 @@ One base token drives every corner in the system.
 
 ```css
 :root {
-  --radius: 1.125rem;
+  --radius: 0.5rem;
 }
 ```
 
 The scale derives from it, so changing the base reshapes the whole app proportionally:
 
-| Utility       | Derivation                   | With the default `1.125rem` |
-| ------------- | ---------------------------- | --------------------------- |
-| `rounded-sm`  | `calc(var(--radius) * 0.66)` | 12px                        |
-| `rounded-md`  | `var(--radius)`              | 18px                        |
-| `rounded-lg`  | `calc(var(--radius) * 1.33)` | 24px                        |
-| `rounded-xl`  | `calc(var(--radius) * 1.66)` | 30px                        |
-| `rounded-2xl` | `calc(var(--radius) * 2)`    | 36px                        |
+| Utility       | Derivation                   | With the default `0.5rem` |
+| ------------- | ---------------------------- | ------------------------- |
+| `rounded-sm`  | `calc(var(--radius) * 0.66)` | 5px                       |
+| `rounded-md`  | `var(--radius)`              | 8px                       |
+| `rounded-lg`  | `calc(var(--radius) * 1.33)` | 11px                      |
+| `rounded-xl`  | `calc(var(--radius) * 1.66)` | 13px                      |
+| `rounded-2xl` | `calc(var(--radius) * 2)`    | 16px                      |
 
-For sharper corners across the board, lower the base:
+For softer corners across the board, raise the base. At `1.125rem` buttons and inputs read as pills:
 
 ```css
 :root {
-  --radius: 0.5rem;
+  --radius: 1.125rem;
 }
 ```
 
