@@ -10,7 +10,7 @@ paths:
   spec: spec                            # the spec's folder: pedd and OpenPEDD Cloud read it there, on the base branch
 
 repos:                                  # in mono, only code: the one repo
-  code: [<owner>/nachui]
+  code: [figueroaignacio/nachui]
 #  spec: <owner>/nachui-spec         # split only: the spec and this file
 #  help: <owner>/nachui-help         # split only, when the help is not in a code repo
 #  docs: <owner>/nachui-docs         # split only, when the docs are not in a code repo
@@ -31,7 +31,7 @@ components:                             # each app and package, its path, and th
 
 run:                                    # how to run it locally
   command: pnpm dev                     # turbo runs every app's dev task (DEC-41)
-  test_user: E2E_TEST_USER              # the name of the test user's variable, never its value
+#  test_user: E2E_TEST_USER             # the name of the test user's variable, never its value; NachUI has no test user yet
 
 tools: {}                               # the tool chosen for each capability a stage needs; pedd doctor lists them
 #  research: <tool>                     # e.g. firecrawl
@@ -47,10 +47,7 @@ tools: {}                               # the tool chosen for each capability a 
 references: []                          # other specs this one builds on, read-only (ARCH-03, several specs)
 
 publish:                                # which artifacts the project has, and where; only what is declared is generated
-  help: { path: apps/help, url: https://help.<domain> }
-  docs: { path: apps/docs, url: https://docs.<domain> }
-  release_notes: { target: help }
-#  walkthroughs: { target: help }
+  docs: { path: apps/web, url: https://nachui.tech/docs }   # the docs site is the product's public face; no help center yet
 
 locales: [en, es]                           # the languages of the interface; the first is the base, always en (DEC-21). Add the prose's language (es) to show names in it; each is a Glossary column (DEC-33)
 
@@ -58,7 +55,7 @@ environments:                           # where code runs, in order; one marked 
   - { name: production, branch: main, public: true }
 
 branches:                               # ARCH-06
-  base: dev                             # where finished changes land
+  base: main                            # where finished changes land; main, as OpenPEDD's own workspace
   change: "{prefix}/{slug}"             # feat/, fix/ or chore/, by track; its stages and tasks are commits
   edit: "edit/{change}-{n}"             # one per edit to an agreed request
 
@@ -78,17 +75,20 @@ runners:                                # where each stage runs: local · cloud 
   architect: { runner: local }
   design: { runner: local }
   plan: { runner: local }
-  build: { runner: cloud, environment: <environment> }    # one session per task; parallel: <n> sets how many at once
-  verify: { runner: cloud, environment: <environment> }
+  build: { runner: local }              # a team of one: no cloud environment yet
+  verify: { runner: local }
 
 review:                                 # ARCH-13
   blocking: high                        # the lowest severity that blocks
   ci: true                              # the judges run on every PR
 
-team: {}                                # who holds each role (ENT-24): per GitHub login, git email and roles; read by the gates and pedd time
-#  <github login>: { email: <git user.email>, roles: [product-engineer] }
+team:                                   # who holds each role (ENT-24): per GitHub login, git email and roles; read by the gates and pedd time
+  figueroaignacio:
+    email: ignaciofigueroadev@gmail.com
+    roles: [product-manager, engineer, product-designer, frontend-engineer, design-engineer, user-researcher, accessibility-specialist, qa-engineer, content-designer, brand-designer, design-systems-engineer, performance-analyst]
 
-views: {}                               # files in the code a view reads instead of a spec table (ENT-02)
+views:                                  # files in the code a view reads instead of a spec table (ENT-02)
+  data-model: { path: packages/db/schema.sql, format: sql, schemas: [public] }   # written by pnpm --filter @repo/db db:export from the Drizzle schema (DEC-39)
 #  security:
 #    permissions: { path: <path>, format: toml }   # role → action → yes · group · own · no
 #    policies: { path: <migrations dir>, format: sql }  # each CREATE POLICY … ON <table>
