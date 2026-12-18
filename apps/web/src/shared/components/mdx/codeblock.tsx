@@ -143,10 +143,9 @@ export function CodeBlock({
       )}
     >
       {!framed && (
-        <CopyButton
-          value={codeString}
-          className="bg-code/80 absolute top-2.5 right-2.5 z-20 rounded-md p-1.5 backdrop-blur-sm"
-        />
+        <div className="absolute end-2.5 top-2.5 z-20">
+          <CopyButton value={codeString} className="bg-code/80 backdrop-blur-sm" />
+        </div>
       )}
       {collapsible ? (
         <CodeBlockCollapse expandLabel={t('expand')} collapseLabel={t('collapse')}>
@@ -166,7 +165,7 @@ export function CodeBlock({
     <Frame spacing="sm" className={className}>
       <Frame.Header className="min-h-0 flex-row items-center justify-between gap-3 py-1 pr-1 pl-3">
         <span className="text-muted-foreground min-w-0 truncate font-mono text-xs">{title}</span>
-        <CopyButton value={codeString} className="rounded-md p-1.5" />
+        <CopyButton value={codeString} />
       </Frame.Header>
       <Frame.Panel className="bg-code p-0">{block}</Frame.Panel>
     </Frame>

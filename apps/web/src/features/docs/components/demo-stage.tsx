@@ -1,6 +1,9 @@
 'use client';
 
 import { useChatStore } from '@/features/chat/store/chat-store';
+import { Button } from '@repo/ui/components/button';
+import { Toolbar } from '@repo/ui/components/toolbar';
+import { Tooltip } from '@repo/ui/components/tooltip';
 import { CodeIcon } from '@repo/ui/icons/code';
 import { PlayFilledIcon } from '@repo/ui/icons/play-filled';
 import { ChevronDownIcon } from '@repo/ui/icons/chevron-down';
@@ -29,7 +32,7 @@ export function useDemoStage() {
 }
 
 const toolButton =
-  'text-muted-foreground hover:text-foreground hover:bg-muted aria-pressed:bg-secondary aria-pressed:shadow-xs aria-pressed:text-foreground focus-visible:ring-ring inline-flex h-8 min-w-8 items-center justify-center gap-1.5 rounded-full px-2 text-[13px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none';
+  'text-muted-foreground hover:text-foreground data-[state=on]:bg-secondary data-[state=on]:text-foreground data-[state=on]:shadow-xs rounded-full text-[13px]';
 
 const PLAYBACK_EVENT = 'playback:play';
 
@@ -71,18 +74,16 @@ function PlayButton({ container, className }: PlayButtonProps) {
 
   return (
     <div className={cn('bg-popover absolute z-10 rounded-full p-1 shadow-md', className)}>
-      <button
-        type="button"
+      <Button
+        variant="secondary"
+        size="sm"
         disabled={playing}
         onClick={() => target.dispatchEvent(new CustomEvent(PLAYBACK_EVENT))}
-        className={cn(
-          toolButton,
-          'bg-secondary text-foreground cursor-pointer gap-2 px-3.5 transition-[color,background-color,transform] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-[0.94] disabled:cursor-default disabled:opacity-60',
-        )}
+        leftIcon={<PlayFilledIcon size={12} aria-hidden="true" />}
+        className="rounded-full px-3.5 text-[13px] disabled:opacity-60"
       >
-        <PlayFilledIcon size={12} aria-hidden="true" />
         {playing ? t('playing') : t('play')}
-      </button>
+      </Button>
     </div>
   );
 }
@@ -145,38 +146,47 @@ export function DemoStage({
           className="bg-island relative flex h-[calc(100svh-1rem)] scroll-mt-(--site-header-height) flex-col rounded-lg shadow-xs lg:h-[calc(100svh-1.25rem)]"
         >
           <div className="relative z-20 flex justify-end p-3">
-            <div
-              role="toolbar"
+            <Toolbar
               aria-label={t('toolbar')}
-              className="bg-popover flex shrink-0 items-center gap-0.5 rounded-full p-1 shadow-md"
+              className="bg-popover shrink-0 gap-0.5 rounded-full shadow-md"
             >
               {installHref && (
-                <a href={installHref} className={cn(toolButton, 'text-foreground px-3')}>
+                <Toolbar.Link
+                  href={installHref}
+                  className={cn(toolButton, 'text-foreground hover:text-foreground px-3')}
+                >
                   {t('install')}
-                </a>
+                </Toolbar.Link>
               )}
-              <button
-                type="button"
+              <Toolbar.Button
                 onClick={() => triggerExplanation(title, tActions('prompt', { page: title, url }))}
-                className={cn(toolButton, 'px-3')}
+                className={cn(toolButton, 'gap-1.5 px-3')}
               >
                 <SparklesIcon size={14} aria-hidden="true" />
                 <span className="max-sm:sr-only">{tActions('label')}</span>
-              </button>
-              <a href="#stage-doc" aria-label={t('doc')} title={t('doc')} className={toolButton}>
-                <ChevronDownIcon size={15} aria-hidden="true" />
-              </a>
-              <button
-                type="button"
-                aria-label={t('code')}
-                title={t('code')}
-                aria-pressed={mode === 'code'}
-                onClick={() => setMode((current) => (current === 'code' ? 'stage' : 'code'))}
-                className={toolButton}
-              >
-                <CodeIcon size={15} aria-hidden="true" />
-              </button>
-            </div>
+              </Toolbar.Button>
+              <Tooltip>
+                <Tooltip.Trigger asChild>
+                  <Toolbar.Link href="#stage-doc" aria-label={t('doc')} className={toolButton}>
+                    <ChevronDownIcon size={15} aria-hidden="true" />
+                  </Toolbar.Link>
+                </Tooltip.Trigger>
+                <Tooltip.Content side="bottom">{t('doc')}</Tooltip.Content>
+              </Tooltip>
+              <Tooltip>
+                <Tooltip.Trigger asChild>
+                  <Toolbar.Toggle
+                    aria-label={t('code')}
+                    pressed={mode === 'code'}
+                    onPressedChange={(pressed) => setMode(pressed ? 'code' : 'stage')}
+                    className={cn(toolButton, 'px-2')}
+                  >
+                    <CodeIcon size={15} aria-hidden="true" />
+                  </Toolbar.Toggle>
+                </Tooltip.Trigger>
+                <Tooltip.Content side="bottom">{t('code')}</Tooltip.Content>
+              </Tooltip>
+            </Toolbar>
           </div>
 
           <div

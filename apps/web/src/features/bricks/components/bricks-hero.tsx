@@ -21,7 +21,7 @@ export function BricksHero({ activeSlug }: BricksHeroProps) {
         </p>
       </div>
 
-      <nav aria-label="Brick categories" className="border-border bleed-x border-b">
+      <nav aria-label={t('categories')} className="border-border bleed-x border-b">
         <div className="flex items-center justify-between">
           <ScrollFade className="hide-scrollbar flex items-center gap-0 overflow-x-auto">
             {BRICK_CATEGORIES.map((category) => (

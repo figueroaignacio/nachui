@@ -14,6 +14,7 @@ export async function SpriteView({ id }: { id: string }) {
   if (!member) notFound();
 
   const t = await getTranslations('sections.sprites');
+  const tCode = await getTranslations('components.codeblockWrapper');
 
   const snippet = [
     '<Sprite',
@@ -115,7 +116,15 @@ export async function SpriteView({ id }: { id: string }) {
             <pre className="font-mono text-[12px] leading-[1.7]">{snippet}</pre>
           </Frame.Panel>
         </Frame>
-        <Command command={endpoint} className="mt-3 text-[12px]" />
+        <Command
+          command={endpoint}
+          labels={{
+            copy: tCode('copyCommand'),
+            copyHint: tCode('copyHint'),
+            copied: tCode('copied'),
+          }}
+          className="mt-3 text-[12px]"
+        />
       </div>
     </section>
   );

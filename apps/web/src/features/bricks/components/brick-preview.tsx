@@ -1,10 +1,15 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+
 import type { BrickSourceFile } from '@/features/bricks/lib/get-brick-source';
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard';
 import { useTabState } from '@/hooks/use-tab-state';
+import { Button } from '@repo/ui/components/button';
 import { Callout } from '@repo/ui/components/callout';
 import { Tabs } from '@repo/ui/components/tabs';
+import { ToggleGroup } from '@repo/ui/components/toggle-group';
+import { Tooltip } from '@repo/ui/components/tooltip';
 import { CheckIcon } from '@repo/ui/icons/check';
 import { CopyIcon } from '@repo/ui/icons/copy';
 import { MonitorIcon } from '@repo/ui/icons/monitor';
@@ -26,6 +31,9 @@ type BrickTab = 'preview' | 'code';
 
 const VIEWPORTS: ViewportSize[] = ['desktop', 'mobile'];
 const BRICK_TABS: BrickTab[] = ['preview', 'code'];
+
+const isViewport = (value: string): value is ViewportSize =>
+  (VIEWPORTS as string[]).includes(value);
 
 const VIEWPORT_WIDTHS: Record<ViewportSize, string> = {
   desktop: 'w-full',
@@ -51,6 +59,7 @@ export function BrickPreview({
     param: `${id}-view`,
   });
   const { isCopied, copyToClipboard } = useCopyToClipboard(2000);
+  const t = useTranslations('sections.bricks.preview');
 
   return (
     <section aria-labelledby={`brick-${id}-title`} className="border-border border-t pt-10">
@@ -69,65 +78,52 @@ export function BrickPreview({
           <div className="flex items-center gap-3">
             <Tabs.List variant="underline" className="border-0">
               <Tabs.Trigger variant="underline" value="preview">
-                Preview
+                {t('preview')}
               </Tabs.Trigger>
               <Tabs.Trigger variant="underline" value="code">
-                Code
+                {t('code')}
               </Tabs.Trigger>
             </Tabs.List>
 
-            {/* Viewport toggles */}
-            <div
-              className="border-border hidden items-center gap-0.5 border-b sm:flex"
-              role="group"
-              aria-label="Viewport size"
+            <ToggleGroup
+              type="single"
+              size="sm"
+              required
+              value={viewport}
+              onValueChange={(value) => {
+                if (isViewport(value)) setViewport(value);
+              }}
+              aria-label={t('viewport')}
+              className="hidden sm:flex"
             >
-              <button
-                type="button"
-                onClick={() => setViewport('desktop')}
-                className={cn(
-                  'px-2 pb-3 transition-colors',
-                  viewport === 'desktop'
-                    ? 'text-foreground'
-                    : 'text-muted-foreground hover:text-foreground',
-                )}
-                aria-label="Desktop viewport"
-                aria-pressed={viewport === 'desktop'}
-              >
+              <ToggleGroup.Item value="desktop" aria-label={t('desktop')}>
                 <MonitorIcon size={14} aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewport('mobile')}
-                className={cn(
-                  'px-2 pb-3 transition-colors',
-                  viewport === 'mobile'
-                    ? 'text-foreground'
-                    : 'text-muted-foreground hover:text-foreground',
-                )}
-                aria-label="Mobile viewport"
-                aria-pressed={viewport === 'mobile'}
-              >
+              </ToggleGroup.Item>
+              <ToggleGroup.Item value="mobile" aria-label={t('mobile')}>
                 <SmartphoneIcon size={14} aria-hidden="true" />
-              </button>
-            </div>
+              </ToggleGroup.Item>
+            </ToggleGroup>
 
             {installCommand && (
-              <button
-                type="button"
-                onClick={() => copyToClipboard(installCommand)}
-                aria-label={
-                  isCopied ? 'Install command copied' : `Copy install command: ${installCommand}`
-                }
-                className={cn(
-                  'border-border text-muted-foreground hover:text-foreground flex items-center gap-2 border-b pb-3 font-mono text-[12px] transition-colors',
-                  isCopied && 'text-success',
-                )}
-                title={isCopied ? 'Copied' : `Copy: ${installCommand}`}
-              >
-                {isCopied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-                <span className="hidden sm:inline">{installCommand}</span>
-              </button>
+              <Tooltip>
+                <Tooltip.Trigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => copyToClipboard(installCommand)}
+                    aria-label={isCopied ? t('copied') : t('copy')}
+                    className={cn('font-mono font-normal', isCopied && 'text-success-text')}
+                  >
+                    {isCopied ? (
+                      <CheckIcon size={12} aria-hidden="true" />
+                    ) : (
+                      <CopyIcon size={12} aria-hidden="true" />
+                    )}
+                    <span className="hidden sm:inline">{installCommand}</span>
+                  </Button>
+                </Tooltip.Trigger>
+                <Tooltip.Content>{isCopied ? t('copied') : t('copy')}</Tooltip.Content>
+              </Tooltip>
             )}
           </div>
         </div>
@@ -150,9 +146,7 @@ export function BrickPreview({
             <BrickCodeViewer files={files} />
           ) : (
             <Callout variant="danger">
-              <Callout.Title className="font-mono">
-                Source code not available for brick &ldquo;{name}&rdquo;.
-              </Callout.Title>
+              <Callout.Title className="font-mono">{t('missingSource', { name })}</Callout.Title>
             </Callout>
           )}
         </Tabs.Content>

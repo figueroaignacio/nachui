@@ -3,6 +3,7 @@
 import { Link, usePathname } from '@/i18n/navigation';
 import type { DocBadge, DocItem } from '@/lib/definitions';
 import { ScrollFade } from '@/shared/components/scroll-fade';
+import { Button } from '@repo/ui/components/button';
 import { Input } from '@repo/ui/components/input';
 import { ChevronLeftIcon } from '@repo/ui/icons/chevron-left';
 import { ChevronRightIcon } from '@repo/ui/icons/chevron-right';
@@ -190,18 +191,18 @@ export function DocsNav({ size = 'desk', extraLinks = [], onNavigate, className 
           )}
         />
         {query && (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="icon"
             aria-label={tSearch('clear')}
             onClick={clear}
             className={cn(
-              'text-muted-foreground hover:text-foreground absolute end-0 top-0 inline-flex cursor-pointer items-center justify-center rounded-md transition-colors',
-              focusRing,
+              'text-muted-foreground hover:text-foreground absolute end-0 top-0',
               size === 'touch' ? 'size-11' : 'size-9',
             )}
           >
             <XIcon size={16} aria-hidden="true" />
-          </button>
+          </Button>
         )}
       </div>
 

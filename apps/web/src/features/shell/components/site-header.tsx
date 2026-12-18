@@ -13,6 +13,7 @@ import { useModKeyLabel } from '@/hooks/use-kbd-shortcut';
 import { Link, usePathname } from '@/i18n/navigation';
 import { GITHUB_REPO_URL } from '@/lib/domains';
 import { isHiddenProductLink } from '@/lib/hidden-product-links';
+import { Button } from '@repo/ui/components/button';
 import { Kbd } from '@repo/ui/components/kbd';
 import { MenuIcon } from '@repo/ui/icons/menu';
 import { SearchIcon } from '@repo/ui/icons/search';
@@ -125,37 +126,33 @@ export function SiteHeader({ previews }: SiteHeaderProps) {
                 })}
               </nav>
 
-              <button
-                type="button"
+              <Button
+                variant="ghost"
                 onClick={() => setSearchOpen(true)}
+                leftIcon={<SearchIcon size={15} aria-hidden="true" />}
+                rightIcon={
+                  <span className="flex items-center gap-0.5" aria-hidden="true">
+                    <Kbd size="sm">{modKey}</Kbd>
+                    <Kbd size="sm">K</Kbd>
+                  </span>
+                }
                 className={cn(
                   pill,
-                  focusRing,
-                  'text-muted-foreground hover:text-foreground gap-2 ps-3.5 pe-2 text-[13px] transition-colors 2xl:w-64',
+                  'text-muted-foreground hover:text-foreground hover:bg-popover ps-3.5 pe-2 text-[13px] font-normal 2xl:w-64 2xl:justify-start 2xl:[&>span]:w-full 2xl:[&>span>span:nth-child(2)]:min-w-0 2xl:[&>span>span:nth-child(2)]:flex-1',
                 )}
               >
-                <SearchIcon size={15} aria-hidden="true" />
-                <span className="sr-only 2xl:not-sr-only 2xl:flex-1 2xl:truncate 2xl:text-start">
+                <span className="sr-only 2xl:not-sr-only 2xl:block 2xl:truncate 2xl:text-start">
                   {tSearch('placeholder')}
                 </span>
-                <span className="flex items-center gap-0.5" aria-hidden="true">
-                  <Kbd size="sm">{modKey}</Kbd>
-                  <Kbd size="sm">K</Kbd>
-                </span>
-              </button>
-
-              <button
-                type="button"
+              </Button>
+              <Button
+                variant="ghost"
                 onClick={openChat}
-                className={cn(
-                  pill,
-                  'hover:bg-muted gap-2 px-4 text-[13px] font-medium whitespace-nowrap transition-colors',
-                  focusRing,
-                )}
+                leftIcon={<SparklesIcon size={15} aria-hidden="true" />}
+                className={cn(pill, 'hover:bg-muted px-4 text-[13px] whitespace-nowrap')}
               >
-                <SparklesIcon size={15} aria-hidden="true" />
                 {t('header.ask')}
-              </button>
+              </Button>
 
               <div className={cn(pill, 'gap-0.5 px-1.5')}>
                 <a
@@ -181,24 +178,27 @@ export function SiteHeader({ previews }: SiteHeaderProps) {
                 <Logo withText size={20} />
               </Link>
               <div className={cn(pill, 'px-0')}>
-                <button
-                  type="button"
+                <Button
+                  variant="ghost"
+                  size="icon"
                   aria-label={tSearch('label')}
                   onClick={() => setSearchOpen(true)}
                   className={cn(roundButton, 'size-11')}
                 >
                   <SearchIcon size={18} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
                   aria-label={t('header.ask')}
                   onClick={openChat}
                   className={cn(roundButton, 'size-11')}
                 >
                   <SparklesIcon size={18} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
                   aria-label={t('header.menu')}
                   aria-haspopup="dialog"
                   aria-expanded={menuOpen}
@@ -207,7 +207,7 @@ export function SiteHeader({ previews }: SiteHeaderProps) {
                   className={cn(roundButton, 'text-foreground size-11')}
                 >
                   <MenuIcon size={19} aria-hidden="true" />
-                </button>
+                </Button>
               </div>
             </div>
           </div>

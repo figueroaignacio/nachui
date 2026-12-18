@@ -31,7 +31,11 @@
   "codeblockWrapper": {
     "expand": "Ver todo el código",
     "collapse": "Ver menos",
-    "region": "Bloque de código, desplazable"
+    "region": "Bloque de código, desplazable",
+    "copy": "Copiar código",
+    "copied": "Copiado",
+    "copyCommand": "Copiar comando",
+    "copyHint": "Copiar al portapapeles"
   },
   "chat": {
     "ask": "Preguntar a la IA",

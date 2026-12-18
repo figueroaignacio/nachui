@@ -40,7 +40,18 @@
         "href": "/docs/installation",
         "variant": "default"
       }
-    ]
+    ],
+    "categories": "Categorías de bricks",
+    "preview": {
+      "preview": "Vista previa",
+      "code": "Código",
+      "viewport": "Ancho de la vista previa",
+      "desktop": "Escritorio",
+      "mobile": "Celular",
+      "copy": "Copiar el comando de instalación",
+      "copied": "Copiado",
+      "missingSource": "El código de «{name}» no está disponible."
+    }
   },
   "footer": {
     "builtBy": "Hecho por",

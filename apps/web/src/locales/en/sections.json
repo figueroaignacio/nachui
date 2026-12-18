@@ -40,7 +40,18 @@
         "href": "/docs/installation",
         "variant": "default"
       }
-    ]
+    ],
+    "categories": "Brick categories",
+    "preview": {
+      "preview": "Preview",
+      "code": "Code",
+      "viewport": "Preview width",
+      "desktop": "Desktop",
+      "mobile": "Phone",
+      "copy": "Copy install command",
+      "copied": "Copied",
+      "missingSource": "The source of “{name}” is not available."
+    }
   },
   "footer": {
     "builtBy": "Built by",

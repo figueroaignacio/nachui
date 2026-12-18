@@ -31,7 +31,11 @@
   "codeblockWrapper": {
     "expand": "Show all code",
     "collapse": "Show less",
-    "region": "Code block, scrollable"
+    "region": "Code block, scrollable",
+    "copy": "Copy code",
+    "copied": "Copied",
+    "copyCommand": "Copy command",
+    "copyHint": "Copy to clipboard"
   },
   "chat": {
     "ask": "Ask AI",

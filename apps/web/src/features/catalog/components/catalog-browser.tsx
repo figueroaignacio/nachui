@@ -2,8 +2,8 @@
 
 import { ScrollFade } from '@/shared/components/scroll-fade';
 import { Input } from '@repo/ui/components/input';
+import { ToggleGroup } from '@repo/ui/components/toggle-group';
 import { SearchIcon } from '@repo/ui/icons/search';
-import { cn } from '@repo/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import type { CatalogGroup } from '../lib/catalog';
@@ -70,38 +70,31 @@ export function CatalogBrowser({ groups, iconCount }: CatalogBrowserProps) {
             leftIcon={<SearchIcon size={15} />}
           />
         </div>
-        <ScrollFade
-          role="group"
-          aria-label={t('filterLabel')}
-          className="hide-scrollbar -mx-(--frame-pad) flex gap-2 overflow-x-auto px-(--frame-pad) py-1 sm:mx-0 sm:px-0"
-        >
-          {filters.map((filter) => {
-            const active = filter.id === family;
-            return (
-              <button
+        <ScrollFade className="hide-scrollbar -mx-(--frame-pad) overflow-x-auto px-(--frame-pad) py-1 sm:mx-0 sm:px-0">
+          <ToggleGroup
+            type="single"
+            size="lg"
+            required
+            value={family}
+            onValueChange={(next) => {
+              if (next) setFamily(next);
+            }}
+            aria-label={t('filterLabel')}
+            className="w-max"
+          >
+            {filters.map((filter) => (
+              <ToggleGroup.Item
                 key={filter.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setFamily(filter.id)}
-                className={cn(
-                  'focus-visible:ring-ring focus-visible:ring-offset-background flex h-9 shrink-0 items-center gap-2 rounded-full px-3.5 text-sm whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
-                  active
-                    ? 'bg-inverse text-inverse-foreground font-medium inset-shadow-xs'
-                    : 'bg-card text-muted-strong hover:text-foreground hover:bg-muted shadow-sm',
-                )}
+                value={filter.id}
+                className="group gap-2 px-3.5 whitespace-nowrap"
               >
                 {filter.label}
-                <span
-                  className={cn(
-                    'font-mono text-xs tabular-nums',
-                    !active && 'text-muted-foreground',
-                  )}
-                >
+                <span className="text-muted-foreground group-data-[state=on]:text-foreground font-mono text-xs tabular-nums">
                   {filter.count}
                 </span>
-              </button>
-            );
-          })}
+              </ToggleGroup.Item>
+            ))}
+          </ToggleGroup>
         </ScrollFade>
       </div>
 

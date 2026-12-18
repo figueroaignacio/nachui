@@ -2,6 +2,7 @@
 
 import { useTabState } from '@/hooks/use-tab-state';
 import { Tabs } from '@repo/ui/components/tabs';
+import { useTranslations } from 'next-intl';
 import { Command } from '@repo/ui/src/components/command';
 import { PackageManagerIcons } from './package-manager-icons';
 
@@ -52,6 +53,7 @@ export function PackageManagerTabs({
     defaultValue: defaultManager,
     storageKey: 'package-manager',
   });
+  const tCode = useTranslations('components.codeblockWrapper');
 
   return (
     <Tabs value={manager} onValueChange={setManager} className="mt-5 w-full" size="sm">
@@ -64,7 +66,14 @@ export function PackageManagerTabs({
       </Tabs.List>
       {managers.map((manager) => (
         <Tabs.Content key={manager} value={manager} className="mt-5">
-          <Command command={PACKAGE_MANAGER_COMMANDS[manager](command)} />
+          <Command
+            command={PACKAGE_MANAGER_COMMANDS[manager](command)}
+            labels={{
+              copy: tCode('copyCommand'),
+              copyHint: tCode('copyHint'),
+              copied: tCode('copied'),
+            }}
+          />
         </Tabs.Content>
       ))}
     </Tabs>

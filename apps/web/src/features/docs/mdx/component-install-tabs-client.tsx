@@ -2,6 +2,7 @@
 
 import { useTabState } from '@/hooks/use-tab-state';
 import { Tabs } from '@repo/ui/components/tabs';
+import { useTranslations } from 'next-intl';
 import { Command } from '@repo/ui/src/components/command';
 import type { ReactNode } from 'react';
 
@@ -40,6 +41,7 @@ export function ComponentInstallTabsClient({
     defaultValue: 'pnpm',
     storageKey: 'package-manager',
   });
+  const tCode = useTranslations('components.codeblockWrapper');
 
   return (
     <Tabs value={method} onValueChange={setMethod} className="mt-5 w-full" size="sm">
@@ -62,7 +64,14 @@ export function ComponentInstallTabsClient({
           </Tabs.List>
           {MANAGERS.map((m) => (
             <Tabs.Content key={m} value={m} className="mt-5">
-              <Command command={CLI_COMMANDS[m](component)} />
+              <Command
+                command={CLI_COMMANDS[m](component)}
+                labels={{
+                  copy: tCode('copyCommand'),
+                  copyHint: tCode('copyHint'),
+                  copied: tCode('copied'),
+                }}
+              />
             </Tabs.Content>
           ))}
         </Tabs>

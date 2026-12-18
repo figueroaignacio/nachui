@@ -5,6 +5,7 @@ import { useChatStore } from '@/features/chat/store/chat-store';
 import { OPEN_SEARCH_EVENT } from '@/features/shell/components/site-header';
 import { useMenuStore } from '@/features/shell/store/menu-store';
 import { usePathname } from '@/i18n/navigation';
+import { Button } from '@repo/ui/components/button';
 import { Drawer } from '@repo/ui/components/drawer';
 import { ListIcon } from '@repo/ui/icons/list';
 import { MenuIcon } from '@repo/ui/icons/menu';
@@ -109,8 +110,9 @@ export function DocsIsland() {
         </button>
         <div className="bg-popover text-popover-foreground pointer-events-auto flex h-13 items-center rounded-full px-1 shadow-md">
           {headings.length > 0 && (
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="icon"
               aria-label={tHeader('pageSections')}
               aria-haspopup="dialog"
               aria-expanded={tocOpen}
@@ -119,24 +121,26 @@ export function DocsIsland() {
               className={roundButton}
             >
               <ListIcon size={18} aria-hidden="true" />
-            </button>
+            </Button>
           )}
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="icon"
             aria-label={tHeader('search')}
             onClick={() => window.dispatchEvent(new Event(OPEN_SEARCH_EVENT))}
             className={roundButton}
           >
             <SearchIcon size={18} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
             aria-label={tHeader('ask')}
             onClick={openChat}
             className={roundButton}
           >
             <SparklesIcon size={18} aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       </div>
       <Drawer open={tocOpen} onOpenChange={setTocOpen}>

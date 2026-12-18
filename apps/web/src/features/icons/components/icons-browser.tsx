@@ -7,6 +7,7 @@ import { Button } from '@repo/ui/components/button';
 import { Dialog } from '@repo/ui/components/dialog';
 import { Drawer } from '@repo/ui/components/drawer';
 import { Input } from '@repo/ui/components/input';
+import { ToggleGroup } from '@repo/ui/components/toggle-group';
 import { CheckIcon } from '@repo/ui/icons/check';
 import { CopyIcon } from '@repo/ui/icons/copy';
 import { FilterIcon } from '@repo/ui/icons/filter';
@@ -47,28 +48,23 @@ function Segmented<T extends number>({
   return (
     <div className="flex flex-col gap-2">
       <span className="section-label px-2.5">{label}</span>
-      <div
-        role="group"
+      <ToggleGroup
+        type="single"
+        required
+        value={String(value)}
+        onValueChange={(next) => {
+          const option = options.find((candidate) => String(candidate) === next);
+          if (option !== undefined) onChange(option);
+        }}
         aria-label={label}
-        className="border-border flex w-fit gap-0.5 rounded-full border p-0.5"
+        className="w-fit"
       >
         {options.map((option) => (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={option === value}
-            onClick={() => onChange(option)}
-            className={cn(
-              'focus-visible:ring-ring h-7 min-w-9 rounded-full px-2 font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none',
-              option === value
-                ? 'bg-foreground text-background'
-                : 'text-muted-foreground hover:text-foreground',
-            )}
-          >
+          <ToggleGroup.Item key={option} value={String(option)} className="font-mono text-xs">
             {option}
-          </button>
+          </ToggleGroup.Item>
         ))}
-      </div>
+      </ToggleGroup>
     </div>
   );
 }

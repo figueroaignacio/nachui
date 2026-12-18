@@ -1,4 +1,5 @@
 import { ContentRepository } from '@/lib/content-repository';
+import { useTranslations } from 'next-intl';
 import { Command } from '@repo/ui/components/command';
 
 const REPO = 'figueroaignacio/nachui';
@@ -13,6 +14,7 @@ function sourceUrl(slug: string) {
 
 export function SkillsList() {
   const skills = ContentRepository.getSkills();
+  const tCode = useTranslations('components.codeblockWrapper');
 
   if (skills.length === 0) return null;
 
@@ -37,7 +39,15 @@ export function SkillsList() {
             <p className="text-muted-foreground mt-1.5 text-[13px] leading-relaxed">
               {skill.summary}
             </p>
-            <Command command={command} className="text-muted-strong mt-3 px-3 py-2 text-xs" />
+            <Command
+              command={command}
+              labels={{
+                copy: tCode('copyCommand'),
+                copyHint: tCode('copyHint'),
+                copied: tCode('copied'),
+              }}
+              className="text-muted-strong mt-3 px-3 py-2 text-xs"
+            />
           </div>
         );
       })}

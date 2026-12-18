@@ -44,7 +44,12 @@ function rehypeCodeTitle() {
   };
 }
 
-function createRehypePlugins() {
+const SECTION_LINK_LABELS: Record<string, string> = {
+  en: 'Link to section',
+  es: 'Enlace a la sección',
+};
+
+function createRehypePlugins(locale: string) {
   return [
     rehypeSlug,
     rehypeCodeTitle,
@@ -53,7 +58,7 @@ function createRehypePlugins() {
       {
         properties: {
           className: ['subheading-anchor'],
-          ariaLabel: 'Link to section',
+          ariaLabel: SECTION_LINK_LABELS[locale] ?? SECTION_LINK_LABELS.en,
         },
       },
     ],
@@ -101,7 +106,7 @@ const docs = defineCollection({
   transform: async (document, context) => {
     const body = await compileMDX(context, document, {
       remarkPlugins,
-      rehypePlugins: createRehypePlugins(),
+      rehypePlugins: createRehypePlugins(document.locale),
     });
 
     const slugFields = computeSlugFields(document._meta, document.locale);

@@ -6,6 +6,8 @@ import { ThemeToggle } from '@/components/common/theme-toggle';
 import { useChatStore } from '@/features/chat/store/chat-store';
 import { useMounted } from '@/hooks/use-mounted';
 import { Link } from '@/i18n/navigation';
+import { Button } from '@repo/ui/components/button';
+import { Tooltip } from '@repo/ui/components/tooltip';
 import { PanelLeftIcon } from '@repo/ui/icons/panel-left';
 import { SparklesIcon } from '@repo/ui/icons/sparkles';
 import { cn } from '@repo/ui/lib/cn';
@@ -29,17 +31,22 @@ export function Sidebar() {
         className="sticky top-[calc(var(--site-header-height)+2.5rem)] grid h-[calc(100vh-var(--site-header-height)-4.5rem)] gap-3"
       >
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            data-sidebar-toggle
-            aria-label={toggleLabel}
-            title={toggleLabel}
-            aria-expanded={!collapsed}
-            onClick={toggle}
-            className="bg-island text-muted-foreground hover:text-foreground hover:bg-secondary focus-visible:ring-ring inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none"
-          >
-            <PanelLeftIcon size={18} aria-hidden="true" />
-          </button>
+          <Tooltip>
+            <Tooltip.Trigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                data-sidebar-toggle
+                aria-label={toggleLabel}
+                aria-expanded={!collapsed}
+                onClick={toggle}
+                className="bg-island text-muted-foreground hover:text-foreground hover:bg-secondary shrink-0"
+              >
+                <PanelLeftIcon size={18} aria-hidden="true" />
+              </Button>
+            </Tooltip.Trigger>
+            <Tooltip.Content side="right">{toggleLabel}</Tooltip.Content>
+          </Tooltip>
           <Link
             data-sidebar-extra
             href="/"
@@ -55,17 +62,17 @@ export function Sidebar() {
         </div>
 
         <div data-sidebar-extra className="flex items-center gap-0.5">
-          <button
-            type="button"
+          <Button
+            variant="ghost"
             onClick={openChat}
+            leftIcon={<SparklesIcon size={17} aria-hidden="true" />}
             className={cn(
               docsRow,
-              'text-foreground hover:bg-secondary/60 h-9 min-w-0 flex-1 cursor-pointer text-[15px]',
+              'text-foreground hover:bg-secondary/60 h-9 min-w-0 flex-1 justify-start text-[15px] font-normal [&>span]:min-w-0 [&>span>span:last-child]:truncate',
             )}
           >
-            <SparklesIcon size={17} aria-hidden="true" className="shrink-0" />
-            <span className="truncate">{tHeader('ask')}</span>
-          </button>
+            {tHeader('ask')}
+          </Button>
           <ThemeToggle className="size-9" />
           <LocaleSwitcher className="size-9" />
         </div>
