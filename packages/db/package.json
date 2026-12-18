@@ -16,6 +16,7 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "db:generate": "drizzle-kit generate",
+    "db:export": "drizzle-kit export > schema.sql",
     "db:migrate": "pnpm exec tsx --env-file=.env src/migrate.ts",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
