@@ -49,6 +49,7 @@
   },
   "scripts": {
     "build": "tsup",
+    "lint": "eslint . --max-warnings 0",
     "dev": "tsup --watch",
     "check-types": "tsc --noEmit",
     "test": "vitest run",
@@ -62,10 +63,12 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "dotenv": "catalog:",
+    "eslint": "catalog:",
     "tsup": "catalog:",
     "tsx": "catalog:",
     "vitest": "catalog:"

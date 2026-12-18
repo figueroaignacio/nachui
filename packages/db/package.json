@@ -14,6 +14,7 @@
   },
   "scripts": {
     "build": "tsup",
+    "lint": "eslint . --max-warnings 0",
     "dev": "tsup --watch",
     "db:generate": "drizzle-kit generate",
     "db:export": "drizzle-kit export > schema.sql",
@@ -30,9 +31,11 @@
     "postgres": "^3.4.9"
   },
   "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "drizzle-kit": "^0.31.10",
+    "eslint": "catalog:",
     "tsup": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"
