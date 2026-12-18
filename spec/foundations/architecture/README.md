@@ -13,10 +13,11 @@ domain and the modules; a technical choice with options is an `ADR` in `decision
 A product with screens draws its [screen map](screen-map.md) here before any PRD: its modules are cut from it
 ([`ARCH-30`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/screens.md)).
 
-**Empty.** No other architecture document is written yet ([`ENT-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/foundation.md)).
+**Started.** The workspace is written; the rest of the system is next ([`ENT-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/foundation.md)).
 
 | Document | ID | Holds |
 |---|---|---|
+| [Workspace](workspace.md) | `ARCH-01` | The apps and packages, what each holds and its name |
 | [Screen map](screen-map.md) | — | Section, screen, module, tabs, permission, and where each role lands |
 
 ## How an architecture document is written
