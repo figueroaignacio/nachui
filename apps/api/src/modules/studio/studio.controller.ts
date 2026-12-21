@@ -15,7 +15,18 @@ import {
 import { Throttle } from '@nestjs/throttler';
 import type { StudioUser } from '@nachui/db';
 import type { Request, Response } from 'express';
+import { ZodPipe } from '../../common/zod.pipe';
 import { CurrentUser, SessionGuard } from '../auth/session.guard';
+import {
+  baseDirSchema,
+  chatSchema,
+  createProjectSchema,
+  pullRequestSchema,
+  renameSchema,
+  restoreSchema,
+  type ChatInput,
+  type PullRequestInput,
+} from './studio.schemas';
 import { StudioService } from './studio.service';
 
 @Controller('studio')
@@ -34,9 +45,10 @@ export class StudioController {
   }
 
   @Post('projects')
-  create(@CurrentUser() user: StudioUser, @Body() body: unknown) {
-    const prompt =
-      typeof body === 'object' && body !== null ? (body as { prompt?: unknown }).prompt : undefined;
+  create(
+    @CurrentUser() user: StudioUser,
+    @Body(new ZodPipe(createProjectSchema)) { prompt }: { prompt: string },
+  ) {
     return this.studio.createProject(user, prompt);
   }
 
@@ -46,9 +58,11 @@ export class StudioController {
   }
 
   @Patch('projects/:id')
-  rename(@CurrentUser() user: StudioUser, @Param('id') id: string, @Body() body: unknown) {
-    const name =
-      typeof body === 'object' && body !== null ? (body as { name?: unknown }).name : undefined;
+  rename(
+    @CurrentUser() user: StudioUser,
+    @Param('id') id: string,
+    @Body(new ZodPipe(renameSchema)) { name }: { name: string },
+  ) {
     return this.studio.rename(user, id, name);
   }
 
@@ -59,11 +73,11 @@ export class StudioController {
   }
 
   @Post('projects/:id/restore')
-  restore(@CurrentUser() user: StudioUser, @Param('id') id: string, @Body() body: unknown) {
-    const version =
-      typeof body === 'object' && body !== null
-        ? (body as { version?: unknown }).version
-        : undefined;
+  restore(
+    @CurrentUser() user: StudioUser,
+    @Param('id') id: string,
+    @Body(new ZodPipe(restoreSchema)) { version }: { version: number },
+  ) {
     return this.studio.restore(user, id, version);
   }
 
@@ -72,28 +86,32 @@ export class StudioController {
   async chat(
     @CurrentUser() user: StudioUser,
     @Param('id') id: string,
-    @Body() body: unknown,
+    @Body(new ZodPipe(chatSchema)) input: ChatInput,
     @Req() req: Request,
     @Res() res: Response,
   ) {
     const abortController = new AbortController();
     req.on('close', () => abortController.abort());
-    await this.studio.streamChat(user, id, body, res, abortController.signal);
+    await this.studio.streamChat(user, id, input, res, abortController.signal);
   }
 
   @Get('projects/:id/export')
   exportPlan(
     @CurrentUser() user: StudioUser,
     @Param('id') id: string,
-    @Query('baseDir') baseDir: unknown,
+    @Query('baseDir', new ZodPipe(baseDirSchema)) baseDir: string,
   ) {
     return this.studio.exportPlan(user, id, baseDir);
   }
 
   @Throttle({ default: { ttl: 60_000, limit: 5 } })
   @Post('projects/:id/pull-request')
-  pullRequest(@CurrentUser() user: StudioUser, @Param('id') id: string, @Body() body: unknown) {
-    return this.studio.openPullRequest(user, id, body);
+  pullRequest(
+    @CurrentUser() user: StudioUser,
+    @Param('id') id: string,
+    @Body(new ZodPipe(pullRequestSchema)) input: PullRequestInput,
+  ) {
+    return this.studio.openPullRequest(user, id, input);
   }
 
   @Get('github/repos')

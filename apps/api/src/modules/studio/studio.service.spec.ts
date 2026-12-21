@@ -107,6 +107,7 @@ function setup(
 }
 
 const message = { id: 'm1', role: 'user', parts: [{ type: 'text', text: 'Add a usage chart' }] };
+const pullRequest = { repo: 'acme/app', base: 'main', baseDir: 'src' };
 const res = {} as Response;
 const signal = new AbortController().signal;
 
@@ -116,7 +117,7 @@ describe('StudioService.streamChat', () => {
   it('stops at the daily limit before calling the model', async () => {
     const { service, repository } = setup({ generations: 3 });
     const error = await service
-      .streamChat(user, PROJECT_ID, { message }, res, signal)
+      .streamChat(user, PROJECT_ID, { message, model: 'flash' }, res, signal)
       .catch((e: unknown) => e);
     expect(error).toBeInstanceOf(HttpException);
     expect((error as HttpException).getStatus()).toBe(429);
@@ -130,13 +131,13 @@ describe('StudioService.streamChat', () => {
       service.streamChat(
         user,
         PROJECT_ID,
-        { message: { ...message, role: 'assistant' } },
+        { message: { ...message, role: 'assistant' }, model: 'flash' },
         res,
         signal,
       ),
     ).rejects.toMatchObject({ status: 400 });
     await expect(
-      service.streamChat(user, 'not-a-uuid', { message }, res, signal),
+      service.streamChat(user, 'not-a-uuid', { message, model: 'flash' }, res, signal),
     ).rejects.toMatchObject({
       status: 404,
     });
@@ -146,7 +147,7 @@ describe('StudioService.streamChat', () => {
     const { service } = setup();
     const long = { ...message, parts: [{ type: 'text', text: 'x'.repeat(8_001) }] };
     await expect(
-      service.streamChat(user, PROJECT_ID, { message: long }, res, signal),
+      service.streamChat(user, PROJECT_ID, { message: long, model: 'flash' }, res, signal),
     ).rejects.toMatchObject({ status: 400, message: MESSAGE_TOO_LONG });
     expect(MESSAGE_TOO_LONG).toBe(
       'Messages can be up to 8,000 characters. Shorten yours and send it again.',
@@ -156,7 +157,7 @@ describe('StudioService.streamChat', () => {
   it('puts the daily limit and its reset in the error body', async () => {
     const { service } = setup({ generations: 3 });
     const error = (await service
-      .streamChat(user, PROJECT_ID, { message }, res, signal)
+      .streamChat(user, PROJECT_ID, { message, model: 'flash' }, res, signal)
       .catch((e: unknown) => e)) as HttpException;
     const body = error.getResponse() as Record<string, unknown>;
     expect(body).toMatchObject({ error: 'limit', limit: 3 });
@@ -196,7 +197,7 @@ describe('StudioService.streamChat', () => {
 
   it('only touches the project when the turn wrote nothing', async () => {
     const { service, repository } = setup();
-    await service.streamChat(user, PROJECT_ID, { message }, res, signal);
+    await service.streamChat(user, PROJECT_ID, { message, model: 'flash' }, res, signal);
     const pipe = jest.mocked(pipeAgentUIStreamToResponse).mock.calls[0]?.[0] as unknown as {
       onEnd: (event: { messages: unknown[]; responseMessage: { id: string } }) => Promise<void>;
     };
@@ -221,18 +222,11 @@ describe('StudioService exports', () => {
       ],
     });
     expect(catalog.closure).toHaveBeenCalledWith(['ui/card']);
-    await expect(service.exportPlan(user, PROJECT_ID, '../x')).rejects.toMatchObject({
-      status: 400,
-    });
   });
 
   it('opens a pull request and keeps NachUI files the repo already has', async () => {
     const { service, github, repository } = setup();
-    const result = await service.openPullRequest(user, PROJECT_ID, {
-      repo: 'acme/app',
-      base: 'main',
-      baseDir: 'src',
-    });
+    const result = await service.openPullRequest(user, PROJECT_ID, pullRequest);
 
     expect(result).toEqual({
       url: 'https://github.com/acme/app/pull/7',
@@ -252,21 +246,16 @@ describe('StudioService exports', () => {
     expect(repository.setPullRequest).toHaveBeenCalledWith(PROJECT_ID, result.url);
   });
 
-  it('refuses broken versions, missing repo access and bad repo names', async () => {
+  it('refuses broken versions and missing repo access', async () => {
     const broken = setup({ project: project({ lastError: 'screens/billing.tsx:1 nope' }) });
     await expect(
-      broken.service.openPullRequest(user, PROJECT_ID, { repo: 'acme/app', base: 'main' }),
+      broken.service.openPullRequest(user, PROJECT_ID, pullRequest),
     ).rejects.toMatchObject({ status: 409 });
 
     const noToken = setup({ token: null });
     await expect(
-      noToken.service.openPullRequest(user, PROJECT_ID, { repo: 'acme/app', base: 'main' }),
+      noToken.service.openPullRequest(user, PROJECT_ID, pullRequest),
     ).rejects.toMatchObject({ status: 409 });
-
-    const { service } = setup();
-    await expect(
-      service.openPullRequest(user, PROJECT_ID, { repo: 'acme/app/../x', base: 'main' }),
-    ).rejects.toMatchObject({ status: 400 });
   });
 
   it('restores by saving the old files as a new version', async () => {

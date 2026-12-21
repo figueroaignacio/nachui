@@ -31,12 +31,13 @@ import {
   formatChatError,
   isAbortError,
 } from '../chat/chat-error';
-import { GithubClient, GithubError, isBranchName, isRepoName } from '../github/github.client';
+import { GithubClient, GithubError } from '../github/github.client';
 import { RagService } from '../rag/rag.service';
 import { RegistryRepository } from '../registry/registry.repository';
 import { CatalogService, importPathOf, installPath } from './catalog.service';
+import type { ChatInput, PullRequestInput } from './studio.schemas';
 import { StudioRepository } from './studio.repository';
-import { branchSlug, isUuid, nextUtcMidnight, normalizeBaseDir, utcDay } from './usage';
+import { branchSlug, isUuid, nextUtcMidnight, utcDay } from './usage';
 
 export type ExportFile = { path: string; kind: 'screen' | 'nachui'; slug?: string };
 
@@ -113,8 +114,8 @@ export class StudioService {
     return this.repository.listProjects(user.id);
   }
 
-  async createProject(user: StudioUser, prompt: unknown) {
-    const name = projectNameFromPrompt(typeof prompt === 'string' ? prompt.slice(0, 500) : '');
+  async createProject(user: StudioUser, prompt: string) {
+    const name = projectNameFromPrompt(prompt);
     const project = await this.repository.createProject(user.id, name);
     return { id: project.id, name: project.name };
   }
@@ -151,14 +152,10 @@ export class StudioService {
     };
   }
 
-  async rename(user: StudioUser, id: string, name: unknown) {
+  async rename(user: StudioUser, id: string, name: string) {
     const project = await this.requireProject(user, id);
-    const value = typeof name === 'string' ? name.replace(/\s+/g, ' ').trim() : '';
-    if (value.length === 0 || value.length > 80) {
-      throw new BadRequestException('Enter a name of 1 to 80 characters.');
-    }
-    await this.repository.renameProject(project.id, value);
-    return { id: project.id, name: value };
+    await this.repository.renameProject(project.id, name);
+    return { id: project.id, name };
   }
 
   async remove(user: StudioUser, id: string) {
@@ -166,12 +163,9 @@ export class StudioService {
     await this.repository.deleteProject(project.id);
   }
 
-  async restore(user: StudioUser, id: string, number: unknown) {
+  async restore(user: StudioUser, id: string, number: number) {
     const project = await this.requireProject(user, id);
-    const value = typeof number === 'number' ? number : Number(number);
-    const version = Number.isInteger(value)
-      ? await this.repository.findVersion(project.id, value)
-      : null;
+    const version = await this.repository.findVersion(project.id, number);
     if (!version) throw new NotFoundException("That version wasn't found.");
 
     const check = await checkProject(version.files, this.deps.getCatalogSource);
@@ -188,15 +182,11 @@ export class StudioService {
   async streamChat(
     user: StudioUser,
     id: string,
-    body: unknown,
+    input: ChatInput,
     res: Response,
     abortSignal: AbortSignal,
   ): Promise<void> {
     const project = await this.requireProject(user, id);
-    const input = (typeof body === 'object' && body !== null ? body : {}) as Record<
-      string,
-      unknown
-    >;
     const parsed = parseStudioUserMessage(input.message);
     if (!parsed.success) {
       throw new BadRequestException(
@@ -227,7 +217,7 @@ export class StudioService {
     const agent = createStudioAgent({
       deps: this.deps,
       workspace,
-      model: input.model === 'pro' ? 'pro' : 'flash',
+      model: input.model,
     });
     const uiMessages = [
       ...threadBefore(thread, parsed.message.id),
@@ -277,9 +267,7 @@ export class StudioService {
     });
   }
 
-  async exportPlan(user: StudioUser, id: string, baseDirInput: unknown): Promise<ExportPlan> {
-    const baseDir = normalizeBaseDir(baseDirInput);
-    if (baseDir === null) throw new BadRequestException('Enter a folder like src or app/src.');
+  async exportPlan(user: StudioUser, id: string, baseDir: string): Promise<ExportPlan> {
     const project = await this.requireProject(user, id);
     const files = await this.currentFiles(project);
     return this.planFor(files, baseDir);
@@ -317,18 +305,7 @@ export class StudioService {
     }
   }
 
-  async openPullRequest(user: StudioUser, id: string, body: unknown) {
-    const input = (typeof body === 'object' && body !== null ? body : {}) as Record<
-      string,
-      unknown
-    >;
-    const repo = typeof input.repo === 'string' ? input.repo.trim() : '';
-    const base = typeof input.base === 'string' ? input.base.trim() : '';
-    const baseDir = normalizeBaseDir(input.baseDir);
-    if (!isRepoName(repo)) throw new BadRequestException('Choose a repository like owner/name.');
-    if (!isBranchName(base)) throw new BadRequestException('Enter the branch to merge into.');
-    if (baseDir === null) throw new BadRequestException('Enter a folder like src or app/src.');
-
+  async openPullRequest(user: StudioUser, id: string, { repo, base, baseDir }: PullRequestInput) {
     const project = await this.requireProject(user, id);
     if (project.lastError) {
       throw new ConflictException({

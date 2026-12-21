@@ -1,5 +1,5 @@
 import './config/load-env';
-import { Logger, ValidationPipe } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
@@ -16,7 +16,6 @@ async function bootstrap() {
 
   app.set('trust proxy', 'loopback');
 
-  app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
   app.useGlobalFilters(new AllExceptionsFilter());
 
   const frontendUrls = configService.get('FRONTEND_URLS', { infer: true });
