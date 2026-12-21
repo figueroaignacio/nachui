@@ -2,14 +2,14 @@
 
 import { useId, useState } from 'react';
 
-import { Button } from '@repo/ui/components/button';
-import { Field } from '@repo/ui/components/field';
-import { Label } from '@repo/ui/components/label';
-import { NumberField } from '@repo/ui/components/number-field';
-import { Radio } from '@repo/ui/components/radio';
-import { Select } from '@repo/ui/components/select';
-import { Slider } from '@repo/ui/components/slider';
-import { Switch } from '@repo/ui/components/switch';
+import { Button } from '@nachui/ui/components/button';
+import { Field } from '@nachui/ui/components/field';
+import { Label } from '@nachui/ui/components/label';
+import { NumberField } from '@nachui/ui/components/number-field';
+import { Radio } from '@nachui/ui/components/radio';
+import { Select } from '@nachui/ui/components/select';
+import { Slider } from '@nachui/ui/components/slider';
+import { Switch } from '@nachui/ui/components/switch';
 
 import { useCopy } from './use-copy';
 

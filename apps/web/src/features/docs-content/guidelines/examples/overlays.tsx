@@ -2,15 +2,14 @@
 
 import { useId } from 'react';
 
-import { AlertDialog } from '@repo/ui/components/alert-dialog';
-import { Button } from '@repo/ui/components/button';
-import { Checkbox } from '@repo/ui/components/checkbox';
-import { Input } from '@repo/ui/components/input';
-import { Label } from '@repo/ui/components/label';
-import { Popover } from '@repo/ui/components/popover';
-import { Textarea } from '@repo/ui/components/textarea';
-import { Tooltip } from '@repo/ui/components/tooltip';
-import { Confirm } from '@repo/ui/hybrids/confirm';
+import { AlertDialog } from '@nachui/ui/components/alert-dialog';
+import { Button } from '@nachui/ui/components/button';
+import { Checkbox } from '@nachui/ui/components/checkbox';
+import { Input } from '@nachui/ui/components/input';
+import { Label } from '@nachui/ui/components/label';
+import { Popover } from '@nachui/ui/components/popover';
+import { Textarea } from '@nachui/ui/components/textarea';
+import { Tooltip } from '@nachui/ui/components/tooltip';
 
 import { useCopy } from './use-copy';
 
@@ -164,17 +163,21 @@ export function ConfirmIrreversible() {
   });
 
   return (
-    <Confirm
-      title={t.title}
-      description={t.description}
-      variant="destructive"
-      confirmText={t.confirm}
-      cancelText={t.cancel}
-    >
-      <Confirm.Trigger asChild>
+    <AlertDialog>
+      <AlertDialog.Trigger asChild>
         <Button variant="outline">{t.trigger}</Button>
-      </Confirm.Trigger>
-    </Confirm>
+      </AlertDialog.Trigger>
+      <AlertDialog.Content>
+        <AlertDialog.Header>
+          <AlertDialog.Title>{t.title}</AlertDialog.Title>
+          <AlertDialog.Description>{t.description}</AlertDialog.Description>
+        </AlertDialog.Header>
+        <AlertDialog.Footer>
+          <AlertDialog.Cancel>{t.cancel}</AlertDialog.Cancel>
+          <AlertDialog.Action variant="destructive">{t.confirm}</AlertDialog.Action>
+        </AlertDialog.Footer>
+      </AlertDialog.Content>
+    </AlertDialog>
   );
 }
 

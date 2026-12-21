@@ -1,7 +1,7 @@
 import { ScrollFade } from '@/components/scroll-fade';
 import { fontCode } from '@/lib/font';
-import { Frame } from '@repo/ui/components/frame';
-import { cn } from '@repo/ui/lib/cn';
+import { Frame } from '@nachui/ui/components/frame';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 import { normalizeTokens, Prism } from 'prism-react-renderer';
 import { CodeBlockCollapse } from './code-block-collapse';

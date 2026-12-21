@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@repo/ui/components/button';
-import { cn } from '@repo/ui/lib/cn';
+import { Button } from '@nachui/ui/components/button';
+import { cn } from '@nachui/ui/lib/cn';
 import { useState } from 'react';
 
 interface CodeBlockCollapseProps {

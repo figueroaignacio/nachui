@@ -7,7 +7,7 @@ import {
   installPath,
   resolveTree,
   type RegistryItem,
-} from '@repo/registry-client';
+} from '@nachui/registry-client';
 
 import { version } from '../package.json';
 import {
@@ -131,14 +131,12 @@ export function createNachuiServer(
     {
       title: 'List NachUI components',
       description:
-        'Every component in the NachUI registry, grouped like the catalog (ui, layout, ai, hybrids, icons), with the npm packages each one needs. Call it before using a component so you only use ones that exist.',
+        'Every component in the NachUI registry, grouped like the catalog (ui, layout, ai, icons), with the npm packages each one needs. Call it before using a component so you only use ones that exist.',
       inputSchema: {
         family: z
           .enum(FAMILIES)
           .optional()
-          .describe(
-            'Only this family. `lib` and `hooks` are shared files, listed only on request.',
-          ),
+          .describe('Only this family. `lib` holds shared files, listed only on request.'),
         query: z
           .string()
           .max(100)
@@ -183,7 +181,7 @@ export function createNachuiServer(
 
         const footer = family
           ? ''
-          : '\n\nShared files (lib/*, hooks/*) come with get_component automatically.';
+          : '\n\nShared files (lib/*) come with get_component automatically.';
 
         return text(
           `${plural(entries.length, 'component', 'components')}. Read one with get_component, or add it to a project with \`npx nachui add <name>\`.\n\n${blocks.join('\n\n')}${footer}`,

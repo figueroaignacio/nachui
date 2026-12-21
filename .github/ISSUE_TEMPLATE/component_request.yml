@@ -15,7 +15,6 @@ body:
         - UI element
         - AI element
         - Layout element
-        - Hybrid
         - Icon
         - Not sure
     validations:

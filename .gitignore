@@ -47,3 +47,11 @@ yarn-error.log*
 packages/ui/src/**/__screenshots__/
 !packages/ui/src/visual/__screenshots__/
 .vitest-attachments/
+
+# OpenPEDD backups and generated views
+.pedd/backups/
+.pedd/view/
+.pedd/map/
+
+# Built from packages/ui by the api's generate:registry
+apps/api/src/modules/registry/registry.json

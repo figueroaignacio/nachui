@@ -106,6 +106,31 @@ export function useLayer(
   );
 }
 
+export function useClickOutside(
+  ref: React.RefObject<HTMLElement | null>,
+  anchorRef: React.RefObject<HTMLElement | null> | undefined,
+  handler: (() => void) | undefined,
+  enabled: boolean,
+  isInsideUpperLayer: (target: EventTarget | null) => boolean,
+) {
+  React.useEffect(() => {
+    if (!enabled || !handler) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (
+        ref.current?.contains(target) ||
+        anchorRef?.current?.contains(target) ||
+        isInsideUpperLayer(target)
+      ) {
+        return;
+      }
+      handler();
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, [ref, anchorRef, handler, enabled, isInsideUpperLayer]);
+}
+
 export function lockPageScroll() {
   const root = document.documentElement;
   const depth = Number(root.dataset.scrollLocked ?? '0');

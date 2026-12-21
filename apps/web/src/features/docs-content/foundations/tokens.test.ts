@@ -1,3 +1,4 @@
+import { type ColorValue, formatColor, formatShadow } from '@nachui/ui/tokens/lib/format';
 import { describe, expect, it } from 'vitest';
 
 import { darkColors, darkTheme, lightColors, lightGroups, lightTheme } from './theme';
@@ -5,9 +6,7 @@ import {
   CONTRAST_PAIRS,
   colorGroups,
   contrastRatio,
-  formatColor,
   formatRatio,
-  formatShadow,
   grade,
   measurePairs,
   radiusScale,
@@ -15,8 +14,8 @@ import {
   tailwindUtility,
 } from './tokens';
 
-const white = { colorSpace: 'oklch', components: [1, 0, 0] };
-const black = { colorSpace: 'oklch', components: [0, 0, 0] };
+const white: ColorValue = { colorSpace: 'oklch', components: [1, 0, 0] };
+const black: ColorValue = { colorSpace: 'oklch', components: [0, 0, 0] };
 
 describe('formatColor', () => {
   it('prints oklch the way globals.css does', () => {
@@ -31,14 +30,17 @@ describe('formatColor', () => {
     );
   });
 
-  it('prints srgb colors as rgb()', () => {
-    expect(formatColor({ colorSpace: 'srgb', components: [1, 0, 0.5] })).toBe('rgb(255 0 128)');
+  it('prints srgb colors as hex, and as rgba() with alpha', () => {
+    expect(formatColor({ colorSpace: 'srgb', components: [1, 0, 0.5] })).toBe('#ff0080');
+    expect(formatColor({ colorSpace: 'srgb', components: [1, 0, 0.5], alpha: 0.5 })).toBe(
+      'rgba(255, 0, 128, 0.5)',
+    );
   });
 });
 
 describe('formatShadow', () => {
   it('leaves out a zero spread and keeps a negative one', () => {
-    const color = { colorSpace: 'oklch', components: [0, 0, 0], alpha: 0.5 };
+    const color: ColorValue = { colorSpace: 'oklch', components: [0, 0, 0], alpha: 0.5 };
     const px = (value: number) => ({ value, unit: 'px' });
     expect(
       formatShadow({ color, offsetX: px(0), offsetY: px(1), blur: px(2), spread: px(0) }),

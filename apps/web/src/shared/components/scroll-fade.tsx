@@ -5,9 +5,9 @@ import {
   scrollShadowClassName,
   useScrollEdges,
   type ScrollAxis,
-} from '@repo/ui/lib/scroll-hint';
-import { cn } from '@repo/ui/lib/cn';
-import { assignRef } from '@repo/ui/lib/overlay';
+} from '@nachui/ui/lib/scroll-hint';
+import { cn } from '@nachui/ui/lib/cn';
+import { assignRef } from '@nachui/ui/lib/overlay';
 import { useCallback } from 'react';
 
 type ScrollFadeProps = React.HTMLAttributes<HTMLDivElement> & {

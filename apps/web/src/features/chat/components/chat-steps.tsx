@@ -1,10 +1,10 @@
 'use client';
 
 import type { ChatStep } from '@/lib/definitions';
-import { ChainOfThought } from '@repo/ui/ai/chain-of-thought';
-import { Shimmer } from '@repo/ui/ai/shimmer';
-import { CheckIcon } from '@repo/ui/icons/check';
-import { XIcon } from '@repo/ui/icons/x';
+import { ChainOfThought } from '@nachui/ui/ai/chain-of-thought';
+import { Shimmer } from '@nachui/ui/ai/shimmer';
+import { CheckIcon } from '@nachui/ui/icons/check';
+import { XIcon } from '@nachui/ui/icons/x';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 

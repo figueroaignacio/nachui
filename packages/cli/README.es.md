@@ -15,7 +15,7 @@ Puedes ejecutar el CLI directamente a través de `npx` (o tu gestor de paquetes 
 npx nachui init
 
 # Agregar componentes con los archivos compartidos que importan
-npx nachui add button hybrids/confirm
+npx nachui add button ai/prompt-input
 
 # Listar todos los componentes que puedes agregar
 npx nachui list
@@ -27,7 +27,7 @@ npx nachui update button
 npx nachui remove button
 ```
 
-`add` guarda cada archivo en `<baseDir>/<carpeta>/<nombre>`, con la misma estructura que el código de NachUI (`components/`, `layout/`, `ai/`, `hybrids/`, `icons/`, `lib/`), así los imports relativos como `../lib/cn` se resuelven. `baseDir` está en `nachui.json` y por defecto es `src`.
+`add` guarda cada archivo en `<baseDir>/<carpeta>/<nombre>`, con la misma estructura que el código de NachUI (`components/`, `layout/`, `ai/`, `icons/`, `lib/`), así los imports relativos como `../lib/cn` se resuelven. `baseDir` está en `nachui.json` y por defecto es `src`.
 
 Flags: `add --overwrite` reemplaza los archivos que difieren de la versión del registro. `--yes` omite las preguntas en todos los comandos y conserva los archivos que cambiaste, con una excepción: `update --yes` reemplaza el componente que nombraste. `init --yes` usa el tema por defecto (o el de `--theme`), agrega los tokens después de tus estilos e instala los paquetes de npm.
 
@@ -45,5 +45,5 @@ pnpm --filter nachui build
 ## Arquitectura
 
 - `src/commands`: un archivo por comando (`init`, `add`, `list`, `update`, `remove`).
-- `src/lib`: la lectura de `nachui.json`, dónde va cada archivo, las preguntas, los errores y el manejo del gestor de paquetes. El cliente del registro vive en `@repo/registry-client`.
+- `src/lib`: la lectura de `nachui.json`, dónde va cada archivo, las preguntas, los errores y el manejo del gestor de paquetes. El cliente del registro vive en `@nachui/registry-client`.
 - `src/index.ts`: el punto de entrada, que procesa los argumentos con `commander`.

@@ -1,5 +1,5 @@
 'use client';
 
-import { Drawer } from '@repo/ui/components/drawer';
+import { Drawer } from '@nachui/ui/components/drawer';
 
 export const AppIndent = Drawer.Indent;

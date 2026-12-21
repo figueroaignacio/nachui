@@ -6,7 +6,7 @@ import { AllExceptionsFilter } from '../../common/filters/all-exceptions.filter'
 import { McpController } from './mcp.controller';
 import { McpSources } from './mcp.sources';
 
-jest.mock('@repo/db', () => ({ db: {}, sql: () => '' }));
+jest.mock('@nachui/db', () => ({ db: {}, sql: () => '' }));
 
 const sources = {
   siteUrl: 'https://nachui.tech',

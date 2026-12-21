@@ -2,13 +2,11 @@ export const FAMILIES = [
   { id: 'ui', codeDir: 'src/components', docsSegment: 'elements/ui' },
   { id: 'layout', codeDir: 'src/layout', docsSegment: 'elements/layout' },
   { id: 'ai', codeDir: 'src/ai', docsSegment: 'elements/ai' },
-  { id: 'hybrids', codeDir: 'src/hybrids', docsSegment: 'elements/hybrids' },
 ] as const;
 
 export const COMPONENT_REGISTRY = {
   accordion: 'packages/ui/src/components/accordion.tsx',
   actions: 'packages/ui/src/ai/actions.tsx',
-  'agent-run': 'packages/ui/src/hybrids/agent-run.tsx',
   'alert-dialog': 'packages/ui/src/components/alert-dialog.tsx',
   'aspect-ratio': 'packages/ui/src/layout/aspect-ratio.tsx',
   attachment: 'packages/ui/src/components/attachment.tsx',
@@ -24,21 +22,17 @@ export const COMPONENT_REGISTRY = {
   card: 'packages/ui/src/components/card.tsx',
   center: 'packages/ui/src/layout/center.tsx',
   'chain-of-thought': 'packages/ui/src/ai/chain-of-thought.tsx',
-  chat: 'packages/ui/src/hybrids/chat.tsx',
   checkbox: 'packages/ui/src/components/checkbox.tsx',
   checkpoint: 'packages/ui/src/ai/checkpoint.tsx',
   'code-block': 'packages/ui/src/ai/code-block.tsx',
   collapsible: 'packages/ui/src/components/collapsible.tsx',
   combobox: 'packages/ui/src/components/combobox.tsx',
   command: 'packages/ui/src/components/command.tsx',
-  composer: 'packages/ui/src/hybrids/composer.tsx',
-  confirm: 'packages/ui/src/hybrids/confirm.tsx',
   confirmation: 'packages/ui/src/ai/confirmation.tsx',
   container: 'packages/ui/src/layout/container.tsx',
   context: 'packages/ui/src/ai/context.tsx',
   'context-menu': 'packages/ui/src/components/context-menu.tsx',
   conversation: 'packages/ui/src/ai/conversation.tsx',
-  'data-table': 'packages/ui/src/hybrids/data-table.tsx',
   'date-picker': 'packages/ui/src/components/date-picker.tsx',
   dialog: 'packages/ui/src/components/dialog.tsx',
   dock: 'packages/ui/src/components/dock.tsx',
@@ -76,11 +70,9 @@ export const COMPONENT_REGISTRY = {
   resizable: 'packages/ui/src/components/resizable.tsx',
   response: 'packages/ui/src/ai/response.tsx',
   'scroll-area': 'packages/ui/src/components/scroll-area.tsx',
-  'search-command': 'packages/ui/src/hybrids/search-command.tsx',
   section: 'packages/ui/src/layout/section.tsx',
   select: 'packages/ui/src/components/select.tsx',
   separator: 'packages/ui/src/components/separator.tsx',
-  'settings-row': 'packages/ui/src/hybrids/settings-row.tsx',
   sheet: 'packages/ui/src/components/sheet.tsx',
   shimmer: 'packages/ui/src/ai/shimmer.tsx',
   sidebar: 'packages/ui/src/components/sidebar.tsx',
@@ -118,7 +110,6 @@ export const COMPONENT_REGISTRY = {
 export const COMPONENT_FAMILY = {
   accordion: 'ui',
   actions: 'ai',
-  'agent-run': 'hybrids',
   'alert-dialog': 'ui',
   'aspect-ratio': 'layout',
   attachment: 'ui',
@@ -134,21 +125,17 @@ export const COMPONENT_FAMILY = {
   card: 'ui',
   center: 'layout',
   'chain-of-thought': 'ai',
-  chat: 'hybrids',
   checkbox: 'ui',
   checkpoint: 'ai',
   'code-block': 'ai',
   collapsible: 'ui',
   combobox: 'ui',
   command: 'ui',
-  composer: 'hybrids',
-  confirm: 'hybrids',
   confirmation: 'ai',
   container: 'layout',
   context: 'ai',
   'context-menu': 'ui',
   conversation: 'ai',
-  'data-table': 'hybrids',
   'date-picker': 'ui',
   dialog: 'ui',
   dock: 'ui',
@@ -186,11 +173,9 @@ export const COMPONENT_FAMILY = {
   resizable: 'ui',
   response: 'ai',
   'scroll-area': 'ui',
-  'search-command': 'hybrids',
   section: 'layout',
   select: 'ui',
   separator: 'ui',
-  'settings-row': 'hybrids',
   sheet: 'ui',
   shimmer: 'ai',
   sidebar: 'ui',
@@ -235,10 +220,6 @@ export const DEMO_REGISTRY = {
     branches: 'packages/ui/src/demos/actions/branches.tsx',
     default: 'packages/ui/src/demos/actions/default.tsx',
     'with-message': 'packages/ui/src/demos/actions/with-message.tsx',
-  },
-  'agent-run': {
-    default: 'packages/ui/src/demos/agent-run/default.tsx',
-    live: 'packages/ui/src/demos/agent-run/live.tsx',
   },
   'alert-dialog': {
     async: 'packages/ui/src/demos/alert-dialog/async.tsx',
@@ -325,10 +306,6 @@ export const DEMO_REGISTRY = {
   'chain-of-thought': {
     default: 'packages/ui/src/demos/chain-of-thought/default.tsx',
   },
-  chat: {
-    default: 'packages/ui/src/demos/chat/default.tsx',
-    streaming: 'packages/ui/src/demos/chat/streaming.tsx',
-  },
   checkbox: {
     default: 'packages/ui/src/demos/checkbox/default.tsx',
     disabled: 'packages/ui/src/demos/checkbox/disabled.tsx',
@@ -355,15 +332,6 @@ export const DEMO_REGISTRY = {
   command: {
     default: 'packages/ui/src/demos/command/default.tsx',
   },
-  composer: {
-    default: 'packages/ui/src/demos/composer/default.tsx',
-    streaming: 'packages/ui/src/demos/composer/streaming.tsx',
-  },
-  confirm: {
-    default: 'packages/ui/src/demos/confirm/default.tsx',
-    hook: 'packages/ui/src/demos/confirm/hook.tsx',
-    'with-text': 'packages/ui/src/demos/confirm/with-text.tsx',
-  },
   confirmation: {
     async: 'packages/ui/src/demos/confirmation/async.tsx',
     default: 'packages/ui/src/demos/confirmation/default.tsx',
@@ -380,10 +348,6 @@ export const DEMO_REGISTRY = {
   conversation: {
     default: 'packages/ui/src/demos/conversation/default.tsx',
     streaming: 'packages/ui/src/demos/conversation/streaming.tsx',
-  },
-  'data-table': {
-    compact: 'packages/ui/src/demos/data-table/compact.tsx',
-    default: 'packages/ui/src/demos/data-table/default.tsx',
   },
   'date-picker': {
     default: 'packages/ui/src/demos/date-picker/default.tsx',
@@ -437,6 +401,7 @@ export const DEMO_REGISTRY = {
   },
   frame: {
     default: 'packages/ui/src/demos/frame/default.tsx',
+    nested: 'packages/ui/src/demos/frame/nested.tsx',
     stacked: 'packages/ui/src/demos/frame/stacked.tsx',
   },
   grid: {
@@ -554,10 +519,6 @@ export const DEMO_REGISTRY = {
     default: 'packages/ui/src/demos/scroll-area/default.tsx',
     horizontal: 'packages/ui/src/demos/scroll-area/horizontal.tsx',
   },
-  'search-command': {
-    controlled: 'packages/ui/src/demos/search-command/controlled.tsx',
-    default: 'packages/ui/src/demos/search-command/default.tsx',
-  },
   section: {
     backgrounds: 'packages/ui/src/demos/section/backgrounds.tsx',
     centered: 'packages/ui/src/demos/section/centered.tsx',
@@ -570,10 +531,6 @@ export const DEMO_REGISTRY = {
   separator: {
     default: 'packages/ui/src/demos/separator/default.tsx',
     'with-label': 'packages/ui/src/demos/separator/with-label.tsx',
-  },
-  'settings-row': {
-    danger: 'packages/ui/src/demos/settings-row/danger.tsx',
-    default: 'packages/ui/src/demos/settings-row/default.tsx',
   },
   sheet: {
     default: 'packages/ui/src/demos/sheet/default.tsx',
@@ -716,63 +673,6 @@ export const DEMO_REGISTRY = {
     default: 'packages/ui/src/demos/typography/default.tsx',
     headings: 'packages/ui/src/demos/typography/headings.tsx',
     'lead-muted': 'packages/ui/src/demos/typography/lead-muted.tsx',
-  },
-} as const;
-
-export const EXAMPLE_REGISTRY = {
-  accordion: {
-    icons: 'packages/ui/src/examples/accordion/icons.tsx',
-  },
-  avatar: {
-    team: 'packages/ui/src/examples/avatar/team.tsx',
-  },
-  badge: {
-    statuses: 'packages/ui/src/examples/badge/statuses.tsx',
-  },
-  bubble: {
-    attachments: 'packages/ui/src/examples/bubble/attachments.tsx',
-  },
-  button: {
-    toolbar: 'packages/ui/src/examples/button/toolbar.tsx',
-  },
-  card: {
-    stats: 'packages/ui/src/examples/card/stats.tsx',
-  },
-  'context-menu': {
-    'track-list': 'packages/ui/src/examples/context-menu/track-list.tsx',
-  },
-  dialog: {
-    confirm: 'packages/ui/src/examples/dialog/confirm.tsx',
-  },
-  empty: {
-    inbox: 'packages/ui/src/examples/empty/inbox.tsx',
-  },
-  'file-upload': {
-    documents: 'packages/ui/src/examples/file-upload/documents.tsx',
-  },
-  frame: {
-    nested: 'packages/ui/src/examples/frame/nested.tsx',
-  },
-  'icon-tile': {
-    'feature-list': 'packages/ui/src/examples/icon-tile/feature-list.tsx',
-  },
-  input: {
-    'sign-in': 'packages/ui/src/examples/input/sign-in.tsx',
-  },
-  message: {
-    assistant: 'packages/ui/src/examples/message/assistant.tsx',
-  },
-  pagination: {
-    table: 'packages/ui/src/examples/pagination/table.tsx',
-  },
-  switch: {
-    preferences: 'packages/ui/src/examples/switch/preferences.tsx',
-  },
-  tabs: {
-    settings: 'packages/ui/src/examples/tabs/settings.tsx',
-  },
-  timeline: {
-    deployments: 'packages/ui/src/examples/timeline/deployments.tsx',
   },
 } as const;
 
@@ -976,7 +876,6 @@ export const ICON_REGISTRY = {
 export type Family = (typeof FAMILIES)[number]['id'];
 export type ComponentName = keyof typeof COMPONENT_REGISTRY;
 export type DemoName<T extends keyof typeof DEMO_REGISTRY> = keyof (typeof DEMO_REGISTRY)[T];
-export type ExampleName<T extends keyof typeof EXAMPLE_REGISTRY> = keyof (typeof EXAMPLE_REGISTRY)[T];
 export type BrickCategory = keyof typeof BRICK_REGISTRY;
 export type BrickName<T extends BrickCategory> = keyof (typeof BRICK_REGISTRY)[T];
 export type IconName = keyof typeof ICON_REGISTRY;

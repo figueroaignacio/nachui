@@ -1,8 +1,8 @@
 import type { Message } from '@/lib/definitions';
 import { AnimatePresence, motion, useReducedMotion, type Transition } from 'motion/react';
 import { useTranslations } from 'next-intl';
-import { Resizable } from '@repo/ui/components/resizable';
-import { cn } from '@repo/ui/lib/cn';
+import { Resizable } from '@nachui/ui/components/resizable';
+import { cn } from '@nachui/ui/lib/cn';
 import { useRef, useState } from 'react';
 import { useChatResize } from '../hooks/use-chat-resize';
 import { usePanelFocus } from '../hooks/use-panel-focus';

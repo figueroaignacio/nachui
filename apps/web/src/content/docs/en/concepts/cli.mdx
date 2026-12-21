@@ -73,17 +73,17 @@ Adds one or more components from the registry. Requires `nachui.json` to exist (
 - Skips files that are already identical, and asks before replacing a file you changed.
 - Checks the npm packages they need and offers to install the missing ones with your package manager (npm, pnpm, yarn or bun, detected from your lockfile).
 
-For example, `nachui add hybrids/confirm` writes:
+For example, `nachui add form` writes:
 
 ```
 src/
-  hybrids/confirm.tsx
+  components/form.tsx
   components/button.tsx
-  components/dialog.tsx
-  components/input.tsx
+  components/field.tsx
   components/label.tsx
   lib/cn.ts
   lib/motion.ts
+  lib/overlay.ts
 ```
 
 | Flag              | Effect                                                                           |
@@ -111,8 +111,8 @@ Lists all components currently available in the NachUI registry.
 ```
 → button   (ui/button)
     npm: class-variance-authority, motion, react
-→ chat     (hybrids/chat)
-    npm: react
+→ stack    (layout/stack)
+    npm: class-variance-authority, react
 ```
 
 Each entry shows the full name you pass to `add`, `update` and `remove`, the display name, and the npm packages it imports.
@@ -201,13 +201,13 @@ The command looks for the component in every folder under `baseDir` (`ui/`, `ai/
 
 The `nachui.json` file is created by `init` and is required by the `add`, `update`, and `remove` commands.
 
-| Field          | Description                                                                                           |
-| -------------- | ----------------------------------------------------------------------------------------------------- |
-| `style`        | The color format of the theme                                                                         |
-| `baseDir`      | Folder that holds `components/`, `layout/`, `ai/`, `hybrids/`, `icons/` and `lib/`. Defaults to `src` |
-| `tailwind.css` | Path to the stylesheet that holds the theme tokens                                                    |
+| Field          | Description                                                                               |
+| -------------- | ----------------------------------------------------------------------------------------- |
+| `style`        | The color format of the theme                                                             |
+| `baseDir`      | Folder that holds `components/`, `layout/`, `ai/`, `icons/` and `lib/`. Defaults to `src` |
+| `tailwind.css` | Path to the stylesheet that holds the theme tokens                                        |
 
-Files go to `<baseDir>/<family folder>/<name>`: UI elements to `components/`, layout elements to `layout/`, and AI elements, hybrids, icons and helpers to `ai/`, `hybrids/`, `icons/` and `lib/`. That is the same layout as the NachUI source, which is why the relative imports in each file work without edits.
+Files go to `<baseDir>/<family folder>/<name>`: UI elements to `components/`, layout elements to `layout/`, and AI elements, icons and helpers to `ai/`, `icons/` and `lib/`. That is the same layout as the NachUI source, which is why the relative imports in each file work without edits.
 
 Tailwind CSS v4 has no config file, so there is nothing else to point at: the theme lives in CSS variables in your stylesheet.
 

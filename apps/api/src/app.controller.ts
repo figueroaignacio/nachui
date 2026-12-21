@@ -18,17 +18,4 @@ export class AppController {
     if (report.status !== 'ok') res.status(HttpStatus.SERVICE_UNAVAILABLE);
     return report;
   }
-
-  @Get('blame')
-  gitBlame() {
-    return this.appService.getBlameResponse();
-  }
-
-  @Get('inspiration')
-  getQuote(): { author: string; quote: string } {
-    return {
-      author: 'Nacho Figueroa',
-      quote: this.appService.getSecretQuote(),
-    };
-  }
 }

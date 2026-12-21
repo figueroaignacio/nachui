@@ -1,5 +1,5 @@
-import { ArrowUpRightIcon } from '@repo/ui/icons/arrow-up-right';
-import { cn } from '@repo/ui/lib/cn';
+import { ArrowUpRightIcon } from '@nachui/ui/icons/arrow-up-right';
+import { cn } from '@nachui/ui/lib/cn';
 
 export const tileClassName =
   'group/tile bg-island hover:bg-island-hover focus-visible:ring-ring focus-visible:ring-offset-page flex flex-col rounded-lg p-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none shadow-xs';

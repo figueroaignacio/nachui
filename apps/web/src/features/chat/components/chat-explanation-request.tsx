@@ -1,6 +1,6 @@
-import { ArrowUpRightIcon } from '@repo/ui/icons/arrow-up-right';
-import { BookIcon } from '@repo/ui/icons/book';
-import { cn } from '@repo/ui/lib/cn';
+import { ArrowUpRightIcon } from '@nachui/ui/icons/arrow-up-right';
+import { BookIcon } from '@nachui/ui/icons/book';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 
 interface ChatExplanationRequestProps {

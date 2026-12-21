@@ -1,7 +1,7 @@
 import { ChatLauncher } from '@/features/chat/components/chat-launcher';
 import { DocsIsland } from '@/features/navigation/components/docs-island';
 import { Sidebar } from '@/features/navigation/components/sidebar';
-import { Grid } from '@repo/ui/layout/grid';
+import { Grid } from '@nachui/ui/layout/grid';
 
 export default function DocsLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -6,11 +6,11 @@
 - Import with `../../components/<name>` and icons from `../../icons/<icon>`; the docs rewrite those to `@/components/...` and `@/icons/...`.
 - `'use client'` when the demo reads a subcomponent (`Select.Item`) or uses hooks; `apps/web/scripts/check-demos.mjs` fails otherwise.
 - Realistic English copy, deterministic render (no `Date.now()` in render; compute dates in an effect or take a fixed `defaultMonth`).
-- After adding or renaming a demo: `pnpm --filter @repo/ui generate:registry`.
+- After adding or renaming a demo: `pnpm --filter @nachui/ui generate:registry`.
 
 ## Pages
 
-- `apps/web/src/content/docs/{en,es}/elements/<family>/<name>.mdx`, where family is `ui`, `layout`, `ai` or `hybrids`.
+- `apps/web/src/content/docs/{en,es}/elements/<family>/<name>.mdx`, where family is `ui`, `layout` or `ai`.
 - Frontmatter: `title`, `description`, `published: true`, `date`, `locale`, `toc.visible`. Quote any value that contains `: `.
 - Sections, in this order: preview, Installation (`<ComponentInstallTabs component="<name>" />`), Anatomy (`import { X } from '@/components/<name>';`), Composition (a `tree` block), Variants (one `<ComponentPreview component="<name>" demo="<demo>" />` each), Keyboard, Accessibility, API Reference (one table per part). `combobox.mdx` is the model.
 - In JSX on the page, use the flat names of client compound components (`TabsList`); code blocks can show `X.Part`.
@@ -30,4 +30,4 @@ A published page is served, without extra work, at:
 - `/api/docs` (JSON catalog),
 - `/llms.txt`, under its family section (`apps/web/src/app/llms.txt/route.ts`).
 
-Check the `.md` URL and `/llms.txt` on the dev server before reporting. The docs assistant's index only updates when `pnpm --filter @repo/ai ingest` runs, which needs env files; say so in the report instead of running it.
+Check the `.md` URL and `/llms.txt` on the dev server before reporting. The docs assistant's index only updates when `pnpm --filter @nachui/ai ingest` runs, which needs env files; say so in the report instead of running it.

@@ -1,7 +1,7 @@
 'use client';
 
-import { Accordion } from '@repo/ui/components/accordion';
-import { Stack } from '@repo/ui/layout/stack';
+import { Accordion } from '@nachui/ui/components/accordion';
+import { Stack } from '@nachui/ui/layout/stack';
 import { useTranslations } from 'next-intl';
 
 interface FaqItem {

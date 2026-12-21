@@ -1,0 +1,104 @@
+# The workspace of this project: every field of ENT-16, at its default.
+# https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/workspace.md
+# Replace each <placeholder>; a field left at its default can stay as it is.
+
+project: nachui                      # the name, used as the repo prefix
+mode: mono                              # mono: one repo with spec/, apps/, packages/ (default, DEC-22) · split: only for the cases in ARCH-03
+language: en                            # the language of the prose; names are always in English (RULE-05)
+
+paths:
+  spec: spec                            # the spec's folder: pedd and OpenPEDD Cloud read it there, on the base branch
+
+repos:                                  # in mono, only code: the one repo
+  code: [figueroaignacio/nachui]
+#  spec: <owner>/nachui-spec         # split only: the spec and this file
+#  help: <owner>/nachui-help         # split only, when the help is not in a code repo
+#  docs: <owner>/nachui-docs         # split only, when the docs are not in a code repo
+
+components:                             # each app and package, its path, and the modules it implements; the code index is built from it
+  - { path: apps/api, modules: [] }
+  - { path: apps/storybook, modules: [] }
+  - { path: apps/studio, modules: [] }
+  - { path: apps/web, modules: [] }
+  - { path: packages/ai, modules: [] }
+  - { path: packages/brand, modules: [] }
+  - { path: packages/cli, modules: [] }
+  - { path: packages/db, modules: [] }
+  - { path: packages/eslint-config, modules: [] }
+  - { path: packages/mcp, modules: [] }
+  - { path: packages/registry-client, modules: [] }
+  - { path: packages/typescript-config, modules: [] }
+  - { path: packages/ui, modules: [] }
+
+run:                                    # how to run it locally
+  command: pnpm dev                     # turbo runs every app's dev task (DEC-41)
+#  test_user: E2E_TEST_USER             # the name of the test user's variable, never its value; NachUI has no test user yet
+
+tools: {}                               # the tool chosen for each capability a stage needs; pedd doctor lists them
+#  research: <tool>                     # e.g. firecrawl
+#  design_system: <tool>
+#  browser: <tool>
+#  e2e: <tool>
+#  mutation: <tool>
+#  flags: <tool>
+#  observability: <tool>
+#  tracker: <tool>
+#  web_guidance: { tool: modern-web-guidance, version: <x.y.z>, browsers: baseline-widely-available }  # or baseline-<year>; DEC-36
+
+references: []                          # other specs this one builds on, read-only (ARCH-03, several specs)
+
+publish:                                # which artifacts the project has, and where; only what is declared is generated
+  docs: { path: apps/web, url: https://nachui.tech/docs }   # the docs site is the product's public face; no help center yet
+
+locales: [en, es]                           # the languages of the interface; the first is the base, always en (DEC-21). Add the prose's language (es) to show names in it; each is a Glossary column (DEC-33)
+
+environments:                           # where code runs, in order; one marked public (ARCH-08)
+  - { name: production, branch: main, public: true }
+
+branches:                               # ARCH-06
+  base: main                            # where finished changes land; main, as OpenPEDD's own workspace
+  change: "{prefix}/{slug}"             # feat/, fix/ or chore/, by track; its stages and tasks are commits
+  edit: "edit/{change}-{n}"             # one per edit to an agreed request
+
+models:
+  profile: balanced                     # max · balanced (default) · economy (DEC-07)
+  overrides:
+    design: { judge: sonnet }           # the design judge reads screenshots (DEC-37)
+
+stages:
+  architect: { mode: guided }           # guided (default) · delegated (DEC-08)
+
+agents:
+  finder: claude -p --allowedTools Read,Grep,Glob --disallowedTools Edit,Write,Bash,NotebookEdit   # pedd sweep's finders: read only (ARCH-16)
+
+runners:                                # where each stage runs: local · cloud · self-hosted (DEC-18, ARCH-12)
+  specify: { runner: local }
+  architect: { runner: local }
+  design: { runner: local }
+  plan: { runner: local }
+  build: { runner: local }              # a team of one: no cloud environment yet
+  verify: { runner: local }
+
+review:                                 # ARCH-13
+  blocking: high                        # the lowest severity that blocks
+  ci: true                              # the judges run on every PR
+
+team:                                   # who holds each role (ENT-24): per GitHub login, git email and roles; read by the gates and pedd time
+  figueroaignacio:
+    email: ignaciofigueroadev@gmail.com
+    roles: [product-manager, engineer, product-designer, frontend-engineer, design-engineer, user-researcher, accessibility-specialist, qa-engineer, content-designer, brand-designer, design-systems-engineer, performance-analyst]
+
+views:                                  # files in the code a view reads instead of a spec table (ENT-02)
+  data-model: { path: packages/db/schema.sql, format: sql, schemas: [public] }   # written by pnpm --filter @nachui/db db:export from the Drizzle schema (DEC-39)
+#  security:
+#    permissions: { path: <path>, format: toml }   # role → action → yes · group · own · no
+#    policies: { path: <migrations dir>, format: sql }  # each CREATE POLICY … ON <table>
+#  data-model: { path: supabase/schemas, format: sql, schemas: [public] }  # or database.types.ts, format: supabase-ts (DEC-39)
+
+budgets:                                # tokens per document, by layer or by folder (RULE-04); a folder wins over its layer
+#  foundations/business-map/: 8000     # the default: a business map with every process's steps
+  modules: 4000
+  foundations: 2000
+  glossary: 4000
+  decisions: 1000
+  open: 2000

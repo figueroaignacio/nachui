@@ -5,7 +5,7 @@ Engineering rules on top of `AGENTS.md`. Accessibility basics live in `.agents/s
 ## Portability (`packages/ui`)
 
 - Components run in any React 19 setup: no `next/*`, no router, no framework APIs. `react-dom` is fine (`flushSync`, `useFormStatus`, portals).
-- Relative imports only (`../lib/cn`), `import type` for types, no unused imports. The CLI installs files into `src/{components,layout,ai,hybrids,icons,lib}` and they must work unchanged.
+- Relative imports only (`../lib/cn`), `import type` for types, no unused imports. The CLI installs files into `src/{components,layout,ai,icons,lib}` and they must work unchanged.
 - `'use client'` only when the file uses hooks or DOM APIs.
 - Deterministic render: `React.useId()` for ids, never `Math.random()` or `Date.now()` in render. Dates come from `lib/date.ts` (`YYYY-MM-DD` strings).
 

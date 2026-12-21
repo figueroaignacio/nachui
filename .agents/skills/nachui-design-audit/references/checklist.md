@@ -15,15 +15,15 @@ Compare each capture with `DESIGN.md` and with the closest component that alread
 | Dark mode | Unreadable text or borders, light-only images, a `dark:` variant that leaks into a light preview | `DESIGN.md` §5 Dark Mode |
 | RTL | Physical classes, chevrons that don't flip, arrow keys that don't invert | `check:logical`, `lib/direction.ts` |
 | API | Same concept with different prop names (`onChange` vs `onValueChange`), missing `data-slot`/`data-state`, controlled pair not through `useControllableState` | `select.tsx`, `nachui-component-authoring` |
-| Copy | Em or en dashes, title case, AI boilerplate, en/es pages that say different things, missing Spanish page | `CLAUDE.md` copy rule, guidelines/writing |
+| Copy | Em or en dashes, title case, AI boilerplate, en/es pages that say different things, missing Spanish page | `AGENTS.md` copy rule, guidelines/writing |
 | Docs | Page sections out of order, demo missing for a documented variant, keyboard table that doesn't match behaviour, page missing from `llms.txt` | `nachui-component-authoring` docs reference |
 | Accessibility | Contrast under AA, icon buttons without a name, meaning only in color, keyboard dead ends | `.agents/skills/accessibility`, `scripts/theme-contrast.test.ts` |
 
 Quick signals before capturing:
 
 ```bash
-pnpm --filter @repo/ui check:logical
-grep -rnE "#[0-9a-fA-F]{3,6}\b|bg-white|text-black|shadow-(xl|2xl)" packages/ui/src/{components,layout,ai,hybrids}
+pnpm --filter @nachui/ui check:logical
+grep -rnE "#[0-9a-fA-F]{3,6}\b|bg-white|text-black|shadow-(xl|2xl)" packages/ui/src/{components,layout,ai}
 grep -rn "—\|–" apps/web/src/content
 ```
 

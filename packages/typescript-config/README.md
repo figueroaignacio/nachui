@@ -1,4 +1,4 @@
-# TypeScript Configuration (@repo/typescript-config)
+# TypeScript Configuration (@nachui/typescript-config)
 
 [English] | [Español](./README.es.md)
 
@@ -10,7 +10,7 @@ Each workspace can extend the base configuration in its `tsconfig.json`:
 
 ```json
 {
-  "extends": "@repo/typescript-config/base.json",
+  "extends": "@nachui/typescript-config/base.json",
   "compilerOptions": {
     "outDir": "dist"
   }

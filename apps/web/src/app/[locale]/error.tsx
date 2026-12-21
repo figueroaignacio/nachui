@@ -1,9 +1,9 @@
 'use client';
 
 import { GITHUB_ISSUES_URL } from '@/lib/domains';
-import { Button, buttonVariants } from '@repo/ui/components/button';
-import { Typography } from '@repo/ui/components/typography';
-import { Flex } from '@repo/ui/layout/flex';
+import { Button, buttonVariants } from '@nachui/ui/components/button';
+import { Typography } from '@nachui/ui/components/typography';
+import { Flex } from '@nachui/ui/layout/flex';
 import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 

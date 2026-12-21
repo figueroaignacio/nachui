@@ -4,11 +4,11 @@ import type * as React from 'react';
 
 import { useTranslations } from 'next-intl';
 
-import { Accordion } from '@repo/ui/components/accordion';
-import { Tree } from '@repo/ui/components/tree';
-import { Table } from '@repo/ui/components/table';
-import { Tabs } from '@repo/ui/components/tabs';
-import { cn } from '@repo/ui/lib/cn';
+import { Accordion } from '@nachui/ui/components/accordion';
+import { Tree } from '@nachui/ui/components/tree';
+import { Table } from '@nachui/ui/components/table';
+import { Tabs } from '@nachui/ui/components/tabs';
+import { cn } from '@nachui/ui/lib/cn';
 
 export const MdxTabs = Tabs;
 export const MdxTabsContent = Tabs.Content;

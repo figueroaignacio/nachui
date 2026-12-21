@@ -5,7 +5,10 @@
   "compilerOptions": {
     "builder": "webpack",
     "deleteOutDir": true,
-    "assets": [{ "include": "modules/themes/css/**/*.css", "watchAssets": true }]
+    "assets": [
+      { "include": "modules/themes/css/**/*.css", "watchAssets": true },
+      { "include": "modules/registry/registry.json", "watchAssets": true }
+    ]
   },
   "exec": "node -r dotenv/config"
 }

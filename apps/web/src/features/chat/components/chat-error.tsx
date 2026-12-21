@@ -1,6 +1,6 @@
-import { Button } from '@repo/ui/components/button';
-import { Callout } from '@repo/ui/components/callout';
-import { RefreshIcon } from '@repo/ui/icons/refresh';
+import { Button } from '@nachui/ui/components/button';
+import { Callout } from '@nachui/ui/components/callout';
+import { RefreshIcon } from '@nachui/ui/icons/refresh';
 import { useTranslations } from 'next-intl';
 import type { ChatErrorCode } from '../lib/chat-error';
 

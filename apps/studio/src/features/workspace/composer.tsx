@@ -1,6 +1,6 @@
 'use client';
 
-import { PromptInput, type PromptInputStatus } from '@repo/ui/ai/prompt-input';
+import { PromptInput, type PromptInputStatus } from '@nachui/ui/ai/prompt-input';
 import * as React from 'react';
 import { ModelPicker } from '@/features/shell/model-picker';
 import { COPY, MESSAGE_MAX_CHARS } from '@/lib/copy';

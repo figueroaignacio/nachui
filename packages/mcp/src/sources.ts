@@ -1,4 +1,4 @@
-import type { RegistryEntry, RegistryItem, ThemeAssets } from '@repo/registry-client';
+import type { RegistryEntry, RegistryItem, ThemeAssets } from '@nachui/registry-client';
 
 export type { RegistryEntry, RegistryItem, ThemeAssets };
 

@@ -1,0 +1,73 @@
+# The checks on every pull request (ARCH-13): the branch check first, then the spec checks.
+# pedd runs from OpenPEDD's repository at a pinned tag; a new version reaches this project when the
+# tag here is bumped, in a reviewed PR.
+name: pedd
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pedd-${{ github.event.pull_request.number }}
+  cancel-in-progress: true # only the last commit counts
+
+env:
+  PEDD_VERSION: db0a8107fa4aed2ac6d943e3e4501f7aac2a40fa # OpenPEDD main at pedd 0.23.0; the repo has no cli-v* tag yet
+  PEDD: node .pedd/openpedd/packages/cli/bin/pedd.mjs
+
+jobs:
+  branch:
+    name: Branch check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0 # every branch, to see where this one was cut from
+      - uses: actions/checkout@v4
+        with:
+          repository: openpedd/openpedd
+          ref: ${{ env.PEDD_VERSION }}
+          path: .pedd/openpedd
+          token: ${{ secrets.OPENPEDD_TOKEN }} # openpedd/openpedd is private until the trademark is filed (DEC-11)
+      - uses: pnpm/action-setup@v4 # the version OpenPEDD's package.json names
+        with:
+          package_json_file: .pedd/openpedd/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22 # pnpm 11 needs 22.13 or later
+      - run: pnpm install --frozen-lockfile --dir .pedd/openpedd
+      - name: pedd branch check
+        run: $PEDD branch check --head "$HEAD_REF" --target "$BASE_REF"
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+
+  check:
+    name: Spec checks
+    needs: branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: openpedd/openpedd
+          ref: ${{ env.PEDD_VERSION }}
+          path: .pedd/openpedd
+          token: ${{ secrets.OPENPEDD_TOKEN }} # openpedd/openpedd is private until the trademark is filed (DEC-11)
+      - uses: pnpm/action-setup@v4 # the version OpenPEDD's package.json names
+        with:
+          package_json_file: .pedd/openpedd/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22 # pnpm 11 needs 22.13 or later
+      - run: pnpm install --frozen-lockfile --dir .pedd/openpedd
+      - name: pedd check
+        run: $PEDD check --only size,status,criteria,locked,diagrams,screens,items,business,loose,team,commits --against "origin/$BASE_REF" # a document over budget fails if it grew, a loose item if the PR adds or touches it
+        env:
+          BASE_REF: ${{ github.base_ref }}

@@ -32,11 +32,6 @@
         "href": "/components"
       },
       {
-        "title": "Bloques",
-        "description": "Páginas enteras, como login o precios, listas para copiar en tu app.",
-        "href": "/bricks/login"
-      },
-      {
         "title": "Íconos",
         "description": "Un set de íconos dibujado sobre la misma grilla que los componentes.",
         "href": "/docs/elements/icons"

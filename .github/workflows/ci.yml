@@ -38,11 +38,17 @@ jobs:
       - name: Test
         run: pnpm test
 
-      - name: Docs checks (registry, navigation, demos)
-        run: pnpm checks
+      - name: Script tests
+        run: pnpm test:scripts
+
+      - name: API e2e tests
+        run: pnpm --filter @nachui/api test:e2e
+
+      - name: Catalog checks (tokens, registry, comments, logical classes)
+        run: pnpm --filter @nachui/ui checks
 
       - name: Build
-        run: pnpm turbo run build --filter=web --filter=api --filter=studio
+        run: pnpm turbo run build --filter=@nachui/web --filter=@nachui/api --filter=@nachui/studio
 
   browser:
     name: Browser tests (Chromium, Firefox, WebKit)
@@ -66,9 +72,9 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: Install browsers
-        run: pnpm --filter @repo/ui exec playwright install --with-deps chromium firefox webkit
+        run: pnpm --filter @nachui/ui exec playwright install --with-deps chromium firefox webkit
 
       - name: Browser tests
-        run: pnpm --filter @repo/ui test:browser
+        run: pnpm --filter @nachui/ui test:browser
         env:
           VITEST_BROWSERS: chromium,firefox,webkit

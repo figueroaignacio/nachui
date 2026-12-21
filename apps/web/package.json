@@ -1,5 +1,5 @@
 {
-  "name": "web",
+  "name": "@nachui/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -12,22 +12,22 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@ai-sdk/react": "^4.0.55",
+    "@ai-sdk/react": "catalog:",
     "@vercel/analytics": "^2.0.1",
-    "ai": "^7.0.52",
-    "motion": "^12.43.0",
+    "ai": "catalog:",
+    "motion": "catalog:",
     "nach-themes": "^4.0.1",
-    "next": "16.3.0",
+    "next": "catalog:",
     "next-intl": "^4.13.5",
     "prism-react-renderer": "^2.4.1",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "react-markdown": "^10.1.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1",
     "unist-util-visit": "^5.1.0",
-    "zod": "^4.4.3",
+    "zod": "catalog:",
     "zustand": "^5.0.14"
   },
   "devDependencies": {
@@ -35,15 +35,15 @@
     "@content-collections/core": "^0.15.2",
     "@content-collections/mdx": "^0.2.2",
     "@content-collections/next": "^0.2.11",
-    "@repo/eslint-config": "workspace:*",
-    "@repo/ui": "workspace:*",
-    "@tailwindcss/postcss": "^4.3.3",
-    "@types/node": "^26.1.2",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
+    "@nachui/eslint-config": "workspace:*",
+    "@nachui/ui": "workspace:*",
+    "@tailwindcss/postcss": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "github-slugger": "^2.0.0",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2",
-    "vitest": "^4.1.8"
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

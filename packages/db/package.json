@@ -1,5 +1,5 @@
 {
-  "name": "@repo/db",
+  "name": "@nachui/db",
   "version": "1.0.0",
   "description": "",
   "main": "./dist/index.js",
@@ -14,8 +14,10 @@
   },
   "scripts": {
     "build": "tsup",
+    "lint": "eslint . --max-warnings 0",
     "dev": "tsup --watch",
     "db:generate": "drizzle-kit generate",
+    "db:export": "drizzle-kit export > schema.sql",
     "db:migrate": "pnpm exec tsx --env-file=.env src/migrate.ts",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
@@ -29,11 +31,13 @@
     "postgres": "^3.4.9"
   },
   "devDependencies": {
-    "@repo/typescript-config": "workspace:*",
-    "@types/node": "^25.9.2",
+    "@nachui/eslint-config": "workspace:*",
+    "@nachui/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
     "drizzle-kit": "^0.31.10",
-    "tsup": "^8.5.1",
-    "tsx": "^4.22.4",
-    "typescript": "^6.0.3"
+    "eslint": "catalog:",
+    "tsup": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
   }
 }

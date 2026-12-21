@@ -1,7 +1,7 @@
 'use client';
 
-import { Sidebar } from '@repo/ui/components/sidebar';
-import { cn } from '@repo/ui/lib/cn';
+import { Sidebar } from '@nachui/ui/components/sidebar';
+import { cn } from '@nachui/ui/lib/cn';
 import * as React from 'react';
 import { PageSkeleton } from './page-skeleton';
 import { ProjectsProvider } from './projects-store';

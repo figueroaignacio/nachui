@@ -1,9 +1,9 @@
 'use client';
 
-import { Avatar } from '@repo/ui/components/avatar';
-import { DropdownMenu } from '@repo/ui/components/dropdown-menu';
-import { ChevronsUpDownIcon } from '@repo/ui/icons/chevrons-up-down';
-import { cn } from '@repo/ui/lib/cn';
+import { Avatar } from '@nachui/ui/components/avatar';
+import { DropdownMenu } from '@nachui/ui/components/dropdown-menu';
+import { ChevronsUpDownIcon } from '@nachui/ui/icons/chevrons-up-down';
+import { cn } from '@nachui/ui/lib/cn';
 import { useRouter } from 'next/navigation';
 import { useSession } from './session';
 

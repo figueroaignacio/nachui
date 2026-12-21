@@ -1,9 +1,9 @@
 import { useDocsNavigation } from '@/features/navigation/hooks/use-docs-navigation';
 import { Link } from '@/i18n/navigation';
-import { ChevronLeftIcon } from '@repo/ui/icons/chevron-left';
-import { ChevronRightIcon } from '@repo/ui/icons/chevron-right';
-import { Flex } from '@repo/ui/layout/flex';
-import { Stack } from '@repo/ui/layout/stack';
+import { ChevronLeftIcon } from '@nachui/ui/icons/chevron-left';
+import { ChevronRightIcon } from '@nachui/ui/icons/chevron-right';
+import { Flex } from '@nachui/ui/layout/flex';
+import { Stack } from '@nachui/ui/layout/stack';
 import { useTranslations } from 'next-intl';
 
 type DocsPaginationProps = {

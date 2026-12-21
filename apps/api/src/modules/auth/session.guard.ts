@@ -6,7 +6,7 @@ import {
   ServiceUnavailableException,
   UnauthorizedException,
 } from '@nestjs/common';
-import type { StudioUser } from '@repo/db';
+import type { StudioUser } from '@nachui/db';
 import type { Request } from 'express';
 import { AuthService } from './auth.service';
 import { parseCookies, SESSION_COOKIE } from './cookies';

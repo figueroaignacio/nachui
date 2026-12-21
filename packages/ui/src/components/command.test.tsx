@@ -11,9 +11,9 @@ afterEach(() => {
 
 describe('Command', () => {
   it('renders the command and default prefix', () => {
-    render(<Command command="npm install @repo/ui" />);
+    render(<Command command="npm install @nachui/ui" />);
 
-    expect(screen.getByText('npm install @repo/ui')).toBeInTheDocument();
+    expect(screen.getByText('npm install @nachui/ui')).toBeInTheDocument();
     expect(screen.getByText('$')).toBeInTheDocument();
   });
 

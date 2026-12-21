@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   buildCatalogGraph,
-  findStaleSlugs,
   npmPackageName,
   parseImportSpecifiers,
   resolveRelativeImport,
@@ -13,9 +12,7 @@ const dirFamilies = new Map([
   ['components', 'ui'],
   ['layout', 'layout'],
   ['ai', 'ai'],
-  ['hybrids', 'hybrids'],
   ['lib', 'lib'],
-  ['hooks', 'hooks'],
 ]);
 
 describe('parseImportSpecifiers', () => {
@@ -76,13 +73,13 @@ describe('npmPackageName', () => {
 });
 
 describe('resolveRelativeImport', () => {
-  const files = new Set(['lib/cn.ts', 'components/button.tsx', 'hooks/index.ts']);
+  const files = new Set(['lib/cn.ts', 'components/button.tsx', 'lib/index.ts']);
   const exists = (file: string) => files.has(file);
 
   it('tries .ts then .tsx', () => {
     assert.equal(resolveRelativeImport('components/x.tsx', '../lib/cn', exists), 'lib/cn.ts');
     assert.equal(
-      resolveRelativeImport('hybrids/chat.tsx', '../components/button', exists),
+      resolveRelativeImport('ai/chat.tsx', '../components/button', exists),
       'components/button.tsx',
     );
     assert.equal(
@@ -92,7 +89,7 @@ describe('resolveRelativeImport', () => {
   });
 
   it('falls back to index files', () => {
-    assert.equal(resolveRelativeImport('components/x.tsx', '../hooks', exists), 'hooks/index.ts');
+    assert.equal(resolveRelativeImport('components/x.tsx', '../lib', exists), 'lib/index.ts');
   });
 
   it('refuses paths outside src and missing files', () => {
@@ -194,7 +191,7 @@ describe('buildCatalogGraph', () => {
   it('reports unresolvable imports, workspace packages and wrong extensions', () => {
     const graph = graphFor(
       {
-        'components/a.tsx': "import { x } from './missing';\nimport { y } from '@repo/ui';",
+        'components/a.tsx': "import { x } from './missing';\nimport { y } from '@nachui/ui';",
         'components/b.tsx': "import { z } from '../lib/jsx-helper';",
         'lib/jsx-helper.tsx': '',
       },
@@ -203,16 +200,7 @@ describe('buildCatalogGraph', () => {
 
     assert.equal(graph.errors.length, 3);
     assert.match(graph.errors.join('\n'), /cannot resolve '\.\/missing'/);
-    assert.match(graph.errors.join('\n'), /workspace package @repo\/ui/);
+    assert.match(graph.errors.join('\n'), /workspace package @nachui\/ui/);
     assert.match(graph.errors.join('\n'), /lib family must use \.ts/);
-  });
-});
-
-describe('findStaleSlugs', () => {
-  it('returns rows with no synced item', () => {
-    assert.deepEqual(findStaleSlugs(['ui/old', 'ui/button', 'button'], ['ui/button']), [
-      'button',
-      'ui/old',
-    ]);
   });
 });

@@ -26,7 +26,7 @@ Model files: `select.tsx` (popup with a list), `dialog.tsx` (modal, `asChild`), 
 
 - Variants with `cva`, merged with `cn(variants({ size }), className)`. Export the variants when another component reuses them (`toggleVariants`).
 - Tokens only, values from `DESIGN.md` §4: controls `rounded-md` and `h-8/h-9/h-10`, floating surfaces `bg-popover border-border rounded-md shadow-md p-1`, items `rounded-sm px-2 py-1.5 text-sm` with `bg-muted` on highlight, focus `focus-visible:ring-2 ring-ring ring-offset-2 ring-offset-background`, disabled `opacity-40 pointer-events-none`.
-- Logical classes (`ps`, `me`, `start`, `end`, `border-s`, `rounded-e`); `pnpm --filter @repo/ui check:logical` fails on physical ones.
+- Logical classes (`ps`, `me`, `start`, `end`, `border-s`, `rounded-e`); `pnpm --filter @nachui/ui check:logical` fails on physical ones.
 - Motion from `lib/motion` only, with `useReducedMotion()`.
 
 ## Data attributes

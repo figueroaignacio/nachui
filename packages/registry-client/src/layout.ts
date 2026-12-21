@@ -1,13 +1,5 @@
 import path from 'node:path';
-import families from '@repo/ui/families.json';
-
-export const FAMILY_DIRS: Readonly<Record<string, string>> = Object.fromEntries([
-  ...families.families.map((family) => [family.id, family.installDir]),
-  ['icons', families.iconsDir.replace(/^src\//, '')],
-  ...families.supportFamilies.map((family) => [family, family]),
-]);
-
-export const SUPPORT_FAMILIES: ReadonlySet<string> = new Set(families.supportFamilies);
+import { FAMILY_DIRS, SUPPORT_FAMILIES } from './families';
 
 const SEGMENT = /^[a-z0-9-]+$/;
 const SLUG = /^[a-z0-9-]+(\/[a-z0-9-]+)?$/;

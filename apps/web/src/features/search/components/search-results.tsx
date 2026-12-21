@@ -1,11 +1,11 @@
 import { Link } from '@/i18n/navigation';
 import { ScrollShadow } from '@/components/scroll-fade';
 import type { DocBadge, DocSection, SearchResultItem } from '@/lib/definitions';
-import { Button } from '@repo/ui/components/button';
-import { Dialog } from '@repo/ui/components/dialog';
-import { Empty } from '@repo/ui/components/empty';
-import { SearchIcon } from '@repo/ui/icons/search';
-import { cn } from '@repo/ui/lib/cn';
+import { Button } from '@nachui/ui/components/button';
+import { Dialog } from '@nachui/ui/components/dialog';
+import { Empty } from '@nachui/ui/components/empty';
+import { SearchIcon } from '@nachui/ui/icons/search';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
 

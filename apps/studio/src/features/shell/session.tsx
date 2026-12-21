@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@repo/ui/components/button';
+import { Button } from '@nachui/ui/components/button';
 import { usePathname, useRouter } from 'next/navigation';
 import * as React from 'react';
 import { ApiError, studioApi } from '@/lib/api';

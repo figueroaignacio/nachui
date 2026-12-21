@@ -1,8 +1,9 @@
 import path from 'node:path';
+import families from '../../packages/ui/families.json';
 
 export type DirFamilies = ReadonlyMap<string, string>;
 
-export const MODULE_FAMILIES: ReadonlySet<string> = new Set(['lib', 'hooks']);
+export const MODULE_FAMILIES: ReadonlySet<string> = new Set(families.supportFamilies);
 
 export interface CatalogItem {
   slug: string;
@@ -128,7 +129,7 @@ export function buildCatalogGraph(options: {
       if (!isRelativeSpecifier(specifier)) {
         const pkg = npmPackageName(specifier);
         if (!pkg) continue;
-        if (pkg.startsWith('@repo/')) {
+        if (pkg.startsWith('@nachui/')) {
           errors.push(`${file}: imports the workspace package ${pkg}, which users cannot install`);
           continue;
         }
@@ -166,9 +167,4 @@ export function buildCatalogGraph(options: {
     items: [...items.values()].sort((a, b) => a.slug.localeCompare(b.slug)),
     errors,
   };
-}
-
-export function findStaleSlugs(dbSlugs: string[], syncedSlugs: Iterable<string>): string[] {
-  const synced = new Set(syncedSlugs);
-  return dbSlugs.filter((slug) => !synced.has(slug)).sort();
 }

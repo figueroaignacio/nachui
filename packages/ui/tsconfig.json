@@ -1,13 +1,15 @@
 {
-  "extends": "@repo/typescript-config/react-library.json",
+  "extends": "@nachui/typescript-config/react-library.json",
   "compilerOptions": {
     "rootDir": ".",
     "outDir": "dist",
     "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "types": ["vitest/globals", "@testing-library/jest-dom"]
   },
-  "include": ["src", "__mocks__", "test-utils", "vitest.setup.ts"],
+  "include": ["src", "tokens/lib", "__mocks__", "test-utils", "vitest.setup.ts"],
   "exclude": ["node_modules", "dist"]
 }

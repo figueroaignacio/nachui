@@ -1,9 +1,9 @@
 'use client';
 
 import { useChat } from '@ai-sdk/react';
-import { Button } from '@repo/ui/components/button';
-import { Callout } from '@repo/ui/components/callout';
-import { Skeleton } from '@repo/ui/components/skeleton';
+import { Button } from '@nachui/ui/components/button';
+import { Callout } from '@nachui/ui/components/callout';
+import { Skeleton } from '@nachui/ui/components/skeleton';
 import { DefaultChatTransport, type UIMessage } from 'ai';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';

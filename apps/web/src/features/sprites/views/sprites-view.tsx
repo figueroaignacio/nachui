@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
-import { Sprite } from '@repo/ui/components/sprite';
-import { Separator } from '@repo/ui/components/separator';
+import { Sprite } from '@nachui/ui/components/sprite';
+import { Separator } from '@nachui/ui/components/separator';
 import { getTranslations } from 'next-intl/server';
 import { CAST } from '../lib/cast';
 

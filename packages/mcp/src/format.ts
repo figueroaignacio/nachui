@@ -1,4 +1,4 @@
-import { FAMILY_DIRS, SUPPORT_FAMILIES } from '@repo/registry-client';
+import { FAMILY_DIRS, SUPPORT_FAMILIES } from '@nachui/registry-client';
 
 import type { RegistryEntry } from './sources';
 

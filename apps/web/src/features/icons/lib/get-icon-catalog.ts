@@ -1,5 +1,5 @@
 import { fromRepoRoot } from '@/lib/repo-root';
-import { ICON_REGISTRY } from '@repo/ui/registry';
+import { ICON_REGISTRY } from '@nachui/ui/registry';
 import fs from 'fs';
 import { ICON_CATALOG, iconComponentName, type IconEntry } from './icons';
 

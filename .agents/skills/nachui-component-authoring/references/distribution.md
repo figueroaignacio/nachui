@@ -2,20 +2,19 @@
 
 ## Registry files
 
-`pnpm --filter @repo/ui generate:registry` runs `packages/ui/scripts/generate-registry.mjs`, which scans the families listed in `packages/ui/families.json` and writes:
+`pnpm --filter @nachui/ui generate:registry` runs `packages/ui/scripts/generate-registry.mjs`, which scans the families listed in `packages/ui/families.json` and writes:
 
 - `packages/ui/src/lib/registry.ts`
 - `apps/web/src/generated/demo-registry.tsx`
-- `apps/web/src/generated/example-registry.tsx`
 - `apps/web/src/generated/icon-registry.tsx`
 
-Never edit them by hand. `pnpm --filter @repo/ui check:registry` fails when they are stale.
+Never edit them by hand. `pnpm --filter @nachui/ui check:registry` fails when they are stale.
 
 ## How the CLI installs it
 
-- `pnpm registry:sync` (root, `scripts/sync-registry.ts`) pushes each item's source, npm dependencies and `registryDependencies` to Postgres. Every relative import becomes a registry dependency, so a component that imports `../lib/floating` installs that file too.
-- Run `pnpm registry:sync --dry-run` first; `--prune` deletes rows whose source is gone. It needs `packages/db/.env`: if it is missing, tell the user to run it rather than looking for credentials.
-- The CLI (`packages/cli`, commands `init`, `add`, `list`, `remove`, `update`) installs into `<baseDir>/<family dir>/` (`src/components`, `src/layout`, `src/ai`, `src/hybrids`, `src/icons`, `src/lib`), mirroring `packages/ui/src`, so relative imports keep working.
+- `scripts/build-registry.ts` runs before every API `build` and `dev` and writes `apps/api/src/modules/registry/registry.json` (gitignored) with each item's source, npm dependencies and `registryDependencies`. Every relative import becomes a registry dependency, so a component that imports `../lib/floating` installs that file too.
+- There is nothing to sync: a component reaches the CLI when the API is deployed. `pnpm checks` fails when an import can't be installed.
+- The CLI (`packages/cli`, commands `init`, `add`, `list`, `remove`, `update`) installs into `<baseDir>/<family dir>/` (`src/components`, `src/layout`, `src/ai`, `src/icons`, `src/lib`), mirroring `packages/ui/src`, so relative imports keep working.
 - A bare name that exists in two families (`toggle` is a component and an icon) needs the qualified slug: `nachui add ui/toggle`.
 
 ## Closing checks (once, at the end)
@@ -25,8 +24,8 @@ pnpm checks                                   # tokens, registry, comments, logi
 pnpm check-types
 pnpm lint
 pnpm test
-pnpm --filter @repo/ui test:browser           # when behaviour changed
-pnpm turbo run build --filter=web             # when docs or routes changed
+pnpm --filter @nachui/ui test:browser           # when behaviour changed
+pnpm turbo run build --filter=@nachui/web             # when docs or routes changed
 ```
 
 A red result goes in the report with its output. Fix it; never weaken a check to make it pass.

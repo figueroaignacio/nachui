@@ -1,4 +1,4 @@
-import { cn } from '@repo/ui/lib/cn';
+import { cn } from '@nachui/ui/lib/cn';
 
 interface LogoProps {
   withText?: boolean;

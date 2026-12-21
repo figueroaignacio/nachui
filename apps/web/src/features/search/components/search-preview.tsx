@@ -2,7 +2,7 @@
 
 import { FittedDemo, useDemo } from '@/components/common/live-demo';
 import type { DocBadge } from '@/lib/definitions';
-import { FileTextIcon } from '@repo/ui/icons/file-text';
+import { FileTextIcon } from '@nachui/ui/icons/file-text';
 import { useTranslations } from 'next-intl';
 import type { SidebarPreview } from '@/lib/sidebar-previews';
 

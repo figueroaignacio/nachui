@@ -1,13 +1,13 @@
 'use client';
 
-import { CodeBlock } from '@repo/ui/ai/code-block';
-import { Button } from '@repo/ui/components/button';
-import { Dialog } from '@repo/ui/components/dialog';
-import { Input } from '@repo/ui/components/input';
-import { Label } from '@repo/ui/components/label';
-import { Select } from '@repo/ui/components/select';
-import { Tabs } from '@repo/ui/components/tabs';
-import { DownloadIcon } from '@repo/ui/icons/download';
+import { CodeBlock } from '@nachui/ui/ai/code-block';
+import { Button } from '@nachui/ui/components/button';
+import { Dialog } from '@nachui/ui/components/dialog';
+import { Input } from '@nachui/ui/components/input';
+import { Label } from '@nachui/ui/components/label';
+import { Select } from '@nachui/ui/components/select';
+import { Tabs } from '@nachui/ui/components/tabs';
+import { DownloadIcon } from '@nachui/ui/icons/download';
 import * as React from 'react';
 import { GithubMark } from '@/features/shell/github-mark';
 import { pill } from '@/features/shell/pill';

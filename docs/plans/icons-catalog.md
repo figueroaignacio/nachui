@@ -119,7 +119,7 @@ migran en esta fase: siguen con hugeicons y aceptan iconos por props.
 1. `installation.mdx` en `en` y `es`: la dependencia de iconos es hugeicons, y
    los iconos de NachUI son opcionales.
 2. Quitar `lucide-react` de `packages/ui/package.json` si `pnpm --filter
-@repo/ui type-check` y el build de web pasan sin él.
+@nachui/ui type-check` y el build de web pasan sin él.
 
 ### Fase 1: base del set y pipeline
 
@@ -149,7 +149,7 @@ migran en esta fase: siguen con hugeicons y aceptan iconos por props.
    categoría, controles de tamaño y stroke que afectan a toda la grilla, y
    celdas que abren el popover.
 5. `features/icons/components/icon-popover.tsx` (client): `Popover` de
-   `@repo/ui`, icono grande, nombre, categoría, y tres acciones con
+   `@nachui/ui`, icono grande, nombre, categoría, y tres acciones con
    `useCopyToClipboard`: copiar SVG, copiar JSX, copiar `npx nachui add
 icons/<nombre>`. El comando se muestra con `Snippet`.
 6. Encabezado con instalación: qué es el set, que es opcional, y el comando.
@@ -173,9 +173,9 @@ icons/<nombre>`. El comando se muestra con `Snippet`.
 
 ## Verificación por fase
 
-- `pnpm --filter @repo/ui generate:registry` y luego `check:registry`.
-- `pnpm --filter @repo/ui type-check` y `pnpm --filter @repo/ui test:run`.
-- `pnpm --filter web check-types` y `pnpm --filter web build` (corre los checks
+- `pnpm --filter @nachui/ui generate:registry` y luego `check:registry`.
+- `pnpm --filter @nachui/ui type-check` y `pnpm --filter @nachui/ui test:run`.
+- `pnpm --filter @nachui/web check-types` y `pnpm --filter @nachui/web build` (corre los checks
   de navegación y demos).
 - ESLint no corre localmente por el crash con TS 7, así que la verificación de
   estilo queda en tsc, vitest y los checks de web.

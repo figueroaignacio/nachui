@@ -3,13 +3,13 @@
 import { Link, usePathname } from '@/i18n/navigation';
 import type { DocBadge, DocItem } from '@/lib/definitions';
 import { ScrollFade } from '@/components/scroll-fade';
-import { Button } from '@repo/ui/components/button';
-import { Input } from '@repo/ui/components/input';
-import { ChevronLeftIcon } from '@repo/ui/icons/chevron-left';
-import { ChevronRightIcon } from '@repo/ui/icons/chevron-right';
-import { SearchIcon } from '@repo/ui/icons/search';
-import { XIcon } from '@repo/ui/icons/x';
-import { cn } from '@repo/ui/lib/cn';
+import { Button } from '@nachui/ui/components/button';
+import { Input } from '@nachui/ui/components/input';
+import { ChevronLeftIcon } from '@nachui/ui/icons/chevron-left';
+import { ChevronRightIcon } from '@nachui/ui/icons/chevron-right';
+import { SearchIcon } from '@nachui/ui/icons/search';
+import { XIcon } from '@nachui/ui/icons/x';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDocsTree } from '../hooks/use-docs-tree';
@@ -18,7 +18,7 @@ import { revealActiveLink } from '../lib/reveal-active-link';
 import { searchItems } from '@/features/search/lib/search-items';
 import { focusRingInset } from '@/lib/styles';
 
-const ELEMENT_GROUPS = ['ai', 'ui', 'layout', 'hybrids'];
+const ELEMENT_GROUPS = ['ai', 'ui', 'layout'];
 
 export const docsRow = cn(
   'flex w-full items-center gap-2.5 rounded-md px-3 text-start transition-colors',

@@ -1,7 +1,7 @@
 'use client';
 
 import { useTabState } from '@/hooks/use-tab-state';
-import { Tabs } from '@repo/ui/components/tabs';
+import { Tabs } from '@nachui/ui/components/tabs';
 import type { ComponentProps } from 'react';
 
 type SyncedTabsProps = Omit<

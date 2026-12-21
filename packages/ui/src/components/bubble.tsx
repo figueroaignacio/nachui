@@ -2,6 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { cn } from '../lib/cn';
 import { assignRef } from '../lib/overlay';
+import { mergeSlotProps, type SlotProps } from '../lib/slot';
 
 const bubbleVariants = cva(
   'relative flex w-fit max-w-full flex-col rounded-md text-sm transition-colors',
@@ -72,34 +73,6 @@ interface BubbleReactionsProps
 
 interface BubbleGroupProps
   extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof bubbleGroupVariants> {}
-
-type SlotProps = Record<string, unknown> & {
-  className?: string;
-  style?: React.CSSProperties;
-};
-
-function mergeSlotProps(slotProps: SlotProps, childProps: SlotProps): SlotProps {
-  const merged: SlotProps = { ...slotProps, ...childProps };
-  for (const key of Object.keys(slotProps)) {
-    const slotValue = slotProps[key];
-    const childValue = childProps[key];
-    if (
-      /^on[A-Z]/.test(key) &&
-      typeof slotValue === 'function' &&
-      typeof childValue === 'function'
-    ) {
-      merged[key] = (...args: unknown[]) => {
-        childValue(...args);
-        slotValue(...args);
-      };
-    }
-  }
-  if (slotProps.style || childProps.style) {
-    merged.style = { ...slotProps.style, ...childProps.style };
-  }
-  merged.className = cn(slotProps.className, childProps.className);
-  return merged;
-}
 
 const BubbleRoot = ({
   className,

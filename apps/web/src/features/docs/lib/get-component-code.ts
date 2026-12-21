@@ -1,6 +1,6 @@
 import { fromRepoRoot } from '@/lib/repo-root';
-import families from '@repo/ui/families.json';
-import { COMPONENT_REGISTRY, DEMO_REGISTRY } from '@repo/ui/registry';
+import families from '@nachui/ui/families.json';
+import { COMPONENT_REGISTRY, DEMO_REGISTRY } from '@nachui/ui/registry';
 import fs from 'fs';
 
 type ComponentCodeResult = {

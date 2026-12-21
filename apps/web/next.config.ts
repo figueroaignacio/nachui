@@ -41,6 +41,26 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/:locale(en|es)/docs/elements/hybrids/:path*',
+        destination: '/:locale/docs/elements/ai',
+        permanent: true,
+      },
+      {
+        source: '/docs/elements/hybrids/:path*',
+        destination: '/docs/elements/ai',
+        permanent: true,
+      },
+      {
+        source: '/:locale(en|es)/components/:slug',
+        destination: '/:locale/docs/elements/ui/:slug',
+        permanent: true,
+      },
+      {
+        source: '/components/:slug',
+        destination: '/docs/elements/ui/:slug',
+        permanent: true,
+      },
+      {
         source: '/:locale(en|es)/skills/:path*',
         destination: '/:locale/docs/concepts/skills',
         permanent: true,
@@ -51,9 +71,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ];
-  },
-  outputFileTracingIncludes: {
-    '/': ['../../packages/ui/src/samples/**'],
   },
   images: {
     remotePatterns: [

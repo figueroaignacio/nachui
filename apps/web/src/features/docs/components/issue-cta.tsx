@@ -2,11 +2,11 @@
 
 import { GitHubIcon } from '@/components/common/github-icon';
 import { GITHUB_ISSUES_URL } from '@/lib/domains';
-import { buttonVariants } from '@repo/ui/components/button';
-import { Card } from '@repo/ui/components/card';
-import { Typography } from '@repo/ui/components/typography';
-import { Stack } from '@repo/ui/layout/stack';
-import { cn } from '@repo/ui/lib/cn';
+import { buttonVariants } from '@nachui/ui/components/button';
+import { Card } from '@nachui/ui/components/card';
+import { Typography } from '@nachui/ui/components/typography';
+import { Stack } from '@nachui/ui/layout/stack';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 
 type IssueCtaProps = {

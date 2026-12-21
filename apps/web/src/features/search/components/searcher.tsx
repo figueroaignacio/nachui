@@ -3,11 +3,11 @@
 import { useSearch } from '../hooks/use-search';
 import { useKbdShortcut } from '@/hooks/use-kbd-shortcut';
 import { useRouter } from '@/i18n/navigation';
-import { Dialog } from '@repo/ui/components/dialog';
-import { Kbd } from '@repo/ui/components/kbd';
-import { ChevronDownIcon } from '@repo/ui/icons/chevron-down';
-import { ChevronUpIcon } from '@repo/ui/icons/chevron-up';
-import { CornerDownLeftIcon } from '@repo/ui/icons/corner-down-left';
+import { Dialog } from '@nachui/ui/components/dialog';
+import { Kbd } from '@nachui/ui/components/kbd';
+import { ChevronDownIcon } from '@nachui/ui/icons/chevron-down';
+import { ChevronUpIcon } from '@nachui/ui/icons/chevron-up';
+import { CornerDownLeftIcon } from '@nachui/ui/icons/corner-down-left';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useId, useRef } from 'react';
 import type { SidebarPreview } from '@/lib/sidebar-previews';

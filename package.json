@@ -1,8 +1,8 @@
 {
-  "name": "devs",
+  "name": "nachui",
   "version": "1.0.1",
   "private": true,
-  "packageManager": "pnpm@9.0.0",
+  "packageManager": "pnpm@11.29.1",
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
@@ -12,10 +12,11 @@
     "test": "turbo run test",
     "format": "prettier --write .",
     "prepare": "husky",
-    "registry:sync": "tsx --env-file=packages/db/.env scripts/sync-registry.ts",
-    "registry:migrate-slugs": "tsx --env-file=packages/db/.env scripts/migrate-slugs.ts",
     "test:scripts": "tsx --test scripts/lib/catalog-graph.test.ts",
-    "checks": "pnpm --filter @repo/ui checks && pnpm --filter web checks"
+    "check": "node scripts/check-size.mjs && pnpm checks",
+    "check:links": "node scripts/check-links.mjs",
+    "check:size": "node scripts/check-size.mjs",
+    "checks": "tsx scripts/build-registry.ts --check && pnpm --filter @nachui/ui checks && pnpm --filter @nachui/web checks"
   },
   "lint-staged": {
     "*.{json,md,mdx,yml,yaml,css}": [
@@ -34,17 +35,17 @@
     "@commitlint/cli": "^21.0.2",
     "@commitlint/config-conventional": "^21.0.2",
     "@commitlint/types": "^21.0.1",
-    "@repo/db": "workspace:*",
-    "@types/node": "^25.9.2",
-    "eslint": "^10.4.1",
+    "@nachui/eslint-config": "workspace:*",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
     "husky": "^9.1.7",
     "lint-staged": "^17.0.7",
-    "prettier": "^3.8.4",
+    "prettier": "catalog:",
     "prettier-plugin-tailwindcss": "^0.8.0",
-    "ts-node": "^10.9.2",
-    "tsx": "^4.22.4",
+    "ts-node": "catalog:",
+    "tsx": "catalog:",
     "turbo": "^2.9.17",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.61.0"
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:"
   }
 }

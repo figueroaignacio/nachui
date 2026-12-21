@@ -1,13 +1,13 @@
 'use client';
 
-import { Badge } from '@repo/ui/components/badge';
-import { Button } from '@repo/ui/components/button';
-import { Field } from '@repo/ui/components/field';
-import { Input } from '@repo/ui/components/input';
-import { AlertCircleIcon } from '@repo/ui/icons/alert-circle';
-import { CheckCircleIcon } from '@repo/ui/icons/check-circle';
-import { ClockIcon } from '@repo/ui/icons/clock';
-import { cn } from '@repo/ui/lib/cn';
+import { Badge } from '@nachui/ui/components/badge';
+import { Button } from '@nachui/ui/components/button';
+import { Field } from '@nachui/ui/components/field';
+import { Input } from '@nachui/ui/components/input';
+import { AlertCircleIcon } from '@nachui/ui/icons/alert-circle';
+import { CheckCircleIcon } from '@nachui/ui/icons/check-circle';
+import { ClockIcon } from '@nachui/ui/icons/clock';
+import { cn } from '@nachui/ui/lib/cn';
 
 import { useCopy } from './use-copy';
 

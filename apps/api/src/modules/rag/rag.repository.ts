@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { asc, cosineDistance, db, docChunks, sql } from '@repo/db';
+import { asc, cosineDistance, db, docChunks, sql } from '@nachui/db';
 
 export type DocChunkSearchResult = {
   title: string;

@@ -9,7 +9,6 @@ El catálogo tiene cinco partes:
 - **Elementos UI**: botones, inputs, diálogos, menús, tabs, frames y el resto de lo básico.
 - **Elementos AI**: piezas para interfaces de chat y agentes (prompt input, razonamiento, tool calls, fuentes, ventana de contexto). Reciben los datos por props, así que funcionan con el SDK que uses.
 - **Elementos de layout**: stack, grid, split, section.
-- **Hybrids**: varios elementos fusionados en una sola pieza, como un chat completo, un composer o la corrida de un agente.
 - **Íconos**: un archivo autocontenido por ícono, así copiás solo los que usás.
 
 Todo es React 19 y Tailwind CSS v4, animado con [Motion](https://motion.dev). Funciona en Next.js, Vite, TanStack Start o React Router.
@@ -46,25 +45,25 @@ La [guía de llms.txt](https://nachui.tech/es/docs/concepts/llms-txt) muestra c�
 
 Monorepo con pnpm y Turborepo.
 
-| Ruta                         | Filtro                    | Qué es                                                                                    |
-| :--------------------------- | :------------------------ | :---------------------------------------------------------------------------------------- |
-| `apps/web`                   | `web`                     | El sitio de docs. Next.js 16, next-intl (`en`/`es`), MDX con content-collections.         |
-| `apps/api`                   | `api`                     | Servidor NestJS (puerto 3001). Sirve el registry, los temas y el asistente de chat.       |
-| `packages/ui`                | `@repo/ui`                | Los componentes, con sus demos, íconos y tests.                                           |
-| `packages/ai`                | `@repo/ai`                | El asistente de los docs: Vercel AI SDK + Gemini, prompts y el script de ingesta del RAG. |
-| `packages/db`                | `@repo/db`                | Schema y migraciones de Drizzle ORM + Postgres.                                           |
-| `packages/cli`               | `nachui`                  | La CLI `nachui` que se publica en npm.                                                    |
-| `packages/eslint-config`     | `@repo/eslint-config`     | Config compartida de ESLint.                                                              |
-| `packages/typescript-config` | `@repo/typescript-config` | Presets estrictos de tsconfig compartidos.                                                |
-| `scripts`                    |                           | `registry:sync`, que sube el código de los componentes a Postgres.                        |
+| Ruta                         | Filtro                      | Qué es                                                                                    |
+| :--------------------------- | :-------------------------- | :---------------------------------------------------------------------------------------- |
+| `apps/web`                   | `web`                       | El sitio de docs. Next.js 16, next-intl (`en`/`es`), MDX con content-collections.         |
+| `apps/api`                   | `api`                       | Servidor NestJS (puerto 3001). Sirve el registry, los temas y el asistente de chat.       |
+| `packages/ui`                | `@nachui/ui`                | Los componentes, con sus demos, íconos y tests.                                           |
+| `packages/ai`                | `@nachui/ai`                | El asistente de los docs: Vercel AI SDK + Gemini, prompts y el script de ingesta del RAG. |
+| `packages/db`                | `@nachui/db`                | Schema y migraciones de Drizzle ORM + Postgres.                                           |
+| `packages/cli`               | `nachui`                    | La CLI `nachui` que se publica en npm.                                                    |
+| `packages/eslint-config`     | `@nachui/eslint-config`     | Config compartida de ESLint.                                                              |
+| `packages/typescript-config` | `@nachui/typescript-config` | Presets estrictos de tsconfig compartidos.                                                |
+| `scripts`                    |                             | `build-registry.ts`, que escribe el archivo del registry que sirve la API.                |
 
 ## Desarrollo local
 
-Necesitás Node >= 22.22.1 y pnpm 9.
+Necesitás Node >= 22.22.1 y pnpm 11.
 
 ```bash
 pnpm install
-pnpm --filter web dev    # solo el sitio de docs, alcanza para trabajar en componentes
+pnpm --filter @nachui/web dev    # solo el sitio de docs, alcanza para trabajar en componentes
 pnpm dev                 # todo, incluida la API
 ```
 
@@ -74,18 +73,18 @@ Usá `pnpm --filter <nombre>` para correr cualquier cosa en un solo workspace.
 
 Para trabajar en componentes y páginas de docs no hace falta ninguna. Son para el asistente de chat, la base de datos y el registry. Cada workspace que necesita una tiene un `.env.example` donde va el `.env`: copialo y completalo.
 
-| Archivo            | Lo usa                                             | Variables                                                                        |
-| :----------------- | :------------------------------------------------- | :------------------------------------------------------------------------------- |
-| `apps/web/.env`    | el sitio de docs                                   | `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_API_URL` (las dos opcionales)                |
-| `apps/api/.env`    | la API, que no arranca si falta una obligatoria    | `POSTGRES_URL`, `GOOGLE_GENERATIVE_AI_API_KEY`, `FRONTEND_URLS`, `PORT` opcional |
-| `packages/db/.env` | drizzle-kit, migraciones, `registry:sync`, ingesta | `POSTGRES_URL`                                                                   |
-| `packages/ai/.env` | la ingesta del RAG                                 | `GOOGLE_GENERATIVE_AI_API_KEY`, `FRONTEND_URL` (el sitio de docs corriendo)      |
+| Archivo            | Lo usa                                          | Variables                                                                        |
+| :----------------- | :---------------------------------------------- | :------------------------------------------------------------------------------- |
+| `apps/web/.env`    | el sitio de docs                                | `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_API_URL` (las dos opcionales)                |
+| `apps/api/.env`    | la API, que no arranca si falta una obligatoria | `POSTGRES_URL`, `GOOGLE_GENERATIVE_AI_API_KEY`, `FRONTEND_URLS`, `PORT` opcional |
+| `packages/db/.env` | drizzle-kit, migraciones, ingesta               | `POSTGRES_URL`                                                                   |
+| `packages/ai/.env` | la ingesta del RAG                              | `GOOGLE_GENERATIVE_AI_API_KEY`, `FRONTEND_URL` (el sitio de docs corriendo)      |
 
 La CLI no necesita nada al compilarse. Para apuntarla a otra API, definí `NACHUI_API_URL` cuando la corrés.
 
 ### El registry
 
-`packages/ui/scripts/generate-registry.mjs` recorre las carpetas de componentes, demos, ejemplos, bricks e íconos y escribe los archivos de registry que importan los docs. Después de agregar o renombrar alguno, corré `pnpm --filter @repo/ui generate:registry`; el build de la web falla si los archivos generados están desactualizados.
+`packages/ui/scripts/generate-registry.mjs` recorre las carpetas de componentes, demos, bricks e íconos y escribe los archivos de registry que importan los docs. Después de agregar o renombrar alguno, corré `pnpm --filter @nachui/ui generate:registry`; el build de la web falla si los archivos generados están desactualizados.
 
 ## Tests y chequeos
 

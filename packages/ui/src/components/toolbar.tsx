@@ -4,47 +4,14 @@ import * as React from 'react';
 import { cloneElement } from 'react';
 import { cn } from '../lib/cn';
 import type { Direction } from '../lib/direction';
-import {
-  RovingFocusContext,
-  useComposedRef,
-  useRovingFocusGroup,
-  useRovingFocusItem,
-} from '../lib/roving-focus';
+import { RovingFocusContext, useRovingFocusGroup, useRovingFocusItem } from '../lib/roving-focus';
+import { mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { Toggle, type ToggleProps } from './toggle';
 
 type ToolbarOrientation = 'horizontal' | 'vertical';
 
 const toolbarControlClassName =
   'inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md px-2 text-sm font-medium text-foreground outline-none select-none transition-colors ring-offset-background hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4';
-
-type SlotChildProps = Record<string, unknown> & { ref?: React.Ref<HTMLElement> };
-
-function mergeSlotProps(own: Record<string, unknown>, child: SlotChildProps) {
-  const merged: Record<string, unknown> = { ...own, ...child };
-  for (const [key, ownValue] of Object.entries(own)) {
-    const childValue = child[key];
-    if (
-      /^on[A-Z]/.test(key) &&
-      typeof ownValue === 'function' &&
-      typeof childValue === 'function'
-    ) {
-      merged[key] = (...args: unknown[]) => {
-        childValue(...args);
-        ownValue(...args);
-      };
-    }
-  }
-  if (own.className || child.className) {
-    merged.className = cn(
-      own.className as string | undefined,
-      child.className as string | undefined,
-    );
-  }
-  if (own.style || child.style) {
-    merged.style = { ...(own.style as object | undefined), ...(child.style as object | undefined) };
-  }
-  return merged;
-}
 
 interface ToolbarContextValue {
   orientation: ToolbarOrientation;
@@ -211,7 +178,7 @@ const ToolbarItem = ({
   ref,
   ...props
 }: ToolbarItemProps) => {
-  const slot = asChild && React.isValidElement<SlotChildProps>(children) ? children : null;
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const slotDisabled = slot ? Boolean(slot.props.disabled) : false;
   const item = useRovingFocusItem<HTMLButtonElement>({
     disabled: Boolean(disabled) || slotDisabled,

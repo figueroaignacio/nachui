@@ -28,7 +28,7 @@ Construida para la próxima generación de CSS, esta librería aprovecha la arqu
 
 ## Uso
 
-Como desarrollador, no instalas `@repo/ui`. Utilizas este espacio de trabajo como referencia, seleccionando la primitiva que necesitas (por ejemplo, `button.tsx`), y pegándola en tu propio espacio de trabajo.
+Como desarrollador, no instalas `@nachui/ui`. Utilizas este espacio de trabajo como referencia, seleccionando la primitiva que necesitas (por ejemplo, `button.tsx`), y pegándola en tu propio espacio de trabajo.
 
 ```tsx
 // Ejemplo de implementación de una primitiva de Botón de NachUI

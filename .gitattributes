@@ -1,0 +1,4 @@
+# Text in LF everywhere (DEC-54): a checkout on Windows no longer changes every line, and the checks
+# read the same bytes CI reads.
+* text=auto eol=lf
+.pedd/trace/events.jsonl merge=union

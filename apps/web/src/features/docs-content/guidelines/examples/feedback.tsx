@@ -1,17 +1,17 @@
 'use client';
 
-import { Banner } from '@repo/ui/components/banner';
-import { Button } from '@repo/ui/components/button';
-import { Callout } from '@repo/ui/components/callout';
-import { Empty } from '@repo/ui/components/empty';
-import { Field } from '@repo/ui/components/field';
-import { Input } from '@repo/ui/components/input';
-import { toastVariants } from '@repo/ui/components/toast';
-import { AlertCircleIcon } from '@repo/ui/icons/alert-circle';
-import { CheckCircleIcon } from '@repo/ui/icons/check-circle';
-import { FileTextIcon } from '@repo/ui/icons/file-text';
-import { XIcon } from '@repo/ui/icons/x';
-import { cn } from '@repo/ui/lib/cn';
+import { Banner } from '@nachui/ui/components/banner';
+import { Button } from '@nachui/ui/components/button';
+import { Callout } from '@nachui/ui/components/callout';
+import { Empty } from '@nachui/ui/components/empty';
+import { Field } from '@nachui/ui/components/field';
+import { Input } from '@nachui/ui/components/input';
+import { toastVariants } from '@nachui/ui/components/toast';
+import { AlertCircleIcon } from '@nachui/ui/icons/alert-circle';
+import { CheckCircleIcon } from '@nachui/ui/icons/check-circle';
+import { FileTextIcon } from '@nachui/ui/icons/file-text';
+import { XIcon } from '@nachui/ui/icons/x';
+import { cn } from '@nachui/ui/lib/cn';
 
 import { useCopy } from './use-copy';
 

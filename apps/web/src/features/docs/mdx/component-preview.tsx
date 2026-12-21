@@ -1,6 +1,6 @@
 import { CodeBlock } from '@/components/mdx/codeblock';
 import { DEMO_COMPONENTS } from '@/generated/demo-registry';
-import { Callout } from '@repo/ui/components/callout';
+import { Callout } from '@nachui/ui/components/callout';
 import { getTranslations } from 'next-intl/server';
 import { StagePreview } from '../components/demo-stage';
 import { getDemoCode } from '../lib/get-component-code';

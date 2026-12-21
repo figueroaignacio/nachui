@@ -1,7 +1,7 @@
 import * as p from '@clack/prompts';
 import kleur from 'kleur';
 
-import { ApiError } from '@repo/registry-client';
+import { ApiError } from '@nachui/registry-client';
 
 import { ConfigError } from './config.js';
 import { InvalidSlugError } from './layout.js';

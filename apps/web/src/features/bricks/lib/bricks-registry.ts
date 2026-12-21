@@ -1,4 +1,4 @@
-import { BRICK_REGISTRY } from '@repo/ui/registry';
+import { BRICK_REGISTRY } from '@nachui/ui/registry';
 
 export interface BrickDefinition {
   id: string;

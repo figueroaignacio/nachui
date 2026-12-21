@@ -12,18 +12,11 @@
       "docsSegment": "elements/layout",
       "installDir": "layout"
     },
-    { "id": "ai", "codeDir": "src/ai", "docsSegment": "elements/ai", "installDir": "ai" },
-    {
-      "id": "hybrids",
-      "codeDir": "src/hybrids",
-      "docsSegment": "elements/hybrids",
-      "installDir": "hybrids"
-    }
+    { "id": "ai", "codeDir": "src/ai", "docsSegment": "elements/ai", "installDir": "ai" }
   ],
   "iconsDir": "src/icons",
   "demosDir": "src/demos",
-  "examplesDir": "src/examples",
   "bricksDir": "src/bricks",
   "libDir": "lib",
-  "supportFamilies": ["lib", "hooks"]
+  "supportFamilies": ["lib"]
 }

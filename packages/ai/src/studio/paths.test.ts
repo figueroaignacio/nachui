@@ -1,5 +1,12 @@
+import { installPath } from './core.js';
 import { describe, expect, it } from 'vitest';
-import { catalogSlug, isScreenPath, normalizeProjectPath, resolveImport } from './paths.js';
+import {
+  catalogPath,
+  catalogSlug,
+  isScreenPath,
+  normalizeProjectPath,
+  resolveImport,
+} from './paths.js';
 
 describe('normalizeProjectPath', () => {
   it('accepts screens and their parts', () => {
@@ -68,5 +75,22 @@ describe('resolveImport', () => {
   it('names the registry slug of a catalog file', () => {
     expect(catalogSlug('components', 'card')).toBe('ui/card');
     expect(catalogSlug('ai', 'tool')).toBe('ai/tool');
+  });
+});
+
+describe('catalogPath', () => {
+  it('maps slugs to import paths', () => {
+    expect(catalogPath('ui/card')).toBe('components/card');
+    expect(catalogPath('lib/cn')).toBe('lib/cn');
+    expect(catalogPath('nope')).toBeNull();
+    expect(catalogPath('other/card')).toBeNull();
+  });
+});
+
+describe('installPath', () => {
+  it('installs where the CLI would', () => {
+    expect(installPath('ui/card', 'src')).toBe('src/components/card.tsx');
+    expect(installPath('lib/cn', 'src')).toBe('src/lib/cn.ts');
+    expect(installPath('ai/tool', '')).toBe('ai/tool.tsx');
   });
 });

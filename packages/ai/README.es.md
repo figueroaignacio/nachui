@@ -34,7 +34,7 @@ Todas las interacciones de IA se validan mediante esquemas de Zod, lo que garant
 Como dependencia del espacio de trabajo:
 
 ```typescript
-import { google } from '@repo/ai/providers';
+import { google } from '@nachui/ai/providers';
 import { generateText } from 'ai';
 
 const result = await generateText({

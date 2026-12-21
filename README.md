@@ -9,7 +9,6 @@ The catalog has five parts:
 - **UI elements**: buttons, inputs, dialogs, menus, tabs, frames and the rest of the basics.
 - **AI elements**: pieces for chat and agent interfaces (prompt input, reasoning, tool calls, sources, context window). They take data through props, so they work with whatever SDK you use.
 - **Layout elements**: stack, grid, split, section.
-- **Hybrids**: several elements fused into one piece, like a whole chat, a composer or an agent run.
 - **Icons**: one self-contained file per icon, so you only copy the ones you use.
 
 Everything is plain React 19 and Tailwind CSS v4, animated with [Motion](https://motion.dev). It works in Next.js, Vite, TanStack Start or React Router.
@@ -46,25 +45,25 @@ The [llms.txt guide](https://nachui.tech/en/docs/concepts/llms-txt) shows how to
 
 pnpm + Turborepo monorepo.
 
-| Path                         | Filter                    | What it is                                                                     |
-| :--------------------------- | :------------------------ | :----------------------------------------------------------------------------- |
-| `apps/web`                   | `web`                     | The docs site. Next.js 16, next-intl (`en`/`es`), MDX via content-collections. |
-| `apps/api`                   | `api`                     | NestJS server (port 3001). Serves the registry, themes and the chat assistant. |
-| `packages/ui`                | `@repo/ui`                | The components themselves, plus demos, icons and their tests.                  |
-| `packages/ai`                | `@repo/ai`                | The docs assistant: Vercel AI SDK + Gemini, prompts and the RAG ingest script. |
-| `packages/db`                | `@repo/db`                | Drizzle ORM + Postgres schema and migrations.                                  |
-| `packages/cli`               | `nachui`                  | The published `nachui` CLI.                                                    |
-| `packages/eslint-config`     | `@repo/eslint-config`     | Shared ESLint config.                                                          |
-| `packages/typescript-config` | `@repo/typescript-config` | Shared strict tsconfig presets.                                                |
-| `scripts`                    |                           | `registry:sync`, which pushes component source into Postgres.                  |
+| Path                         | Filter                      | What it is                                                                     |
+| :--------------------------- | :-------------------------- | :----------------------------------------------------------------------------- |
+| `apps/web`                   | `web`                       | The docs site. Next.js 16, next-intl (`en`/`es`), MDX via content-collections. |
+| `apps/api`                   | `api`                       | NestJS server (port 3001). Serves the registry, themes and the chat assistant. |
+| `packages/ui`                | `@nachui/ui`                | The components themselves, plus demos, icons and their tests.                  |
+| `packages/ai`                | `@nachui/ai`                | The docs assistant: Vercel AI SDK + Gemini, prompts and the RAG ingest script. |
+| `packages/db`                | `@nachui/db`                | Drizzle ORM + Postgres schema and migrations.                                  |
+| `packages/cli`               | `nachui`                    | The published `nachui` CLI.                                                    |
+| `packages/eslint-config`     | `@nachui/eslint-config`     | Shared ESLint config.                                                          |
+| `packages/typescript-config` | `@nachui/typescript-config` | Shared strict tsconfig presets.                                                |
+| `scripts`                    |                             | `build-registry.ts`, which writes the registry file the API serves.            |
 
 ## Local development
 
-You need Node >= 22.22.1 and pnpm 9.
+You need Node >= 22.22.1 and pnpm 11.
 
 ```bash
 pnpm install
-pnpm --filter web dev    # just the docs site, enough for component work
+pnpm --filter @nachui/web dev    # just the docs site, enough for component work
 pnpm dev                 # everything, including the API
 ```
 
@@ -78,14 +77,14 @@ Working on components and docs pages doesn't need any of these. They are for the
 | :----------------- | :------------------------------------------------ | :------------------------------------------------------------------------------- |
 | `apps/web/.env`    | docs site                                         | `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_API_URL` (both optional)                     |
 | `apps/api/.env`    | API, refuses to boot if a required one is missing | `POSTGRES_URL`, `GOOGLE_GENERATIVE_AI_API_KEY`, `FRONTEND_URLS`, optional `PORT` |
-| `packages/db/.env` | drizzle-kit, migrations, `registry:sync`, ingest  | `POSTGRES_URL`                                                                   |
+| `packages/db/.env` | drizzle-kit, migrations, ingest                   | `POSTGRES_URL`                                                                   |
 | `packages/ai/.env` | the RAG ingest                                    | `GOOGLE_GENERATIVE_AI_API_KEY`, `FRONTEND_URL` (the running docs site)           |
 
 The CLI needs nothing at build time. To point it at another API, set `NACHUI_API_URL` when you run it.
 
 ### The registry
 
-`packages/ui/scripts/generate-registry.mjs` scans the component, demo, example, brick and icon folders and writes the registry files the docs import. After adding or renaming one of those, run `pnpm --filter @repo/ui generate:registry`; the web build fails if the generated files are stale.
+`packages/ui/scripts/generate-registry.mjs` scans the component, demo, brick and icon folders and writes the registry files the docs import. After adding or renaming one of those, run `pnpm --filter @nachui/ui generate:registry`; the web build fails if the generated files are stale.
 
 ## Tests and checks
 

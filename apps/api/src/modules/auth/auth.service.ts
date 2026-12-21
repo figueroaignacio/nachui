@@ -1,5 +1,5 @@
 import { Inject, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
-import type { StudioUser } from '@repo/db';
+import type { StudioUser } from '@nachui/db';
 import { GithubClient } from '../github/github.client';
 import { AuthRepository } from './auth.repository';
 import { safeNextPath } from './cookies';

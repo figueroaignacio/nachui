@@ -11,3 +11,9 @@ packages/ui/src/lib/registry.ts
 apps/web/src/generated/*.tsx
 storybook-static
 apps/storybook/src/generated
+
+# OpenPEDD: written by pedd, kept byte for byte
+spec/
+workspace.yaml
+.pedd/
+apps/api/src/modules/registry/registry.json

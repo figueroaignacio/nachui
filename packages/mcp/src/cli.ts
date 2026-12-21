@@ -1,6 +1,6 @@
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 
-import { apiUrl } from '@repo/registry-client';
+import { apiUrl } from '@nachui/registry-client';
 
 import { createHttpSources, siteUrl } from './http-sources';
 import { createNachuiServer, SERVER_VERSION } from './server';

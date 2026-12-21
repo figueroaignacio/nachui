@@ -8,7 +8,6 @@ const config = JSON.parse(
 
 export const FAMILIES = config.families;
 export const DEMOS_DIR = config.demosDir;
-export const EXAMPLES_DIR = config.examplesDir;
 export const BRICKS_DIR = config.bricksDir;
 export const ICONS_DIR = config.iconsDir;
 

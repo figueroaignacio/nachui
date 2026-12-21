@@ -1,56 +1,49 @@
-const where = jest.fn();
-
-jest.mock(
-  '@repo/db',
-  () => ({
-    components: { slug: 'slug' },
-    db: { select: () => ({ from: () => ({ where }) }) },
-    eq: (column: string, value: string) => ({ op: 'eq', column, value }),
-    like: (column: string, value: string) => ({ op: 'like', column, value }),
-  }),
-  { virtual: true },
-);
-
+import type { RegistryItem } from './registry.items';
 import { RegistryRepository } from './registry.repository';
 
-const row = (slug: string) => ({ slug, registryDependencies: ['lib/cn'] });
+const item = (slug: string): RegistryItem => {
+  const [type = '', name = ''] = slug.split('/');
+  return {
+    name,
+    slug,
+    type,
+    code: `export const file = '${slug}';`,
+    dependencies: ['react'],
+    registryDependencies: ['lib/cn'],
+  };
+};
 
-describe('RegistryRepository.resolve', () => {
-  const repository = new RegistryRepository();
+describe('RegistryRepository', () => {
+  const repository = new RegistryRepository(['ui/button', 'ui/tool', 'ai/tool'].map(item));
 
-  beforeEach(() => where.mockReset());
-
-  it.each(['%', 'but_ton', '../button', 'ui/button/extra'])(
-    'rejects %p without querying',
-    async (input) => {
-      await expect(repository.resolve(input)).resolves.toEqual({ status: 'invalid' });
-      expect(where).not.toHaveBeenCalled();
-    },
-  );
-
-  it('looks up a qualified slug exactly and returns its registryDependencies', async () => {
-    where.mockResolvedValueOnce([row('ui/button')]);
-
-    await expect(repository.resolve('UI/Button')).resolves.toEqual({
-      status: 'found',
-      component: row('ui/button'),
-    });
-    expect(where).toHaveBeenCalledWith({ op: 'eq', column: 'slug', value: 'ui/button' });
+  it('lists every item without its code', () => {
+    expect(repository.findAll().map(({ slug }) => slug)).toEqual([
+      'ui/button',
+      'ui/tool',
+      'ai/tool',
+    ]);
+    expect(repository.findAll()[0]).not.toHaveProperty('code');
   });
 
-  it('matches a bare name against the qualified suffix', async () => {
-    where.mockResolvedValueOnce([row('ui/button')]);
-
-    await expect(repository.resolve('button')).resolves.toMatchObject({ status: 'found' });
-    expect(where).toHaveBeenCalledWith({ op: 'like', column: 'slug', value: '%/button' });
+  it.each(['%', 'but_ton', '../button', 'ui/button/extra'])('rejects %p', (input) => {
+    expect(repository.resolve(input)).toEqual({ status: 'invalid' });
   });
 
-  it('reports ambiguity with sorted candidates', async () => {
-    where.mockResolvedValueOnce([row('ui/tool'), row('ai/tool')]);
+  it('finds an item by full name or by bare name, in any case', () => {
+    const found = { status: 'found', component: item('ui/button') };
+    expect(repository.resolve('UI/Button')).toEqual(found);
+    expect(repository.resolve(' button ')).toEqual(found);
+  });
 
-    await expect(repository.resolve('tool')).resolves.toEqual({
+  it('reports ambiguity with sorted candidates', () => {
+    expect(repository.resolve('tool')).toEqual({
       status: 'ambiguous',
       candidates: ['ai/tool', 'ui/tool'],
     });
+  });
+
+  it('reports names nobody has', () => {
+    expect(repository.resolve('missing')).toEqual({ status: 'not-found' });
+    expect(repository.resolve('ai/button')).toEqual({ status: 'not-found' });
   });
 });

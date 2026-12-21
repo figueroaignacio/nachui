@@ -55,30 +55,13 @@ Source  https://github.com/figueroaignacio/nachui
       },
       message: healthy
         ? 'The API and its database are working.'
-        : "The database isn't answering, so the registry can't serve components. Try again in a few minutes.",
+        : "The database isn't answering, so the docs assistant and Studio can't work. Try again in a few minutes.",
       timestamp: new Date().toISOString(),
       system: {
         memory: `${Math.round(process.memoryUsage().heapUsed / 1024 / 1024)}MB`,
         node: process.version,
         platform: process.platform,
       },
-    };
-  }
-
-  getSecretQuote(): string {
-    const quotes = [
-      'Copy the code, then make it yours.',
-      'A component you can read is a component you can fix.',
-      'Tokens first, then components.',
-    ];
-    return quotes[Math.floor(Math.random() * quotes.length)];
-  }
-
-  getBlameResponse() {
-    return {
-      message: 'Found a bug in NachUI? Report it with the steps that cause it.',
-      issues: 'https://github.com/figueroaignacio/nachui/issues',
-      docs: 'https://nachui.tech',
     };
   }
 

@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { contrastRatio } from '@nachui/ui/tokens/lib/color';
+import { colorToOklch } from '@nachui/ui/tokens/lib/format';
+import { themeStylesheet } from '@nachui/ui/tokens/lib/stylesheet';
 import { describe, expect, it } from 'vitest';
 
-import { contrastRatio } from './color';
 import {
   applyAdjustments,
   EMPTY_ADJUSTMENTS,
@@ -11,7 +13,7 @@ import {
   readRadius,
 } from './customize';
 import { THEME_PRESETS } from './presets';
-import { colorToOklch, cssVariables, findColor, modeVariables, themeStylesheet } from './tokens';
+import { cssVariables, findColor, modeVariables } from './tokens';
 
 const apiStylesheet = (name: string) =>
   readFileSync(

@@ -1,8 +1,8 @@
 import { useLocale } from 'next-intl';
 
-import { CheckCircleIcon } from '@repo/ui/icons/check-circle';
-import { XCircleIcon } from '@repo/ui/icons/x-circle';
-import { cn } from '@repo/ui/lib/cn';
+import { CheckCircleIcon } from '@nachui/ui/icons/check-circle';
+import { XCircleIcon } from '@nachui/ui/icons/x-circle';
+import { cn } from '@nachui/ui/lib/cn';
 
 const VERDICTS = {
   en: { do: 'Do', dont: "Don't" },

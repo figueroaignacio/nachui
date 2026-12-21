@@ -2,11 +2,11 @@
 
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { LOCALES } from '@/lib/constants';
-import { Button } from '@repo/ui/components/button';
-import { DropdownMenu } from '@repo/ui/components/dropdown-menu';
-import { CheckIcon } from '@repo/ui/icons/check';
-import { LanguagesIcon } from '@repo/ui/icons/languages';
-import { cn } from '@repo/ui/lib/cn';
+import { Button } from '@nachui/ui/components/button';
+import { DropdownMenu } from '@nachui/ui/components/dropdown-menu';
+import { CheckIcon } from '@nachui/ui/icons/check';
+import { LanguagesIcon } from '@nachui/ui/icons/languages';
+import { cn } from '@nachui/ui/lib/cn';
 import type { Locale } from 'next-intl';
 import { useLocale, useTranslations } from 'next-intl';
 import { useTransition } from 'react';

@@ -1,27 +1,27 @@
 # AGENTS.md
 
-This file provides guidance to coding agents (Codex, Cursor, Copilot and others) when working with code in this repository.
+This file provides guidance to coding agents (Claude Code, Codex, Cursor, Copilot and others) when working with code in this repository.
 
 NachUI is a copy-paste, dependency-free React component library plus its documentation site. The docs are deliberately AI-readable: every page is also served as markdown (`/llms.txt`, `.md` suffix on docs URLs, `/api/docs` JSON catalog).
 
-Note: `CLAUDE.md` carries the same guidance for Claude Code. Keep the two files in sync: when you change one, change the other.
+Note: `CLAUDE.md` only imports this file (`@AGENTS.md`), so there is one set of instructions to edit.
 
 ## Workspace layout
 
-pnpm 9 + Turborepo monorepo, Node >= 18. Scope commands with `pnpm --filter <name>` instead of `cd`.
+pnpm 11 + Turborepo monorepo, Node >= 22.22.1. Versions shared by two or more packages come from the catalog in `pnpm-workspace.yaml` (`catalog:`). Scope commands with `pnpm --filter <name>` instead of `cd`.
 
-- `apps/web` (filter: `web`): Next.js 16 App Router docs site. next-intl (`en`/`es` locales), MDX via @content-collections, Tailwind CSS v4.
-- `apps/api` (filter: `api`): NestJS server (default port 3001). Modules: `chat`, `mcp`, `rag`, `registry`, `themes`, plus `auth`, `github` and `studio` for NachUI Studio (off unless its env is set). Env is validated with zod at boot (`apps/api/.env.example`).
-- `apps/studio` (filter: `studio`): NachUI Studio, a Next.js app (port 3002) where a chat agent builds screens with NachUI only. Talks to the API with a session cookie; the preview runs in a sandboxed iframe. See `apps/studio/README.md`.
-- `apps/storybook` (filter: `storybook`): Storybook 10 (React + Vite, port 6006) with every catalog element. Its stories are generated, never written by hand: `scripts/generate-stories.mjs` turns `packages/ui/src/{demos,bricks,examples,icons}` into `src/generated/` (gitignored) before every `dev`, `build` and `check-types`, using titles and descriptions from `apps/web/src/locales/en/docs.json`. A new demo shows up there on the next run.
-- `packages/ui` (filter: `@repo/ui`): the component catalog itself, with most of the frontend tests (Vitest + React Testing Library).
-- `packages/ai` (filter: `@repo/ai`): Vercel AI SDK + Google Gemini agent, tools, prompts, and the RAG ingest pipeline.
-- `packages/db` (filter: `@repo/db`): Drizzle ORM + Postgres.
+- `apps/web` (filter: `@nachui/web`): Next.js 16 App Router docs site. next-intl (`en`/`es` locales), MDX via @content-collections, Tailwind CSS v4.
+- `apps/api` (filter: `@nachui/api`): NestJS server (default port 3001). Modules: `chat`, `mcp`, `rag`, `registry`, `themes`, plus `auth`, `github` and `studio` for NachUI Studio (off unless its env is set). Env is validated with zod at boot (`apps/api/.env.example`).
+- `apps/studio` (filter: `@nachui/studio`): NachUI Studio, a Next.js app (port 3002) where a chat agent builds screens with NachUI only. Talks to the API with a session cookie; the preview runs in a sandboxed iframe. See `apps/studio/README.md`.
+- `apps/storybook` (filter: `@nachui/storybook`): Storybook 10 (React + Vite, port 6006) with every catalog element. Its stories are generated, never written by hand: `scripts/generate-stories.mjs` turns `packages/ui/src/{demos,bricks,icons}` into `src/generated/` (gitignored) before every `dev`, `build` and `check-types`, using titles and descriptions from `apps/web/src/locales/en/docs.json`. A new demo shows up there on the next run.
+- `packages/ui` (filter: `@nachui/ui`): the component catalog itself, with most of the frontend tests (Vitest + React Testing Library).
+- `packages/ai` (filter: `@nachui/ai`): Vercel AI SDK + Google Gemini agent, tools, prompts, and the RAG ingest pipeline.
+- `packages/db` (filter: `@nachui/db`): Drizzle ORM + Postgres.
 - `packages/cli` (filter: `nachui`): the published `nachui` CLI (commander + clack).
 - `packages/mcp` (filter: `nachui-mcp`): the published `nachui-mcp` MCP server (stdio bin plus a `createNachuiServer(sources)` library). Six read-only tools over the registry, the docs catalog (`/api/docs`, keyword search in process) and the themes, plus docs and component resources and two prompts. `apps/api` mounts the same server over Streamable HTTP at `/api/v1/mcp` (module `mcp`, stateless) with its repositories as sources. Stdout is the protocol: log to stderr only.
-- `packages/registry-client` (filter: `@repo/registry-client`): private, source-only client for the registry API plus slug, install path and dependency tree helpers. The CLI and the MCP server list it as a devDependency so tsup bundles it; it is never published.
+- `packages/registry-client` (filter: `@nachui/registry-client`): private, source-only client for the registry API plus slug, install path and dependency tree helpers. The CLI and the MCP server list it as a devDependency so tsup bundles it; it is never published.
 - `packages/eslint-config`, `packages/typescript-config`: shared strict presets (`noUncheckedIndexedAccess` is on; array access returns `T | undefined`).
-- `brand/`: the Lift logo, icons, OG cards and animated SVGs, all generated by `brand/tools/build.sh` (needs Python 3, ImageMagick and the Playwright Chromium). Rules and colors live in `brand/README.md`. Change the geometry in `brand/tools/lift.py` and rebuild, never edit exports by hand; then copy the icons into `apps/web/src/app`, `apps/web/public` and `apps/studio`. The site's `Logo` and Studio's `LogoMark` inline the same paths.
+- `packages/brand` (filter: `@nachui/brand`): the Lift logo, icons, OG cards and animated SVGs, all generated by `pnpm --filter @nachui/brand generate` (needs Python 3, ImageMagick and the Playwright Chromium). Rules and colors live in `packages/brand/README.md`. Change the geometry in `packages/brand/tools/lift.py` and rebuild, never edit exports by hand; then copy the icons into `apps/web/src/app`, `apps/web/public` and `apps/studio`. The site's `Logo` and Studio's `LogoMark` inline the same paths.
 
 ## Commands
 
@@ -29,10 +29,10 @@ pnpm 9 + Turborepo monorepo, Node >= 18. Scope commands with `pnpm --filter <nam
 pnpm install                       # once; lockfile is pnpm-lock.yaml
 pnpm dev / build / lint / test     # turbo fan-out across workspaces
 pnpm format                        # prettier + tailwind class sorting
-pnpm --filter web dev              # docs site dev server
-pnpm --filter api dev              # nest start --watch
-pnpm --filter studio dev           # NachUI Studio on :3002
-pnpm --filter storybook dev        # Storybook on :6006, every demo as a story
+pnpm --filter @nachui/web dev              # docs site dev server
+pnpm --filter @nachui/api dev              # nest start --watch
+pnpm --filter @nachui/studio dev           # NachUI Studio on :3002
+pnpm --filter @nachui/storybook dev        # Storybook on :6006, every demo as a story
 pnpm --filter nachui-mcp inspect   # build the MCP server and open the MCP Inspector on it
 ```
 
@@ -40,13 +40,13 @@ Tests:
 
 ```bash
 pnpm test                                             # every workspace, CI style
-pnpm --filter @repo/ui test                           # ui: vitest run
-pnpm --filter @repo/ui vitest run src/lib/cn.test.ts  # single file
-pnpm --filter @repo/ui vitest run src/components/button.test.tsx -t "name"  # single case
-pnpm --filter @repo/ui test:browser                   # *.browser.test.tsx in real Chromium (VITEST_BROWSERS=chromium,firefox,webkit)
-pnpm --filter @repo/ui test:visual                    # screenshot baselines in src/visual (test:visual:update to refresh)
-pnpm --filter api test                                # api: jest
-pnpm --filter api test:e2e                            # api: e2e config
+pnpm --filter @nachui/ui test                           # ui: vitest run
+pnpm --filter @nachui/ui vitest run src/lib/cn.test.ts  # single file
+pnpm --filter @nachui/ui vitest run src/components/button.test.tsx -t "name"  # single case
+pnpm --filter @nachui/ui test:browser                   # *.browser.test.tsx in real Chromium (VITEST_BROWSERS=chromium,firefox,webkit)
+pnpm --filter @nachui/ui test:visual                    # screenshot baselines in src/visual (test:visual:update to refresh)
+pnpm --filter @nachui/api test                                # api: jest
+pnpm --filter @nachui/api test:e2e                            # api: e2e config
 ```
 
 Type-check: `pnpm check-types` (turbo fan-out), or `pnpm --filter <name> check-types` for one workspace. Every workspace uses the same script name.
@@ -57,10 +57,10 @@ Lint is enforced at `--max-warnings 0` (also via husky + lint-staged on commit).
 
 The component catalog is described by generated files, and the web build fails if they are stale:
 
-1. `packages/ui/scripts/generate-registry.mjs` scans `packages/ui/src/{components,layout,ai,hybrids,demos,examples,bricks,icons}` (the family list lives once in `packages/ui/families.json`, read by the scripts, the web demo import rewrite and `@repo/registry-client`) and writes GENERATED files: `packages/ui/src/lib/registry.ts` (paths) and, in `apps/web/src/generated/`, `demo-registry.tsx` (React imports for live MDX demos), `example-registry.tsx` and `icon-registry.tsx`. Never edit these by hand.
-2. After adding or renaming a component, demo, brick, or icon, run `pnpm --filter @repo/ui generate:registry`.
-3. `pnpm checks` (root) runs ui's `checks` (registry freshness and `check:comments`, which fails on any comment in catalog source) and web's `checks` (registry `--check`, `scripts/check-navigation.mjs`: every nav href must resolve to a published doc or brick and section ids must match across locales, `scripts/check-locales.mjs`: en/es message keys must match, `scripts/check-copy.mjs`: the Writing page rules on every message (no "...", dashes, "!" or banned phrases, voseo in Spanish, ICU plurals on counts), `scripts/check-demos.mjs`, `scripts/check-imports.mjs`: no import cycles between features, `src/shared` never imports a feature, and no `@/shared/*` or `@repo/ui/src/{components,layout,hybrids,ai,icons,lib}/*` paths). `web`'s build runs its `checks` first. A new docs page must have `published` frontmatter or the nav check fails.
-4. `pnpm registry:sync` (root) pushes component source, inferred npm dependencies and `registryDependencies` (every relative import, resolved to registry items; shared `lib/*` and `hooks/*` files become items too) into Postgres via `@repo/db`, which the API `registry` module and CLI serve. The CLI installs an item plus its registry dependencies recursively into `<baseDir>/<family dir>/`. Use `--dry-run` first; `--prune` deletes rows whose source is gone. Requires `packages/db/.env`.
+1. `packages/ui/scripts/generate-registry.mjs` scans `packages/ui/src/{components,layout,ai,demos,bricks,icons}` (the family list lives once in `packages/ui/families.json`, read by the scripts, the web demo import rewrite and `@nachui/registry-client`) and writes GENERATED files: `packages/ui/src/lib/registry.ts` (paths) and, in `apps/web/src/generated/`, `demo-registry.tsx` (React imports for live MDX demos) and `icon-registry.tsx`. Never edit these by hand.
+2. After adding or renaming a component, demo, brick, or icon, run `pnpm --filter @nachui/ui generate:registry`.
+3. `pnpm checks` (root) runs ui's `checks` (registry freshness and `check:comments`, which fails on any comment in catalog source) and web's `checks` (registry `--check`, `scripts/check-navigation.mjs`: every nav href must resolve to a published doc or brick and section ids must match across locales, `scripts/check-locales.mjs`: en/es message keys must match, `scripts/check-copy.mjs`: the Writing page rules on every message (no "...", dashes, "!" or banned phrases, voseo in Spanish, ICU plurals on counts), `scripts/check-demos.mjs`, `scripts/check-imports.mjs`: no import cycles between features, `src/shared` never imports a feature, and no `@/shared/*` or `@nachui/ui/src/{components,layout,ai,icons,lib}/*` paths). `web`'s build runs its `checks` first. A new docs page must have `published` frontmatter or the nav check fails.
+4. The API serves the registry from `apps/api/src/modules/registry/registry.json`, a gitignored file that `scripts/build-registry.ts` writes before every API `build` and `dev`: each component's source, inferred npm dependencies and `registryDependencies` (every relative import, resolved to registry items; shared `lib/*` files become items too). Nothing is synced: deploying the API publishes the catalog. The CLI installs an item plus its registry dependencies recursively into `<baseDir>/<family dir>/`. `pnpm checks` runs it with `--check`, which fails when an import can't be installed.
 
 Icons are their own family: one self-contained file per icon in `packages/ui/src/icons/` (rules in `DESIGN.md`, section 6), metadata in `apps/web/src/features/icons/lib/icons.ts` (the Icons docs page fails the build if the two drift), served by the CLI as `icons/<name>`. The web catalog is the docs page `/docs/elements/icons` (`content/docs/{en,es}/elements/icons.mdx`, `layout: wide`, rendering `<IconCatalog />`); `/icons` redirects there.
 
@@ -70,7 +70,7 @@ Nav items in `apps/web/src/locales/{en,es}/docs.json` accept an optional `"badge
 
 ## AI/RAG pipeline
 
-`pnpm --filter @repo/ai ingest` fetches the docs catalog from the running web app's `/api/docs`, chunks and embeds pages with Gemini (rate-limited in batches), and upserts into the `docChunks` table keyed by content hash. The API `chat`/`rag` modules answer over those embeddings. It only reads published docs, embeds inside a transaction and purges docs that left the catalog. Env: `GOOGLE_GENERATIVE_AI_API_KEY` and `FRONTEND_URL` (packages/ai/.env), `POSTGRES_URL` (packages/db/.env). The agent's tools get their data access injected by the API; they never call the API over HTTP.
+`pnpm --filter @nachui/ai ingest` fetches the docs catalog from the running web app's `/api/docs`, chunks and embeds pages with Gemini (rate-limited in batches), and upserts into the `docChunks` table keyed by content hash. The API `chat`/`rag` modules answer over those embeddings. It only reads published docs, embeds inside a transaction and purges docs that left the catalog. Env: `GOOGLE_GENERATIVE_AI_API_KEY` and `FRONTEND_URL` (packages/ai/.env), `POSTGRES_URL` (packages/db/.env). The agent's tools get their data access injected by the API; they never call the API over HTTP.
 
 DB workflow lives in `packages/db`: `db:generate`, `db:migrate`, `db:push`, `db:studio` (drizzle-kit).
 
@@ -87,14 +87,111 @@ Skills for this repo live in `.agents/skills/<name>/` (symlinked from `.claude/s
 ## Conventions that matter here
 
 - Components in `packages/ui` must stay copy-paste ready and self-contained: runtime deps are limited to `clsx`, `tailwind-merge`, `motion`, `class-variance-authority` and `zod`. Icons are never an npm dependency. AI elements import the shared icons relatively (`../icons/check`), and the registry installs them as `icons/<name>`; draw a local SVG only for a glyph the set lacks. UI components still inline the SVGs they need, and demos import from `packages/ui/src/icons/`. Never import docs/app data into a primitive; pass text and icons via props.
-- Components must work in any React 19 setup (Next.js, Vite, TanStack Start, React Router), not just Next. No `next/*` or framework imports, type-only imports use `import type` / `type X` (Vite's Rolldown build fails with `MISSING_EXPORT` otherwise), and no unused imports (Vite's default tsconfig rejects them). Cross-file imports stay relative (`../lib/cn`, `../components/button`): the installation guide tells users to mirror `src/{components,ai,hybrids,icons,lib}` so pasted files work unchanged.
-- Theme tokens have one source: `packages/ui/tokens/themes/<theme>/{light,dark}.tokens.json` (DTCG). Edit the JSON and run `pnpm --filter @repo/ui tokens`; it rewrites the token blocks in `globals.css`, the API theme stylesheets and the installation guide. Never edit those generated blocks by hand. `check:tokens` (part of `pnpm checks`) fails when they are stale, and `scripts/theme-contrast.test.ts` keeps every theme at WCAG AA.
+- Components must work in any React 19 setup (Next.js, Vite, TanStack Start, React Router), not just Next. No `next/*` or framework imports, type-only imports use `import type` / `type X` (Vite's Rolldown build fails with `MISSING_EXPORT` otherwise), and no unused imports (Vite's default tsconfig rejects them). Cross-file imports stay relative (`../lib/cn`, `../components/button`): the installation guide tells users to mirror `src/{components,ai,icons,lib}` so pasted files work unchanged.
+- Theme tokens have one source: `packages/ui/tokens/themes/<theme>/{light,dark}.tokens.json` (DTCG). Color math and formatting live in `packages/ui/tokens/lib`, shared by the scripts and the site. Edit the JSON and run `pnpm --filter @nachui/ui tokens`; it rewrites the token blocks in `globals.css`, the API theme stylesheets and the installation guide. Never edit those generated blocks by hand. `check:tokens` (part of `pnpm checks`) fails when they are stale, and `scripts/theme-contrast.test.ts` keeps every theme at WCAG AA.
 - In MDX, use the flat names for client compound components (`TabsList`, `TabsTrigger`, `TabsContent`). `Tabs.Content` is undefined in the server render. Don't indent JSX closing tags that follow a markdown list, or MDX nests them in the list item.
-- Shared catalog logic lives in `packages/ui/src/lib`: `use-controllable-state.ts` for every controlled/uncontrolled prop pair, `overlay.ts` for scroll lock, focus trap and layer checks, `floating.ts` for anchored positioning, `collection.ts` and `roving-focus.ts` for list and arrow key navigation, `direction.ts` for RTL, `form-control.ts` for hidden form inputs, `date.ts` for `YYYY-MM-DD` dates, `arrival.ts` for what animates when it arrives or changes in the AI elements (`Arrivals`, `useArrival`, `useChanged`, `Roll`, `StreamText`, `useAutoHeight`) and `use-playback.ts` for demos that play through their states under the stage's Play button. Reuse them instead of reimplementing; components import them relatively. Use logical Tailwind classes (`ms`, `pe`, `start`, `end`); `check:logical` fails on physical ones.
+- Shared catalog logic lives in `packages/ui/src/lib`: `use-controllable-state.ts` for every controlled/uncontrolled prop pair, `overlay.ts` for scroll lock, focus trap and layer checks, `floating.ts` for anchored positioning, `collection.ts` and `roving-focus.ts` for list and arrow key navigation, `direction.ts` for RTL, `slot.ts` for `asChild` props and refs, `accept.ts` for file types and sizes, `form-control.ts` for hidden form inputs, `date.ts` for `YYYY-MM-DD` dates, `arrival.ts` for what animates when it arrives or changes in the AI elements (`Arrivals`, `useArrival`, `useChanged`, `Roll`, `StreamText`, `useAutoHeight`) and `use-playback.ts` for demos that play through their states under the stage's Play button. Reuse them instead of reimplementing; components import them relatively. Use logical Tailwind classes (`ms`, `pe`, `start`, `end`); `check:logical` fails on physical ones.
 - Derive class strings with `cn(...)` (`packages/ui/src/lib`), never manual Tailwind string concatenation. Tailwind v4 has no config file; design tokens are CSS variables in `packages/ui/src/css/globals.css` (visual rules in `DESIGN.md`).
 - `'use client'` only when hooks or DOM APIs require it. MDX-rendered components must be deterministic (no random IDs, no `Date.now()` defaults).
 - Files: kebab-case components (`mobile-menu.tsx`), shared catalog hooks in `packages/ui/src/lib` prefixed `use` (there is no `src/hooks`), tests colocated with `.test.ts(x)` suffix.
-- Import order: platform (react, next/_) → third-party → workspace aliases (@repo/_, @/\*) → relative, blank line between groups, `import type` for type-only imports.
+- Import order: platform (react, next/_) → third-party → workspace aliases (@nachui/_, @/\*) → relative, blank line between groups, `import type` for type-only imports.
 - `apps/web/src/proxy.ts` is the next-intl middleware; app routes live under `src/app/[locale]/`, feature code under `src/features/<name>/{components,hooks,lib,store,views}`, shared UI under `src/shared/` (imported as `@/components`, `@/hooks`, `@/lib`), generated registries under `src/generated/`. Features depend on each other one way only: `shell` composes `navigation` and `search`, `docs` uses `navigation` and `docs-content` (the Foundations and Guidelines widgets).
-- User-facing copy (docs, landing, READMEs, component defaults, Studio, CLI and API messages) should read human-written: no em dashes, no AI-sounding boilerplate. It follows `/docs/guidelines/writing` and names things as `docs/glossary.md` does; Spanish copy uses voseo.
+- User-facing copy (docs, landing, READMEs, component defaults, Studio, CLI and API messages) should read human-written: no em dashes, no AI-sounding boilerplate. It follows `/docs/guidelines/writing` and names things as `spec/foundations/glossary.md` does; Spanish copy uses voseo.
 - Secrets go in the per-package `.env` files listed above; never commit populated ones.
+
+<!-- pedd -->
+
+## OpenPEDD
+
+This project's spec lives in `spec/`, written in [OpenPEDD](https://github.com/openpedd/openpedd)'s
+format. Read this before writing anything. It does not repeat the rules: it points to where each one
+lives. How the spec is laid out is in [spec/README.md](spec/README.md).
+
+### Before writing
+
+1. **Search the whole spec first.** If the thing already exists, reference it by ID; never define it twice ([`RULE-01`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-01)).
+2. **Find where it goes**, top to bottom, and stop at the first match. Every kind of artifact, and how each is written, is in [Artifacts](spec/foundations/artifacts.md); the 18 items a product is defined with, in [the map of a definition](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/definition-map.md):
+
+| If it is…                                                                               | It goes in                             | ID                             |
+| --------------------------------------------------------------------------------------- | -------------------------------------- | ------------------------------ |
+| A contradiction with something already written                                          | Stop and resolve it now. Never park it | `DEC-nn` if it closes a `Q`    |
+| What a concept _is_, used by two or more modules                                        | `spec/foundations/domain/`             | `ENT-nn`                       |
+| A rule for every module or every document                                               | `spec/foundations/rules/`              | `RULE-nn`                      |
+| How the product is built                                                                | `spec/foundations/architecture/`       | `ARCH-nn`                      |
+| What we decided about the product as a business: problem, audience, pricing, north star | `spec/foundations/business/`           | `BIZ-nn`                       |
+| What we measured outside: competitors, tools, studies, with a survey date               | `spec/foundations/market/`             | `MKT-nn`                       |
+| What a module does                                                                      | `spec/modules/<module>/prd.md`         | `FR-<MOD>-nn` · `NFR-<MOD>-nn` |
+| Something not decided yet                                                               | `spec/open/questions.md`               | `Q-nn`                         |
+| A loose idea                                                                            | `spec/open/ideas.md`                   | —                              |
+| A name, or a name no longer used                                                        | `spec/foundations/glossary.md`         | —                              |
+
+### The rules that are never negotiated
+
+| Rule                                                                                   | Where                                                                                                 |
+| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| One thing, one place                                                                   | [`RULE-01`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-01) |
+| The body states what governs; history lives apart                                      | [`RULE-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-02) |
+| IDs are never recycled                                                                 | [`RULE-03`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-03) |
+| Token budgets per document                                                             | [`RULE-04`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-04) |
+| Names in English, with the shape the code uses                                         | [`RULE-05`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-05) |
+| Structure goes in tables; a reason is said once                                        | [`RULE-06`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-06) |
+| Say what it does; negatives only in `Out of scope` and security                        | [`RULE-07`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-07) |
+| A `Q` closes only with a new `DEC`                                                     | [`RULE-08`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-08) |
+| A contradiction is resolved on the spot                                                | [`RULE-09`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-09) |
+| The spec changes only where a person sees each edit: listed in the PR's `Spec` section | [`RULE-10`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/cycle.md#rule-10)   |
+| **To a person, say what an item says, not its ID**: the ID only in parentheses         | [`RULE-20`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/cycle.md#rule-20)   |
+| A claim about the current system cites the code that proves it                         | [`RULE-21`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/cycle.md#rule-21)   |
+| A check that did not run is reported as not run                                        | [`RULE-22`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/cycle.md#rule-22)   |
+| Nothing stands alone: every item linked by ID to what it governs                       | [`RULE-27`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-27) |
+
+### Language
+
+Prose is in the language set in `workspace.yaml` (`language`); every name is in English
+([`RULE-05`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-05)). Every text the product shows a person is an i18n key, with English as the
+base locale ([`DEC-21`](https://github.com/openpedd/openpedd/blob/main/spec/decisions/DEC-21-i18n-from-day-one.md)).
+
+### Frontmatter
+
+Every document starts with:
+
+```yaml
+---
+title: <name>
+description: <one line>
+owner: <owner>
+version: '1.1'
+updated: '2026-12-17'
+status: draft # spec/modules/ only; the states are in ENT-03
+---
+```
+
+### History
+
+A document's `version` goes up with each change to it; its history is git
+([`DEC-49`](https://github.com/openpedd/openpedd/blob/main/spec/decisions/DEC-49-lean-records.md)). The commit says what
+changed; the why lives in the document.
+
+### The monorepo
+
+pnpm and Turborepo, always ([`ARCH-03`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/architecture/workspace.md#tooling)):
+every package runs the same tasks (`dev`, `build`, `lint`, `check-types`, `test`) and the root runs
+them through `turbo run`; a package is `@<project>/<folder>`, imported by its subpath `exports`,
+never by a path into it; `ui` and `i18n` are read from their source, with no build; every `tsconfig`
+and ESLint config extends the shared ones in `packages/`; a dependency two packages use takes its
+version from the catalog (`catalog:`), a workspace one is `workspace:*`. Add a dependency where it is
+used: `pnpm add <dep> --filter @<project>/<package>`.
+
+### Checks
+
+```bash
+pnpm check             # every check: links, token budgets, the workspace's conventions
+pnpm check:links       # relative links to a missing file or anchor
+pnpm check:size        # token budget per document (RULE-04)
+pnpm check:workspace   # the monorepo's conventions, each problem with its fix
+pnpm lint && pnpm check-types && pnpm test   # the code, through turbo
+pedd view              # every view of the spec as a map, once the CLI is installed
+```
+
+Run them before committing. `check:size` only warns: a budget is a guide, never a gate (DEC-49).
+
+<!-- /pedd -->

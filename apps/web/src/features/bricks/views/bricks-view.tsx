@@ -1,12 +1,12 @@
 import { BricksHero } from '@/features/bricks/components/bricks-hero';
 import { BRICK_CATEGORIES } from '@/features/bricks/lib/bricks-registry';
 import { Link } from '@/i18n/navigation';
-import { IconTile } from '@repo/ui/components/icon-tile';
-import { Typography } from '@repo/ui/components/typography';
-import { ArrowRightIcon } from '@repo/ui/icons/arrow-right';
-import { Flex } from '@repo/ui/layout/flex';
-import { Grid } from '@repo/ui/layout/grid';
-import { Stack } from '@repo/ui/layout/stack';
+import { IconTile } from '@nachui/ui/components/icon-tile';
+import { Typography } from '@nachui/ui/components/typography';
+import { ArrowRightIcon } from '@nachui/ui/icons/arrow-right';
+import { Flex } from '@nachui/ui/layout/flex';
+import { Grid } from '@nachui/ui/layout/grid';
+import { Stack } from '@nachui/ui/layout/stack';
 
 export function BricksView() {
   return (

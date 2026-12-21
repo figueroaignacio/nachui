@@ -79,7 +79,7 @@ Info keeps the old sky blue on purpose: orange would read as a warning. Info is 
 
 ### Theming
 
-Tokens live in `packages/ui/tokens/themes/<theme>/{light,dark}.tokens.json` (DTCG format). `pnpm --filter @repo/ui tokens` writes the blocks in `globals.css`, the stylesheet of every theme served by the API and the theme block of the installation guide, and `pnpm checks` fails when any of them is stale. There are five presets (`nachui`, the one this site uses, plus `default`, `google`, `microsoft` and `mr-robot`); `/themes` previews them and builds a custom one. Components only read tokens, so a theme never touches component code. Every theme must keep text pairs at WCAG AA in both modes; `scripts/theme-contrast.test.ts` checks it.
+Tokens live in `packages/ui/tokens/themes/<theme>/{light,dark}.tokens.json` (DTCG format). `pnpm --filter @nachui/ui tokens` writes the blocks in `globals.css`, the stylesheet of every theme served by the API and the theme block of the installation guide, and `pnpm checks` fails when any of them is stale. There are five presets (`nachui`, the one this site uses, plus `default`, `google`, `microsoft` and `mr-robot`); `/themes` previews them and builds a custom one. Components only read tokens, so a theme never touches component code. Every theme must keep text pairs at WCAG AA in both modes; `scripts/theme-contrast.test.ts` checks it.
 
 ## 3. Typography Rules
 

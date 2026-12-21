@@ -4,11 +4,11 @@ Thanks for wanting to help. NachUI is a side project I keep up on my own, so sma
 
 ## Setup
 
-You need Node >= 22.22.1 and pnpm 9.
+You need Node >= 22.22.1 and pnpm 11.
 
 ```bash
 pnpm install
-pnpm --filter web dev
+pnpm --filter @nachui/web dev
 ```
 
 That runs the docs site at `localhost:3000`, which is all you need for component work. The API, database and chat assistant need env files; the [README](./README.md#environment-variables) lists them.
@@ -17,9 +17,9 @@ That runs the docs site at `localhost:3000`, which is all you need for component
 
 A new component usually touches these places:
 
-1. **The component** in `packages/ui/src/components/` (or `layout/`, `ai/`, `hybrids/`). Kebab-case file name, colocated `.test.tsx`.
+1. **The component** in `packages/ui/src/components/` (or `layout/`, `ai/`). Kebab-case file name, colocated `.test.tsx`.
 2. **A demo** in `packages/ui/src/demos/<component>/default.tsx`, plus any extra variants as separate files.
-3. **The registry**: run `pnpm --filter @repo/ui generate:registry`. It rewrites the generated registry files. Never edit those by hand.
+3. **The registry**: run `pnpm --filter @nachui/ui generate:registry`. It rewrites the generated registry files. Never edit those by hand.
 4. **Docs in both locales**: `apps/web/src/content/docs/en/elements/ui/<component>.mdx` and the same path under `es/`. The frontmatter needs `published: true`, or the navigation check fails.
 5. **A nav entry** in `apps/web/src/locales/en/docs.json` and `apps/web/src/locales/es/docs.json`, with `"badge": "new"` in both.
 
@@ -34,7 +34,7 @@ Icons work a bit differently: one file per icon in `packages/ui/src/icons/` and 
 - **`'use client'`** only when you need hooks or DOM APIs.
 - **Copy.** Docs and UI text should read like a person wrote it. No em dashes or en dashes.
 
-[CLAUDE.md](./CLAUDE.md) has the longer version, and [DESIGN.md](./DESIGN.md) has the visual rules.
+[AGENTS.md](./AGENTS.md) has the longer version, and [DESIGN.md](./DESIGN.md) has the visual rules.
 
 ## Commits
 
@@ -49,10 +49,10 @@ A scope is welcome: `feat(ui): add rating component`, `fix(web): broken nav link
 These should pass:
 
 ```bash
-pnpm --filter @repo/ui test:run
+pnpm --filter @nachui/ui test:run
 pnpm --filter <name> check-types   # for each workspace you touched
 pnpm lint
-pnpm --filter web checks           # registry, navigation and demos
+pnpm --filter @nachui/web checks           # registry, navigation and demos
 ```
 
 Lint runs with `--max-warnings 0`, and the pre-commit hook runs ESLint and Prettier on staged files. Please don't run `pnpm format` on the whole repo for a small change; it rewrites files you didn't touch.

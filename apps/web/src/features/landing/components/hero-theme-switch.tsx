@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { Switch } from '@repo/ui/components/switch';
+import { Switch } from '@nachui/ui/components/switch';
 import { useTheme } from 'nach-themes';
 
 const subscribe = () => () => {};

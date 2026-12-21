@@ -1,5 +1,5 @@
 {
-  "name": "@repo/ai",
+  "name": "@nachui/ai",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -49,6 +49,7 @@
   },
   "scripts": {
     "build": "tsup",
+    "lint": "eslint . --max-warnings 0",
     "dev": "tsup --watch",
     "check-types": "tsc --noEmit",
     "test": "vitest run",
@@ -56,18 +57,20 @@
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.34",
-    "@repo/db": "workspace:*",
-    "ai": "^7.0.52",
-    "typescript": "^6.0.3",
-    "zod": "^4.4.3"
+    "@nachui/db": "workspace:*",
+    "ai": "catalog:",
+    "typescript": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
-    "@repo/typescript-config": "workspace:*",
-    "@types/node": "^25.9.2",
-    "@vitest/coverage-v8": "^4.1.8",
-    "dotenv": "^17.4.2",
-    "tsup": "^8.5.1",
-    "tsx": "^4.22.4",
-    "vitest": "^4.1.8"
+    "@nachui/eslint-config": "workspace:*",
+    "@nachui/registry-client": "workspace:*",
+    "@nachui/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "eslint": "catalog:",
+    "tsup": "catalog:",
+    "tsx": "catalog:",
+    "vitest": "catalog:"
   }
 }

@@ -2,8 +2,8 @@
 
 import { CodeBlock } from '@/components/mdx/codeblock';
 import { InlineCode } from '@/components/mdx/inline-code';
-import { Table } from '@repo/ui/components/table';
-import { Typography } from '@repo/ui/components/typography';
+import { Table } from '@nachui/ui/components/table';
+import { Typography } from '@nachui/ui/components/typography';
 import { isValidElement } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';

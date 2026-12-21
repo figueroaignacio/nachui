@@ -1,4 +1,4 @@
-# Configuración de TypeScript (@repo/typescript-config)
+# Configuración de TypeScript (@nachui/typescript-config)
 
 [English](./README.md) | [Español]
 
@@ -10,7 +10,7 @@ Cada espacio de trabajo puede extender la configuración base en su `tsconfig.js
 
 ```json
 {
-  "extends": "@repo/typescript-config/base.json",
+  "extends": "@nachui/typescript-config/base.json",
   "compilerOptions": {
     "outDir": "dist"
   }

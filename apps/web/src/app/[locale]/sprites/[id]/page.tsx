@@ -1,6 +1,6 @@
 import { CAST, findMember } from '@/features/sprites/lib/cast';
 import { SpriteView } from '@/features/sprites/views/sprite-view';
-import { buildAlternates, getAbsoluteUrl } from '@/lib/domains';
+import { pageMetadata } from '@/lib/metadata';
 import type { Locale } from '@/lib/constants';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -27,24 +27,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!member) return {};
 
-  const name = t(`cast.${member.id}.name`);
-  const note = t(`cast.${member.id}.note`);
-  const canonicalUrl = getAbsoluteUrl(locale, `/sprites/${member.id}`);
-
-  return {
-    title: name,
-    description: note,
-    openGraph: {
-      title: `${name} · NachUI`,
-      description: note,
-      type: 'website',
-      locale,
-      url: canonicalUrl,
-      siteName: 'NachUI',
-    },
-    alternates: {
-      canonical: canonicalUrl,
-      languages: buildAlternates(`/sprites/${member.id}`),
-    },
-  };
+  return pageMetadata({
+    locale,
+    path: `/sprites/${member.id}`,
+    title: t(`cast.${member.id}.name`),
+    description: t(`cast.${member.id}.note`),
+  });
 }

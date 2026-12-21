@@ -1,5 +1,4 @@
 import { BRICK_CATEGORIES } from '@/features/bricks/lib/bricks-registry';
-import { getAllGallerySlugs } from '@/features/gallery/lib/gallery-registry';
 import { CAST } from '@/features/sprites/lib/cast';
 import { ContentRepository } from '@/lib/content-repository';
 import { LOCALES, type Locale } from '@/lib/constants';
@@ -54,14 +53,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entry(locale, `/bricks/${category.slug}`, { changeFrequency: 'weekly', priority: 0.8 }),
     );
 
-    const componentPages = getAllGallerySlugs().map((slug) =>
-      entry(locale, `/components/${slug}`, { changeFrequency: 'weekly', priority: 0.7 }),
-    );
-
     const spritePages = CAST.map((member) =>
       entry(locale, `/sprites/${member.id}`, { changeFrequency: 'monthly', priority: 0.4 }),
     );
 
-    return [...staticPages, ...docPages, ...brickPages, ...componentPages, ...spritePages];
+    return [...staticPages, ...docPages, ...brickPages, ...spritePages];
   });
 }

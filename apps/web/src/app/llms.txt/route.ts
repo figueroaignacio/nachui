@@ -42,7 +42,6 @@ export async function GET() {
     section('UI elements', 'elements/ui'),
     section('Layout elements', 'elements/layout'),
     section('AI elements', 'elements/ai'),
-    section('Hybrid elements', 'elements/hybrids'),
     section('Foundations', 'foundations'),
     section('Guidelines', 'guidelines'),
     iconsSection(),

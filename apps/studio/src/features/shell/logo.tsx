@@ -1,4 +1,4 @@
-import { cn } from '@repo/ui/lib/cn';
+import { cn } from '@nachui/ui/lib/cn';
 import Link from 'next/link';
 
 export function LogoMark({ size = 24, className }: { size?: number; className?: string }) {

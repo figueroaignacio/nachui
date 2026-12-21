@@ -1,5 +1,5 @@
-import { Badge } from '@repo/ui/components/badge';
-import { Separator } from '@repo/ui/components/separator';
+import { Badge } from '@nachui/ui/components/badge';
+import { Separator } from '@nachui/ui/components/separator';
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 

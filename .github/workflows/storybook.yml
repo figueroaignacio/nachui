@@ -38,7 +38,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Build
-        run: pnpm --filter storybook build
+        run: pnpm --filter @nachui/storybook build
 
       - uses: actions/configure-pages@v5
 

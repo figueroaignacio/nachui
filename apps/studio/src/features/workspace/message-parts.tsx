@@ -1,13 +1,13 @@
 'use client';
 
-import { CodeBlock } from '@repo/ui/ai/code-block';
-import { Plan, type PlanStepStatus } from '@repo/ui/ai/plan';
-import { Reasoning } from '@repo/ui/ai/reasoning';
-import { Response } from '@repo/ui/ai/response';
-import { Terminal } from '@repo/ui/ai/terminal';
-import { Tool, type ToolStatus } from '@repo/ui/ai/tool';
-import { Bubble } from '@repo/ui/components/bubble';
-import { Message } from '@repo/ui/components/message';
+import { CodeBlock } from '@nachui/ui/ai/code-block';
+import { Plan, type PlanStepStatus } from '@nachui/ui/ai/plan';
+import { Reasoning } from '@nachui/ui/ai/reasoning';
+import { Response } from '@nachui/ui/ai/response';
+import { Terminal } from '@nachui/ui/ai/terminal';
+import { Tool, type ToolStatus } from '@nachui/ui/ai/tool';
+import { Bubble } from '@nachui/ui/components/bubble';
+import { Message } from '@nachui/ui/components/message';
 import type { UIMessage } from 'ai';
 import * as React from 'react';
 import { COPY, count, toolLabel } from '@/lib/copy';

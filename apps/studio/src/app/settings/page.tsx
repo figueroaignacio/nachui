@@ -1,9 +1,9 @@
 'use client';
 
-import { AlertDialog } from '@repo/ui/components/alert-dialog';
-import { Avatar } from '@repo/ui/components/avatar';
-import { Button } from '@repo/ui/components/button';
-import { cn } from '@repo/ui/lib/cn';
+import { AlertDialog } from '@nachui/ui/components/alert-dialog';
+import { Avatar } from '@nachui/ui/components/avatar';
+import { Button } from '@nachui/ui/components/button';
+import { cn } from '@nachui/ui/lib/cn';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { initials } from '@/features/shell/account-menu';

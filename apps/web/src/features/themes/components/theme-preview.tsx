@@ -1,22 +1,23 @@
 import { useId, useState } from 'react';
-import { Badge } from '@repo/ui/components/badge';
-import { Button } from '@repo/ui/components/button';
-import { Callout } from '@repo/ui/components/callout';
-import { Card } from '@repo/ui/components/card';
-import { Checkbox } from '@repo/ui/components/checkbox';
-import { Input } from '@repo/ui/components/input';
-import { Kbd } from '@repo/ui/components/kbd';
-import { Progress } from '@repo/ui/components/progress';
-import { Radio } from '@repo/ui/components/radio';
-import { Slider } from '@repo/ui/components/slider';
-import { Switch } from '@repo/ui/components/switch';
-import { Tabs } from '@repo/ui/components/tabs';
-import { ToggleGroup } from '@repo/ui/components/toggle-group';
-import { cn } from '@repo/ui/lib/cn';
+import { Badge } from '@nachui/ui/components/badge';
+import { Button } from '@nachui/ui/components/button';
+import { Callout } from '@nachui/ui/components/callout';
+import { Card } from '@nachui/ui/components/card';
+import { Checkbox } from '@nachui/ui/components/checkbox';
+import { Input } from '@nachui/ui/components/input';
+import { Kbd } from '@nachui/ui/components/kbd';
+import { Progress } from '@nachui/ui/components/progress';
+import { Radio } from '@nachui/ui/components/radio';
+import { Slider } from '@nachui/ui/components/slider';
+import { Switch } from '@nachui/ui/components/switch';
+import { Tabs } from '@nachui/ui/components/tabs';
+import { ToggleGroup } from '@nachui/ui/components/toggle-group';
+import { cn } from '@nachui/ui/lib/cn';
+import type { ThemeTokens } from '@nachui/ui/tokens/lib/format';
 import { useTranslations } from 'next-intl';
 
 import type { ThemeMode } from '../lib/customize';
-import { modeVariables, type ThemeTokens } from '../lib/tokens';
+import { modeVariables } from '../lib/tokens';
 
 const MODES: ThemeMode[] = ['light', 'dark'];
 

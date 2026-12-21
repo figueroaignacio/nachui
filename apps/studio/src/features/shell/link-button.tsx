@@ -1,6 +1,6 @@
 'use client';
 
-import { buttonVariants } from '@repo/ui/components/button';
+import { buttonVariants } from '@nachui/ui/components/button';
 import type { VariantProps } from 'class-variance-authority';
 import { pill } from './pill';
 

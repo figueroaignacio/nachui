@@ -1,5 +1,5 @@
 import { SpritesView } from '@/features/sprites/views/sprites-view';
-import { buildAlternates, getAbsoluteUrl } from '@/lib/domains';
+import { pageMetadata } from '@/lib/metadata';
 import type { Locale } from '@/lib/constants';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -18,22 +18,11 @@ export default async function SpritesPage({ params }: PageProps) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'sections.sprites' });
-  const canonicalUrl = getAbsoluteUrl(locale, '/sprites');
 
-  return {
+  return pageMetadata({
+    locale,
+    path: '/sprites',
     title: t('title'),
     description: t('subtitle'),
-    openGraph: {
-      title: `${t('title')} · NachUI`,
-      description: t('subtitle'),
-      type: 'website',
-      locale,
-      url: canonicalUrl,
-      siteName: 'NachUI',
-    },
-    alternates: {
-      canonical: canonicalUrl,
-      languages: buildAlternates('/sprites'),
-    },
-  };
+  });
 }

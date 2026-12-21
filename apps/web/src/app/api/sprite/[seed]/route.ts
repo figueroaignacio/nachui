@@ -1,5 +1,5 @@
 import { findMember } from '@/features/sprites/lib/cast';
-import { spriteToSvg, type SpriteState } from '@repo/ui/components/sprite';
+import { spriteToSvg, type SpriteState } from '@nachui/ui/components/sprite';
 
 const STATES: SpriteState[] = ['bust', 'idle', 'walk', 'work', 'loop'];
 

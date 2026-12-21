@@ -1,8 +1,8 @@
 'use client';
 
-import { PromptInput } from '@repo/ui/ai/prompt-input';
-import { Suggestion } from '@repo/ui/ai/suggestion';
-import { ArrowUpRightIcon } from '@repo/ui/icons/arrow-up-right';
+import { PromptInput } from '@nachui/ui/ai/prompt-input';
+import { Suggestion } from '@nachui/ui/ai/suggestion';
+import { ArrowUpRightIcon } from '@nachui/ui/icons/arrow-up-right';
 import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';

@@ -1,12 +1,11 @@
 import type { DocItem, DocSection } from './definitions';
-import { isHiddenDocSection } from './hidden-product-links';
 
 export interface DocsTranslator {
   raw(key: 'navigation'): unknown;
 }
 
 export function getDocsSections(t: DocsTranslator): DocSection[] {
-  return (t.raw('navigation') as DocSection[]).filter((section) => !isHiddenDocSection(section.id));
+  return t.raw('navigation') as DocSection[];
 }
 
 export function getDocItems(sections: DocSection[]): DocItem[] {

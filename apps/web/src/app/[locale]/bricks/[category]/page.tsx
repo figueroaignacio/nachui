@@ -1,6 +1,7 @@
 import { getAllCategorySlugs, getBrickCategory } from '@/features/bricks/lib/bricks-registry';
 import { BrickCategoryView } from '@/features/bricks/views/brick-category-view';
-import { buildAlternates, getAbsoluteUrl, getAssetUrl } from '@/lib/domains';
+import { getAssetUrl } from '@/lib/domains';
+import { pageMetadata } from '@/lib/metadata';
 import { LOCALES, type Locale } from '@/lib/constants';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
@@ -41,42 +42,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: 'Bricks' };
   }
 
-  const canonicalUrl = getAbsoluteUrl(locale, `/bricks/${category}`);
-  const count = brickCategory.bricks.length;
-  const ogImageUrl =
-    `${getAssetUrl('/api/og/bricks')}` +
-    `?name=${encodeURIComponent(brickCategory.name)}` +
-    `&description=${encodeURIComponent(brickCategory.description)}` +
-    `&count=${count}`;
+  const { name, description, bricks } = brickCategory;
+  const ogUrl = new URL(getAssetUrl('/api/og/bricks'));
+  ogUrl.searchParams.set('title', name);
+  ogUrl.searchParams.set('description', description);
+  ogUrl.searchParams.set('count', String(bricks.length));
 
-  return {
-    title: `${brickCategory.name} Bricks`,
-    description: brickCategory.description,
-    openGraph: {
-      title: `${brickCategory.name} Bricks · NachUI`,
-      description: brickCategory.description,
-      type: 'website',
-      locale,
-      url: canonicalUrl,
-      siteName: 'NachUI',
-      images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: `${brickCategory.name} Bricks · NachUI`,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${brickCategory.name} Bricks · NachUI`,
-      description: brickCategory.description,
-      images: [ogImageUrl],
-    },
-    alternates: {
-      canonical: canonicalUrl,
-      languages: buildAlternates(`/bricks/${category}`),
-    },
-  };
+  return pageMetadata({
+    locale,
+    path: `/bricks/${category}`,
+    title: `${name} Bricks`,
+    description,
+    image: ogUrl.toString(),
+  });
 }

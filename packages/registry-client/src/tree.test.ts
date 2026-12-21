@@ -25,17 +25,17 @@ function registry(items: RegistryItem[]) {
 describe('resolveTree', () => {
   it('installs an item with its registryDependencies, recursively', async () => {
     const fetchItem = registry([
-      item('hybrids/confirm', ['ui/button', 'ui/dialog', 'lib/cn']),
+      item('ui/confirm', ['ui/button', 'ui/dialog', 'lib/cn']),
       item('ui/button', ['lib/cn', 'lib/motion']),
       item('ui/dialog', ['lib/cn', 'lib/motion']),
       item('lib/cn'),
       item('lib/motion'),
     ]);
 
-    const tree = await resolveTree(['hybrids/confirm'], fetchItem);
+    const tree = await resolveTree(['ui/confirm'], fetchItem);
 
     expect(tree.map((i) => i.slug)).toEqual([
-      'hybrids/confirm',
+      'ui/confirm',
       'ui/button',
       'ui/dialog',
       'lib/cn',

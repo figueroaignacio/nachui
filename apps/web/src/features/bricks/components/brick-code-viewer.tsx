@@ -2,11 +2,11 @@
 
 import { CodeBlock } from '@/components/mdx/codeblock';
 import type { BrickSourceFile } from '@/features/bricks/lib/get-brick-source';
-import { Tree } from '@repo/ui/components/tree';
-import { Typography } from '@repo/ui/components/typography';
-import { FileIcon } from '@repo/ui/icons/file';
-import { FolderIcon } from '@repo/ui/icons/folder';
-import { FolderOpenIcon } from '@repo/ui/icons/folder-open';
+import { Tree } from '@nachui/ui/components/tree';
+import { Typography } from '@nachui/ui/components/typography';
+import { FileIcon } from '@nachui/ui/icons/file';
+import { FolderIcon } from '@nachui/ui/icons/folder';
+import { FolderOpenIcon } from '@nachui/ui/icons/folder-open';
 import type * as React from 'react';
 import { useMemo, useState } from 'react';
 

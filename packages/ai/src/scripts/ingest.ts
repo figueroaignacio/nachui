@@ -1,4 +1,4 @@
-import { and, client, count, db, docChunks, eq, gte, max, min, sql } from '@repo/db';
+import { and, client, count, db, docChunks, eq, gte, max, min, sql } from '@nachui/db';
 import { CHUNKER_VERSION, chunkDocument, DEFAULT_MAX_CHUNK_SIZE } from '../lib/chunker.js';
 import { hashDocContent, type EmbeddingSettings } from '../lib/content-hash.js';
 import { parseDocsCatalog, type CatalogDoc } from '../lib/docs-catalog.js';

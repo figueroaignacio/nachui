@@ -1,6 +1,6 @@
 'use client';
 
-import { PromptInput } from '@repo/ui/ai/prompt-input';
+import { PromptInput } from '@nachui/ui/ai/prompt-input';
 import { useTranslations } from 'next-intl';
 import { ChatAttachment } from './chat-attachment';
 

@@ -1,7 +1,7 @@
 import * as p from '@clack/prompts';
 import kleur from 'kleur';
 
-import { api, collectNpmDependencies, resolveTree } from '@repo/registry-client';
+import { api, collectNpmDependencies, resolveTree } from '@nachui/registry-client';
 
 import { reportError } from '../lib/errors.js';
 import { planFiles } from '../lib/files.js';

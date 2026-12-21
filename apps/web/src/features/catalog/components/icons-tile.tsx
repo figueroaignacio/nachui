@@ -1,21 +1,21 @@
 import { Link } from '@/i18n/navigation';
-import { ArrowUpRightIcon } from '@repo/ui/icons/arrow-up-right';
-import { BellIcon } from '@repo/ui/icons/bell';
-import { BookmarkIcon } from '@repo/ui/icons/bookmark';
-import { CalendarIcon } from '@repo/ui/icons/calendar';
-import { CheckCircleIcon } from '@repo/ui/icons/check-circle';
-import { ClockIcon } from '@repo/ui/icons/clock';
-import { CloudUploadIcon } from '@repo/ui/icons/cloud-upload';
-import { CodeIcon } from '@repo/ui/icons/code';
-import { CopyIcon } from '@repo/ui/icons/copy';
-import { EyeIcon } from '@repo/ui/icons/eye';
-import { FilterIcon } from '@repo/ui/icons/filter';
-import { FolderIcon } from '@repo/ui/icons/folder';
-import { HeartIcon } from '@repo/ui/icons/heart';
-import { HomeIcon } from '@repo/ui/icons/home';
-import { SearchIcon } from '@repo/ui/icons/search';
-import { SparklesIcon } from '@repo/ui/icons/sparkles';
-import { cn } from '@repo/ui/lib/cn';
+import { ArrowUpRightIcon } from '@nachui/ui/icons/arrow-up-right';
+import { BellIcon } from '@nachui/ui/icons/bell';
+import { BookmarkIcon } from '@nachui/ui/icons/bookmark';
+import { CalendarIcon } from '@nachui/ui/icons/calendar';
+import { CheckCircleIcon } from '@nachui/ui/icons/check-circle';
+import { ClockIcon } from '@nachui/ui/icons/clock';
+import { CloudUploadIcon } from '@nachui/ui/icons/cloud-upload';
+import { CodeIcon } from '@nachui/ui/icons/code';
+import { CopyIcon } from '@nachui/ui/icons/copy';
+import { EyeIcon } from '@nachui/ui/icons/eye';
+import { FilterIcon } from '@nachui/ui/icons/filter';
+import { FolderIcon } from '@nachui/ui/icons/folder';
+import { HeartIcon } from '@nachui/ui/icons/heart';
+import { HomeIcon } from '@nachui/ui/icons/home';
+import { SearchIcon } from '@nachui/ui/icons/search';
+import { SparklesIcon } from '@nachui/ui/icons/sparkles';
+import { cn } from '@nachui/ui/lib/cn';
 import { TileArrow, tileClassName, tileFooterClassName, tileStageClassName } from './tile-parts';
 
 const SAMPLE = [

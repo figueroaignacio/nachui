@@ -1,4 +1,4 @@
-import { Callout } from '@repo/ui/components/callout';
+import { Callout } from '@nachui/ui/components/callout';
 import { ComponentSourceClient } from './component-source-client';
 
 import { getComponentSourceCode } from '../lib/get-component-code';

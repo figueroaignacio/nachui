@@ -7,7 +7,7 @@ import { getNavigationIndex, isTypeaheadKey, useTypeahead } from '../lib/collect
 import { type Direction, resolveDirection, useDirection } from '../lib/direction';
 import { type FloatingAlign, FloatingPortal, useFloating } from '../lib/floating';
 import { type FloatingSide, floatingVariants, reveal } from '../lib/motion';
-import { assignRef, useLayer } from '../lib/overlay';
+import { assignRef, useClickOutside, useLayer } from '../lib/overlay';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -255,30 +255,6 @@ const useMenubarSubContext = (): MenubarSubContextValue => {
     throw new Error('Menubar.SubTrigger and Menubar.SubContent must be used within Menubar.Sub');
   return context;
 };
-
-function useClickOutside(
-  ref: React.RefObject<HTMLElement | null>,
-  triggerRef: React.RefObject<HTMLElement | null> | undefined,
-  handler: (() => void) | undefined,
-  enabled: boolean,
-  isInsideUpperLayer: (target: EventTarget | null) => boolean,
-) {
-  React.useEffect(() => {
-    if (!enabled || !handler) return;
-    const handlePointerDownOutside = (event: PointerEvent) => {
-      if (
-        ref.current?.contains(event.target as Node) ||
-        triggerRef?.current?.contains(event.target as Node) ||
-        isInsideUpperLayer(event.target)
-      ) {
-        return;
-      }
-      handler();
-    };
-    document.addEventListener('pointerdown', handlePointerDownOutside);
-    return () => document.removeEventListener('pointerdown', handlePointerDownOutside);
-  }, [ref, triggerRef, handler, enabled, isInsideUpperLayer]);
-}
 
 function getTriggers(root: HTMLElement | null): HTMLButtonElement[] {
   if (!root) return [];

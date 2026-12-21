@@ -1,4 +1,4 @@
-import { Callout } from '@repo/ui/components/callout';
+import { Callout } from '@nachui/ui/components/callout';
 import { CodeBlock } from '@/components/mdx/codeblock';
 
 interface ComponentSourceClientProps {

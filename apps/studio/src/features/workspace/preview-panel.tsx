@@ -1,15 +1,15 @@
 'use client';
 
-import { Shimmer } from '@repo/ui/ai/shimmer';
-import { StackTrace } from '@repo/ui/ai/stack-trace';
-import { Button } from '@repo/ui/components/button';
-import { Skeleton } from '@repo/ui/components/skeleton';
-import { ToggleGroup } from '@repo/ui/components/toggle-group';
-import { MonitorIcon } from '@repo/ui/icons/monitor';
-import { RefreshIcon } from '@repo/ui/icons/refresh';
-import { SmartphoneIcon } from '@repo/ui/icons/smartphone';
-import { TabletIcon } from '@repo/ui/icons/tablet';
-import { springs } from '@repo/ui/lib/motion';
+import { Shimmer } from '@nachui/ui/ai/shimmer';
+import { StackTrace } from '@nachui/ui/ai/stack-trace';
+import { Button } from '@nachui/ui/components/button';
+import { Skeleton } from '@nachui/ui/components/skeleton';
+import { ToggleGroup } from '@nachui/ui/components/toggle-group';
+import { MonitorIcon } from '@nachui/ui/icons/monitor';
+import { RefreshIcon } from '@nachui/ui/icons/refresh';
+import { SmartphoneIcon } from '@nachui/ui/icons/smartphone';
+import { TabletIcon } from '@nachui/ui/icons/tablet';
+import { springs } from '@nachui/ui/lib/motion';
 import { AnimatePresence, motion, useAnimate, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { landIn, useEntrance } from '@/features/shell/motion';

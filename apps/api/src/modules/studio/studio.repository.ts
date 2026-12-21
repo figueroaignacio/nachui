@@ -12,7 +12,7 @@ import {
   type StudioFiles,
   type StudioProject,
   type StudioVersion,
-} from '@repo/db';
+} from '@nachui/db';
 
 export type VersionSummary = Pick<StudioVersion, 'number' | 'summary' | 'messageId' | 'createdAt'>;
 

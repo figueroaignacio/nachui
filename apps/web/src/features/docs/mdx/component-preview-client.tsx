@@ -1,6 +1,6 @@
-import { Callout } from '@repo/ui/components/callout';
-import { Frame } from '@repo/ui/components/frame';
-import { cn } from '@repo/ui/lib/cn';
+import { Callout } from '@nachui/ui/components/callout';
+import { Frame } from '@nachui/ui/components/frame';
+import { cn } from '@nachui/ui/lib/cn';
 import { CodeBlock } from '@/components/mdx/codeblock';
 
 interface ComponentPreviewClientProps {

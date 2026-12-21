@@ -6,7 +6,7 @@ import { cn } from '../lib/cn';
 import { useTypeahead } from '../lib/collection';
 import { FloatingPortal, useFloating } from '../lib/floating';
 import { floatingVariants, reveal, springs, tap } from '../lib/motion';
-import { useLayer } from '../lib/overlay';
+import { useClickOutside, useLayer } from '../lib/overlay';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -148,30 +148,6 @@ const useDropdownContext = (): DropdownContextValue => {
   if (!context) throw new Error('Dropdown components must be used within DropdownMenu');
   return context;
 };
-
-function useClickOutside(
-  ref: React.RefObject<HTMLElement | null>,
-  triggerRef: React.RefObject<HTMLElement | null>,
-  handler: () => void,
-  enabled: boolean,
-  isInsideUpperLayer: (target: EventTarget | null) => boolean,
-) {
-  React.useEffect(() => {
-    if (!enabled) return;
-    const handlePointerDownOutside = (event: PointerEvent) => {
-      if (
-        ref.current?.contains(event.target as Node) ||
-        triggerRef.current?.contains(event.target as Node) ||
-        isInsideUpperLayer(event.target)
-      ) {
-        return;
-      }
-      handler();
-    };
-    document.addEventListener('pointerdown', handlePointerDownOutside);
-    return () => document.removeEventListener('pointerdown', handlePointerDownOutside);
-  }, [ref, triggerRef, handler, enabled, isInsideUpperLayer]);
-}
 
 function getMenuItems(container: HTMLElement | null): HTMLElement[] {
   if (!container) return [];

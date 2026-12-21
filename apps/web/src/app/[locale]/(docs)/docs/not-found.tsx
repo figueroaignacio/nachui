@@ -1,13 +1,13 @@
 'use client';
 
 import { usePathname, useRouter } from '@/i18n/navigation';
-import { Badge } from '@repo/ui/components/badge';
-import { Button } from '@repo/ui/components/button';
-import { Empty } from '@repo/ui/components/empty';
-import { Frame } from '@repo/ui/components/frame';
-import { BookIcon } from '@repo/ui/icons/book';
-import { HomeIcon } from '@repo/ui/icons/home';
-import { Flex } from '@repo/ui/layout/flex';
+import { Badge } from '@nachui/ui/components/badge';
+import { Button } from '@nachui/ui/components/button';
+import { Empty } from '@nachui/ui/components/empty';
+import { Frame } from '@nachui/ui/components/frame';
+import { BookIcon } from '@nachui/ui/icons/book';
+import { HomeIcon } from '@nachui/ui/icons/home';
+import { Flex } from '@nachui/ui/layout/flex';
 import { useTranslations } from 'next-intl';
 
 export default function NotFound() {

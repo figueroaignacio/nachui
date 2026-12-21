@@ -5,15 +5,9 @@ import * as React from 'react';
 import { cloneElement } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../lib/cn';
-import {
-  assignRef,
-  focusFirst,
-  lockPageScroll,
-  trapFocus,
-  useIsClient,
-  useLayer,
-} from '../lib/overlay';
+import { focusFirst, lockPageScroll, trapFocus, useIsClient, useLayer } from '../lib/overlay';
 import { backdrop, reveal, surface } from '../lib/motion';
+import { mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -43,48 +37,6 @@ function XIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
 
 const OVERLAY_STYLE = { willChange: 'opacity' } as const;
 const DIALOG_STYLE = { willChange: 'opacity, transform, filter' } as const;
-
-type SlotChildProps = Record<string, unknown> & { ref?: React.Ref<HTMLElement> };
-
-function mergeSlotProps(own: Record<string, unknown>, child: SlotChildProps) {
-  const merged: Record<string, unknown> = { ...own, ...child };
-  for (const [key, ownValue] of Object.entries(own)) {
-    const childValue = child[key];
-    if (
-      /^on[A-Z]/.test(key) &&
-      typeof ownValue === 'function' &&
-      typeof childValue === 'function'
-    ) {
-      merged[key] = (...args: unknown[]) => {
-        childValue(...args);
-        ownValue(...args);
-      };
-    }
-  }
-  if (own.className || child.className) {
-    merged.className = cn(
-      own.className as string | undefined,
-      child.className as string | undefined,
-    );
-  }
-  if (own.style || child.style) {
-    merged.style = { ...(own.style as object | undefined), ...(child.style as object | undefined) };
-  }
-  return merged;
-}
-
-function useComposedRef<T extends HTMLElement>(
-  first: React.Ref<T> | undefined,
-  second: React.Ref<T> | React.Ref<HTMLElement> | undefined,
-) {
-  return React.useCallback(
-    (node: T | null) => {
-      assignRef(first, node);
-      assignRef(second as React.Ref<T> | undefined, node);
-    },
-    [first, second],
-  );
-}
 
 type DialogContextType = {
   open: boolean;
@@ -148,7 +100,7 @@ const DialogTrigger = ({
   ...props
 }: DialogTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
   const { open, setOpen } = useDialogContext();
-  const slot = asChild && React.isValidElement<SlotChildProps>(children) ? children : null;
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const composedRef = useComposedRef<HTMLButtonElement>(ref, slot?.props.ref);
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -204,7 +156,7 @@ const DialogClose = ({
   ...props
 }: DialogCloseProps & { ref?: React.Ref<HTMLButtonElement> }) => {
   const { setOpen } = useDialogContext();
-  const slot = asChild && React.isValidElement<SlotChildProps>(children) ? children : null;
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const composedRef = useComposedRef<HTMLButtonElement>(ref, slot?.props.ref);
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {

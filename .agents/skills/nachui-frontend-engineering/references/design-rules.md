@@ -16,7 +16,7 @@
 
 ## Catalog rules (`packages/ui`)
 
-- Reuse before you write: search `packages/ui/src/{components,layout,ai,hybrids}` and `src/lib` first. A fix to a shared piece lands in that piece and is checked in every caller.
+- Reuse before you write: search `packages/ui/src/{components,layout,ai}` and `src/lib` first. A fix to a shared piece lands in that piece and is checked in every caller.
 - Compound API with `Object.assign(Root, { Part })`, `ref` as a prop, `useControllableState` for every controlled pair.
 - Classes through `cn(...)` and `cva`. Logical classes only (`ms`, `pe`, `start`, `end`, `text-start`); `check:logical` fails on physical ones.
 - Colors only from tokens (`bg-popover`, `text-muted-foreground`), never hex or `bg-white`. Floating surfaces use `bg-popover`, never `bg-background`.

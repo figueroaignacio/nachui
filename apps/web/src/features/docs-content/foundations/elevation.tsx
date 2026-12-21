@@ -1,3 +1,5 @@
+import { type ColorValue, formatColor, formatShadow } from '@nachui/ui/tokens/lib/format';
+
 import {
   darkColors,
   darkRelief,
@@ -7,7 +9,6 @@ import {
   lightShadows,
   type Locale,
 } from './theme';
-import { formatColor, formatShadow, type DtcgColor } from './tokens';
 
 const levels = [
   { utility: 'shadow-xs', token: 'elevation-xs', group: 'elevation', name: 'xs', surface: 'card' },
@@ -81,7 +82,7 @@ const copy = {
   },
 } as const;
 
-const css = (color: DtcgColor | undefined) => (color ? formatColor(color) : undefined);
+const css = (color: ColorValue | undefined) => (color ? formatColor(color) : undefined);
 
 function shadowOf(level: Level, mode: Mode) {
   const elevation = mode === 'light' ? lightShadows : darkShadows;

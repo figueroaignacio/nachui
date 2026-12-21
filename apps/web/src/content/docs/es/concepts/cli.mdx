@@ -73,17 +73,17 @@ Agrega uno o más componentes del registro. Requiere que exista `nachui.json` (e
 - Omite los archivos que ya son idénticos y pregunta antes de reemplazar uno que modificaste.
 - Revisa los paquetes de npm que necesitan y ofrece instalar los que falten con tu gestor de paquetes (npm, pnpm, yarn o bun, detectado por tu lockfile).
 
-Por ejemplo, `nachui add hybrids/confirm` escribe:
+Por ejemplo, `nachui add form` escribe:
 
 ```
 src/
-  hybrids/confirm.tsx
+  components/form.tsx
   components/button.tsx
-  components/dialog.tsx
-  components/input.tsx
+  components/field.tsx
   components/label.tsx
   lib/cn.ts
   lib/motion.ts
+  lib/overlay.ts
 ```
 
 | Flag              | Efecto                                                                              |
@@ -113,8 +113,8 @@ Lista todos los componentes disponibles actualmente en el registro de NachUI.
 ```
 → button   (ui/button)
     npm: class-variance-authority, motion, react
-→ chat     (hybrids/chat)
-    npm: react
+→ stack    (layout/stack)
+    npm: class-variance-authority, react
 ```
 
 Cada entrada muestra el nombre completo que usás con `add`, `update` y `remove`, el nombre visible y los paquetes de npm que importa.
@@ -204,13 +204,13 @@ El comando busca el componente en cada carpeta dentro de `baseDir` (`ui/`, `ai/`
 
 `init` crea el archivo `nachui.json`, y lo necesitan los comandos `add`, `update` y `remove`.
 
-| Campo          | Descripción                                                                                            |
-| -------------- | ------------------------------------------------------------------------------------------------------ |
-| `style`        | El formato de color del tema                                                                           |
-| `baseDir`      | Carpeta que contiene `components/`, `layout/`, `ai/`, `hybrids/`, `icons/` y `lib/`. Por defecto `src` |
-| `tailwind.css` | Ruta a la hoja de estilos que tiene los tokens del tema                                                |
+| Campo          | Descripción                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------ |
+| `style`        | El formato de color del tema                                                               |
+| `baseDir`      | Carpeta que contiene `components/`, `layout/`, `ai/`, `icons/` y `lib/`. Por defecto `src` |
+| `tailwind.css` | Ruta a la hoja de estilos que tiene los tokens del tema                                    |
 
-Los archivos van a `<baseDir>/<carpeta de la familia>/<nombre>`: los elementos de UI a `components/`, los de layout a `layout/`, y los elementos de IA, híbridos, íconos y helpers a `ai/`, `hybrids/`, `icons/` y `lib/`. Es la misma estructura que el código fuente de NachUI, por eso los imports relativos de cada archivo funcionan sin editarlos.
+Los archivos van a `<baseDir>/<carpeta de la familia>/<nombre>`: los elementos de UI a `components/`, los de layout a `layout/`, y los elementos de IA, íconos y helpers a `ai/`, `icons/` y `lib/`. Es la misma estructura que el código fuente de NachUI, por eso los imports relativos de cada archivo funcionan sin editarlos.
 
 Tailwind CSS v4 no tiene archivo de configuración, así que no hay nada más que indicar: el tema vive en variables CSS dentro de tu hoja de estilos.
 

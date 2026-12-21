@@ -6,62 +6,14 @@ import { cloneElement } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../lib/cn';
 import { backdrop, reveal, surface } from '../lib/motion';
-import {
-  assignRef,
-  focusFirst,
-  lockPageScroll,
-  trapFocus,
-  useIsClient,
-  useLayer,
-} from '../lib/overlay';
+import { focusFirst, lockPageScroll, trapFocus, useIsClient, useLayer } from '../lib/overlay';
+import { mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 import { Button, type ButtonProps } from './button';
 
 const OVERLAY_STYLE = { willChange: 'opacity' } as const;
 const CONTENT_STYLE = { willChange: 'opacity, transform, filter' } as const;
 const CANCEL_SELECTOR = '[data-slot="alert-dialog-cancel"]';
-
-type SlotChildProps = Record<string, unknown> & { ref?: React.Ref<HTMLElement> };
-
-function mergeSlotProps(own: Record<string, unknown>, child: SlotChildProps) {
-  const merged: Record<string, unknown> = { ...own, ...child };
-  for (const [key, ownValue] of Object.entries(own)) {
-    const childValue = child[key];
-    if (
-      /^on[A-Z]/.test(key) &&
-      typeof ownValue === 'function' &&
-      typeof childValue === 'function'
-    ) {
-      merged[key] = (...args: unknown[]) => {
-        childValue(...args);
-        ownValue(...args);
-      };
-    }
-  }
-  if (own.className || child.className) {
-    merged.className = cn(
-      own.className as string | undefined,
-      child.className as string | undefined,
-    );
-  }
-  if (own.style || child.style) {
-    merged.style = { ...(own.style as object | undefined), ...(child.style as object | undefined) };
-  }
-  return merged;
-}
-
-function useComposedRef<T extends HTMLElement>(
-  first: React.Ref<T> | undefined,
-  second: React.Ref<T> | React.Ref<HTMLElement> | undefined,
-) {
-  return React.useCallback(
-    (node: T | null) => {
-      assignRef(first, node);
-      assignRef(second as React.Ref<T> | undefined, node);
-    },
-    [first, second],
-  );
-}
 
 function isThenable(value: unknown): value is PromiseLike<unknown> {
   return (
@@ -182,7 +134,7 @@ const AlertDialogTrigger = ({
   ...props
 }: AlertDialogTriggerProps) => {
   const { open, setOpen } = useAlertDialogContext();
-  const slot = asChild && React.isValidElement<SlotChildProps>(children) ? children : null;
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const composedRef = useComposedRef<HTMLButtonElement>(ref, slot?.props.ref);
   const state = open ? 'open' : 'closed';
 
@@ -429,7 +381,7 @@ const AlertDialogCancel = ({
   ...props
 }: AlertDialogCancelProps) => {
   const { requestClose, pending } = useAlertDialogContext();
-  const slot = asChild && React.isValidElement<SlotChildProps>(children) ? children : null;
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const composedRef = useComposedRef<HTMLButtonElement>(
     ref as React.Ref<HTMLButtonElement> | undefined,
     slot?.props.ref,
@@ -479,7 +431,7 @@ const AlertDialogAction = ({
   ...props
 }: AlertDialogActionProps) => {
   const { setOpen, pending, runAction } = useAlertDialogContext();
-  const slot = asChild && React.isValidElement<SlotChildProps>(children) ? children : null;
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const composedRef = useComposedRef<HTMLButtonElement>(
     ref as React.Ref<HTMLButtonElement> | undefined,
     slot?.props.ref,

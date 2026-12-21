@@ -15,7 +15,7 @@ Colors keep the color space they were designed in (`oklch` for NachUI, `srgb` fo
 ## Editing a token
 
 1. Change the value in the JSON file, in both modes when the token has a dark value.
-2. Run `pnpm --filter @repo/ui tokens`.
+2. Run `pnpm --filter @nachui/ui tokens`.
 3. Commit the JSON together with the files it rewrote.
 
 The build writes:

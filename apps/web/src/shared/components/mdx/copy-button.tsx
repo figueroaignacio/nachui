@@ -1,11 +1,11 @@
 'use client';
 
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard';
-import { Button } from '@repo/ui/components/button';
-import { Tooltip } from '@repo/ui/components/tooltip';
-import { CheckIcon } from '@repo/ui/icons/check';
-import { CopyIcon } from '@repo/ui/icons/copy';
-import { cn } from '@repo/ui/lib/cn';
+import { Button } from '@nachui/ui/components/button';
+import { Tooltip } from '@nachui/ui/components/tooltip';
+import { CheckIcon } from '@nachui/ui/icons/check';
+import { CopyIcon } from '@nachui/ui/icons/copy';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 
 interface CopyButtonProps {

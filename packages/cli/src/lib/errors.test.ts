@@ -2,7 +2,7 @@ import * as p from '@clack/prompts';
 import kleur from 'kleur';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { ApiError } from '@repo/registry-client';
+import { ApiError } from '@nachui/registry-client';
 
 import { CancelledError, reportError, UserError } from './errors';
 

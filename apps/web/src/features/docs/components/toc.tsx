@@ -1,9 +1,9 @@
 'use client';
 
-import { Separator } from '@repo/ui/components/separator';
-import { Skeleton } from '@repo/ui/components/skeleton';
-import { scrollFadeStyle, useScrollEdges } from '@repo/ui/lib/scroll-hint';
-import { useIsClient } from '@repo/ui/lib/overlay';
+import { Separator } from '@nachui/ui/components/separator';
+import { Skeleton } from '@nachui/ui/components/skeleton';
+import { scrollFadeStyle, useScrollEdges } from '@nachui/ui/lib/scroll-hint';
+import { useIsClient } from '@nachui/ui/lib/overlay';
 import { motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';

@@ -19,7 +19,7 @@ export function cn(...inputs: ClassValue[]) {
 `;
 
 export const NACHUI_CONFIG = {
-  $schema: 'https://nachui.vercel.app/schema.json',
+  $schema: 'https://nachui.tech/schema.json',
   style: 'oklch',
   baseDir: 'src',
   tailwind: {

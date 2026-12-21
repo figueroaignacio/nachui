@@ -3,9 +3,9 @@
 import { DEFAULT_LOCALE, isLocale, type Locale } from '@/lib/constants';
 import en from '@/locales/en/pages.json';
 import es from '@/locales/es/pages.json';
-import { Button } from '@repo/ui/components/button';
-import { Typography } from '@repo/ui/components/typography';
-import { Flex } from '@repo/ui/layout/flex';
+import { Button } from '@nachui/ui/components/button';
+import { Typography } from '@nachui/ui/components/typography';
+import { Flex } from '@nachui/ui/layout/flex';
 import { usePathname } from 'next/navigation';
 
 const COPY: Record<Locale, typeof en.globalError> = {

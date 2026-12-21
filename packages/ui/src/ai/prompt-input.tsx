@@ -6,6 +6,7 @@ import { ArrowRightIcon } from '../icons/arrow-right';
 import { LoaderIcon } from '../icons/loader';
 import { PaperclipIcon } from '../icons/paperclip';
 import { XIcon } from '../icons/x';
+import { describeAccept, formatBytes, matchesAccept } from '../lib/accept';
 import { cn } from '../lib/cn';
 import { useControllableState } from '../lib/use-controllable-state';
 
@@ -85,60 +86,6 @@ const usePromptInputAttachments = () => {
   const { files, add, remove, clear, openFileDialog } = usePromptInput();
   return { files, add, remove, clear, openFileDialog };
 };
-
-function matchesAccept(file: File, accept?: string): boolean {
-  if (!accept) return true;
-  return accept.split(',').some((rule) => {
-    const pattern = rule.trim();
-    if (!pattern) return false;
-    if (pattern.startsWith('.')) return file.name.toLowerCase().endsWith(pattern.toLowerCase());
-    if (pattern.endsWith('/*')) return file.type.startsWith(pattern.slice(0, -1));
-    return file.type === pattern;
-  });
-}
-
-const TYPE_NAMES: Record<string, string> = {
-  'image/*': 'images',
-  'video/*': 'videos',
-  'audio/*': 'audio files',
-  'text/*': 'text files',
-  jpeg: 'JPG',
-  jpg: 'JPG',
-  'svg+xml': 'SVG',
-  plain: 'TXT',
-  markdown: 'Markdown',
-  msword: 'DOC',
-  'vnd.openxmlformats-officedocument.wordprocessingml.document': 'DOCX',
-  'vnd.ms-excel': 'XLS',
-  'vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'XLSX',
-};
-
-function describeAccept(accept: string): string | undefined {
-  const names: string[] = [];
-  for (const raw of accept.split(',')) {
-    const rule = raw.trim().toLowerCase();
-    const key = rule.startsWith('.')
-      ? rule.slice(1)
-      : rule.includes('/*')
-        ? rule
-        : rule.split('/')[1];
-    if (!key) continue;
-    const name = TYPE_NAMES[key] ?? (/^[a-z0-9]+$/.test(key) ? key.toUpperCase() : undefined);
-    if (name && !names.includes(name)) names.push(name);
-  }
-  if (names.length === 0) return undefined;
-  if (names.length === 1) return names[0];
-  return `${names.slice(0, -1).join(', ')} or ${names[names.length - 1]}`;
-}
-
-const BYTE_UNITS = ['B', 'KB', 'MB', 'GB'];
-
-function formatBytes(bytes: number): string {
-  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
-  const exponent = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), BYTE_UNITS.length - 1);
-  const value = bytes / 1024 ** exponent;
-  return `${exponent === 0 ? value : Number(value.toFixed(1))} ${BYTE_UNITS[exponent]}`;
-}
 
 interface PromptInputProps extends Omit<
   React.FormHTMLAttributes<HTMLFormElement>,

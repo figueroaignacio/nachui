@@ -1,6 +1,6 @@
-jest.mock('@repo/db', () => ({}), { virtual: true });
+jest.mock('@nachui/db', () => ({}), { virtual: true });
 
-import type { StudioUser } from '@repo/db';
+import type { StudioUser } from '@nachui/db';
 import type { StudioConfig } from '../../config/env';
 import type { GithubClient } from '../github/github.client';
 import type { AuthRepository } from './auth.repository';

@@ -1,7 +1,7 @@
 import * as p from '@clack/prompts';
 import kleur from 'kleur';
 
-import { api, type RegistryEntry } from '@repo/registry-client';
+import { api, type RegistryEntry } from '@nachui/registry-client';
 
 import { reportError } from '../lib/errors.js';
 import { SUPPORT_FAMILIES } from '../lib/layout.js';

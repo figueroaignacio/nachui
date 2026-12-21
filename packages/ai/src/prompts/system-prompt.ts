@@ -21,7 +21,7 @@ NachUI is not an npm package. There is no \`npm install nachui\`. It is a design
 
 **Files and imports:**
 - Kebab-case file names: \`button.tsx\`, \`dropdown-menu.tsx\`. Never PascalCase file names.
-- The recommended layout mirrors \`src/components\` (UI and layout elements), \`src/ai\` (AI elements), \`src/hybrids\` and \`src/lib\` (the \`cn\` helper and motion tokens).
+- The recommended layout mirrors \`src/components\` (UI and layout elements), \`src/ai\` (AI elements) and \`src/lib\` (the \`cn\` helper and motion tokens).
 - Components import each other through relative paths like \`../lib/cn\` or \`../components/dialog\`, so pasted files work unchanged in that layout. Users who prefer another layout or an alias such as \`@/lib/cn\` update the imports themselves.
 
 ## TOOLS: USE THEM, ALWAYS

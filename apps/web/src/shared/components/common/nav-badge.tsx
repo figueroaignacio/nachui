@@ -1,6 +1,6 @@
 import type { DocBadge } from '@/lib/definitions';
-import { Badge } from '@repo/ui/components/badge';
-import { cn } from '@repo/ui/lib/cn';
+import { Badge } from '@nachui/ui/components/badge';
+import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 
 const variantByBadge = {

@@ -14,7 +14,7 @@ Themes today: `nachui` (the site), `default`, `google`, `microsoft`, `mr-robot`.
 - `radius` (light only): `$type: "dimension"`, `$value: { value, unit }` → `--radius`. The scale is derived: sm 0.5x, md 1x, lg 1.33x, xl 1.66x, 2xl 2x.
 - `oklch` lightness is 0 to 1 in JSON and printed as a percentage. `hex` is filled in by the build; don't hand-write it.
 
-## What `pnpm --filter @repo/ui tokens` writes
+## What `pnpm --filter @nachui/ui tokens` writes
 
 `packages/ui/scripts/build-tokens.mjs`:
 
