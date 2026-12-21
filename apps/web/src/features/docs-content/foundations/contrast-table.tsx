@@ -1,7 +1,8 @@
 import { Badge } from '@nachui/ui/components/badge';
+import { formatColor } from '@nachui/ui/tokens/lib/format';
 
 import { darkColors, lightColors, type Locale } from './theme';
-import { formatColor, formatRatio, measurePairs, type Grade, type MeasuredPair } from './tokens';
+import { formatRatio, measurePairs, type Grade, type MeasuredPair } from './tokens';
 
 const copy = {
   en: {

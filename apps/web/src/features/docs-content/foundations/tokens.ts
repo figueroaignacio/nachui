@@ -1,74 +1,35 @@
-export type DtcgColor = {
-  colorSpace: string;
-  components: number[];
-  alpha?: number;
-  hex?: string;
-};
-
-export type DtcgDimension = { value: number; unit: string };
-
-export type DtcgShadow = {
-  color: DtcgColor;
-  offsetX: DtcgDimension;
-  offsetY: DtcgDimension;
-  blur: DtcgDimension;
-  spread?: DtcgDimension;
-  inset?: boolean;
-};
-
-type DtcgToken = { $type: string; $value: unknown; $description?: string };
+import { contrastRatio as rgbContrastRatio } from '@nachui/ui/tokens/lib/color';
+import {
+  type ColorValue,
+  colorToRgb,
+  type DimensionValue,
+  formatNumber,
+  round,
+  type ShadowValue,
+  type Token,
+} from '@nachui/ui/tokens/lib/format';
 
 export type TokenTree = {
-  color: Record<string, Record<string, DtcgToken>>;
-  elevation?: Record<string, DtcgToken>;
-  relief?: Record<string, DtcgToken>;
-  radius?: DtcgToken;
+  color: Record<string, Record<string, Token>>;
+  elevation?: Record<string, Token>;
+  relief?: Record<string, Token>;
+  radius?: Token;
 };
 
-export type ColorToken = { name: string; value: DtcgColor };
+export type ColorToken = { name: string; value: ColorValue };
 export type ColorGroup = { group: string; tokens: ColorToken[] };
-
-const round = (value: number, digits: number) => Number(value.toFixed(digits));
-
-const formatNumber = (value: number) => String(round(value, 4));
-
-export function formatColor(color: DtcgColor): string {
-  const alpha = color.alpha ?? 1;
-  if (color.colorSpace === 'oklch') {
-    const [l = 0, c = 0, h = 0] = color.components;
-    const body = `${formatNumber(l * 100)}% ${formatNumber(c)} ${formatNumber(h)}`;
-    return alpha === 1 ? `oklch(${body})` : `oklch(${body} / ${formatNumber(alpha)})`;
-  }
-  const [r = 0, g = 0, b = 0] = color.components.map((channel) => Math.round(channel * 255));
-  return alpha === 1 ? `rgb(${r} ${g} ${b})` : `rgb(${r} ${g} ${b} / ${formatNumber(alpha)})`;
-}
-
-export function formatDimension({ value, unit }: DtcgDimension): string {
-  return value === 0 ? '0' : `${formatNumber(value)}${unit}`;
-}
-
-function formatShadowLayer(shadow: DtcgShadow): string {
-  const lengths = [shadow.offsetX, shadow.offsetY, shadow.blur];
-  if (shadow.spread && shadow.spread.value !== 0) lengths.push(shadow.spread);
-  const body = `${lengths.map(formatDimension).join(' ')} ${formatColor(shadow.color)}`;
-  return shadow.inset ? `inset ${body}` : body;
-}
-
-export function formatShadow(value: DtcgShadow | DtcgShadow[]): string {
-  return [value].flat().map(formatShadowLayer).join(', ');
-}
 
 export function colorGroups(tree: TokenTree): ColorGroup[] {
   return Object.entries(tree.color).map(([group, tokens]) => ({
     group,
-    tokens: Object.entries(tokens)
-      .filter(([, token]) => token.$type === 'color')
-      .map(([name, token]) => ({ name, value: token.$value as DtcgColor })),
+    tokens: Object.entries(tokens).flatMap(([name, token]) =>
+      token.$type === 'color' ? [{ name, value: token.$value }] : [],
+    ),
   }));
 }
 
-export function colorMap(tree: TokenTree): Record<string, DtcgColor> {
-  const out: Record<string, DtcgColor> = {};
+export function colorMap(tree: TokenTree): Record<string, ColorValue> {
+  const out: Record<string, ColorValue> = {};
   for (const { tokens } of colorGroups(tree)) {
     for (const token of tokens) out[token.name] = token.value;
   }
@@ -78,10 +39,10 @@ export function colorMap(tree: TokenTree): Record<string, DtcgColor> {
 export function shadowMap(
   tree: TokenTree,
   group: 'elevation' | 'relief' = 'elevation',
-): Record<string, DtcgShadow[]> {
-  const out: Record<string, DtcgShadow[]> = {};
+): Record<string, ShadowValue[]> {
+  const out: Record<string, ShadowValue[]> = {};
   for (const [name, token] of Object.entries(tree[group] ?? {})) {
-    if (token.$type === 'shadow') out[name] = [token.$value as DtcgShadow | DtcgShadow[]].flat();
+    if (token.$type === 'shadow') out[name] = [token.$value].flat();
   }
   return out;
 }
@@ -103,44 +64,8 @@ export function tailwindUtility(name: string): string | null {
   return `bg-${name}`;
 }
 
-function srgbToLinear(channel: number) {
-  return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-}
-
-function linearToSrgb(channel: number) {
-  const x = Math.min(1, Math.max(0, channel));
-  return x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055;
-}
-
-export function toSrgb(color: DtcgColor): [number, number, number] {
-  if (color.colorSpace !== 'oklch') {
-    const [r = 0, g = 0, b = 0] = color.components;
-    return [r, g, b];
-  }
-  const [l = 0, c = 0, h = 0] = color.components;
-  const hr = (h * Math.PI) / 180;
-  const a = c * Math.cos(hr);
-  const b = c * Math.sin(hr);
-  const L = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const M = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const S = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  return [
-    linearToSrgb(4.0767416621 * L - 3.3077115913 * M + 0.2309699292 * S),
-    linearToSrgb(-1.2684380046 * L + 2.6097574011 * M - 0.3413193965 * S),
-    linearToSrgb(-0.0041960863 * L - 0.7034186147 * M + 1.707614701 * S),
-  ];
-}
-
-export function relativeLuminance(color: DtcgColor): number {
-  const [r, g, b] = toSrgb(color).map(srgbToLinear) as [number, number, number];
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-export function contrastRatio(a: DtcgColor, b: DtcgColor): number {
-  const la = relativeLuminance(a);
-  const lb = relativeLuminance(b);
-  const [hi, lo] = la > lb ? [la, lb] : [lb, la];
-  return (hi + 0.05) / (lo + 0.05);
+export function contrastRatio(a: ColorValue, b: ColorValue): number {
+  return rgbContrastRatio(colorToRgb(a), colorToRgb(b));
 }
 
 export type PairKind = 'text' | 'ui';
@@ -194,8 +119,8 @@ export type MeasuredPair = ContrastPair & {
 };
 
 export function measurePairs(
-  light: Record<string, DtcgColor>,
-  dark: Record<string, DtcgColor>,
+  light: Record<string, ColorValue>,
+  dark: Record<string, ColorValue>,
   pairs: ContrastPair[] = CONTRAST_PAIRS,
 ): MeasuredPair[] {
   const out: MeasuredPair[] = [];
@@ -218,7 +143,7 @@ export function measurePairs(
   return out;
 }
 
-export function radiusScale(base: DtcgDimension, rootFontSize = 16) {
+export function radiusScale(base: DimensionValue, rootFontSize = 16) {
   const basePx = base.unit === 'rem' ? base.value * rootFontSize : base.value;
   const steps = [
     { utility: 'rounded-sm', factor: 0.66 },

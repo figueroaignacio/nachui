@@ -9,7 +9,7 @@ import {
   type ThemeMode,
 } from '../lib/customize';
 import type { PresetName, ThemePreset } from '../lib/presets';
-import { themeStylesheet } from '../lib/tokens';
+import { themeStylesheet } from '@nachui/ui/tokens/lib/stylesheet';
 import { BuilderPanel } from './builder-panel';
 import { ExportPanel } from './export-panel';
 import { PresetGrid } from './preset-grid';

@@ -1,7 +1,8 @@
 import { cn } from '@nachui/ui/lib/cn';
+import { type ColorValue, formatColor } from '@nachui/ui/tokens/lib/format';
 
 import { darkColors, lightColors, lightGroups, type Locale } from './theme';
-import { formatColor, tailwindUtility, type DtcgColor } from './tokens';
+import { tailwindUtility } from './tokens';
 
 const copy = {
   en: {
@@ -34,7 +35,7 @@ const copy = {
 
 type Mode = 'light' | 'dark';
 
-function Swatch({ mode, value }: { mode: Mode; value: DtcgColor }) {
+function Swatch({ mode, value }: { mode: Mode; value: ColorValue }) {
   const page = mode === 'light' ? lightColors : darkColors;
   const css = formatColor(value);
 

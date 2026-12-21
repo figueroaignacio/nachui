@@ -1,15 +1,16 @@
-import { contrastRatio, type Oklch } from './color';
+import { contrastRatio, type Oklch } from '@nachui/ui/tokens/lib/color';
 import {
   type ColorValue,
   colorToOklch,
   colorToRgb,
   fillHex,
-  findColor,
   flatten,
   isToken,
   type ThemeTokens,
   type TokenGroup,
-} from './tokens';
+} from '@nachui/ui/tokens/lib/format';
+
+import { findColor } from './tokens';
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -110,7 +111,9 @@ export function applyAdjustments(theme: ThemeTokens, adjustments: ThemeAdjustmen
   adjustMode(light, adjustments.light);
   adjustMode(dark, adjustments.dark);
 
-  return { light: fillHex(light), dark: fillHex(dark) };
+  fillHex(light);
+  fillHex(dark);
+  return { light, dark };
 }
 
 export function readRadius(theme: ThemeTokens) {

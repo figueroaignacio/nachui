@@ -1,5 +1,6 @@
+import { formatColor } from '@nachui/ui/tokens/lib/format';
+
 import { lightColors, type Locale } from './theme';
-import { formatColor } from './tokens';
 
 const copy = {
   en: [

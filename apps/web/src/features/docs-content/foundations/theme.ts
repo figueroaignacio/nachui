@@ -1,7 +1,7 @@
 import dark from '@nachui/ui/tokens/themes/nachui/dark.tokens.json';
 import light from '@nachui/ui/tokens/themes/nachui/light.tokens.json';
 
-import { colorGroups, colorMap, shadowMap, type DtcgDimension, type TokenTree } from './tokens';
+import { colorGroups, colorMap, shadowMap, type TokenTree } from './tokens';
 
 export type Locale = 'en' | 'es';
 
@@ -18,10 +18,10 @@ export const darkShadows = shadowMap(darkTheme);
 export const lightRelief = shadowMap(lightTheme, 'relief');
 export const darkRelief = shadowMap(darkTheme, 'relief');
 
-export const baseRadius = (lightTheme.radius?.$value as DtcgDimension | undefined) ?? {
-  value: 0.75,
-  unit: 'rem',
-};
+export const baseRadius =
+  lightTheme.radius?.$type === 'dimension'
+    ? lightTheme.radius.$value
+    : { value: 0.75, unit: 'rem' };
 
 export function paint(mode: 'light' | 'dark') {
   return mode === 'light' ? lightColors : darkColors;

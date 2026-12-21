@@ -1,3 +1,4 @@
+import type { ThemeTokens, TokenGroup } from '@nachui/ui/tokens/lib/format';
 import defaultDark from '@nachui/ui/tokens/themes/default/dark.tokens.json';
 import defaultLight from '@nachui/ui/tokens/themes/default/light.tokens.json';
 import googleDark from '@nachui/ui/tokens/themes/google/dark.tokens.json';
@@ -8,8 +9,6 @@ import mrRobotDark from '@nachui/ui/tokens/themes/mr-robot/dark.tokens.json';
 import mrRobotLight from '@nachui/ui/tokens/themes/mr-robot/light.tokens.json';
 import nachuiDark from '@nachui/ui/tokens/themes/nachui/dark.tokens.json';
 import nachuiLight from '@nachui/ui/tokens/themes/nachui/light.tokens.json';
-
-import type { ThemeTokens, TokenGroup } from './tokens';
 
 export const PRESET_NAMES = ['nachui', 'default', 'google', 'microsoft', 'mr-robot'] as const;
 

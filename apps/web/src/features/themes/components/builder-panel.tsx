@@ -2,9 +2,10 @@ import { useId } from 'react';
 import { Badge } from '@nachui/ui/components/badge';
 import { Button } from '@nachui/ui/components/button';
 import { Slider } from '@nachui/ui/components/slider';
+import { AA_NORMAL_TEXT } from '@nachui/ui/tokens/lib/color';
+import { formatColor, type ThemeTokens } from '@nachui/ui/tokens/lib/format';
 import { useTranslations } from 'next-intl';
 
-import { AA_NORMAL_TEXT } from '../lib/color';
 import {
   type ModeAdjustments,
   pairContrast,
@@ -15,7 +16,7 @@ import {
   type ThemeMode,
 } from '../lib/customize';
 import type { ThemePreset } from '../lib/presets';
-import { findColor, formatColor, type ThemeTokens } from '../lib/tokens';
+import { findColor } from '../lib/tokens';
 
 interface SliderFieldProps {
   label: string;

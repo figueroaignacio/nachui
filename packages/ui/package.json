@@ -15,6 +15,7 @@
     "./registry": "./src/lib/registry.ts",
     "./demos/*": "./src/demos/*.tsx",
     "./bricks/*": "./src/bricks/*.tsx",
+    "./tokens/lib/*": "./tokens/lib/*.ts",
     "./tokens/*": "./tokens/*"
   },
   "scripts": {

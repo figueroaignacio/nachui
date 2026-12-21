@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export type Oklch = { l: number; c: number; h: number };
+import { contrastRatio, type Oklch, oklchToSrgb } from '../tokens/lib/color.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const GLOBALS = path.join(here, '..', 'src', 'css', 'globals.css');
@@ -10,39 +10,8 @@ const GLOBALS = path.join(here, '..', 'src', 'css', 'globals.css');
 export const AA = 4.5;
 export const AA_NON_TEXT = 3;
 
-function srgbToLinear(c: number) {
-  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-}
-
-function linearToSrgb(c: number) {
-  const x = Math.min(1, Math.max(0, c));
-  return x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055;
-}
-
-export function oklchToRgb({ l, c, h }: Oklch): [number, number, number] {
-  const hr = (h * Math.PI) / 180;
-  const a = c * Math.cos(hr);
-  const b = c * Math.sin(hr);
-  const L = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const M = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const S = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  return [
-    linearToSrgb(4.0767416621 * L - 3.3077115913 * M + 0.2309699292 * S),
-    linearToSrgb(-1.2684380046 * L + 2.6097574011 * M - 0.3413193965 * S),
-    linearToSrgb(-0.0041960863 * L - 0.7034186147 * M + 1.707614701 * S),
-  ];
-}
-
-export function relativeLuminance(rgb: [number, number, number]) {
-  const [r, g, b] = rgb.map(srgbToLinear) as [number, number, number];
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
 export function contrast(a: Oklch, b: Oklch) {
-  const la = relativeLuminance(oklchToRgb(a));
-  const lb = relativeLuminance(oklchToRgb(b));
-  const [hi, lo] = la > lb ? [la, lb] : [lb, la];
-  return (hi + 0.05) / (lo + 0.05);
+  return contrastRatio(oklchToSrgb(a), oklchToSrgb(b));
 }
 
 export function readTokens(block: ':root' | '.dark', file = GLOBALS): Record<string, Oklch> {

@@ -13,10 +13,11 @@ import { Switch } from '@nachui/ui/components/switch';
 import { Tabs } from '@nachui/ui/components/tabs';
 import { ToggleGroup } from '@nachui/ui/components/toggle-group';
 import { cn } from '@nachui/ui/lib/cn';
+import type { ThemeTokens } from '@nachui/ui/tokens/lib/format';
 import { useTranslations } from 'next-intl';
 
 import type { ThemeMode } from '../lib/customize';
-import { modeVariables, type ThemeTokens } from '../lib/tokens';
+import { modeVariables } from '../lib/tokens';
 
 const MODES: ThemeMode[] = ['light', 'dark'];
 
