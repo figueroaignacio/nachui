@@ -2,8 +2,8 @@
 title: Glossary
 description: What each thing is called, and the names no longer used
 owner: figueroaignacio
-version: "1.1"
-updated: "2026-12-18"
+version: "1.2"
+updated: "2026-12-21"
 source: spec/foundations/glossary.md
 ---
 
@@ -23,7 +23,7 @@ headed by its code, with what a person reads on screen; one left empty shows the
 |---|---|---|---|---|
 | component | A file a person copies from the catalog. Its name is a proper noun and keeps its capitals: Alert Dialog, Date Picker | — | component | componente |
 | ai element | A component of the AI family; only as the family name | — | AI Elements | AI Elements |
-| family | A group of the catalog, named as the nav names it: Components, AI Elements, Layout, Hybrids, Icons | `packages/ui/families.json` | Components, AI Elements, Layout, Hybrids, Icons | Componentes, AI Elements, Layout, Hybrids, Íconos |
+| family | A group of the catalog, named as the nav names it: Components, AI Elements, Layout, Icons | `packages/ui/families.json` | Components, AI Elements, Layout, Icons | Componentes, AI Elements, Layout, Íconos |
 | example | A gallery tile | — | example | ejemplo |
 | brick | A whole page to copy, like login or pricing | — | brick | brick |
 | name | What a person types to name a component, `button`; its full name adds the family, `ui/button` | — | name, full name | nombre, nombre completo |

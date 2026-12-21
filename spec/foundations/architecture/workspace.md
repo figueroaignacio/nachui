@@ -2,8 +2,8 @@
 title: Workspace
 description: ARCH-01 · The apps and packages of the monorepo, what each holds and its name
 owner: figueroaignacio
-version: "1.0"
-updated: "2026-12-18"
+version: "1.1"
+updated: "2026-12-21"
 ---
 
 # ARCH-01 · Workspace
@@ -19,7 +19,7 @@ Each package is `@nachui/<folder>`; the two published on npm keep their names
 | `apps/api` | `@nachui/api` | The NestJS API: registry, themes, chat, RAG, MCP over HTTP, and Studio's auth and GitHub | — |
 | `apps/studio` | `@nachui/studio` | NachUI Studio, where an agent builds screens with the catalog | — |
 | `apps/storybook` | `@nachui/storybook` | A story for every demo, example, brick and icon, generated | — |
-| `packages/ui` | `@nachui/ui` | The catalog: components, layout, AI elements, hybrids, icons, demos and tokens | — |
+| `packages/ui` | `@nachui/ui` | The catalog: components, layout, AI elements, icons, demos and tokens | — |
 | `packages/ai` | `@nachui/ai` | The agent, its tools and prompts, and the RAG ingest | — |
 | `packages/db` | `@nachui/db` | The Drizzle schema, its migrations and `schema.sql` | — |
 | `packages/brand` | `@nachui/brand` | The Lift logo, icons and share images, with the tools that make them | — |
