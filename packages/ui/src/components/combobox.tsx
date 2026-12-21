@@ -8,7 +8,7 @@ import { getNavigationIndex } from '../lib/collection';
 import { FloatingPortal, useFloating } from '../lib/floating';
 import { FormValue, useFormReset } from '../lib/form-control';
 import { floatingOrigin, springs, still } from '../lib/motion';
-import { useLayer } from '../lib/overlay';
+import { useClickOutside, useLayer } from '../lib/overlay';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -345,30 +345,6 @@ function keyOf(option: HTMLElement): string | null {
 function toList(value: string | string[]): string[] {
   if (Array.isArray(value)) return value;
   return value ? [value] : EMPTY;
-}
-
-function useClickOutside(
-  ref: React.RefObject<HTMLElement | null>,
-  anchorRef: React.RefObject<HTMLElement | null>,
-  handler: () => void,
-  enabled: boolean,
-  isInsideUpperLayer: (target: EventTarget | null) => boolean,
-) {
-  React.useEffect(() => {
-    if (!enabled) return;
-    const handlePointerDownOutside = (event: PointerEvent) => {
-      if (
-        ref.current?.contains(event.target as Node) ||
-        anchorRef.current?.contains(event.target as Node) ||
-        isInsideUpperLayer(event.target)
-      ) {
-        return;
-      }
-      handler();
-    };
-    document.addEventListener('pointerdown', handlePointerDownOutside);
-    return () => document.removeEventListener('pointerdown', handlePointerDownOutside);
-  }, [ref, anchorRef, handler, enabled, isInsideUpperLayer]);
 }
 
 const ComboboxRoot = (props: ComboboxProps): React.JSX.Element => {

@@ -4,15 +4,9 @@ import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../lib/cn';
-import {
-  assignRef,
-  focusFirst,
-  lockPageScroll,
-  trapFocus,
-  useIsClient,
-  useLayer,
-} from '../lib/overlay';
+import { focusFirst, lockPageScroll, trapFocus, useIsClient, useLayer } from '../lib/overlay';
 import { backdrop, reveal, slideVariants, springs, tap } from '../lib/motion';
+import { mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -65,48 +59,6 @@ const CLOSE_RIGHT: Record<SheetSide, string> = {
   top: 'right-[calc(1rem+env(safe-area-inset-right))]',
   bottom: 'right-[calc(1rem+env(safe-area-inset-right))]',
 };
-
-type SlotChildProps = Record<string, unknown> & { ref?: React.Ref<HTMLElement> };
-
-function mergeSlotProps(own: Record<string, unknown>, child: SlotChildProps) {
-  const merged: Record<string, unknown> = { ...own, ...child };
-  for (const [key, ownValue] of Object.entries(own)) {
-    const childValue = child[key];
-    if (
-      /^on[A-Z]/.test(key) &&
-      typeof ownValue === 'function' &&
-      typeof childValue === 'function'
-    ) {
-      merged[key] = (...args: unknown[]) => {
-        childValue(...args);
-        ownValue(...args);
-      };
-    }
-  }
-  if (own.className || child.className) {
-    merged.className = cn(
-      own.className as string | undefined,
-      child.className as string | undefined,
-    );
-  }
-  if (own.style || child.style) {
-    merged.style = { ...(own.style as object | undefined), ...(child.style as object | undefined) };
-  }
-  return merged;
-}
-
-function useComposedRef<T extends HTMLElement>(
-  first: React.Ref<T> | undefined,
-  second: React.Ref<T> | React.Ref<HTMLElement> | undefined,
-) {
-  return React.useCallback(
-    (node: T | null) => {
-      assignRef(first, node);
-      assignRef(second as React.Ref<T> | undefined, node);
-    },
-    [first, second],
-  );
-}
 
 const HORIZONTAL_SIZE: Record<SheetSize, string> = {
   sm: 'w-80',
@@ -211,7 +163,7 @@ const SheetTrigger = ({
   ...props
 }: SheetTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
   const { open, setOpen, id } = useSheetContext();
-  const slot = asChild && React.isValidElement<SlotChildProps>(children) ? children : null;
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const composedRef = useComposedRef<HTMLButtonElement>(ref, slot?.props.ref);
 
   const a11y = {
@@ -468,7 +420,7 @@ const SheetClose = ({
   ...props
 }: SheetCloseProps & { ref?: React.Ref<HTMLButtonElement> }) => {
   const { setOpen } = useSheetContext();
-  const slot = asChild && React.isValidElement<SlotChildProps>(children) ? children : null;
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const composedRef = useComposedRef<HTMLButtonElement>(ref, slot?.props.ref);
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {

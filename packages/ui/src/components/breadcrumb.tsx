@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { cn } from '../lib/cn';
 import { assignRef } from '../lib/overlay';
+import { mergeSlotProps, type SlotProps } from '../lib/slot';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
@@ -46,34 +47,6 @@ function MoreHorizontalIcon({ size = 24, strokeWidth = 2, ...props }: IconProps)
       <circle cx="18" cy="12" r="1" />
     </svg>
   );
-}
-
-type SlotProps = Record<string, unknown> & {
-  className?: string;
-  style?: React.CSSProperties;
-};
-
-function mergeSlotProps(slotProps: SlotProps, childProps: SlotProps): SlotProps {
-  const merged: SlotProps = { ...slotProps, ...childProps };
-  for (const key of Object.keys(slotProps)) {
-    const slotValue = slotProps[key];
-    const childValue = childProps[key];
-    if (
-      /^on[A-Z]/.test(key) &&
-      typeof slotValue === 'function' &&
-      typeof childValue === 'function'
-    ) {
-      merged[key] = (...args: unknown[]) => {
-        childValue(...args);
-        slotValue(...args);
-      };
-    }
-  }
-  if (slotProps.style || childProps.style) {
-    merged.style = { ...slotProps.style, ...childProps.style };
-  }
-  merged.className = cn(slotProps.className, childProps.className);
-  return merged;
 }
 
 const BreadcrumbRoot = ({

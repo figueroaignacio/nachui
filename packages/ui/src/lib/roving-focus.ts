@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { getNavigationIndex } from './collection';
 import { type Direction, resolveDirection, useDirection } from './direction';
-import { assignRef } from './overlay';
 
 type RovingOrientation = 'horizontal' | 'vertical';
 
@@ -13,19 +12,6 @@ interface RovingFocusScope {
 }
 
 const RovingFocusContext = React.createContext<RovingFocusScope | null>(null);
-
-function useComposedRef<T extends HTMLElement>(
-  first: React.Ref<T> | undefined,
-  second: React.Ref<T> | undefined,
-) {
-  return React.useCallback(
-    (node: T | null) => {
-      assignRef(first, node);
-      assignRef(second, node);
-    },
-    [first, second],
-  );
-}
 
 const NON_TEXT_INPUTS = new Set([
   'button',
@@ -203,5 +189,5 @@ function useRovingFocusItem<T extends HTMLElement>({
   return { setNode, tabIndex, onFocus: handleFocus, onKeyDown: handleKeyDown };
 }
 
-export { RovingFocusContext, useComposedRef, useRovingFocusGroup, useRovingFocusItem };
+export { RovingFocusContext, useRovingFocusGroup, useRovingFocusItem };
 export type { RovingFocusScope, RovingOrientation };

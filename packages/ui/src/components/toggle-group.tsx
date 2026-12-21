@@ -7,10 +7,10 @@ import type { Direction } from '../lib/direction';
 import {
   RovingFocusContext,
   type RovingOrientation,
-  useComposedRef,
   useRovingFocusGroup,
   useRovingFocusItem,
 } from '../lib/roving-focus';
+import { useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 import { toggleVariants } from './toggle';
 
