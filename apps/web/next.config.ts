@@ -52,9 +52,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  outputFileTracingIncludes: {
-    '/': ['../../packages/ui/src/samples/**'],
-  },
   images: {
     remotePatterns: [
       {

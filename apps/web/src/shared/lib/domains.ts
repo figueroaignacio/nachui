@@ -1,6 +1,6 @@
 import { DEFAULT_LOCALE, LOCALES, SITE_URL } from './constants';
 
-export const GITHUB_REPO_URL = 'https://github.com/figueroaignacio/ui';
+export const GITHUB_REPO_URL = 'https://github.com/figueroaignacio/nachui';
 
 export const GITHUB_ISSUES_URL = `${GITHUB_REPO_URL}/issues/new`;
 
@@ -24,9 +24,7 @@ export function getAssetUrl(path: string): string {
 }
 
 export function buildAlternates(path = '') {
-  const cleaned = path === '/' ? '/' : path.replace(/\/+$/, '');
-  const cleanPath = cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
-
+  const cleanPath = normalizePath(path);
   const languages: Record<string, string> = {};
   for (const locale of LOCALES) {
     languages[locale] = `${SITE_URL}/${locale}${cleanPath}`;

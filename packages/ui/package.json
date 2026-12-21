@@ -19,19 +19,6 @@
     "./bricks/*": "./src/bricks/*.tsx",
     "./tokens/*": "./tokens/*"
   },
-  "typesVersions": {
-    "*": {
-      "src/demos/*/*": [
-        "./src/demos/*/*.tsx"
-      ],
-      "src/bricks/*/*": [
-        "./src/bricks/*/*.tsx"
-      ],
-      "src/*": [
-        "./src/*"
-      ]
-    }
-  },
   "scripts": {
     "generate:registry": "node scripts/generate-registry.mjs",
     "check:registry": "node scripts/generate-registry.mjs --check",
