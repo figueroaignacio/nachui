@@ -84,7 +84,7 @@ La CLI no necesita nada al compilarse. Para apuntarla a otra API, definí `NACHU
 
 ### El registry
 
-`packages/ui/scripts/generate-registry.mjs` recorre las carpetas de componentes, demos, ejemplos, bricks e íconos y escribe los archivos de registry que importan los docs. Después de agregar o renombrar alguno, corré `pnpm --filter @nachui/ui generate:registry`; el build de la web falla si los archivos generados están desactualizados.
+`packages/ui/scripts/generate-registry.mjs` recorre las carpetas de componentes, demos, bricks e íconos y escribe los archivos de registry que importan los docs. Después de agregar o renombrar alguno, corré `pnpm --filter @nachui/ui generate:registry`; el build de la web falla si los archivos generados están desactualizados.
 
 ## Tests y chequeos
 
