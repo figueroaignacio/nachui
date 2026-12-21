@@ -9,7 +9,7 @@ import { SiteHeader } from '@/features/shell/components/site-header';
 import { Providers } from '@/components/providers';
 import { routing } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/constants';
-import { getAbsoluteUrl, getAssetUrl } from '@/lib/domains';
+import { socialMetadata } from '@/lib/metadata';
 import { SPRITE_CSS } from '@nachui/ui/components/sprite';
 import { getSidebarPreviews } from '@/lib/sidebar-previews';
 import { SIDEBAR_STATE_SCRIPT } from '@/features/navigation/lib/sidebar-state';
@@ -20,8 +20,6 @@ import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-
-const DEFAULT_OG_IMAGE = getAssetUrl('/images/og/og-home.png');
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -115,20 +113,12 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
       template: `%s · NachUI`,
     },
     description: t('description'),
-    openGraph: {
-      title: 'NachUI',
-      description: t('description'),
-      siteName: 'NachUI',
-      type: 'website',
+    ...socialMetadata({
       locale,
-      url: getAbsoluteUrl(locale),
-      images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: t('title') }],
-    },
-    twitter: {
-      card: 'summary_large_image',
+      path: '/',
       title: 'NachUI',
       description: t('description'),
-      images: [DEFAULT_OG_IMAGE],
-    },
+      imageAlt: t('title'),
+    }),
   };
 }

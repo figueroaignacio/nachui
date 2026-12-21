@@ -3,13 +3,40 @@ import type { NextRequest } from 'next/server';
 
 export const runtime = 'edge';
 
-export async function GET(req: NextRequest) {
-  const { searchParams } = req.nextUrl;
-  const name = searchParams.get('name') ?? 'Bricks';
-  const description = searchParams.get('description') ?? '';
-  const count = searchParams.get('count') ?? '';
+const SECTIONS = {
+  docs: {
+    title: 'Documentation',
+    chip: 'DOCUMENTATION',
+    accent: '#95cd77',
+    fill: '#172410',
+    border: '#254016',
+  },
+  bricks: {
+    title: 'Bricks',
+    chip: 'UI COMPONENTS',
+    accent: '#94bbff',
+    fill: '#141f32',
+    border: '#21375e',
+  },
+};
 
-  const fontSize = name.length > 40 ? 48 : name.length > 25 ? 56 : 64;
+function isSection(value: string): value is keyof typeof SECTIONS {
+  return Object.hasOwn(SECTIONS, value);
+}
+
+export async function GET(req: NextRequest, { params }: { params: Promise<{ section: string }> }) {
+  const { section } = await params;
+  if (!isSection(section)) return new Response('Not found', { status: 404 });
+
+  const look = SECTIONS[section];
+  const { searchParams } = req.nextUrl;
+  const title = searchParams.get('title') ?? searchParams.get('name') ?? look.title;
+  const description = searchParams.get('description') ?? '';
+  const count = section === 'bricks' ? searchParams.get('count') : null;
+  const topic = section === 'docs' ? (searchParams.get('section') ?? 'docs') : section;
+  const crumbs = [...new Set([section, topic].map((crumb) => crumb.toUpperCase()))];
+
+  const fontSize = title.length > 40 ? 48 : title.length > 25 ? 56 : 64;
   const truncatedDesc = description.length > 120 ? `${description.slice(0, 120)}...` : description;
 
   return new ImageResponse(
@@ -62,22 +89,26 @@ export async function GET(req: NextRequest) {
         }}
       >
         <span style={{ color: '#679dfb', fontSize: 13, letterSpacing: '0.12em' }}>NACHUI</span>
-        <span style={{ color: '#3a3d44', fontSize: 13 }}>/</span>
-        <span style={{ color: '#52555d', fontSize: 13, letterSpacing: '0.08em' }}>BRICKS</span>
+        {crumbs.map((crumb) => (
+          <div key={crumb} style={{ display: 'flex', gap: 10 }}>
+            <span style={{ color: '#3a3d44', fontSize: 13 }}>/</span>
+            <span style={{ color: '#52555d', fontSize: 13, letterSpacing: '0.08em' }}>{crumb}</span>
+          </div>
+        ))}
       </div>
 
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: 10,
+          gap: 8,
           marginBottom: 28,
         }}
       >
         <div
           style={{
-            backgroundColor: '#141f32',
-            border: '1px solid #21375e',
+            backgroundColor: look.fill,
+            border: `1px solid ${look.border}`,
             borderRadius: 6,
             padding: '4px 12px',
             display: 'flex',
@@ -85,16 +116,16 @@ export async function GET(req: NextRequest) {
             gap: 6,
           }}
         >
-          <div style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: '#94bbff' }} />
+          <div style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: look.accent }} />
           <span
             style={{
-              color: '#94bbff',
+              color: look.accent,
               fontSize: 12,
               fontFamily: 'monospace',
               letterSpacing: '0.1em',
             }}
           >
-            UI COMPONENTS
+            {look.chip}
           </span>
         </div>
         {count && (
@@ -136,7 +167,7 @@ export async function GET(req: NextRequest) {
           fontFamily: 'sans-serif',
         }}
       >
-        {name}
+        {title}
       </div>
 
       {truncatedDesc && (
@@ -166,7 +197,7 @@ export async function GET(req: NextRequest) {
         }}
       >
         <span style={{ color: '#3a3d44', fontSize: 13, letterSpacing: '0.05em' }}>
-          nachui.tech/bricks
+          {`nachui.tech/${section}`}
         </span>
         <div style={{ display: 'flex', gap: 7 }}>
           {[true, false, false].map((accent, i) => (

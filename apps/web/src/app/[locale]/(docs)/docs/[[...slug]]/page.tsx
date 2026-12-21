@@ -3,7 +3,8 @@ import { ComponentDocView } from '@/features/docs/views/component-doc-view';
 import { DocView } from '@/features/docs/views/doc-view';
 import type { Locale } from '@/lib/constants';
 import { ContentRepository } from '@/lib/content-repository';
-import { buildAlternates, getAbsoluteUrl, getAssetUrl } from '@/lib/domains';
+import { getAssetUrl } from '@/lib/domains';
+import { pageMetadata } from '@/lib/metadata';
 import { allDocs as docs } from 'content-collections';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -52,49 +53,24 @@ export async function generateMetadata({
     return { title: t('metaTitle') };
   }
 
-  const metaTitle = doc.title;
-  const metaDescription = doc.description ?? '';
+  const description = doc.description ?? '';
   const section = parameters.slug?.[0] ?? 'Docs';
-  const canonicalUrl = getAbsoluteUrl(locale, `/docs/${slugPath}`);
 
   const ogUrl = new URL(getAssetUrl('/api/og/docs'));
-  ogUrl.searchParams.set('title', metaTitle);
-  ogUrl.searchParams.set('description', metaDescription);
+  ogUrl.searchParams.set('title', doc.title);
+  ogUrl.searchParams.set('description', description);
   ogUrl.searchParams.set('section', section);
 
-  return {
-    title: metaTitle,
-    description: metaDescription,
-    openGraph: {
-      title: metaTitle,
-      description: metaDescription,
-      type: 'article',
-      locale,
-      url: canonicalUrl,
-      siteName: 'NachUI',
-      images: [{ url: ogUrl.toString(), width: 1200, height: 630, alt: metaTitle }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: metaTitle,
-      description: metaDescription,
-      images: [ogUrl.toString()],
-    },
-    alternates: {
-      canonical: canonicalUrl,
-      languages: buildAlternates(`/docs/${slugPath}`),
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
-  };
+  return pageMetadata({
+    locale,
+    path: `/docs/${slugPath}`,
+    title: doc.title,
+    socialTitle: doc.title,
+    description,
+    image: ogUrl.toString(),
+    type: 'article',
+    indexed: true,
+  });
 }
 
 export async function generateStaticParams(): Promise<{ slug: string[]; locale: string }[]> {

@@ -1,5 +1,5 @@
 import { ThemesView } from '@/features/themes/views/themes-view';
-import { buildAlternates, getAbsoluteUrl } from '@/lib/domains';
+import { pageMetadata } from '@/lib/metadata';
 import type { Locale } from '@/lib/constants';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -18,22 +18,11 @@ export default async function ThemesPage({ params }: PageProps) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'sections.themes' });
-  const canonicalUrl = getAbsoluteUrl(locale, '/themes');
 
-  return {
+  return pageMetadata({
+    locale,
+    path: '/themes',
     title: t('title'),
     description: t('subtitle'),
-    openGraph: {
-      title: `${t('title')} · NachUI`,
-      description: t('subtitle'),
-      type: 'website',
-      locale,
-      url: canonicalUrl,
-      siteName: 'NachUI',
-    },
-    alternates: {
-      canonical: canonicalUrl,
-      languages: buildAlternates('/themes'),
-    },
-  };
+  });
 }
