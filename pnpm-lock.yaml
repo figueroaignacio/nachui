@@ -484,6 +484,9 @@ importers:
       '@nachui/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
+      '@nachui/registry-client':
+        specifier: workspace:*
+        version: link:../registry-client
       '@nachui/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config

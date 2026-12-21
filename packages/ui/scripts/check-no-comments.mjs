@@ -3,15 +3,15 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
+import { BRICKS_DIR, DEMOS_DIR, FAMILIES, ICONS_DIR } from './families.mjs';
+
 const UI_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const SCANNED_DIRS = [
-  'src/components',
-  'src/layout',
-  'src/ai',
-  'src/demos',
-  'src/bricks',
-  'src/icons',
+  ...FAMILIES.map((family) => family.codeDir),
+  DEMOS_DIR,
+  BRICKS_DIR,
+  ICONS_DIR,
 ];
 
 function walk(dir) {

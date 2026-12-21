@@ -14,7 +14,6 @@ const dirFamilies = new Map([
   ['layout', 'layout'],
   ['ai', 'ai'],
   ['lib', 'lib'],
-  ['hooks', 'hooks'],
 ]);
 
 describe('parseImportSpecifiers', () => {
@@ -75,7 +74,7 @@ describe('npmPackageName', () => {
 });
 
 describe('resolveRelativeImport', () => {
-  const files = new Set(['lib/cn.ts', 'components/button.tsx', 'hooks/index.ts']);
+  const files = new Set(['lib/cn.ts', 'components/button.tsx', 'lib/index.ts']);
   const exists = (file: string) => files.has(file);
 
   it('tries .ts then .tsx', () => {
@@ -91,7 +90,7 @@ describe('resolveRelativeImport', () => {
   });
 
   it('falls back to index files', () => {
-    assert.equal(resolveRelativeImport('components/x.tsx', '../hooks', exists), 'hooks/index.ts');
+    assert.equal(resolveRelativeImport('components/x.tsx', '../lib', exists), 'lib/index.ts');
   });
 
   it('refuses paths outside src and missing files', () => {

@@ -1,3 +1,4 @@
+import { ELEMENT_FAMILIES } from '@nachui/registry-client';
 import type { DocLocale, DocPage } from './sources';
 
 export const INDEX_SLUG = 'index';
@@ -149,6 +150,6 @@ export function componentDocSlug(componentSlug: string): string | null {
   const [family, name] = componentSlug.split('/');
   if (!family || !name) return null;
   if (family === 'icons') return 'elements/icons';
-  if (['ui', 'layout', 'ai'].includes(family)) return `elements/${family}/${name}`;
+  if (ELEMENT_FAMILIES.has(family)) return `elements/${family}/${name}`;
   return null;
 }

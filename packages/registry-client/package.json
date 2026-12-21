@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Typed client for the NachUI registry API, bundled into the nachui CLI and nachui-mcp.",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./families": "./src/families.ts"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",

@@ -11,7 +11,6 @@ describe('installPath', () => {
     ['icons/arrow-right', 'src/icons/arrow-right.tsx'],
     ['lib/cn', 'src/lib/cn.ts'],
     ['lib/use-controllable-state', 'src/lib/use-controllable-state.ts'],
-    ['hooks/use-local-storage', 'src/hooks/use-local-storage.ts'],
   ])('mirrors the catalog for %s', (slug, expected) => {
     expect(installPath({ slug }, 'src')).toBe(expected);
   });

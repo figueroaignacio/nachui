@@ -18,5 +18,5 @@
   "demosDir": "src/demos",
   "bricksDir": "src/bricks",
   "libDir": "lib",
-  "supportFamilies": ["lib", "hooks"]
+  "supportFamilies": ["lib"]
 }

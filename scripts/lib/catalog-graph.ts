@@ -1,8 +1,9 @@
 import path from 'node:path';
+import families from '../../packages/ui/families.json';
 
 export type DirFamilies = ReadonlyMap<string, string>;
 
-export const MODULE_FAMILIES: ReadonlySet<string> = new Set(['lib', 'hooks']);
+export const MODULE_FAMILIES: ReadonlySet<string> = new Set(families.supportFamilies);
 
 export interface CatalogItem {
   slug: string;

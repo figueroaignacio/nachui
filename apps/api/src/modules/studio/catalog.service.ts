@@ -1,30 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { CATALOG_DIR_FAMILY, catalogSlug, type CatalogDir } from '@nachui/ai/studio-core';
+import { catalogPath, catalogSlug, type CatalogDir } from '@nachui/ai/studio-core';
 import { RegistryRepository } from '../registry/registry.repository';
 
 const TTL_MS = 5 * 60 * 1000;
 
-const FAMILY_DIR: Record<string, CatalogDir> = Object.fromEntries(
-  Object.entries(CATALOG_DIR_FAMILY).map(([dir, family]) => [family, dir as CatalogDir]),
-);
-
-const SUPPORT_FAMILIES = new Set(['lib', 'hooks']);
-
 type CatalogRow = { slug: string; registryDependencies: string[] };
-
-export function installPath(slug: string, baseDir: string): string {
-  const [family = 'ui', name = slug] = slug.includes('/') ? slug.split('/') : ['ui', slug];
-  const dir = FAMILY_DIR[family] ?? family;
-  const extension = SUPPORT_FAMILIES.has(family) ? '.ts' : '.tsx';
-  const base = baseDir.replace(/^\/+|\/+$/g, '');
-  return [base, dir, `${name}${extension}`].filter(Boolean).join('/');
-}
-
-export function importPathOf(slug: string): string | null {
-  const [family, name] = slug.split('/');
-  const dir = family ? FAMILY_DIR[family] : undefined;
-  return dir && name ? `${dir}/${name}` : null;
-}
 
 @Injectable()
 export class CatalogService {
@@ -57,7 +37,7 @@ export class CatalogService {
   async listImportPaths(): Promise<string[]> {
     const rows = await this.all();
     return [...rows.keys()]
-      .map(importPathOf)
+      .map(catalogPath)
       .filter((path): path is string => path !== null)
       .sort();
   }

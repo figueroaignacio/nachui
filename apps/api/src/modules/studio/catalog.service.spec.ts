@@ -1,7 +1,7 @@
 jest.mock('@nachui/db', () => ({}), { virtual: true });
 
 import type { RegistryRepository } from '../registry/registry.repository';
-import { CatalogService, importPathOf, installPath } from './catalog.service';
+import { CatalogService } from './catalog.service';
 
 const rows = [
   { slug: 'ui/card', registryDependencies: ['lib/cn'] },
@@ -21,20 +21,6 @@ function setup() {
   };
   return { catalog: new CatalogService(registry as unknown as RegistryRepository), registry };
 }
-
-describe('catalog paths', () => {
-  it('installs where the CLI would', () => {
-    expect(installPath('ui/card', 'src')).toBe('src/components/card.tsx');
-    expect(installPath('lib/cn', 'src')).toBe('src/lib/cn.ts');
-    expect(installPath('ai/tool', '')).toBe('ai/tool.tsx');
-  });
-
-  it('maps slugs to import paths', () => {
-    expect(importPathOf('ui/card')).toBe('components/card');
-    expect(importPathOf('hooks/use-x')).toBe('hooks/use-x');
-    expect(importPathOf('nope')).toBeNull();
-  });
-});
 
 describe('CatalogService', () => {
   it('lists import paths and caches the registry', async () => {

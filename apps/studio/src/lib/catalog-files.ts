@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { CATALOG_DIRS, type CatalogDir } from '@nachui/ai/studio-paths';
+import { CATALOG_DIRS } from '@nachui/ai/studio-paths';
 
 const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -8,15 +8,11 @@ function uiSource(): string {
   return path.resolve(process.cwd(), '../../packages/ui/src');
 }
 
-export function isCatalogDir(value: string): value is CatalogDir {
-  return (CATALOG_DIRS as readonly string[]).includes(value);
-}
-
 export async function readCatalogFile(
   dir: string,
   name: string,
 ): Promise<{ path: string; code: string } | null> {
-  if (!isCatalogDir(dir) || !NAME.test(name)) return null;
+  if (!CATALOG_DIRS.includes(dir) || !NAME.test(name)) return null;
   for (const extension of ['.tsx', '.ts']) {
     const relative = `${dir}/${name}${extension}`;
     try {

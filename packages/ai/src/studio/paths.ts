@@ -1,17 +1,14 @@
+import { FAMILY_DIRS } from '@nachui/registry-client/families';
+
 export const SCREENS_DIR = 'screens';
 
-export const CATALOG_DIRS = ['components', 'layout', 'ai', 'icons', 'lib', 'hooks'] as const;
+export type CatalogDir = string;
 
-export type CatalogDir = (typeof CATALOG_DIRS)[number];
+const DIR_FAMILY: ReadonlyMap<string, string> = new Map(
+  Object.entries(FAMILY_DIRS).map(([family, dir]) => [dir, family]),
+);
 
-export const CATALOG_DIR_FAMILY: Record<CatalogDir, string> = {
-  components: 'ui',
-  layout: 'layout',
-  ai: 'ai',
-  icons: 'icons',
-  lib: 'lib',
-  hooks: 'hooks',
-};
+export const CATALOG_DIRS: readonly CatalogDir[] = [...DIR_FAMILY.keys()];
 
 export const ALLOWED_PACKAGES = [
   'react',
@@ -95,10 +92,6 @@ function stripExtension(path: string): string {
   return path.replace(/\.(tsx|ts|jsx|js)$/, '');
 }
 
-function isCatalogDir(value: string): value is CatalogDir {
-  return (CATALOG_DIRS as readonly string[]).includes(value);
-}
-
 export function resolveImport(from: string, specifier: string): ImportTarget {
   if (!specifier.startsWith('.')) {
     if (specifier.startsWith('next/') || specifier === 'next') {
@@ -134,7 +127,7 @@ export function resolveImport(from: string, specifier: string): ImportTarget {
   const resolved = stripExtension(parts.join('/'));
   const [first, second, ...rest] = resolved.split('/');
 
-  if (first && isCatalogDir(first)) {
+  if (first && DIR_FAMILY.has(first)) {
     if (!second || rest.length > 0) {
       return {
         kind: 'unknown',
@@ -150,7 +143,13 @@ export function resolveImport(from: string, specifier: string): ImportTarget {
 }
 
 export function catalogSlug(dir: CatalogDir, name: string): string {
-  return `${CATALOG_DIR_FAMILY[dir]}/${name}`;
+  return `${DIR_FAMILY.get(dir) ?? dir}/${name}`;
+}
+
+export function catalogPath(slug: string): string | null {
+  const [family, name] = slug.split('/');
+  const dir = family ? FAMILY_DIRS[family] : undefined;
+  return dir && name ? `${dir}/${name}` : null;
 }
 
 export function projectCandidates(base: string): string[] {

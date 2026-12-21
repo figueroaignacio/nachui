@@ -11,8 +11,10 @@ import {
 } from '@nestjs/common';
 import { createStudioAgent, type StudioAgentDeps, type StudioAgentUIMessage } from '@nachui/ai';
 import {
+  catalogPath,
   catalogSlug,
   checkProject,
+  installPath,
   parseStudioUserMessage,
   projectCatalogImports,
   projectNameFromPrompt,
@@ -34,7 +36,7 @@ import {
 import { GithubClient, GithubError } from '../github/github.client';
 import { RagService } from '../rag/rag.service';
 import { RegistryRepository } from '../registry/registry.repository';
-import { CatalogService, importPathOf, installPath } from './catalog.service';
+import { CatalogService } from './catalog.service';
 import type { ChatInput, PullRequestInput } from './studio.schemas';
 import { StudioRepository } from './studio.repository';
 import { branchSlug, isUuid, nextUtcMidnight, utcDay } from './usage';
@@ -336,9 +338,9 @@ export class StudioService {
           skipped.push(file.path);
           continue;
         }
-        const importPath = importPathOf(file.slug);
+        const importPath = catalogPath(file.slug);
         const [dir, name] = importPath ? importPath.split('/') : [];
-        const code = dir && name ? await this.catalog.source(dir as never, name) : null;
+        const code = dir && name ? await this.catalog.source(dir, name) : null;
         if (code) tree.push({ path: file.path, content: code });
       }
 

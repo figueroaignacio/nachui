@@ -85,7 +85,7 @@ export async function bundleProject(
       if (sources.has(`${base}${extension}`)) return `${base}${extension}`;
     }
     const [dir, name, ...rest] = base.split('/');
-    if (dir && name && rest.length === 0 && (CATALOG_DIRS as readonly string[]).includes(dir)) {
+    if (dir && name && rest.length === 0 && CATALOG_DIRS.includes(dir)) {
       const file = await loadCatalog(dir, name);
       if (file) {
         sources.set(file.path, file.code);
