@@ -13,22 +13,22 @@ export class RegistryController {
   constructor(private readonly registryRepository: RegistryRepository) {}
 
   @Get()
-  async list() {
-    return await this.registryRepository.findAll();
+  list() {
+    return this.registryRepository.findAll();
   }
 
   @Get(':family/:name')
-  async findQualified(@Param('family') family: string, @Param('name') name: string) {
+  findQualified(@Param('family') family: string, @Param('name') name: string) {
     return this.resolveOrThrow(`${family}/${name}`);
   }
 
   @Get(':slug')
-  async findOne(@Param('slug') slug: string) {
+  findOne(@Param('slug') slug: string) {
     return this.resolveOrThrow(slug);
   }
 
-  private async resolveOrThrow(input: string) {
-    const result = await this.registryRepository.resolve(input);
+  private resolveOrThrow(input: string) {
+    const result = this.registryRepository.resolve(input);
 
     if (result.status === 'found') return result.component;
 

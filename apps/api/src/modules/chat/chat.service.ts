@@ -15,7 +15,7 @@ export class ChatService {
   constructor(ragService: RagService, registryRepository: RegistryRepository) {
     this.agent = createNachUIAgent({
       searchKnowledgeBase: ({ query, locale, topK }) => ragService.search(query, locale, topK),
-      getComponent: (name) => registryRepository.resolve(name),
+      getComponent: (name) => Promise.resolve(registryRepository.resolve(name)),
     });
   }
 

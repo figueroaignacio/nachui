@@ -1,45 +1,40 @@
-jest.mock('@nachui/db', () => ({}), { virtual: true });
-
-import type { RegistryRepository } from '../registry/registry.repository';
+import { RegistryRepository } from '../registry/registry.repository';
 import { CatalogService } from './catalog.service';
 
-const rows = [
-  { slug: 'ui/card', registryDependencies: ['lib/cn'] },
-  { slug: 'ui/button', registryDependencies: ['lib/cn', 'lib/motion'] },
-  { slug: 'ai/tool', registryDependencies: ['lib/cn', 'lib/use-controllable-state'] },
-  { slug: 'lib/cn', registryDependencies: [] },
-  { slug: 'lib/motion', registryDependencies: [] },
-  { slug: 'lib/use-controllable-state', registryDependencies: [] },
-];
-
-function setup() {
-  const registry = {
-    findAll: jest.fn(() => Promise.resolve(rows)),
-    findBySlug: jest.fn((slug: string) =>
-      Promise.resolve(slug === 'ui/card' ? { code: 'export const Card = 1;' } : undefined),
-    ),
-  };
-  return { catalog: new CatalogService(registry as unknown as RegistryRepository), registry };
-}
+const DEPENDENCIES: Record<string, string[]> = {
+  'ui/card': ['lib/cn'],
+  'ui/button': ['lib/cn', 'lib/motion'],
+  'ai/tool': ['lib/cn'],
+  'lib/cn': [],
+  'lib/motion': [],
+};
 
 describe('CatalogService', () => {
-  it('lists import paths and caches the registry', async () => {
-    const { catalog, registry } = setup();
-    await expect(catalog.listImportPaths()).resolves.toEqual([
+  const catalog = new CatalogService(
+    new RegistryRepository(
+      Object.entries(DEPENDENCIES).map(([slug, registryDependencies]) => ({
+        name: slug.split('/')[1] ?? '',
+        slug,
+        type: slug.split('/')[0] ?? '',
+        code: `source of ${slug}`,
+        dependencies: [],
+        registryDependencies,
+      })),
+    ),
+  );
+
+  it('lists import paths', () => {
+    expect(catalog.listImportPaths()).toEqual([
       'ai/tool',
       'components/button',
       'components/card',
       'lib/cn',
       'lib/motion',
-      'lib/use-controllable-state',
     ]);
-    await catalog.listImportPaths();
-    expect(registry.findAll).toHaveBeenCalledTimes(1);
   });
 
-  it('follows registry dependencies like the CLI', async () => {
-    const { catalog } = setup();
-    await expect(catalog.closure(['ui/card', 'ui/button', 'ui/missing'])).resolves.toEqual([
+  it('follows registry dependencies like the CLI', () => {
+    expect(catalog.closure(['ui/card', 'ui/button', 'ui/missing'])).toEqual([
       'lib/cn',
       'lib/motion',
       'ui/button',
@@ -47,10 +42,8 @@ describe('CatalogService', () => {
     ]);
   });
 
-  it('reads sources by import path', async () => {
-    const { catalog, registry } = setup();
-    await expect(catalog.source('components', 'card')).resolves.toBe('export const Card = 1;');
-    await expect(catalog.source('components', 'chart')).resolves.toBeNull();
-    expect(registry.findBySlug).toHaveBeenCalledWith('ui/chart');
+  it('reads sources by import path', () => {
+    expect(catalog.source('components', 'card')).toBe('source of ui/card');
+    expect(catalog.source('components', 'chart')).toBeNull();
   });
 });

@@ -92,9 +92,9 @@ export class StudioService {
   ) {
     this.deps = {
       searchKnowledgeBase: ({ query, locale, topK }) => rag.search(query, locale, topK),
-      getComponent: (name) => registry.resolve(name),
-      listCatalog: () => catalog.listImportPaths(),
-      getCatalogSource: (dir, name) => catalog.source(dir, name),
+      getComponent: (name) => Promise.resolve(registry.resolve(name)),
+      listCatalog: () => Promise.resolve(catalog.listImportPaths()),
+      getCatalogSource: (dir, name) => Promise.resolve(catalog.source(dir, name)),
     };
   }
 
@@ -275,9 +275,9 @@ export class StudioService {
     return this.planFor(files, baseDir);
   }
 
-  private async planFor(files: StudioFiles, baseDir: string): Promise<ExportPlan> {
+  private planFor(files: StudioFiles, baseDir: string): ExportPlan {
     const direct = projectCatalogImports(files).map(({ dir, name }) => catalogSlug(dir, name));
-    const items = await this.catalog.closure(direct);
+    const items = this.catalog.closure(direct);
     const join = (path: string) => [baseDir, path].filter(Boolean).join('/');
     return {
       command: direct.length > 0 ? `npx nachui add ${direct.join(' ')}` : null,
@@ -325,7 +325,7 @@ export class StudioService {
     const files = await this.currentFiles(project);
     if (Object.keys(files).length === 0)
       throw new ConflictException('This project has no files to export yet.');
-    const plan = await this.planFor(files, baseDir);
+    const plan = this.planFor(files, baseDir);
 
     try {
       const tree: Array<{ path: string; content: string }> = [];
@@ -340,7 +340,7 @@ export class StudioService {
         }
         const importPath = catalogPath(file.slug);
         const [dir, name] = importPath ? importPath.split('/') : [];
-        const code = dir && name ? await this.catalog.source(dir, name) : null;
+        const code = dir && name ? this.catalog.source(dir, name) : null;
         if (code) tree.push({ path: file.path, content: code });
       }
 

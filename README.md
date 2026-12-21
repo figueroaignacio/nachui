@@ -55,7 +55,7 @@ pnpm + Turborepo monorepo.
 | `packages/cli`               | `nachui`                    | The published `nachui` CLI.                                                    |
 | `packages/eslint-config`     | `@nachui/eslint-config`     | Shared ESLint config.                                                          |
 | `packages/typescript-config` | `@nachui/typescript-config` | Shared strict tsconfig presets.                                                |
-| `scripts`                    |                             | `registry:sync`, which pushes component source into Postgres.                  |
+| `scripts`                    |                             | `build-registry.ts`, which writes the registry file the API serves.            |
 
 ## Local development
 
@@ -77,14 +77,14 @@ Working on components and docs pages doesn't need any of these. They are for the
 | :----------------- | :------------------------------------------------ | :------------------------------------------------------------------------------- |
 | `apps/web/.env`    | docs site                                         | `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_API_URL` (both optional)                     |
 | `apps/api/.env`    | API, refuses to boot if a required one is missing | `POSTGRES_URL`, `GOOGLE_GENERATIVE_AI_API_KEY`, `FRONTEND_URLS`, optional `PORT` |
-| `packages/db/.env` | drizzle-kit, migrations, `registry:sync`, ingest  | `POSTGRES_URL`                                                                   |
+| `packages/db/.env` | drizzle-kit, migrations, ingest                   | `POSTGRES_URL`                                                                   |
 | `packages/ai/.env` | the RAG ingest                                    | `GOOGLE_GENERATIVE_AI_API_KEY`, `FRONTEND_URL` (the running docs site)           |
 
 The CLI needs nothing at build time. To point it at another API, set `NACHUI_API_URL` when you run it.
 
 ### The registry
 
-`packages/ui/scripts/generate-registry.mjs` scans the component, demo, example, brick and icon folders and writes the registry files the docs import. After adding or renaming one of those, run `pnpm --filter @nachui/ui generate:registry`; the web build fails if the generated files are stale.
+`packages/ui/scripts/generate-registry.mjs` scans the component, demo, brick and icon folders and writes the registry files the docs import. After adding or renaming one of those, run `pnpm --filter @nachui/ui generate:registry`; the web build fails if the generated files are stale.
 
 ## Tests and checks
 

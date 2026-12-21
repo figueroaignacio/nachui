@@ -55,7 +55,7 @@ Monorepo con pnpm y Turborepo.
 | `packages/cli`               | `nachui`                    | La CLI `nachui` que se publica en npm.                                                    |
 | `packages/eslint-config`     | `@nachui/eslint-config`     | Config compartida de ESLint.                                                              |
 | `packages/typescript-config` | `@nachui/typescript-config` | Presets estrictos de tsconfig compartidos.                                                |
-| `scripts`                    |                             | `registry:sync`, que sube el código de los componentes a Postgres.                        |
+| `scripts`                    |                             | `build-registry.ts`, que escribe el archivo del registry que sirve la API.                |
 
 ## Desarrollo local
 
@@ -73,12 +73,12 @@ Usá `pnpm --filter <nombre>` para correr cualquier cosa en un solo workspace.
 
 Para trabajar en componentes y páginas de docs no hace falta ninguna. Son para el asistente de chat, la base de datos y el registry. Cada workspace que necesita una tiene un `.env.example` donde va el `.env`: copialo y completalo.
 
-| Archivo            | Lo usa                                             | Variables                                                                        |
-| :----------------- | :------------------------------------------------- | :------------------------------------------------------------------------------- |
-| `apps/web/.env`    | el sitio de docs                                   | `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_API_URL` (las dos opcionales)                |
-| `apps/api/.env`    | la API, que no arranca si falta una obligatoria    | `POSTGRES_URL`, `GOOGLE_GENERATIVE_AI_API_KEY`, `FRONTEND_URLS`, `PORT` opcional |
-| `packages/db/.env` | drizzle-kit, migraciones, `registry:sync`, ingesta | `POSTGRES_URL`                                                                   |
-| `packages/ai/.env` | la ingesta del RAG                                 | `GOOGLE_GENERATIVE_AI_API_KEY`, `FRONTEND_URL` (el sitio de docs corriendo)      |
+| Archivo            | Lo usa                                          | Variables                                                                        |
+| :----------------- | :---------------------------------------------- | :------------------------------------------------------------------------------- |
+| `apps/web/.env`    | el sitio de docs                                | `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_API_URL` (las dos opcionales)                |
+| `apps/api/.env`    | la API, que no arranca si falta una obligatoria | `POSTGRES_URL`, `GOOGLE_GENERATIVE_AI_API_KEY`, `FRONTEND_URLS`, `PORT` opcional |
+| `packages/db/.env` | drizzle-kit, migraciones, ingesta               | `POSTGRES_URL`                                                                   |
+| `packages/ai/.env` | la ingesta del RAG                              | `GOOGLE_GENERATIVE_AI_API_KEY`, `FRONTEND_URL` (el sitio de docs corriendo)      |
 
 La CLI no necesita nada al compilarse. Para apuntarla a otra API, definí `NACHUI_API_URL` cuando la corrés.
 

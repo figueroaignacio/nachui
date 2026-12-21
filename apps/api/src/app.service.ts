@@ -55,7 +55,7 @@ Source  https://github.com/figueroaignacio/nachui
       },
       message: healthy
         ? 'The API and its database are working.'
-        : "The database isn't answering, so the registry can't serve components. Try again in a few minutes.",
+        : "The database isn't answering, so the docs assistant and Studio can't work. Try again in a few minutes.",
       timestamp: new Date().toISOString(),
       system: {
         memory: `${Math.round(process.memoryUsage().heapUsed / 1024 / 1024)}MB`,

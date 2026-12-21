@@ -168,8 +168,3 @@ export function buildCatalogGraph(options: {
     errors,
   };
 }
-
-export function findStaleSlugs(dbSlugs: string[], syncedSlugs: Iterable<string>): string[] {
-  const synced = new Set(syncedSlugs);
-  return dbSlugs.filter((slug) => !synced.has(slug)).sort();
-}

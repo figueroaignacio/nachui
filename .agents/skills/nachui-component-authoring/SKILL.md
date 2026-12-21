@@ -39,11 +39,11 @@ Load when a component, layout primitive or AI element is created or reworked in 
 4. Add demos in `packages/ui/src/demos/<name>/` and run `pnpm --filter @nachui/ui generate:registry`.
 5. Write `elements/<family>/<name>.mdx` in en and es and the nav entries per `references/docs.md`.
 6. Look at the page on the dev server (see `nachui-frontend-engineering` workflow).
-7. Run the closing checks and, when the user has DB access, the registry sync (`references/distribution.md`).
+7. Run the closing checks (`references/distribution.md`).
 
 ## Output Contract
 
-Report the files added, the test counts per project (unit, browser), the nav entries, the checks that ran and their result, and anything left for the user (`registry:sync`, visual baselines). Never claim a check that was not run.
+Report the files added, the test counts per project (unit, browser), the nav entries, the checks that ran and their result, and anything left for the user (the API deploy that publishes the component, visual baselines). Never claim a check that was not run.
 
 ## References
 

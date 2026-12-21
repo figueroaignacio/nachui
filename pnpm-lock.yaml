@@ -98,9 +98,6 @@ importers:
       '@commitlint/types':
         specifier: ^21.0.1
         version: 21.0.1
-      '@nachui/db':
-        specifier: workspace:*
-        version: link:packages/db
       '@nachui/eslint-config':
         specifier: workspace:*
         version: link:packages/eslint-config
@@ -243,6 +240,9 @@ importers:
       tsconfig-paths:
         specifier: ^4.2.0
         version: 4.2.0
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.5
       typescript:
         specifier: 'catalog:'
         version: 6.0.3

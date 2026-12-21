@@ -16,3 +16,4 @@ apps/storybook/src/generated
 spec/
 workspace.yaml
 .pedd/
+apps/api/src/modules/registry/registry.json

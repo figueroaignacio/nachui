@@ -1,33 +1,16 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { Component } from '@nachui/db';
 import {
   createDocsCatalog,
   type ComponentLookup,
   type DocPage,
   type NachuiSources,
   type RegistryEntry,
-  type RegistryItem,
   type ThemeAssets,
 } from 'nachui-mcp';
 import type { Env } from '../../config/env';
 import { RegistryRepository } from '../registry/registry.repository';
 import { ThemesService } from '../themes/themes.service';
-
-type RegistryRow = Pick<
-  Component,
-  'name' | 'slug' | 'type' | 'dependencies' | 'registryDependencies'
->;
-
-function toEntry(row: RegistryRow): RegistryEntry {
-  return {
-    name: row.name,
-    slug: row.slug,
-    type: row.type,
-    dependencies: row.dependencies ?? [],
-    registryDependencies: row.registryDependencies ?? [],
-  };
-}
 
 @Injectable()
 export class McpSources implements NachuiSources {
@@ -58,16 +41,12 @@ export class McpSources implements NachuiSources {
     }
   }
 
-  async listComponents(): Promise<RegistryEntry[]> {
-    return (await this.guard('registry', () => this.registry.findAll())).map(toEntry);
+  listComponents(): Promise<RegistryEntry[]> {
+    return Promise.resolve(this.registry.findAll());
   }
 
-  async getComponent(slug: string): Promise<ComponentLookup> {
-    const result = await this.guard('registry', () => this.registry.resolve(slug));
-    if (result.status !== 'found') return result;
-
-    const component: RegistryItem = { ...toEntry(result.component), code: result.component.code };
-    return { status: 'found', component };
+  getComponent(slug: string): Promise<ComponentLookup> {
+    return Promise.resolve(this.registry.resolve(slug));
   }
 
   listDocs(): Promise<DocPage[]> {

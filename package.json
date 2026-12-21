@@ -12,13 +12,11 @@
     "test": "turbo run test",
     "format": "prettier --write .",
     "prepare": "husky",
-    "registry:sync": "tsx --env-file=packages/db/.env scripts/sync-registry.ts",
-    "registry:migrate-slugs": "tsx --env-file=packages/db/.env scripts/migrate-slugs.ts",
     "test:scripts": "tsx --test scripts/lib/catalog-graph.test.ts",
     "check": "node scripts/check-size.mjs && pnpm checks",
     "check:links": "node scripts/check-links.mjs",
     "check:size": "node scripts/check-size.mjs",
-    "checks": "pnpm --filter @nachui/ui checks && pnpm --filter @nachui/web checks"
+    "checks": "tsx scripts/build-registry.ts --check && pnpm --filter @nachui/ui checks && pnpm --filter @nachui/web checks"
   },
   "lint-staged": {
     "*.{json,md,mdx,yml,yaml,css}": [
@@ -37,7 +35,6 @@
     "@commitlint/cli": "^21.0.2",
     "@commitlint/config-conventional": "^21.0.2",
     "@commitlint/types": "^21.0.1",
-    "@nachui/db": "workspace:*",
     "@nachui/eslint-config": "workspace:*",
     "@types/node": "catalog:",
     "eslint": "catalog:",

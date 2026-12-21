@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   buildCatalogGraph,
-  findStaleSlugs,
   npmPackageName,
   parseImportSpecifiers,
   resolveRelativeImport,
@@ -203,14 +202,5 @@ describe('buildCatalogGraph', () => {
     assert.match(graph.errors.join('\n'), /cannot resolve '\.\/missing'/);
     assert.match(graph.errors.join('\n'), /workspace package @nachui\/ui/);
     assert.match(graph.errors.join('\n'), /lib family must use \.ts/);
-  });
-});
-
-describe('findStaleSlugs', () => {
-  it('returns rows with no synced item', () => {
-    assert.deepEqual(findStaleSlugs(['ui/old', 'ui/button', 'button'], ['ui/button']), [
-      'button',
-      'ui/old',
-    ]);
   });
 });

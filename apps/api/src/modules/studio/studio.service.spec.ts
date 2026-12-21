@@ -67,17 +67,15 @@ function setup(
     setPullRequest: jest.fn(() => Promise.resolve(undefined)),
   };
   const catalog = {
-    listImportPaths: jest.fn(() => Promise.resolve(['components/card', 'lib/cn'])),
-    source: jest.fn((dir: string, name: string) =>
-      Promise.resolve(
-        dir === 'components' && name === 'card'
-          ? `import { cn } from '../lib/cn';\nexport const Card = () => null;`
-          : dir === 'lib' && name === 'cn'
-            ? 'export const cn = () => "";'
-            : null,
-      ),
-    ),
-    closure: jest.fn(() => Promise.resolve(['lib/cn', 'ui/card'])),
+    listImportPaths: jest.fn(() => ['components/card', 'lib/cn']),
+    source: jest.fn((dir: string, name: string) => {
+      const sources: Record<string, string> = {
+        'components/card': `import { cn } from '../lib/cn';\nexport const Card = () => null;`,
+        'lib/cn': 'export const cn = () => "";',
+      };
+      return sources[`${dir}/${name}`] ?? null;
+    }),
+    closure: jest.fn(() => ['lib/cn', 'ui/card']),
   };
   const auth = {
     repoToken: jest.fn(() => (options.token === undefined ? 'gho_token' : options.token)),
