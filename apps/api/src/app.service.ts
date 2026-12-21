@@ -65,23 +65,6 @@ Source  https://github.com/figueroaignacio/nachui
     };
   }
 
-  getSecretQuote(): string {
-    const quotes = [
-      'Copy the code, then make it yours.',
-      'A component you can read is a component you can fix.',
-      'Tokens first, then components.',
-    ];
-    return quotes[Math.floor(Math.random() * quotes.length)];
-  }
-
-  getBlameResponse() {
-    return {
-      message: 'Found a bug in NachUI? Report it with the steps that cause it.',
-      issues: 'https://github.com/figueroaignacio/nachui/issues',
-      docs: 'https://nachui.tech',
-    };
-  }
-
   private formatUptime(seconds: number): string {
     const d = Math.floor(seconds / (3600 * 24));
     const h = Math.floor((seconds % (3600 * 24)) / 3600);

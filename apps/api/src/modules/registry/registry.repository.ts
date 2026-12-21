@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Component, components, db, eq, like, NewComponent } from '@nachui/db';
+import { Component, components, db, eq, like } from '@nachui/db';
 import { normalizeSlug } from './slug';
 
 export type SlugResolution =
@@ -55,15 +55,5 @@ export class RegistryRepository {
     }
 
     return { status: 'found', component: matches[0] };
-  }
-
-  async upsert(data: NewComponent) {
-    return await db
-      .insert(components)
-      .values(data)
-      .onConflictDoUpdate({
-        target: components.slug,
-        set: { ...data, updatedAt: new Date() },
-      });
   }
 }
