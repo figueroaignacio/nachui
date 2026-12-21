@@ -1,14 +1,13 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BRICKS_DIR, DEMOS_DIR, EXAMPLES_DIR, FAMILIES, ICONS_DIR } from './families.mjs';
+import { BRICKS_DIR, DEMOS_DIR, FAMILIES, ICONS_DIR } from './families.mjs';
 
 const UI_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO_ROOT = resolve(UI_ROOT, '../..');
 
 const REGISTRY_TARGET = 'packages/ui/src/lib/registry.ts';
 const DEMO_COMPONENTS_TARGET = 'apps/web/src/generated/demo-registry.tsx';
-const EXAMPLE_COMPONENTS_TARGET = 'apps/web/src/generated/example-registry.tsx';
 const ICON_COMPONENTS_TARGET = 'apps/web/src/generated/icon-registry.tsx';
 
 class ScanError extends Error {}
@@ -99,7 +98,7 @@ function pascal(value) {
     .join('');
 }
 
-function emitRegistry(components, demos, examples, bricks, icons) {
+function emitRegistry(components, demos, bricks, icons) {
   const lines = [];
 
   lines.push('export const FAMILIES = [');
@@ -134,18 +133,6 @@ function emitRegistry(components, demos, examples, bricks, icons) {
   }
   lines.push('} as const;', '');
 
-  lines.push('export const EXAMPLE_REGISTRY = {');
-  for (const example of examples) {
-    lines.push(`  ${key(example.component)}: {`);
-    for (const variant of example.variants) {
-      lines.push(
-        `    ${key(variant)}: 'packages/ui/${EXAMPLES_DIR}/${example.component}/${variant}.tsx',`,
-      );
-    }
-    lines.push('  },');
-  }
-  lines.push('} as const;', '');
-
   lines.push('export const BRICK_REGISTRY = {');
   for (const brick of bricks) {
     lines.push(`  ${key(brick.category)}: {`);
@@ -168,9 +155,6 @@ function emitRegistry(components, demos, examples, bricks, icons) {
   lines.push(
     'export type DemoName<T extends keyof typeof DEMO_REGISTRY> = keyof (typeof DEMO_REGISTRY)[T];',
   );
-  lines.push(
-    'export type ExampleName<T extends keyof typeof EXAMPLE_REGISTRY> = keyof (typeof EXAMPLE_REGISTRY)[T];',
-  );
   lines.push('export type BrickCategory = keyof typeof BRICK_REGISTRY;');
   lines.push('export type BrickName<T extends BrickCategory> = keyof (typeof BRICK_REGISTRY)[T];');
   lines.push('export type IconName = keyof typeof ICON_REGISTRY;');
@@ -192,27 +176,6 @@ function emitDemoComponents(demos) {
     for (const variant of demo.variants) {
       lines.push(
         `    ${key(variant)}: () => ${variantImport(DEMOS_DIR, demo.component, variant)},`,
-      );
-    }
-    lines.push('  },');
-  }
-  lines.push('};');
-
-  return `${lines.join('\n')}\n`;
-}
-
-function emitExampleComponents(examples) {
-  const lines = [];
-  lines.push("import dynamic from 'next/dynamic';");
-  lines.push('');
-  lines.push(
-    'export const EXAMPLE_COMPONENTS: Record<string, Record<string, React.ComponentType>> = {',
-  );
-  for (const example of examples) {
-    lines.push(`  ${key(example.component)}: {`);
-    for (const variant of example.variants) {
-      lines.push(
-        `    ${key(variant)}: dynamic(() => ${variantImport(EXAMPLES_DIR, example.component, variant)}),`,
       );
     }
     lines.push('  },');
@@ -246,11 +209,10 @@ function emitIconComponents(icons) {
 function main() {
   const check = process.argv.includes('--check');
 
-  let components, demos, examples, bricks, icons;
+  let components, demos, bricks, icons;
   try {
     components = scanComponents();
     demos = nonEmpty(scanVariants(DEMOS_DIR), `demos in ${DEMOS_DIR}`);
-    examples = nonEmpty(scanVariants(EXAMPLES_DIR), `examples in ${EXAMPLES_DIR}`);
     bricks = nonEmpty(scanBricks(), `bricks in ${BRICKS_DIR}`);
     icons = nonEmpty(scanIcons(), `icons in ${ICONS_DIR}`);
   } catch (error) {
@@ -260,14 +222,10 @@ function main() {
   }
 
   const outputs = [
-    { target: REGISTRY_TARGET, content: emitRegistry(components, demos, examples, bricks, icons) },
+    { target: REGISTRY_TARGET, content: emitRegistry(components, demos, bricks, icons) },
     {
       target: DEMO_COMPONENTS_TARGET,
       content: emitDemoComponents(demos),
-    },
-    {
-      target: EXAMPLE_COMPONENTS_TARGET,
-      content: emitExampleComponents(examples),
     },
     { target: ICON_COMPONENTS_TARGET, content: emitIconComponents(icons) },
   ];
@@ -293,7 +251,6 @@ function main() {
   const summary =
     `${components.length} components, ` +
     `${demos.reduce((total, d) => total + d.variants.length, 0)} demos, ` +
-    `${examples.reduce((total, e) => total + e.variants.length, 0)} examples, ` +
     `${bricks.reduce((total, b) => total + b.items.length, 0)} bricks, ` +
     `${icons.length} icons`;
 

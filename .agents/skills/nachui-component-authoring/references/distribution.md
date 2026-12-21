@@ -6,7 +6,6 @@
 
 - `packages/ui/src/lib/registry.ts`
 - `apps/web/src/generated/demo-registry.tsx`
-- `apps/web/src/generated/example-registry.tsx`
 - `apps/web/src/generated/icon-registry.tsx`
 
 Never edit them by hand. `pnpm --filter @nachui/ui check:registry` fails when they are stale.

@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 import {
   BRICKS_DIR,
   DEMOS_DIR,
-  EXAMPLES_DIR,
   FAMILIES,
   ICONS_DIR,
 } from '../../../packages/ui/scripts/families.mjs';
@@ -170,43 +169,6 @@ function demoStories(nav) {
   return count;
 }
 
-function exampleStories() {
-  const dir = join(UI, EXAMPLES_DIR);
-  let count = 0;
-  for (const slug of readdirSync(dir).sort()) {
-    const variants = sortVariants(
-      readdirSync(join(dir, slug))
-        .filter((name) => name.endsWith('.tsx'))
-        .map((name) => name.replace(/\.tsx$/, '')),
-    );
-    const stories = variants.map((variant) => {
-      const path = join(dir, slug, `${variant}.tsx`);
-      const { names, hasDefault } = exportsOf(path);
-      const wanted = pascal(variant);
-      const exportName = names.includes(wanted) ? wanted : names[0];
-      if (!exportName && !hasDefault) {
-        throw new Error(`generate-stories: examples/${slug}/${variant}.tsx exports nothing`);
-      }
-      return {
-        name: /^\d/.test(wanted) ? `Example${wanted}` : wanted,
-        label: titleCase(variant),
-        exportName,
-        isDefault: !exportName,
-        local: `Example${wanted}`,
-        path,
-      };
-    });
-    storyFile({
-      file: join(OUT, 'examples', `${slug}.stories.tsx`),
-      title: `Examples/${titleCase(slug)}`,
-      layout: 'centered',
-      stories,
-    });
-    count += stories.length;
-  }
-  return count;
-}
-
 function brickStories() {
   const dir = join(UI, BRICKS_DIR);
   let count = 0;
@@ -292,9 +254,6 @@ function iconStories() {
 rmSync(OUT, { recursive: true, force: true });
 const nav = readNav();
 const demos = demoStories(nav);
-const examples = exampleStories();
 const bricks = brickStories();
 const icons = iconStories();
-stdout.write(
-  `generate-stories: ${demos} demo stories, ${examples} examples, ${bricks} bricks, ${icons} icons\n`,
-);
+stdout.write(`generate-stories: ${demos} demo stories, ${bricks} bricks, ${icons} icons\n`);

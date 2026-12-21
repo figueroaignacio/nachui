@@ -16,7 +16,6 @@
   ],
   "iconsDir": "src/icons",
   "demosDir": "src/demos",
-  "examplesDir": "src/examples",
   "bricksDir": "src/bricks",
   "libDir": "lib",
   "supportFamilies": ["lib", "hooks"]

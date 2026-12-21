@@ -168,18 +168,6 @@
     },
     "codeTitle": "Usalo"
   },
-  "gallery": {
-    "eyebrow": "Galería",
-    "title": "Hecho con NachUI",
-    "description": "Interfaces reales de producto hechas con NachUI: {count, plural, one {# ejemplo} other {# ejemplos}} corriendo en vivo en esta página, cada uno a un clic de su documentación.",
-    "metaDescription": "Una galería de interfaces reales hechas con NachUI. Cada tarjeta es un ejemplo funcionando en el navegador, a un clic de su documentación.",
-    "examples": "{count, plural, one {# ejemplo} other {# ejemplos}}",
-    "viewDocs": "Leer documentación",
-    "back": "Todos los componentes",
-    "filter": "Filtrar ejemplos…",
-    "search": "Buscar ejemplos…",
-    "noResults": "Ningún ejemplo coincide con “{query}”."
-  },
   "icons": {
     "title": "Íconos dibujados para el sistema",
     "subtitle": "Un set dibujado sobre la misma grilla que los componentes: 24 por 24, trazo de 2, terminaciones redondas y currentColor en todo. Es opcional, porque cada componente recibe cualquier ícono por props.",

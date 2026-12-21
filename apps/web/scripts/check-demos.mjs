@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 import {
   COMPONENT_IMPORT_DIRS,
   DEMOS_DIR,
-  EXAMPLES_DIR,
   LIB_IMPORT_DIR,
 } from '../../../packages/ui/scripts/families.mjs';
 
@@ -13,7 +12,6 @@ const APP_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const UI_ROOT = resolve(APP_ROOT, '../../packages/ui');
 const UI_SRC = join(UI_ROOT, 'src');
 const DEMOS_ROOT = join(UI_ROOT, DEMOS_DIR);
-const EXAMPLES_ROOT = join(UI_ROOT, EXAMPLES_DIR);
 
 const REWRITTEN_FAMILIES = [...COMPONENT_IMPORT_DIRS, LIB_IMPORT_DIR];
 const COMPONENT_IMPORT = new RegExp(
@@ -59,7 +57,7 @@ function walk(dir) {
 }
 
 function main() {
-  const files = [...walk(DEMOS_ROOT), ...(existsSync(EXAMPLES_ROOT) ? walk(EXAMPLES_ROOT) : [])];
+  const files = walk(DEMOS_ROOT);
   const problems = [];
 
   if (files.length === 0) {
@@ -104,7 +102,7 @@ function main() {
   }
 
   if (problems.length === 0) {
-    console.log(`check-demos: ${files.length} demos and examples ok`);
+    console.log(`check-demos: ${files.length} demos ok`);
     return;
   }
 

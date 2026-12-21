@@ -97,15 +97,7 @@ const preview: Preview = {
     a11y: { test: 'todo' },
     options: {
       storySort: {
-        order: [
-          'Introduction',
-          'AI Elements',
-          'Components',
-          'Layout',
-          'Bricks',
-          'Examples',
-          'Icons',
-        ],
+        order: ['Introduction', 'AI Elements', 'Components', 'Layout', 'Bricks', 'Icons'],
       },
     },
   },

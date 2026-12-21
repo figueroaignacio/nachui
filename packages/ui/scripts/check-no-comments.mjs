@@ -10,7 +10,6 @@ const SCANNED_DIRS = [
   'src/layout',
   'src/ai',
   'src/demos',
-  'src/examples',
   'src/bricks',
   'src/icons',
 ];

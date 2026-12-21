@@ -14,7 +14,6 @@
     "./icons/*": "./src/icons/*.tsx",
     "./registry": "./src/lib/registry.ts",
     "./demos/*": "./src/demos/*.tsx",
-    "./examples/*": "./src/examples/*.tsx",
     "./bricks/*": "./src/bricks/*.tsx",
     "./tokens/*": "./tokens/*"
   },

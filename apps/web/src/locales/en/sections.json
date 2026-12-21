@@ -168,18 +168,6 @@
     },
     "codeTitle": "Use it"
   },
-  "gallery": {
-    "eyebrow": "Gallery",
-    "title": "Built with NachUI",
-    "description": "Real product UI built with NachUI: {count, plural, one {# example} other {# examples}} running live on this page, each one a click away from its docs.",
-    "metaDescription": "A gallery of real UI built with NachUI. Every tile is a working example running in the browser, one click away from its documentation.",
-    "examples": "{count, plural, one {# example} other {# examples}}",
-    "viewDocs": "Read the docs",
-    "back": "All components",
-    "filter": "Filter examples…",
-    "search": "Search examples…",
-    "noResults": "No examples match “{query}”."
-  },
   "icons": {
     "title": "Icons drawn for the system",
     "subtitle": "A set drawn on the same grid as the components: 24 by 24, a 2 stroke, round caps and joins, and currentColor everywhere. Optional, since every component takes any icon through props.",

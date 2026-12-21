@@ -191,6 +191,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   frame: {
     default: () => import('@nachui/ui/demos/frame/default').then((m) => m.Default),
+    nested: () => import('@nachui/ui/demos/frame/nested').then((m) => m.Nested),
     stacked: () => import('@nachui/ui/demos/frame/stacked').then((m) => m.Stacked),
   },
   grid: {
