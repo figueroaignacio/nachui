@@ -13,7 +13,6 @@ const dirFamilies = new Map([
   ['components', 'ui'],
   ['layout', 'layout'],
   ['ai', 'ai'],
-  ['hybrids', 'hybrids'],
   ['lib', 'lib'],
   ['hooks', 'hooks'],
 ]);
@@ -82,7 +81,7 @@ describe('resolveRelativeImport', () => {
   it('tries .ts then .tsx', () => {
     assert.equal(resolveRelativeImport('components/x.tsx', '../lib/cn', exists), 'lib/cn.ts');
     assert.equal(
-      resolveRelativeImport('hybrids/chat.tsx', '../components/button', exists),
+      resolveRelativeImport('ai/chat.tsx', '../components/button', exists),
       'components/button.tsx',
     );
     assert.equal(

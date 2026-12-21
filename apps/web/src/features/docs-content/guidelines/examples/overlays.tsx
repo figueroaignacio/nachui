@@ -10,7 +10,6 @@ import { Label } from '@nachui/ui/components/label';
 import { Popover } from '@nachui/ui/components/popover';
 import { Textarea } from '@nachui/ui/components/textarea';
 import { Tooltip } from '@nachui/ui/components/tooltip';
-import { Confirm } from '@nachui/ui/hybrids/confirm';
 
 import { useCopy } from './use-copy';
 
@@ -164,17 +163,21 @@ export function ConfirmIrreversible() {
   });
 
   return (
-    <Confirm
-      title={t.title}
-      description={t.description}
-      variant="destructive"
-      confirmText={t.confirm}
-      cancelText={t.cancel}
-    >
-      <Confirm.Trigger asChild>
+    <AlertDialog>
+      <AlertDialog.Trigger asChild>
         <Button variant="outline">{t.trigger}</Button>
-      </Confirm.Trigger>
-    </Confirm>
+      </AlertDialog.Trigger>
+      <AlertDialog.Content>
+        <AlertDialog.Header>
+          <AlertDialog.Title>{t.title}</AlertDialog.Title>
+          <AlertDialog.Description>{t.description}</AlertDialog.Description>
+        </AlertDialog.Header>
+        <AlertDialog.Footer>
+          <AlertDialog.Cancel>{t.cancel}</AlertDialog.Cancel>
+          <AlertDialog.Action variant="destructive">{t.confirm}</AlertDialog.Action>
+        </AlertDialog.Footer>
+      </AlertDialog.Content>
+    </AlertDialog>
   );
 }
 

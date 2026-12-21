@@ -10,7 +10,7 @@ import {
   vector,
 } from 'drizzle-orm/pg-core';
 
-export type ComponentFamily = 'ui' | 'layout' | 'ai' | 'hybrids' | 'icons';
+export type ComponentFamily = 'ui' | 'layout' | 'ai' | 'icons';
 
 export const components = pgTable('components', {
   id: uuid('id').defaultRandom().primaryKey(),

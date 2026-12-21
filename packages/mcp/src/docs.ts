@@ -149,6 +149,6 @@ export function componentDocSlug(componentSlug: string): string | null {
   const [family, name] = componentSlug.split('/');
   if (!family || !name) return null;
   if (family === 'icons') return 'elements/icons';
-  if (['ui', 'layout', 'ai', 'hybrids'].includes(family)) return `elements/${family}/${name}`;
+  if (['ui', 'layout', 'ai'].includes(family)) return `elements/${family}/${name}`;
   return null;
 }

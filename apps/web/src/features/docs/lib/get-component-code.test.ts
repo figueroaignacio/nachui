@@ -10,7 +10,7 @@ describe('rewriteDemoImports', () => {
       "import { Button } from '../../components/button';",
       'import { Flex } from "../../layout/flex";',
       "import { Message } from '../../ai/message';",
-      "import { AgentRun } from '../../hybrids/agent-run';",
+      "import { Plan } from '../../ai/plan';",
       "import { CheckIcon } from '../../icons/check';",
     ].join('\n');
 
@@ -19,7 +19,7 @@ describe('rewriteDemoImports', () => {
         "import { Button } from '@/components/button';",
         'import { Flex } from "@/layout/flex";',
         "import { Message } from '@/ai/message';",
-        "import { AgentRun } from '@/hybrids/agent-run';",
+        "import { Plan } from '@/ai/plan';",
         "import { CheckIcon } from '@/icons/check';",
       ].join('\n'),
     );

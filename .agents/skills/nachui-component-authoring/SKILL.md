@@ -9,7 +9,7 @@ metadata:
 
 ## Activation Contract
 
-Load when a component, layout primitive, AI element or hybrid is created or reworked in `packages/ui/src/{components,layout,ai,hybrids}`, including its demos and docs. Pair with `nachui-frontend-engineering` for the design side. Not for icons alone (see `DESIGN.md` §6) or tokens (`nachui-design-tokens`).
+Load when a component, layout primitive or AI element is created or reworked in `packages/ui/src/{components,layout,ai}`, including its demos and docs. Pair with `nachui-frontend-engineering` for the design side. Not for icons alone (see `DESIGN.md` §6) or tokens (`nachui-design-tokens`).
 
 ## Hard Rules
 

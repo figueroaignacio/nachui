@@ -15,7 +15,7 @@ You can run the CLI directly via `npx` (or your package manager of choice) witho
 npx nachui init
 
 # Add components with the shared files they import
-npx nachui add button hybrids/confirm
+npx nachui add button ai/prompt-input
 
 # List every component you can add
 npx nachui list
@@ -27,7 +27,7 @@ npx nachui update button
 npx nachui remove button
 ```
 
-`add` saves each file to `<baseDir>/<folder>/<name>`, mirroring the NachUI source (`components/`, `layout/`, `ai/`, `hybrids/`, `icons/`, `lib/`), so relative imports such as `../lib/cn` resolve. `baseDir` lives in `nachui.json` and defaults to `src`.
+`add` saves each file to `<baseDir>/<folder>/<name>`, mirroring the NachUI source (`components/`, `layout/`, `ai/`, `icons/`, `lib/`), so relative imports such as `../lib/cn` resolve. `baseDir` lives in `nachui.json` and defaults to `src`.
 
 Flags: `add --overwrite` replaces files that differ from the registry version. `--yes` skips the questions on every command and keeps the files you changed, with one exception: `update --yes` replaces the component you named. `init --yes` uses the default theme (or the one in `--theme`), adds the tokens after your styles and installs the npm packages.
 

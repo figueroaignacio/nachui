@@ -13,7 +13,6 @@ import type { SidebarPreview } from '@/lib/sidebar-previews';
 import { useModKeyLabel } from '@/hooks/use-kbd-shortcut';
 import { Link, usePathname } from '@/i18n/navigation';
 import { GITHUB_REPO_URL } from '@/lib/domains';
-import { isHiddenProductLink } from '@/lib/hidden-product-links';
 import { Button } from '@nachui/ui/components/button';
 import { Kbd } from '@nachui/ui/components/kbd';
 import { MenuIcon } from '@nachui/ui/icons/menu';
@@ -65,9 +64,7 @@ export function SiteHeader({ previews }: SiteHeaderProps) {
   const searchOpen = useSearchStore((state) => state.isOpen);
   const setSearchOpen = useSearchStore((state) => state.setIsOpen);
 
-  const tabs = (t.raw('header.tabs') as NavItem[]).filter(
-    (item) => !isHiddenProductLink(item.href),
-  );
+  const tabs = t.raw('header.tabs') as NavItem[];
   const activeTab = findActiveTab(tabs, pathname);
 
   return (

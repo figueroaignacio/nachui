@@ -102,7 +102,6 @@ const preview: Preview = {
           'AI Elements',
           'Components',
           'Layout',
-          'Hybrids',
           'Bricks',
           'Examples',
           'Icons',

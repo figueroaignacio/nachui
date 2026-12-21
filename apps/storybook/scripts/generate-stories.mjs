@@ -19,14 +19,12 @@ const FAMILY_LABELS = {
   ai: 'AI Elements',
   ui: 'Components',
   layout: 'Layout',
-  hybrids: 'Hybrids',
 };
 
 const FAMILY_LAYOUT = {
   ai: 'padded',
   ui: 'centered',
   layout: 'padded',
-  hybrids: 'padded',
 };
 
 const ACRONYMS = { ai: 'AI', ui: 'UI', otp: 'OTP', api: 'API', cta: 'CTA' };

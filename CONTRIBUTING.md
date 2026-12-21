@@ -17,7 +17,7 @@ That runs the docs site at `localhost:3000`, which is all you need for component
 
 A new component usually touches these places:
 
-1. **The component** in `packages/ui/src/components/` (or `layout/`, `ai/`, `hybrids/`). Kebab-case file name, colocated `.test.tsx`.
+1. **The component** in `packages/ui/src/components/` (or `layout/`, `ai/`). Kebab-case file name, colocated `.test.tsx`.
 2. **A demo** in `packages/ui/src/demos/<component>/default.tsx`, plus any extra variants as separate files.
 3. **The registry**: run `pnpm --filter @nachui/ui generate:registry`. It rewrites the generated registry files. Never edit those by hand.
 4. **Docs in both locales**: `apps/web/src/content/docs/en/elements/ui/<component>.mdx` and the same path under `es/`. The frontmatter needs `published: true`, or the navigation check fails.

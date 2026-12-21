@@ -6,7 +6,6 @@ import { ThemeToggle } from '@/components/common/theme-toggle';
 import { useChatStore } from '@/features/chat/store/chat-store';
 import type { Navigation } from '@/lib/definitions';
 import { GITHUB_REPO_URL } from '@/lib/domains';
-import { isHiddenProductLink } from '@/lib/hidden-product-links';
 import { Drawer } from '@nachui/ui/components/drawer';
 import { SparklesIcon } from '@nachui/ui/icons/sparkles';
 import { Button } from '@nachui/ui/components/button';
@@ -27,7 +26,7 @@ export function MobileMenuPanel({ open, onClose }: MobileMenuPanelProps) {
 
   const inMenu = new Set([...links, ...groups.flatMap((group) => group.items)].map((i) => i.href));
   const siteLinks = (t.raw('elementsMenu.items') as Navigation[])
-    .filter((item) => !isHiddenProductLink(item.href) && !inMenu.has(item.href))
+    .filter((item) => !inMenu.has(item.href))
     .map(({ title, href }) => ({ title, href }));
 
   return (

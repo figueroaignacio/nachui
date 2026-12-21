@@ -32,11 +32,6 @@
         "href": "/components"
       },
       {
-        "title": "Bricks",
-        "description": "Whole pages, like login or pricing, ready to copy into your app.",
-        "href": "/bricks/login"
-      },
-      {
         "title": "Icons",
         "description": "An icon set drawn on the same grid as the components.",
         "href": "/docs/elements/icons"

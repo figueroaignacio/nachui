@@ -15,7 +15,7 @@ Load when writing or editing anything under `apps/web/src/content/docs/`, adding
 
 - Every page exists in `en` and `es`, published, with the same sections. Spanish uses voseo like the rest of `docs/es`.
 - The raw markdown is the MDX source as written (`src/app/api/docs-md/[locale]/[[...slug]]/route.ts` returns `doc.raw`). Anything shown only through a JSX component is invisible to an agent: back every visual (swatches, scales, demos) with prose or a markdown table on the same page.
-- Code blocks are complete and runnable: imports included, paths that match the CLI layout (`@/components/<name>`, `@/layout/<name>`, `@/ai/<name>`, `@/hybrids/<name>`, `@/icons/<name>`, `@/lib/<name>`).
+- Code blocks are complete and runnable: imports included, paths that match the CLI layout (`@/components/<name>`, `@/layout/<name>`, `@/ai/<name>`, `@/icons/<name>`, `@/lib/<name>`).
 - Frontmatter: `title`, `description`, `published: true`, `date`, `locale`, `toc`. Quote any value that contains `: `; an unquoted one drops the page without a warning.
 - No em or en dashes, no AI boilerplate, sentence case headings.
 - A new top-level docs section is listed in `src/app/llms.txt/route.ts` in the same change.

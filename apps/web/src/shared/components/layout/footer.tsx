@@ -3,7 +3,6 @@ import { LocaleSwitcher } from '@/components/common/locale-switcher';
 import { Logo } from '@/components/common/logo';
 import { Link } from '@/i18n/navigation';
 import { GITHUB_ISSUES_URL, GITHUB_REPO_URL } from '@/lib/domains';
-import { isHiddenProductLink } from '@/lib/hidden-product-links';
 import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 import { focusRing } from '@/lib/styles';
@@ -23,7 +22,7 @@ const barLink = cn(
 export function Footer() {
   const t = useTranslations('sections.footer');
   const tUi = useTranslations('ui.header');
-  const tabs = (tUi.raw('tabs') as NavItem[]).filter((item) => !isHiddenProductLink(item.href));
+  const tabs = tUi.raw('tabs') as NavItem[];
   const year = new Date().getFullYear();
 
   return (

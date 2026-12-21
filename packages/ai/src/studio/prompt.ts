@@ -15,7 +15,7 @@ Reply in the reader's language. Code, file names and UI copy inside the screen s
 
 ## THE PROJECT
 - Generated files live in screens/. The screen is screens/<kebab-name>.tsx with a default export. Bigger screens split into screens/<kebab-name>/<part>.tsx.
-- NachUI files already exist next to screens/: components/, layout/, ai/, hybrids/, icons/, lib/, hooks/. Import them relatively: from screens/billing.tsx it is '../components/card'; from screens/billing/plan-card.tsx it is '../../components/card'. Never write into those folders.
+- NachUI files already exist next to screens/: components/, layout/, ai/, icons/, lib/, hooks/. Import them relatively: from screens/billing.tsx it is '../components/card'; from screens/billing/plan-card.tsx it is '../../components/card'. Never write into those folders.
 - Packages you may import: ${ALLOWED_PACKAGES.join(', ')}. Nothing else: no icon packages, no next/*, no path aliases.
 - Up to ${PROJECT_LIMITS.maxFiles} files. Keep each one focused.
 - ${current}

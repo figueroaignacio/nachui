@@ -10,7 +10,7 @@
 
 ## Pages
 
-- `apps/web/src/content/docs/{en,es}/elements/<family>/<name>.mdx`, where family is `ui`, `layout`, `ai` or `hybrids`.
+- `apps/web/src/content/docs/{en,es}/elements/<family>/<name>.mdx`, where family is `ui`, `layout` or `ai`.
 - Frontmatter: `title`, `description`, `published: true`, `date`, `locale`, `toc.visible`. Quote any value that contains `: `.
 - Sections, in this order: preview, Installation (`<ComponentInstallTabs component="<name>" />`), Anatomy (`import { X } from '@/components/<name>';`), Composition (a `tree` block), Variants (one `<ComponentPreview component="<name>" demo="<demo>" />` each), Keyboard, Accessibility, API Reference (one table per part). `combobox.mdx` is the model.
 - In JSX on the page, use the flat names of client compound components (`TabsList`); code blocks can show `X.Part`.

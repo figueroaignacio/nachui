@@ -8,7 +8,7 @@ const IMPORT = /(?:from|import)\s*\(?\s*['"]([^'"\n]+)['"]/g;
 const BANNED = [
   { pattern: /^@\/shared\//, use: '@/components, @/hooks or @/lib' },
   {
-    pattern: /^@nachui\/ui\/src\/(components|layout|hybrids|ai|icons|lib)\//,
+    pattern: /^@nachui\/ui\/src\/(components|layout|ai|icons|lib)\//,
     use: 'the public @nachui/ui export',
   },
 ];

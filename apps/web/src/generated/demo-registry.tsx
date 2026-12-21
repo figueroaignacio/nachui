@@ -11,10 +11,6 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     default: () => import('@nachui/ui/demos/actions/default').then((m) => m.Default),
     'with-message': () => import('@nachui/ui/demos/actions/with-message').then((m) => m.WithMessage),
   },
-  'agent-run': {
-    default: () => import('@nachui/ui/demos/agent-run/default').then((m) => m.Default),
-    live: () => import('@nachui/ui/demos/agent-run/live').then((m) => m.Live),
-  },
   'alert-dialog': {
     async: () => import('@nachui/ui/demos/alert-dialog/async').then((m) => m.Async),
     default: () => import('@nachui/ui/demos/alert-dialog/default').then((m) => m.Default),
@@ -100,10 +96,6 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   'chain-of-thought': {
     default: () => import('@nachui/ui/demos/chain-of-thought/default').then((m) => m.Default),
   },
-  chat: {
-    default: () => import('@nachui/ui/demos/chat/default').then((m) => m.Default),
-    streaming: () => import('@nachui/ui/demos/chat/streaming').then((m) => m.Streaming),
-  },
   checkbox: {
     default: () => import('@nachui/ui/demos/checkbox/default').then((m) => m.Default),
     disabled: () => import('@nachui/ui/demos/checkbox/disabled').then((m) => m.Disabled),
@@ -130,15 +122,6 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   command: {
     default: () => import('@nachui/ui/demos/command/default').then((m) => m.Default),
   },
-  composer: {
-    default: () => import('@nachui/ui/demos/composer/default').then((m) => m.Default),
-    streaming: () => import('@nachui/ui/demos/composer/streaming').then((m) => m.Streaming),
-  },
-  confirm: {
-    default: () => import('@nachui/ui/demos/confirm/default').then((m) => m.Default),
-    hook: () => import('@nachui/ui/demos/confirm/hook').then((m) => m.Hook),
-    'with-text': () => import('@nachui/ui/demos/confirm/with-text').then((m) => m.WithText),
-  },
   confirmation: {
     async: () => import('@nachui/ui/demos/confirmation/async').then((m) => m.Async),
     default: () => import('@nachui/ui/demos/confirmation/default').then((m) => m.Default),
@@ -155,10 +138,6 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   conversation: {
     default: () => import('@nachui/ui/demos/conversation/default').then((m) => m.Default),
     streaming: () => import('@nachui/ui/demos/conversation/streaming').then((m) => m.Streaming),
-  },
-  'data-table': {
-    compact: () => import('@nachui/ui/demos/data-table/compact').then((m) => m.Compact),
-    default: () => import('@nachui/ui/demos/data-table/default').then((m) => m.Default),
   },
   'date-picker': {
     default: () => import('@nachui/ui/demos/date-picker/default').then((m) => m.Default),
@@ -329,10 +308,6 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     default: () => import('@nachui/ui/demos/scroll-area/default').then((m) => m.Default),
     horizontal: () => import('@nachui/ui/demos/scroll-area/horizontal').then((m) => m.Horizontal),
   },
-  'search-command': {
-    controlled: () => import('@nachui/ui/demos/search-command/controlled').then((m) => m.Controlled),
-    default: () => import('@nachui/ui/demos/search-command/default').then((m) => m.Default),
-  },
   section: {
     backgrounds: () => import('@nachui/ui/demos/section/backgrounds').then((m) => m.Backgrounds),
     centered: () => import('@nachui/ui/demos/section/centered').then((m) => m.Centered),
@@ -345,10 +320,6 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   separator: {
     default: () => import('@nachui/ui/demos/separator/default').then((m) => m.Default),
     'with-label': () => import('@nachui/ui/demos/separator/with-label').then((m) => m.WithLabel),
-  },
-  'settings-row': {
-    danger: () => import('@nachui/ui/demos/settings-row/danger').then((m) => m.Danger),
-    default: () => import('@nachui/ui/demos/settings-row/default').then((m) => m.Default),
   },
   sheet: {
     default: () => import('@nachui/ui/demos/sheet/default').then((m) => m.Default),

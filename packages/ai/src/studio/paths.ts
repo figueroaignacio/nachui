@@ -1,14 +1,6 @@
 export const SCREENS_DIR = 'screens';
 
-export const CATALOG_DIRS = [
-  'components',
-  'layout',
-  'ai',
-  'hybrids',
-  'icons',
-  'lib',
-  'hooks',
-] as const;
+export const CATALOG_DIRS = ['components', 'layout', 'ai', 'icons', 'lib', 'hooks'] as const;
 
 export type CatalogDir = (typeof CATALOG_DIRS)[number];
 
@@ -16,7 +8,6 @@ export const CATALOG_DIR_FAMILY: Record<CatalogDir, string> = {
   components: 'ui',
   layout: 'layout',
   ai: 'ai',
-  hybrids: 'hybrids',
   icons: 'icons',
   lib: 'lib',
   hooks: 'hooks',

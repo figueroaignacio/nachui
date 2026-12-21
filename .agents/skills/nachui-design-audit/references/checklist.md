@@ -23,7 +23,7 @@ Quick signals before capturing:
 
 ```bash
 pnpm --filter @nachui/ui check:logical
-grep -rnE "#[0-9a-fA-F]{3,6}\b|bg-white|text-black|shadow-(xl|2xl)" packages/ui/src/{components,layout,ai,hybrids}
+grep -rnE "#[0-9a-fA-F]{3,6}\b|bg-white|text-black|shadow-(xl|2xl)" packages/ui/src/{components,layout,ai}
 grep -rn "—\|–" apps/web/src/content
 ```
 

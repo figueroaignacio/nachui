@@ -583,47 +583,6 @@
       ]
     },
     {
-      "id": "hybrids",
-      "title": "Hybrids",
-      "items": [
-        {
-          "title": "Agent Run",
-          "href": "/docs/elements/hybrids/agent-run",
-          "description": "Un agente corriendo: su plan, las herramientas que llama y la respuesta a la que llega."
-        },
-        {
-          "title": "Chat",
-          "href": "/docs/elements/hybrids/chat",
-          "description": "Un chat entero en un componente: hilo, respuestas, fuentes, acciones y composer."
-        },
-        {
-          "title": "Composer",
-          "href": "/docs/elements/hybrids/composer",
-          "description": "La caja de abajo de un chat: prompt, adjuntos, sugerencias y contexto en un componente."
-        },
-        {
-          "title": "Confirm",
-          "href": "/docs/elements/hybrids/confirm",
-          "description": "Un diálogo de confirmación con acción asíncrona, guardia de texto opcional y un hook con promesa."
-        },
-        {
-          "title": "Data Table",
-          "href": "/docs/elements/hybrids/data-table",
-          "description": "Una tabla con filtro, orden, columnas visibles, selección y paginación, sin librería."
-        },
-        {
-          "title": "Search Command",
-          "href": "/docs/elements/hybrids/search-command",
-          "description": "La paleta ⌘K: un disparador, un diálogo y una lista de comandos con grupos y atajos."
-        },
-        {
-          "title": "Settings Row",
-          "href": "/docs/elements/hybrids/settings-row",
-          "description": "Etiqueta y descripción a la izquierda, un switch, select, input o acción a la derecha."
-        }
-      ]
-    },
-    {
       "id": "icons",
       "title": "Íconos",
       "items": [

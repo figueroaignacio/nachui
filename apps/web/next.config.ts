@@ -41,6 +41,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/:locale(en|es)/docs/elements/hybrids/:path*',
+        destination: '/:locale/docs/elements/ai',
+        permanent: true,
+      },
+      {
+        source: '/docs/elements/hybrids/:path*',
+        destination: '/docs/elements/ai',
+        permanent: true,
+      },
+      {
         source: '/:locale(en|es)/skills/:path*',
         destination: '/:locale/docs/concepts/skills',
         permanent: true,

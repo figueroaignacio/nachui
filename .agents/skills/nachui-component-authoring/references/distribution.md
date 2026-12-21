@@ -15,7 +15,7 @@ Never edit them by hand. `pnpm --filter @nachui/ui check:registry` fails when th
 
 - `pnpm registry:sync` (root, `scripts/sync-registry.ts`) pushes each item's source, npm dependencies and `registryDependencies` to Postgres. Every relative import becomes a registry dependency, so a component that imports `../lib/floating` installs that file too.
 - Run `pnpm registry:sync --dry-run` first; `--prune` deletes rows whose source is gone. It needs `packages/db/.env`: if it is missing, tell the user to run it rather than looking for credentials.
-- The CLI (`packages/cli`, commands `init`, `add`, `list`, `remove`, `update`) installs into `<baseDir>/<family dir>/` (`src/components`, `src/layout`, `src/ai`, `src/hybrids`, `src/icons`, `src/lib`), mirroring `packages/ui/src`, so relative imports keep working.
+- The CLI (`packages/cli`, commands `init`, `add`, `list`, `remove`, `update`) installs into `<baseDir>/<family dir>/` (`src/components`, `src/layout`, `src/ai`, `src/icons`, `src/lib`), mirroring `packages/ui/src`, so relative imports keep working.
 - A bare name that exists in two families (`toggle` is a component and an icon) needs the qualified slug: `nachui add ui/toggle`.
 
 ## Closing checks (once, at the end)

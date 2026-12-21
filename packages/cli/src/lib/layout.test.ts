@@ -8,7 +8,6 @@ describe('installPath', () => {
     ['ui/button', 'src/components/button.tsx'],
     ['layout/stack', 'src/layout/stack.tsx'],
     ['ai/prompt-input', 'src/ai/prompt-input.tsx'],
-    ['hybrids/chat', 'src/hybrids/chat.tsx'],
     ['icons/arrow-right', 'src/icons/arrow-right.tsx'],
     ['lib/cn', 'src/lib/cn.ts'],
     ['lib/use-controllable-state', 'src/lib/use-controllable-state.ts'],
@@ -20,10 +19,10 @@ describe('installPath', () => {
   it('makes relative imports between installed files resolve', () => {
     const button = installPath({ slug: 'ui/button' }, 'src');
     const cn = installPath({ slug: 'lib/cn' }, 'src');
-    const chat = installPath({ slug: 'hybrids/chat' }, 'src');
+    const tool = installPath({ slug: 'ai/tool' }, 'src');
 
     expect(path.posix.join(path.posix.dirname(button), '../lib/cn.ts')).toBe(cn);
-    expect(path.posix.join(path.posix.dirname(chat), '../components/button.tsx')).toBe(button);
+    expect(path.posix.join(path.posix.dirname(tool), '../components/button.tsx')).toBe(button);
   });
 
   it('honours baseDir', () => {

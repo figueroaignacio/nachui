@@ -9,7 +9,6 @@ The catalog has five parts:
 - **UI elements**: buttons, inputs, dialogs, menus, tabs, frames and the rest of the basics.
 - **AI elements**: pieces for chat and agent interfaces (prompt input, reasoning, tool calls, sources, context window). They take data through props, so they work with whatever SDK you use.
 - **Layout elements**: stack, grid, split, section.
-- **Hybrids**: several elements fused into one piece, like a whole chat, a composer or an agent run.
 - **Icons**: one self-contained file per icon, so you only copy the ones you use.
 
 Everything is plain React 19 and Tailwind CSS v4, animated with [Motion](https://motion.dev). It works in Next.js, Vite, TanStack Start or React Router.

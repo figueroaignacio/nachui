@@ -131,7 +131,7 @@ export function createNachuiServer(
     {
       title: 'List NachUI components',
       description:
-        'Every component in the NachUI registry, grouped like the catalog (ui, layout, ai, hybrids, icons), with the npm packages each one needs. Call it before using a component so you only use ones that exist.',
+        'Every component in the NachUI registry, grouped like the catalog (ui, layout, ai, icons), with the npm packages each one needs. Call it before using a component so you only use ones that exist.',
       inputSchema: {
         family: z
           .enum(FAMILIES)

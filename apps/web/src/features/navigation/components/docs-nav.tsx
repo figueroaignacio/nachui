@@ -18,7 +18,7 @@ import { revealActiveLink } from '../lib/reveal-active-link';
 import { searchItems } from '@/features/search/lib/search-items';
 import { focusRingInset } from '@/lib/styles';
 
-const ELEMENT_GROUPS = ['ai', 'ui', 'layout', 'hybrids'];
+const ELEMENT_GROUPS = ['ai', 'ui', 'layout'];
 
 export const docsRow = cn(
   'flex w-full items-center gap-2.5 rounded-md px-3 text-start transition-colors',
