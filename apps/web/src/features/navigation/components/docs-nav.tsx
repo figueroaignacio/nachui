@@ -140,7 +140,7 @@ export function DocsNav({ size = 'desk', extraLinks = [], onNavigate, className 
         data-group={entry.id}
         aria-current={entry.id === current?.id ? 'true' : undefined}
         onClick={() => slideTo({ group: entry.id, isOpen: true })}
-        className={cn(row, 'text-foreground hover:bg-secondary/60 cursor-pointer')}
+        className={cn(row, 'text-foreground hover:bg-muted cursor-pointer')}
       >
         <span className="min-w-0 flex-1 truncate">{entry.title}</span>
         {entry.id === current?.id && (
@@ -222,7 +222,7 @@ export function DocsNav({ size = 'desk', extraLinks = [], onNavigate, className 
               onClick={() => slideTo({ group: view.group, isOpen: false })}
               className={cn(
                 row,
-                'text-foreground hover:bg-secondary/60 shrink-0 cursor-pointer gap-2 ps-2 font-semibold',
+                'text-foreground hover:bg-muted shrink-0 cursor-pointer gap-2 ps-2 font-semibold',
               )}
             >
               <ChevronLeftIcon
@@ -287,8 +287,8 @@ function DocsNavLink({ item, detail, isActive, onClick, className }: DocsNavLink
       className={cn(
         className,
         isActive
-          ? 'bg-secondary text-foreground'
-          : 'text-muted-foreground hover:text-foreground hover:bg-secondary/60',
+          ? 'bg-accent text-accent-foreground'
+          : 'text-muted-foreground hover:text-foreground hover:bg-muted',
       )}
     >
       <span className="min-w-0 flex-1 truncate">{item.title}</span>

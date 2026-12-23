@@ -4,8 +4,8 @@ import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 
 const variantByBadge = {
-  new: 'info',
-  updated: 'warning',
+  new: 'secondary',
+  updated: 'outline',
 } as const;
 
 export function NavBadge({ badge, className }: { badge?: DocBadge; className?: string }) {

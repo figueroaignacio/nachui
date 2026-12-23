@@ -3,6 +3,7 @@ import { ContrastTable } from './contrast-table';
 import { ElevationScale, ElevationValues } from './elevation';
 import { LayerStack } from './layers';
 import { DepthOfFieldDemo, PressDemo, SpringDemo } from './motion-demos';
+import { PrimitiveScales } from './primitive-scales';
 import { RadiusNesting, RadiusScale } from './radius';
 import { ControlSizes, SpacingScale } from './spacing';
 import { TokenFlow } from './token-flow';
@@ -18,6 +19,7 @@ export const foundationsComponents = {
   FontWeights,
   LayerStack,
   PressDemo,
+  PrimitiveScales,
   RadiusNesting,
   RadiusScale,
   SpacingScale,

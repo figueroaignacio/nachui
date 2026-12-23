@@ -202,7 +202,7 @@
     "use": "Cargar {name} en el editor",
     "selected": "En el editor",
     "presets": {
-      "nachui": "El tema de este sitio. Grises puros y un primario verde pino.",
+      "nachui": "El tema de este sitio. Crudo cálido y negro carbón, sin color de acento.",
       "default": "Grises neutros y un primario azul. Un buen punto de partida.",
       "google": "El azul de Google sobre blanco, con los colores de la marca en los estados de feedback.",
       "microsoft": "Azul Fluent, superficies blanco cálido y esquinas ajustadas.",

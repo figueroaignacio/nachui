@@ -369,8 +369,8 @@ body:has([data-chat-launcher]) .site-footer {
   --hero-mark: min(25rem, 106vw);
   --hero-copy: calc(var(--hero-mark) * 0.68);
   --hero-drop: max(0px, (100svh - 2 * var(--hero-inset) - var(--hero-copy) - 29rem) / 2);
-  --hero-soft: oklch(54% 0 0);
-  --hero-lip: oklch(80% 0 0);
+  --hero-soft: oklch(52% 0.013 73);
+  --hero-lip: oklch(79.9% 0.0175 79);
   position: relative;
   margin-block-start: calc(var(--hero-inset) - var(--site-header-height));
   margin-inline: calc(var(--hero-inset) - var(--frame-bleed));
@@ -381,8 +381,8 @@ body:has([data-chat-launcher]) .site-footer {
 }
 
 .dark .hero-stage {
-  --hero-soft: oklch(64% 0 0);
-  --hero-lip: oklch(12% 0 0);
+  --hero-soft: oklch(64% 0.014 73);
+  --hero-lip: oklch(12% 0.003 65);
 }
 
 .text-hero-soft {
@@ -555,9 +555,9 @@ body:has([data-chat-launcher]) .site-footer {
   --island: var(--surface-muted);
   --island-hover: var(--accent);
   --brand: var(--primary);
-  --brand-text: oklch(44% 0.095 162);
-  --brand-soft: oklch(96.5% 0.016 162);
-  --brand-line: oklch(78% 0.075 162);
+  --brand-text: var(--ring);
+  --brand-soft: var(--accent);
+  --brand-line: var(--border-interactive);
   --brand-highlight: var(--primary);
   --brand-highlight-foreground: var(--primary-foreground);
 }
@@ -577,9 +577,9 @@ body:has([data-chat-launcher]) .site-footer {
 .dark {
   --island-hover: var(--card);
   --brand: var(--primary);
-  --brand-text: oklch(80% 0.096 162);
-  --brand-soft: oklch(27% 0.04 162);
-  --brand-line: oklch(37% 0.075 162);
+  --brand-text: var(--ring);
+  --brand-soft: var(--accent);
+  --brand-line: var(--border-interactive);
   --brand-highlight: var(--primary);
   --brand-highlight-foreground: var(--primary-foreground);
 }

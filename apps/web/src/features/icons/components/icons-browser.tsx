@@ -105,7 +105,7 @@ function Filters({
             className={cn(
               'focus-visible:ring-ring flex h-8 items-center justify-between rounded-sm px-2.5 text-start text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none max-lg:h-11',
               category === key
-                ? 'bg-muted text-foreground'
+                ? 'bg-accent text-accent-foreground'
                 : 'text-muted-foreground hover:text-foreground',
             )}
           >

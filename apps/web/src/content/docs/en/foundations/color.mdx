@@ -8,9 +8,17 @@ date: 2026-11-09
 locale: en
 ---
 
-Color in NachUI is mostly neutral. Both modes are built from pure grays with zero chroma, stepped so surfaces stack clearly: a white page with light gray islands in light mode, a near-black page in dark mode. The only real hues are the pine green of `primary`, the four feedback colors and the syntax highlighting, which reuses them.
+Color in NachUI is mostly neutral. Both modes are built from warm neutrals with very low chroma, stepped so surfaces stack clearly: an ivory page with slightly deeper islands and near-white cards in light mode, a carbon page in dark mode. The only real hues are the feedback colors and a quiet syntax palette.
 
 Every value below is read straight from the `nachui` theme files, `light.tokens.json` and `dark.tokens.json`, so this page cannot drift from what the components ship.
+
+## Primitive scales
+
+Every neutral in the `nachui` theme comes from one of four scales. Each scale keeps a single hue and moves through lightness in regular steps.
+
+<PrimitiveScales />
+
+The scales are not CSS variables. A semantic token names the step it uses in the token file, the token build copies the value, and components read only the semantic token.
 
 ## Palette
 
@@ -22,15 +30,15 @@ A few tokens have no Tailwind utility on purpose. `--grid-color` only feeds deco
 
 ## How the groups work
 
-**Surface** is the stacking order of the interface. In dark mode surfaces get lighter as they rise: background 14.5%, surface muted 18.2%, card 21.8%, popover 23.9%. That is why anything floating uses `bg-popover` and never `bg-background`: on a dark page a `bg-background` menu has no edge.
+**Surface** is the stacking order of the interface. In dark mode surfaces get lighter as they rise: background 14%, surface muted 18.5%, card 23.4%, popover 26%. That is why anything floating uses `bg-popover` and never `bg-background`: on a dark page a `bg-background` menu has no edge.
 
-**Interactive** covers fills for controls. `primary` is the pine green of main buttons and checked controls, `secondary` and `accent` are the quiet fills for secondary buttons and hover states, and `muted` is the highlight behind menu items, tracks and skeletons. `muted-foreground` is for captions and placeholders, and `muted-strong` is the softer body color for long reading text.
+**Interactive** covers fills for controls. `primary` fills main buttons and checked controls, carbon in light mode and ivory in dark mode, `secondary` is the quiet fill of secondary buttons, `muted` is the hover and the highlight behind menu items and skeletons, and `accent` marks the selected item, one step stronger. `muted-foreground` is for captions and placeholders, and `muted-strong` is the softer body color for long reading text.
 
 **Structure** holds the lines. `border` is the default stroke, `border-interactive` is the stronger stroke fields take on hover and focus, `input` is the stroke of form fields and `ring` is the focus ring.
 
 **Feedback** has four hues, each with five tokens. More on that below.
 
-**Code** colors the code block surface and its syntax tokens, reusing the feedback hues so highlighting stays in the same family.
+**Code** colors the code block surface and its syntax tokens, in earthy low chroma tones that sit next to the neutrals.
 
 ## The foreground convention
 
@@ -68,7 +76,7 @@ The rule is short: text and icons on a page or a tinted surface use `text-<hue>-
 </div>
 ```
 
-Info is deliberately neutral in dark mode, since a saturated blue on near black reads louder than anything else on the page.
+Info is a quiet slate blue in both modes, so a message never reads as plain neutral text. The feedback hues are functional: they never decorate, and they are not part of the brand palette.
 
 ## Contrast
 
