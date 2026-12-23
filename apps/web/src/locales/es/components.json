@@ -9,11 +9,8 @@
     "label": "Buscar",
     "placeholder": "Buscar componentes, docs e íconos",
     "noResults": "No hay resultados para “{query}”",
-    "exit": "para salir",
-    "select": "para seleccionar",
-    "navigate": "para navegar",
-    "tryAnother": "Revisá cómo lo escribiste o buscá por nombre, como Dialog o Toast.",
-    "noPreview": "Esta página no tiene vista previa"
+    "tryAnother": "Probá con un nombre, como Dialog o Toast.",
+    "close": "Cerrar"
   },
   "docsPagination": {
     "previous": "Anterior",

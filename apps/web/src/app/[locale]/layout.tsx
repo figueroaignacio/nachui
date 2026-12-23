@@ -11,9 +11,7 @@ import { routing } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/constants';
 import { socialMetadata } from '@/lib/metadata';
 import { SPRITE_CSS } from '@nachui/ui/components/sprite';
-import { getSidebarPreviews } from '@/lib/sidebar-previews';
 import { SIDEBAR_STATE_SCRIPT } from '@/features/navigation/lib/sidebar-state';
-import { ContentRepository } from '@/lib/content-repository';
 import { fontCode, fontHeading, fontSans, fontSerif } from '@/lib/font';
 import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
@@ -87,7 +85,7 @@ export default async function RootLayout({ children, params }: LocaleLayoutProps
         <NextIntlClientProvider>
           <Providers>
             <AppIndent className="bg-(--page)">
-              <SiteHeader previews={getSidebarPreviews(ContentRepository.getDocs(), locale)} />
+              <SiteHeader />
               <PageFrame>
                 <main id="main-content">{children}</main>
               </PageFrame>

@@ -16,6 +16,10 @@ describe('searchItems', () => {
     expect(searchItems(items, '   ')).toEqual([]);
   });
 
+  it('ignores spaces around the query', () => {
+    expect(searchItems(items, ' dialogo ').map((result) => result.title)).toEqual(['Diálogo']);
+  });
+
   it('matches Spanish titles with or without accents', () => {
     expect(searchItems(items, 'boton').map((result) => result.title)).toEqual([
       'Botón',

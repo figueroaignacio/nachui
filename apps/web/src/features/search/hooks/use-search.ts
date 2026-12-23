@@ -1,47 +1,30 @@
-import { useDocsSections } from '@/hooks/use-docs-sections';
 import { useCallback, useMemo, useState } from 'react';
+
+import { useDocsSections } from '@/hooks/use-docs-sections';
+
 import { flattenNavigationItems } from '../lib/flatten-navigation-items';
 import { searchItems } from '../lib/search-items';
 
 export function useSearch() {
-  const [query, setQuery] = useState('');
+  const [query, setQueryValue] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const navigation = useDocsSections();
 
-  const allItems = useMemo(() => flattenNavigationItems(navigation), [navigation]);
+  const items = useMemo(() => flattenNavigationItems(navigation), [navigation]);
+  const results = useMemo(() => searchItems(items, query), [items, query]);
+  const count = results.length;
 
-  const results = useMemo(() => searchItems(allItems, query), [allItems, query]);
-
-  const activeItems = query ? results : allItems;
-
-  const nextItem = useCallback(() => {
-    setSelectedIndex((prev) => (prev + 1) % activeItems.length);
-  }, [activeItems.length]);
-
-  const previousItem = useCallback(() => {
-    setSelectedIndex((prev) => (prev - 1 + activeItems.length) % activeItems.length);
-  }, [activeItems.length]);
-
-  const setQueryWithReset = useCallback((q: string) => {
-    setQuery(q);
+  const setQuery = useCallback((next: string) => {
+    setQueryValue(next);
     setSelectedIndex(0);
   }, []);
 
-  const clearQuery = useCallback(() => {
-    setQuery('');
-    setSelectedIndex(0);
-  }, []);
+  const moveSelection = useCallback(
+    (step: 1 | -1) => {
+      if (count > 0) setSelectedIndex((current) => (current + step + count) % count);
+    },
+    [count],
+  );
 
-  return {
-    query,
-    setQuery: setQueryWithReset,
-    clearQuery,
-    results,
-    navigation,
-    selectedIndex,
-    setSelectedIndex,
-    nextItem,
-    previousItem,
-    activeItems,
-  };
+  return { query, setQuery, results, selectedIndex, setSelectedIndex, moveSelection };
 }

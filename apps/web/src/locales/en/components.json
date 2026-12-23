@@ -9,11 +9,8 @@
     "label": "Search",
     "placeholder": "Search components, docs and icons",
     "noResults": "No results for “{query}”",
-    "exit": "to exit",
-    "select": "to select",
-    "navigate": "to navigate",
-    "tryAnother": "Check the spelling, or search by name, like Dialog or Toast.",
-    "noPreview": "No preview for this page"
+    "tryAnother": "Try a name, like Dialog or Toast.",
+    "close": "Close"
   },
   "docsPagination": {
     "previous": "Previous",

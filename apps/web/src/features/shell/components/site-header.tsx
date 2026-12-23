@@ -9,7 +9,6 @@ import { useChatStore } from '@/features/chat/store/chat-store';
 import { MobileMenuPanel } from '@/features/navigation/components/mobile-menu';
 import { Searcher } from '@/features/search/components/searcher';
 import { useSearchStore } from '@/features/search/store/search-store';
-import type { SidebarPreview } from '@/lib/sidebar-previews';
 import { useModKeyLabel } from '@/hooks/use-kbd-shortcut';
 import { Link, usePathname } from '@/i18n/navigation';
 import { GITHUB_REPO_URL } from '@/lib/domains';
@@ -44,13 +43,9 @@ const pill =
   'bg-popover text-popover-foreground pointer-events-auto flex h-11 items-center rounded-full shadow-md';
 
 const roundButton =
-  'text-muted-foreground hover:text-foreground hover:bg-muted inline-flex size-8 items-center justify-center rounded-full transition-colors';
+  'text-muted-foreground hover:text-foreground hover:bg-hover inline-flex size-8 items-center justify-center rounded-full transition-colors';
 
-interface SiteHeaderProps {
-  previews?: Record<string, SidebarPreview>;
-}
-
-export function SiteHeader({ previews }: SiteHeaderProps) {
+export function SiteHeader() {
   const t = useTranslations('ui');
   const tSearch = useTranslations('components.searcher');
   const pathname = usePathname();
@@ -94,7 +89,7 @@ export function SiteHeader({ previews }: SiteHeaderProps) {
                         focusRing,
                         active
                           ? 'bg-secondary text-foreground font-medium shadow-xs'
-                          : 'text-muted-foreground hover:text-foreground hover:bg-muted',
+                          : 'text-muted-foreground hover:text-foreground hover:bg-hover',
                       )}
                     >
                       {tab.title}
@@ -126,7 +121,7 @@ export function SiteHeader({ previews }: SiteHeaderProps) {
                 variant="ghost"
                 onClick={openChat}
                 leftIcon={<SparklesIcon size={15} aria-hidden="true" />}
-                className={cn(pill, 'hover:bg-muted px-4 text-[13px] whitespace-nowrap')}
+                className={cn(pill, 'hover:bg-hover-layer px-4 text-[13px] whitespace-nowrap')}
               >
                 {t('header.ask')}
               </Button>
@@ -190,7 +185,7 @@ export function SiteHeader({ previews }: SiteHeaderProps) {
           </div>
         </div>
       </header>
-      <Searcher open={searchOpen} onOpenChange={setSearchOpen} previews={previews} />
+      <Searcher open={searchOpen} onOpenChange={setSearchOpen} />
       <MobileMenuPanel open={menuOpen} onClose={closeMenu} />
     </>
   );

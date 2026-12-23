@@ -1,141 +1,90 @@
 'use client';
 
-import { useSearch } from '../hooks/use-search';
+import { useCallback, useEffect, useId } from 'react';
+
+import { Dialog } from '@nachui/ui/components/dialog';
+import { useTranslations } from 'next-intl';
+
 import { useKbdShortcut } from '@/hooks/use-kbd-shortcut';
 import { useRouter } from '@/i18n/navigation';
-import { Dialog } from '@nachui/ui/components/dialog';
-import { Kbd } from '@nachui/ui/components/kbd';
-import { ChevronDownIcon } from '@nachui/ui/icons/chevron-down';
-import { ChevronUpIcon } from '@nachui/ui/icons/chevron-up';
-import { CornerDownLeftIcon } from '@nachui/ui/icons/corner-down-left';
-import { useTranslations } from 'next-intl';
-import { useCallback, useEffect, useId, useRef } from 'react';
-import type { SidebarPreview } from '@/lib/sidebar-previews';
-import { SearchInput } from './search-input';
-import { SearchPreview } from './search-preview';
-import { SearchResults } from './search-results';
 
-const EMPTY: Record<string, SidebarPreview> = {};
+import { useSearch } from '../hooks/use-search';
+import { SearchInput } from './search-input';
+import { SearchResults } from './search-results';
 
 type SearcherProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  previews?: Record<string, SidebarPreview>;
 };
 
-export function Searcher({ open: isOpen, onOpenChange, previews = EMPTY }: SearcherProps) {
+export function Searcher({ open, onOpenChange }: SearcherProps) {
   const t = useTranslations('components.searcher');
   const router = useRouter();
-  const {
-    query,
-    setQuery,
-    clearQuery,
-    results,
-    navigation,
-    selectedIndex,
-    setSelectedIndex,
-    nextItem,
-    previousItem,
-    activeItems,
-  } = useSearch();
-  const inputRef = useRef<HTMLInputElement>(null);
+  const { query, setQuery, results, selectedIndex, setSelectedIndex, moveSelection } = useSearch();
 
   const listboxId = useId();
   const optionId = useCallback((index: number) => `${listboxId}-option-${index}`, [listboxId]);
-  const hasOptions = activeItems.length > 0;
+  const hasResults = results.length > 0;
+  const term = query.trim();
 
-  const clearAndFocus = useCallback(() => {
-    clearQuery();
-    inputRef.current?.focus();
-  }, [clearQuery, inputRef]);
-
-  useKbdShortcut(['mod', 'k'], () => onOpenChange(!isOpen), { allowInEditable: true });
+  useKbdShortcut(['mod', 'k'], () => onOpenChange(!open), { allowInEditable: true });
 
   useEffect(() => {
-    if (!isOpen) clearQuery();
-  }, [isOpen, clearQuery]);
+    if (!open) setQuery('');
+  }, [open, setQuery]);
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        nextItem();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        previousItem();
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        const activeItem = activeItems[selectedIndex];
-        if (activeItem) {
-          router.push(activeItem.href);
-          onOpenChange(false);
-        }
-      }
-    },
-    [nextItem, previousItem, activeItems, selectedIndex, router, onOpenChange],
-  );
-
-  const activeItem = activeItems[selectedIndex];
-  const activeCategory =
-    activeItem && 'category' in activeItem ? (activeItem.category as string) : undefined;
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing) return;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      moveSelection(event.key === 'ArrowDown' ? 1 : -1);
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      const active = results[selectedIndex];
+      if (!active) return;
+      router.push(active.href);
+      onOpenChange(false);
+    }
+  };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <Dialog.Content
         showClose={false}
-        className="bg-card flex h-[min(34rem,calc(100dvh-2rem))] max-w-[52rem] flex-col gap-2.5 overflow-hidden rounded-xl border-0 p-2.5 shadow-lg"
+        aria-label={t('label')}
+        className="top-3 flex max-w-[32.5rem] translate-y-0 flex-col gap-0 overflow-hidden rounded-xl p-2 max-md:w-[calc(100%-1.5rem)] md:top-[18dvh]"
       >
-        <SearchInput
-          value={query}
-          onChange={setQuery}
-          onClear={clearQuery}
-          onKeyDown={handleKeyDown}
-          inputRef={inputRef}
-          placeholder={t('placeholder')}
-          label={t('label')}
-          clearLabel={t('clear')}
-          listboxId={listboxId}
-          expanded={hasOptions}
-          activeOptionId={hasOptions ? optionId(selectedIndex) : undefined}
-          count={query ? results.length : undefined}
-        />
-        <div className="grid min-h-0 flex-1 gap-2.5 md:grid-cols-2">
+        <div className="flex shrink-0 items-center">
+          <SearchInput
+            value={query}
+            onValueChange={setQuery}
+            onKeyDown={handleKeyDown}
+            label={t('label')}
+            listboxId={listboxId}
+            expanded={hasResults}
+            activeOptionId={hasResults ? optionId(selectedIndex) : undefined}
+          />
+          <Dialog.Close className="text-muted-foreground focus-visible:ring-ring h-11 shrink-0 rounded-md px-3 text-[15px] focus-visible:ring-2 focus-visible:outline-none md:hidden">
+            {t('close')}
+          </Dialog.Close>
+        </div>
+        {hasResults && (
           <SearchResults
-            query={query}
             results={results}
-            navigation={navigation}
             selectedIndex={selectedIndex}
-            onSelect={setSelectedIndex}
+            onHighlight={setSelectedIndex}
+            onNavigate={() => onOpenChange(false)}
             listboxId={listboxId}
             optionId={optionId}
-            onClear={clearAndFocus}
+            label={t('results')}
           />
-          <SearchPreview
-            item={activeItem}
-            category={activeCategory}
-            preview={activeItem ? previews[activeItem.href] : undefined}
-          />
-        </div>
-        <div className="text-muted-foreground hidden items-center gap-4 px-2.5 pb-0.5 text-[13px] md:flex">
-          <span className="flex items-center gap-1.5">
-            <Kbd size="sm">
-              <ChevronUpIcon size={10} aria-hidden="true" />
-            </Kbd>
-            <Kbd size="sm">
-              <ChevronDownIcon size={10} aria-hidden="true" />
-            </Kbd>
-            {t('navigate')}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Kbd size="sm">
-              <CornerDownLeftIcon size={10} aria-hidden="true" />
-            </Kbd>
-            {t('select')}
-          </span>
-          <span className="ms-auto flex items-center gap-1.5">
-            <Kbd size="sm">esc</Kbd>
-            {t('exit')}
-          </span>
+        )}
+        <div role="status">
+          {term && !hasResults && (
+            <p className="text-muted-foreground px-3.5 pt-1 pb-3 text-[15px] [overflow-wrap:anywhere]">
+              {t('noResults', { query: term })}. {t('tryAnother')}
+            </p>
+          )}
         </div>
       </Dialog.Content>
     </Dialog>
