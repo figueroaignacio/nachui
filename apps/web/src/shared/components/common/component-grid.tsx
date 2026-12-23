@@ -60,15 +60,15 @@ export function ComponentGrid({ items, className }: ComponentGridProps) {
           title={item.description || undefined}
           style={cascadeIndex(index)}
           className={cn(
-            'group/cell bg-surface-muted relative flex items-center overflow-hidden rounded-lg px-3 py-2.5 sm:px-4',
-            'hover:bg-muted focus-visible:ring-ring transition-colors duration-200 focus-visible:z-10 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
+            'group/cell bg-background relative flex items-center overflow-hidden rounded-lg px-3 py-2.5 sm:px-4',
+            'hover:bg-hover-layer focus-visible:ring-ring transition-colors duration-200 focus-visible:z-10 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
           )}
         >
           <span className="flex min-w-0 origin-left items-center gap-2.5 transition-transform duration-200 ease-out group-hover/cell:scale-[1.03] motion-reduce:transform-none">
             <IconTile
               size="sm"
               tone="muted"
-              className="group-hover/cell:bg-background border-transparent bg-transparent transition-all duration-200 ease-out group-hover/cell:scale-110 group-hover/cell:-rotate-6 group-hover/cell:shadow-sm motion-reduce:transform-none"
+              className="group-hover/cell:bg-card border-transparent bg-transparent transition-all duration-200 ease-out group-hover/cell:scale-110 group-hover/cell:-rotate-6 group-hover/cell:shadow-sm motion-reduce:transform-none"
             >
               <ComponentIcon
                 href={item.href}
@@ -85,7 +85,7 @@ export function ComponentGrid({ items, className }: ComponentGridProps) {
       <div
         aria-hidden="true"
         style={cascadeIndex(items.length)}
-        className="bg-surface-muted [grid-column-end:-1] flex items-center gap-2.5 rounded-lg px-3 py-2.5 sm:px-4"
+        className="bg-background [grid-column-end:-1] flex items-center gap-2.5 rounded-lg px-3 py-2.5 sm:px-4"
       >
         <IconTile
           size="sm"

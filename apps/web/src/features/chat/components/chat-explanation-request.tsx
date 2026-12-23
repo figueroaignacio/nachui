@@ -40,7 +40,7 @@ export function ChatExplanationRequest({ componentName, href }: ChatExplanationR
       href={href}
       className={cn(
         cardClass,
-        'group hover:bg-muted focus-visible:ring-ring ring-offset-background transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
+        'group hover:bg-hover-layer focus-visible:ring-ring ring-offset-background transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
       )}
     >
       {content}

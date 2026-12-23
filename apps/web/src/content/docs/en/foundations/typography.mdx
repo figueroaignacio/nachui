@@ -49,18 +49,18 @@ Most of the interface lives in two steps: `text-sm` for buttons, menus and field
 
 The docs site has one size per role and width, shared by every page. The catalog keeps the Tailwind steps above; these are the sizes the pages around it use.
 
-| Role                   | Phone | Tablet | Desktop | Classes                    |
-| ---------------------- | ----- | ------ | ------- | -------------------------- |
-| Page title             | 30    | 30     | 36      | `text-3xl lg:text-4xl`     |
-| Page intro             | 18    | 20     | 20      | `text-lg md:text-xl`       |
-| Section heading (`h2`) | 20    | 24     | 24      | `text-xl md:text-2xl`      |
-| Subheading (`h3`)      | 18    | 18     | 18      | `text-lg`                  |
-| Reading text           | 16    | 17     | 17      | `text-base md:text-[17px]` |
-| Tables                 | 14    | 14     | 14      | `text-sm`                  |
-| Code block             | 13    | 13     | 13      | `text-[13px]`              |
-| Metadata               | 12    | 12     | 12      | `text-xs`                  |
+| Role                   | Phone | Tablet | Desktop | Classes                             |
+| ---------------------- | ----- | ------ | ------- | ----------------------------------- |
+| Page title             | 26    | 26     | 28      | `text-[1.625rem] lg:text-[1.75rem]` |
+| Page intro             | 16    | 16     | 16      | `text-base`                         |
+| Section heading (`h2`) | 17    | 17     | 17      | `text-[17px] font-medium`           |
+| Subheading (`h3`)      | 16    | 16     | 16      | `text-base font-medium`             |
+| Reading text           | 15    | 15     | 15      | `text-[15px] leading-[1.65]`        |
+| Tables                 | 14    | 14     | 14      | `text-sm`                           |
+| Code block             | 13    | 13     | 13      | `text-[13px]`                       |
+| Metadata               | 12    | 12     | 12      | `text-xs`                           |
 
-Inline code is sized in `em` (`text-[0.875em]`), so it follows whatever text it sits in. Nothing goes below 11px, and no size depends on the window height.
+Inline code is sized in `em` (`text-[0.875em]`), so it follows whatever text it sits in. Section headings sit close to the reading text on purpose: weight and a stronger color set them apart, not size. Nothing goes below 11px, and no size depends on the window height.
 
 ## Weights
 

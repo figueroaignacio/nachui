@@ -18,7 +18,7 @@ export function ChatSuggestions({ onSuggestionClick }: ChatSuggestionsProps) {
       <div className="chat-welcome-item" style={{ '--cascade-i': 0 } as React.CSSProperties}>
         <Typography
           variant="h3"
-          className="text-foreground mb-1.5 text-lg font-medium tracking-[-0.01em]"
+          className="text-foreground mb-1.5 text-[17px] font-medium tracking-[-0.01em]"
         >
           {t('title')}
         </Typography>

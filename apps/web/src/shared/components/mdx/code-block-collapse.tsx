@@ -46,7 +46,7 @@ function ExpandButton({ onClick, children }: { onClick: () => void; children: Re
       variant="ghost"
       size="sm"
       onClick={onClick}
-      className="text-muted-foreground hover:text-foreground hover:bg-muted/50 h-7 rounded-sm font-mono"
+      className="text-muted-foreground hover:text-foreground hover:bg-hover h-7 rounded-sm font-mono"
     >
       {children}
     </Button>

@@ -11,12 +11,10 @@ export async function SpritesView() {
     <section className="px-6 py-24">
       <div className="mx-auto max-w-3xl">
         <p className="text-muted-foreground mb-1 font-mono text-xs">{t('eyebrow')}</p>
-        <h1 className="font-heading text-foreground text-3xl leading-[1.1] font-semibold tracking-[-0.03em] lg:text-4xl">
+        <h1 className="font-heading text-foreground text-[1.625rem] leading-[1.2] font-semibold tracking-[-0.03em] lg:text-[1.75rem]">
           {t('title')}
         </h1>
-        <p className="text-muted-strong mt-3 max-w-xl text-lg leading-relaxed md:text-xl">
-          {t('subtitle')}
-        </p>
+        <p className="text-muted-strong mt-3 max-w-xl text-base leading-relaxed">{t('subtitle')}</p>
 
         <Separator className="my-10" />
 
@@ -25,7 +23,7 @@ export async function SpritesView() {
             <li key={member.id}>
               <Link
                 href={`/sprites/${member.id}`}
-                className="bg-card hover:bg-muted focus-visible:ring-ring block overflow-hidden rounded-lg shadow-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                className="bg-card hover:bg-hover-layer focus-visible:ring-ring block overflow-hidden rounded-lg shadow-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
               >
                 <span className="bg-well/60 border-border flex h-28 items-end justify-center border-b pb-4">
                   <Sprite seed={member.seed} parts={member.parts} size={72} />

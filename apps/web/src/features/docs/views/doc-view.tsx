@@ -64,7 +64,7 @@ export function DocView({ doc }: DocViewProps) {
           <Stack as="article" className="@container w-full min-w-0">
             <div className="mt-4 mb-10">
               <div>
-                <h1 className="font-heading text-foreground text-3xl leading-[1.1] font-semibold tracking-[-0.03em] break-words lg:text-4xl">
+                <h1 className="font-heading text-foreground text-[1.625rem] leading-[1.2] font-semibold tracking-[-0.03em] break-words lg:text-[1.75rem]">
                   {doc.title}
                   <span
                     aria-hidden="true"
@@ -72,7 +72,7 @@ export function DocView({ doc }: DocViewProps) {
                   />
                 </h1>
                 {doc.description && (
-                  <p className="text-muted-strong mt-5 max-w-[46ch] text-lg leading-relaxed font-normal text-pretty md:text-xl">
+                  <p className="text-muted-strong mt-3 max-w-[60ch] text-base leading-relaxed font-normal text-pretty">
                     {doc.description}
                   </p>
                 )}

@@ -40,7 +40,7 @@ export function Sidebar() {
                 aria-label={toggleLabel}
                 aria-expanded={!collapsed}
                 onClick={toggle}
-                className="bg-island text-muted-foreground hover:text-foreground hover:bg-secondary shrink-0"
+                className="bg-island text-muted-foreground hover:text-foreground hover:bg-hover-layer shrink-0"
               >
                 <PanelLeftIcon size={18} aria-hidden="true" />
               </Button>
@@ -68,7 +68,7 @@ export function Sidebar() {
             leftIcon={<SparklesIcon size={17} aria-hidden="true" />}
             className={cn(
               docsRow,
-              'text-foreground hover:bg-secondary/60 h-9 min-w-0 flex-1 justify-start text-[15px] font-normal [&>span]:min-w-0 [&>span>span:last-child]:truncate',
+              'text-foreground hover:bg-hover h-8 min-w-0 flex-1 justify-start text-sm font-normal [&>span]:min-w-0 [&>span>span:last-child]:truncate',
             )}
           >
             {tHeader('ask')}

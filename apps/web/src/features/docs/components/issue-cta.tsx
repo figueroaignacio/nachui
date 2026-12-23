@@ -43,7 +43,7 @@ export function IssueCta({ pageTitle, pageUrl }: IssueCtaProps) {
           rel="noopener noreferrer"
           className={cn(
             buttonVariants({ variant: 'outline', size: 'sm' }),
-            'border-border/50 hover:bg-accent/40 text-foreground shrink-0 gap-2 rounded-lg text-xs font-medium transition-colors',
+            'text-foreground shrink-0 gap-2 rounded-lg text-xs font-medium transition-colors',
           )}
         >
           <GitHubIcon />

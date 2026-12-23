@@ -62,7 +62,7 @@ export function MobileMenuPanel({ open, onClose }: MobileMenuPanelProps) {
               target="_blank"
               rel="noreferrer"
               aria-label={t('header.github')}
-              className="text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:ring-ring inline-flex size-11 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              className="text-muted-foreground hover:text-foreground hover:bg-hover focus-visible:ring-ring inline-flex size-11 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none"
             >
               <GitHubIcon size={16} />
             </a>

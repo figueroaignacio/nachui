@@ -83,7 +83,7 @@ The stacking order of the interface, from the page backwards to floating layers.
 | `--background`    | `bg-background`    | The page canvas                                      |
 | `--card`          | `bg-card`          | Panels and cards raised off the canvas               |
 | `--popover`       | `bg-popover`       | Floating layers: dropdowns, popovers, tooltips       |
-| `--surface-muted` | `bg-surface-muted` | Islands, panel headers, hovered rows                 |
+| `--surface-muted` | `bg-surface-muted` | Islands and panel headers                            |
 | `--well`          | `bg-well`          | Sunk tracks: tabs, toggles, slider, switch, progress |
 | `--field`         | `bg-field`         | Fields: input, select, textarea, OTP slots           |
 
@@ -101,15 +101,17 @@ Each of `--background`, `--card` and `--popover` has a matching `-foreground`.
 
 ### Interactive
 
-| Token         | Utility        | Role                                           |
-| ------------- | -------------- | ---------------------------------------------- |
-| `--primary`   | `bg-primary`   | The main action on a screen                    |
-| `--secondary` | `bg-secondary` | Supporting actions                             |
-| `--accent`    | `bg-accent`    | Hover and highlight states on neutral surfaces |
-| `--muted`     | `bg-muted`     | Inert filled areas                             |
-| `--inverse`   | `bg-inverse`   | Deliberately flipped contrast, e.g. tooltips   |
+| Token         | Utility        | Role                                         |
+| ------------- | -------------- | -------------------------------------------- |
+| `--primary`   | `bg-primary`   | The main action on a screen                  |
+| `--secondary` | `bg-secondary` | Supporting actions                           |
+| `--accent`    | `bg-accent`    | Solid fill for a selected area               |
+| `--muted`     | `bg-muted`     | Inert filled areas                           |
+| `--hover`     | `bg-hover`     | Translucent hover and menu highlight         |
+| `--selected`  | `bg-selected`  | Translucent fill of the selected item        |
+| `--inverse`   | `bg-inverse`   | Deliberately flipped contrast, e.g. tooltips |
 
-All five have a `-foreground` counterpart.
+All of them except `--hover` and `--selected` have a `-foreground` counterpart. On an element with its own fill, `bg-hover-layer` paints the hover over that fill instead of replacing it.
 
 ### Structure and focus
 
@@ -308,7 +310,7 @@ The rule exists because of how the cascade fails here. A theme that omits `--suc
 So when you write a theme, work down the contract:
 
 - **Surfaces**: `background`, `card`, `popover`, `surface-muted`, `well`, `field` and their foregrounds
-- **Interactive**: `primary`, `secondary`, `accent`, `muted`, `inverse` and their foregrounds, plus `muted-strong`
+- **Interactive**: `primary`, `secondary`, `accent`, `muted`, `inverse` and their foregrounds, plus `muted-strong`, `hover` and `selected`
 - **Structure**: `border`, `border-interactive`, `input`, `ring`, `rule`, `grid-color`
 - **Feedback**: all five roles for each of `destructive`, `warning`, `success`, `info`
 - **Scrim, elevation and relief**: `overlay`, `elevation-xs`, `elevation-sm`, `elevation-md`, `elevation-lg`, `relief-fill`, `relief-well`, `relief-field`

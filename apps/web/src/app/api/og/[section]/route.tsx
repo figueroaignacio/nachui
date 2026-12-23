@@ -7,14 +7,14 @@ const SECTIONS = {
   docs: {
     title: 'Documentation',
     chip: 'DOCUMENTATION',
-    accent: '#eae6de',
+    accent: '#eae5dd',
     fill: '#262422',
     border: '#3b3836',
   },
   bricks: {
     title: 'Bricks',
     chip: 'UI COMPONENTS',
-    accent: '#eae6de',
+    accent: '#eae5dd',
     fill: '#262422',
     border: '#3b3836',
   },
@@ -88,7 +88,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ sect
           fontFamily: 'monospace',
         }}
       >
-        <span style={{ color: '#eae6de', fontSize: 13, letterSpacing: '0.12em' }}>NACHUI</span>
+        <span style={{ color: '#eae5dd', fontSize: 13, letterSpacing: '0.12em' }}>NACHUI</span>
         {crumbs.map((crumb) => (
           <div key={crumb} style={{ display: 'flex', gap: 10 }}>
             <span style={{ color: '#4c4845', fontSize: 13 }}>/</span>
@@ -153,13 +153,13 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ sect
         )}
       </div>
 
-      <div style={{ width: 44, height: 2, backgroundColor: '#eae6de', marginBottom: 32 }} />
+      <div style={{ width: 44, height: 2, backgroundColor: '#eae5dd', marginBottom: 32 }} />
 
       <div
         style={{
           fontSize,
           fontWeight: 600,
-          color: '#f0ede5',
+          color: '#efebe3',
           lineHeight: 1.12,
           letterSpacing: '-0.025em',
           marginBottom: 24,
@@ -207,7 +207,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ sect
                 width: 7,
                 height: 7,
                 borderRadius: 4,
-                backgroundColor: accent ? '#eae6de' : '#2c2a28',
+                backgroundColor: accent ? '#eae5dd' : '#2b2a28',
               }}
             />
           ))}

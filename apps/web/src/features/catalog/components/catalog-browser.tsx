@@ -47,11 +47,11 @@ export function CatalogBrowser({ groups, iconCount }: CatalogBrowserProps) {
 
   return (
     <div className="mx-auto w-full max-w-[70rem] pt-10 pb-24 sm:pt-14 lg:pt-12">
-      <h1 className="font-heading text-foreground text-3xl leading-[1.1] font-semibold tracking-[-0.03em] lg:text-4xl">
+      <h1 className="font-heading text-foreground text-[1.625rem] leading-[1.2] font-semibold tracking-[-0.03em] lg:text-[1.75rem]">
         {t('title')}
         <span aria-hidden="true" className="bg-brand ms-[0.05em] inline-block size-[0.16em]" />
       </h1>
-      <p className="text-muted-strong mt-3 max-w-[52ch] text-lg leading-relaxed text-pretty md:text-xl">
+      <p className="text-muted-strong mt-3 max-w-[52ch] text-base leading-relaxed text-pretty">
         {t('description')}
       </p>
 
@@ -98,7 +98,7 @@ export function CatalogBrowser({ groups, iconCount }: CatalogBrowserProps) {
         <section key={group.id} aria-labelledby={`catalog-${group.id}`} className="mt-12">
           <h2
             id={`catalog-${group.id}`}
-            className="text-foreground flex items-baseline gap-2.5 text-lg font-medium"
+            className="text-foreground flex items-baseline gap-2.5 text-[17px] font-medium"
           >
             {group.title}
             <span className="text-brand-text font-mono text-sm tabular-nums">
@@ -107,7 +107,7 @@ export function CatalogBrowser({ groups, iconCount }: CatalogBrowserProps) {
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {group.entries.map((entry) => (
-              <CatalogTile key={entry.href} entry={entry} />
+              <CatalogTile key={entry.href} entry={entry} ground="island" />
             ))}
           </div>
         </section>
@@ -117,12 +117,12 @@ export function CatalogBrowser({ groups, iconCount }: CatalogBrowserProps) {
         <section aria-labelledby="catalog-icons" className="mt-12">
           <h2
             id="catalog-icons"
-            className="text-foreground flex items-baseline gap-2.5 text-lg font-medium"
+            className="text-foreground flex items-baseline gap-2.5 text-[17px] font-medium"
           >
             {t('filters.icons')}
             <span className="text-brand-text font-mono text-sm tabular-nums">{iconCount}</span>
           </h2>
-          <IconsTile caption={t('iconsCaption')} className="mt-4" />
+          <IconsTile caption={t('iconsCaption')} ground="island" className="mt-4" />
         </section>
       )}
 

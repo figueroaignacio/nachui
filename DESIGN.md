@@ -2,10 +2,10 @@
 
 ## 1. Visual Theme & Atmosphere
 
-NachUI is a **quiet, warm minimalist** system built from four neutral families: ivory, sand, taupe and charcoal. Ivory carries the light page, charcoal the ink, the main action and the dark page, sand the hover and the selection, taupe the lines and the secondary text. There is no accent hue, and hierarchy comes from contrast, type and spacing.
+NachUI is a **quiet, warm minimalist** system built from four neutral families: ivory, sand, taupe and charcoal. Ivory carries the light page, charcoal the ink, the main action and the dark page, sand the secondary fills, taupe the lines and the secondary text. There is no accent hue, and hierarchy comes from contrast, type and spacing.
 
-- **Warm ivory** in light mode: an ivory page, slightly deeper ivory islands on it and near-white warm cards on the islands. Ivory stays at 0.013 chroma or less and sand never passes 0.0175, so the page reads warm and never yellow
-- **Carbon** in dark mode: near-black with a trace of warmth (chroma 0.006 or less on surfaces), stepped so islands, cards and popovers stack clearly on a near-black page
+- **Warm ivory** in light mode: an ivory page, lighter ivory islands on it and near-white warm cards on the islands. Every light neutral shares hue 82, so two surfaces that touch never look like two palettes. Ivory stays at 0.013 chroma or less and sand never passes 0.0175, so the page reads warm and never yellow
+- **Carbon** in dark mode: near-black with a trace of warmth (hue 70, chroma 0.004 on every surface), stepped so islands, cards and popovers stack clearly on a near-black page
 - **Carbon and ivory primary**: a carbon fill with ivory text in light mode, an ivory fill with carbon text in dark mode. Links, active items and the focus ring take the same family (`ring`), so the only hues left are the feedback colors and a quiet syntax palette. Unchecked checkboxes and radios take `border-interactive`, not `primary`
 - **Precise corners** (base 0.5rem): controls are gently rounded, never pills, and surfaces step up one size at a time, with a small fixed scale described in section 4
 - **Relief on every edge**: raised surfaces carry a thin light just inside their edge, sunk ones an inner shadow, so nothing reads as a flat cutout (section 4)
@@ -22,52 +22,54 @@ All tokens live in `packages/ui/src/css/globals.css` as CSS variables on `:root`
 
 The `nachui` theme draws every neutral from four OKLCH scales in `packages/ui/tokens/themes/nachui/primitives.tokens.json`. Each scale keeps one hue. Lightness moves in regular steps: even in taupe, and slightly tighter near the light end of ivory and sand and the dark end of charcoal, where surfaces sit next to each other.
 
-| Scale                   | Hue | Lightness      | Chroma          | Purpose                                                                            |
-| ----------------------- | --- | -------------- | --------------- | ---------------------------------------------------------------------------------- |
-| **Ivory** 25 to 600     | 84  | 99.8% to 87.4% | 0.002 to 0.013  | The ground of light mode and the text of dark mode                                 |
-| **Sand** 50 to 600      | 79  | 95.2% to 79.9% | 0.012 to 0.0175 | Secondary controls, hover and selection in light mode, the focus ring in dark mode |
-| **Taupe** 50 to 900     | 73  | 88% to 34%     | 0.009 to 0.014  | Lines, control outlines and secondary text in both modes                           |
-| **Charcoal** 400 to 950 | 66  | 40.5% to 14%   | 0.003 to 0.0065 | The ground of dark mode, the ink and main action of light mode                     |
+| Scale                   | Hue | Lightness      | Chroma           | Purpose                                                                     |
+| ----------------------- | --- | -------------- | ---------------- | --------------------------------------------------------------------------- |
+| **Ivory** 25 to 600     | 82  | 99.8% to 87.5% | 0.002 to 0.013   | The ground of light mode and the text of dark mode                          |
+| **Sand** 50 to 600      | 82  | 93.6% to 79.9% | 0.0115 to 0.0175 | Secondary controls and skeletons in light mode, the focus ring in dark mode |
+| **Taupe** 50 to 900     | 82  | 87.5% to 34%   | 0.009 to 0.014   | Lines, control outlines and secondary text in both modes                    |
+| **Charcoal** 400 to 950 | 70  | 40.5% to 14%   | 0.004            | The ground of dark mode, the ink and main action of light mode              |
 
 A semantic token names its step in `$extensions["tech.nachui.primitive"]` and the token build copies the value, so changing a step moves every token that uses it. Primitives are not CSS variables: components read semantic tokens only. The feedback and syntax hues are not neutrals, so they keep their own values in the mode files.
 
 ### Surfaces
 
-| Token             | Light Mode                      | Dark Mode                    | Role                                                                 |
-| ----------------- | ------------------------------- | ---------------------------- | -------------------------------------------------------------------- |
-| **Background**    | `oklch(97.9% 0.007 84)`         | `oklch(14% 0.003 66)`        | Page canvas                                                          |
-| **Foreground**    | `oklch(20.9% 0.0039 66)`        | `oklch(94.6% 0.0105 84)`     | Primary text, headings                                               |
-| **Card**          | `oklch(99% 0.004 84)`           | `oklch(23.4% 0.0042 66)`     | Primary containers, one step above an island                         |
-| **Popover**       | `oklch(99.8% 0.002 84)`         | `oklch(26% 0.0046 66)`       | Every floating surface: menus, popovers, toasts                      |
-| **Surface Muted** | `oklch(96.4% 0.009 84)`         | `oklch(18.5% 0.0035 66)`     | Islands: preview stages, doc panels, tiles, the `bg-hatch` fill      |
-| **Well**          | `oklch(92.5% 0.0115 84)`        | `oklch(16.2% 0.0032 66)`     | Sunk tracks: tabs, toggles, sliders, switches and progress           |
-| **Field**         | `oklch(97.9% 0.007 84)`         | `oklch(26% 0.0046 66)`       | Fields: one step off the card, a touch lighter than it in dark mode  |
-| **Inverse**       | `oklch(20.9% 0.0039 66)`        | `oklch(94.6% 0.0105 84)`     | High contrast fills that flip with the mode, like the default banner |
-| **Overlay**       | `oklch(20.9% 0.0039 66 / 0.42)` | `oklch(14% 0.003 66 / 0.76)` | Backdrop behind dialogs, sheets and drawers                          |
+| Token             | Light Mode                     | Dark Mode                    | Role                                                                 |
+| ----------------- | ------------------------------ | ---------------------------- | -------------------------------------------------------------------- |
+| **Background**    | `oklch(95.4% 0.0095 82)`       | `oklch(14% 0.004 70)`        | Page canvas                                                          |
+| **Foreground**    | `oklch(20.9% 0.004 70)`        | `oklch(94% 0.0105 82)`       | Primary text, headings                                               |
+| **Card**          | `oklch(99.4% 0.003 82)`        | `oklch(23% 0.004 70)`        | Primary containers, one step above an island                         |
+| **Popover**       | `oklch(99.8% 0.002 82)`        | `oklch(27% 0.004 70)`        | Every floating surface: menus, popovers, toasts                      |
+| **Surface Muted** | `oklch(97.6% 0.007 82)`        | `oklch(18.5% 0.004 70)`      | Islands: preview stages, doc panels, tiles, the `bg-hatch` fill      |
+| **Well**          | `oklch(92.4% 0.012 82)`        | `oklch(15.8% 0.004 70)`      | Sunk tracks: tabs, toggles, sliders, switches and progress           |
+| **Field**         | `oklch(97.6% 0.007 82)`        | `oklch(27% 0.004 70)`        | Fields: one step off the card, lighter than it in dark mode          |
+| **Inverse**       | `oklch(20.9% 0.004 70)`        | `oklch(94% 0.0105 82)`       | High contrast fills that flip with the mode, like the default banner |
+| **Overlay**       | `oklch(20.9% 0.004 70 / 0.42)` | `oklch(14% 0.004 70 / 0.76)` | Backdrop behind dialogs, sheets and drawers                          |
 
-Each surface has a matching `*-foreground` token for text on it. In dark mode the surfaces step up in lightness: background 14%, surface muted 18.5%, card 23.4%, popover 26%. The site reads as islands floating on the page: an island is `surface-muted` with `shadow-xs` and no border, a card sits one step above it and code (`--code`, 94.6% light and 16.2% dark) one step below, so both read on an island in either mode. That ordering is why floating surfaces must use `bg-popover` and never `bg-background`: on a dark page a `bg-background` menu has no edge.
+Each surface has a matching `*-foreground` token for text on it. Surfaces rise in lightness in both modes: background 95.4%, surface muted 97.6%, card 99.4% and popover 99.8% in light, 14%, 18.5%, 23% and 27% in dark. The site reads as islands floating on the page: an island is `surface-muted` with `shadow-xs` and no border, a card sits one step above it and code (`--code`, 94% light and 15.8% dark) below, so both read on an island in either mode. Two nested surfaces never share a tone: a tile that sits on an island takes `background`. That ordering is why floating surfaces must use `bg-popover` and never `bg-background`: on a dark page a `bg-background` menu has no edge.
 
 ### Interactive Colors
 
-| Token                  | Light Mode               | Dark Mode                | Role                                    |
-| ---------------------- | ------------------------ | ------------------------ | --------------------------------------- |
-| **Primary**            | `oklch(23.4% 0.0042 66)` | `oklch(92.5% 0.0115 84)` | Main buttons, checked controls          |
-| **Primary Foreground** | `oklch(97.9% 0.007 84)`  | `oklch(18.5% 0.0035 66)` | Text on primary                         |
-| **Secondary**          | `oklch(95.2% 0.012 79)`  | `oklch(31.5% 0.0055 66)` | Secondary buttons, chips                |
-| **Accent**             | `oklch(91.3% 0.015 79)`  | `oklch(34.4% 0.0058 66)` | Selected items, one step past the hover |
-| **Muted**              | `oklch(93.4% 0.0135 79)` | `oklch(28.7% 0.005 66)`  | Hover and menu highlight, skeletons     |
-| **Muted Foreground**   | `oklch(46% 0.012 73)`    | `oklch(76% 0.0135 73)`   | Captions, placeholders, secondary text  |
-| **Muted Strong**       | `oklch(34% 0.009 73)`    | `oklch(88% 0.011 73)`    | Long-form reading text                  |
+| Token                  | Light Mode                   | Dark Mode                    | Role                                                      |
+| ---------------------- | ---------------------------- | ---------------------------- | --------------------------------------------------------- |
+| **Primary**            | `oklch(23% 0.004 70)`        | `oklch(92.4% 0.012 82)`      | Main buttons, checked controls                            |
+| **Primary Foreground** | `oklch(97.6% 0.007 82)`      | `oklch(18.5% 0.004 70)`      | Text on primary                                           |
+| **Secondary**          | `oklch(93.6% 0.0115 82)`     | `oklch(30% 0.004 70)`        | Secondary buttons, chips                                  |
+| **Accent**             | `oklch(90.5% 0.0135 82)`     | `oklch(33% 0.004 70)`        | Solid fill for a selected area that cannot be translucent |
+| **Muted**              | `oklch(93.6% 0.0115 82)`     | `oklch(28.5% 0.004 70)`      | Inert fills: skeletons, tags, table stripes               |
+| **Hover**              | `oklch(42% 0.035 76 / 0.07)` | `oklch(92% 0.012 82 / 0.07)` | Veil over whatever is below: hover and menu highlight     |
+| **Selected**           | `oklch(42% 0.035 76 / 0.13)` | `oklch(92% 0.012 82 / 0.12)` | The selected item, a stronger veil of the same tint       |
+| **Muted Foreground**   | `oklch(46% 0.012 82)`        | `oklch(76% 0.0135 82)`       | Captions, placeholders, secondary text                    |
+| **Muted Strong**       | `oklch(34% 0.009 82)`        | `oklch(87.5% 0.012 82)`      | Long-form reading text                                    |
 
 ### Lines and Focus
 
-| Token                  | Light Mode             | Dark Mode                | Role                                                               |
-| ---------------------- | ---------------------- | ------------------------ | ------------------------------------------------------------------ |
-| **Border**             | `oklch(88% 0.011 73)`  | `oklch(34.4% 0.0058 66)` | Default stroke on surfaces and dividers                            |
-| **Border Interactive** | `oklch(58% 0.0135 73)` | `oklch(58% 0.0135 73)`   | Hover and focus-within stroke on fields, scrollbar thumb           |
-| **Input**              | `oklch(82% 0.0125 73)` | `oklch(37.4% 0.006 66)`  | Strokes of the few controls that keep one, active tab in dark mode |
-| **Ring**               | `oklch(34% 0.009 73)`  | `oklch(83.2% 0.0175 79)` | Focus rings                                                        |
-| **Rule**               | `oklch(88% 0.011 73)`  | `oklch(34.4% 0.0058 66)` | Editorial hairlines (`section-rule`, `rule-bleed`)                 |
+| Token                  | Light Mode              | Dark Mode                | Role                                                               |
+| ---------------------- | ----------------------- | ------------------------ | ------------------------------------------------------------------ |
+| **Border**             | `oklch(87.5% 0.012 82)` | `oklch(33% 0.004 70)`    | Default stroke on surfaces and dividers                            |
+| **Border Interactive** | `oklch(58% 0.0135 82)`  | `oklch(58% 0.0135 82)`   | Hover and focus-within stroke on fields, scrollbar thumb           |
+| **Input**              | `oklch(82% 0.0125 82)`  | `oklch(37.4% 0.004 70)`  | Strokes of the few controls that keep one, active tab in dark mode |
+| **Ring**               | `oklch(34% 0.009 82)`   | `oklch(83.2% 0.0175 82)` | Focus rings                                                        |
+| **Rule**               | `oklch(87.5% 0.012 82)` | `oklch(33% 0.004 70)`    | Editorial hairlines (`section-rule`, `rule-bleed`)                 |
 
 ### Feedback Colors
 
@@ -106,24 +108,26 @@ Four font roles, all set by the host app through CSS variables:
 This site sets Sans and Serif to Hanken Grotesk, Heading to Bricolage Grotesque and Mono to DM Mono. Headings carry weight so they never read thin:
 
 - Page titles (`h1`, the landing hero, Studio screens): `font-semibold` at every size. Tight tracking, around `-0.03em`.
-- Section headings (`h2`): `font-normal`.
-- Small headings (`h3` to `h5`) and card or dialog titles: `font-medium`.
+- Section headings (`h2` to `h5`) and card or dialog titles: `font-medium`.
 - Body text stays at `font-normal`; nothing under 16px goes below it.
+- Section headings sit within a couple of pixels of the reading text. Weight and ink set them apart, not size; only the page title and the landing hero are large.
 
 Every role has one size per width on the site, shared by every page (phone 390 / tablet 768 / desktop 1440):
 
-| Role                             | 390              | 768 | 1440 | Classes                                     |
-| -------------------------------- | ---------------- | --- | ---- | ------------------------------------------- |
-| Landing hero                     | 36               | 48  | 56   | `text-4xl md:text-5xl lg:text-[3.5rem]`     |
-| Page title                       | 30               | 30  | 36   | `text-3xl leading-[1.1] lg:text-4xl`        |
-| Page intro                       | 18               | 20  | 20   | `text-lg md:text-xl text-muted-strong`      |
-| Docs `h2`                        | 20               | 24  | 24   | `text-xl md:text-2xl`                       |
-| Docs `h3`, catalog section title | 18               | 18  | 18   | `text-lg font-medium`                       |
-| Reading text                     | 16               | 17  | 17   | `text-base md:text-[17px]`                  |
-| Controls and tables              | 16 (inputs) / 14 | 14  | 14   | `text-sm`, inputs `text-base md:text-sm`    |
-| Code block                       | 13               | 13  | 13   | `text-[13px]`; inline code `text-[0.875em]` |
-| Metadata and badges              | 12               | 12  | 12   | `text-xs`                                   |
-| Section label                    | 11               | 11  | 11   | `.section-label`                            |
+| Role                             | 390              | 768 | 1440 | Classes                                            |
+| -------------------------------- | ---------------- | --- | ---- | -------------------------------------------------- |
+| Landing hero                     | 28               | 34  | 34   | `text-[1.75rem] md:text-[2.125rem]`                |
+| Landing name index               | 16               | 21  | 21   | `text-base md:text-[21px] font-medium`             |
+| Page title                       | 26               | 26  | 28   | `text-[1.625rem] leading-[1.2] lg:text-[1.75rem]`  |
+| Page intro                       | 16               | 16  | 16   | `text-base text-muted-strong`                      |
+| Docs `h2`, catalog section title | 17               | 17  | 17   | `text-[17px] font-medium`                          |
+| Docs `h3`                        | 16               | 16  | 16   | `text-base font-medium`                            |
+| Reading text                     | 15               | 15  | 15   | `text-[15px] leading-[1.65]`, 36rem wide at most   |
+| Sidebar row                      | 16               | 14  | 14   | `text-sm` in a 32px row, touch `text-base` in 44px |
+| Controls and tables              | 16 (inputs) / 14 | 14  | 14   | `text-sm`, inputs `text-base md:text-sm`           |
+| Code block                       | 13               | 13  | 13   | `text-[13px]`; inline code `text-[0.875em]`        |
+| Metadata and badges              | 12               | 12  | 12   | `text-xs`                                          |
+| Section label                    | 11               | 11  | 11   | `.section-label`                                   |
 
 Nothing goes below 11px, no text size depends on `vh`, and a role never gets a one-off size on a single page.
 
@@ -179,8 +183,8 @@ Nothing draws a box with a border. A card or any other in-flow container is `bg-
 
 - **Shape**: `rounded-md`, not pill shaped. Icon-only round buttons opt into `rounded-full`.
 - **Focus**: `focus-visible:ring-2 ring-ring` with `ring-offset-2`. Any offset ring must also set `ring-offset-background`, because Tailwind's default offset color is white and shows up as a halo in dark mode.
-- **Hover**: background shifts to `muted` or `primary/90` depending on the variant.
-- **Selected**: the current item in a sidebar, pagination, dock or toggle takes `accent` with `accent-foreground`, one step stronger than the hover, and keeps it on hover. In themes with a brand hue this is where the hue shows. A tree row holds colored counts, so it is selected with `muted` and hovers at half of it
+- **Hover**: a translucent veil, so the step feels the same on any surface. A control with no fill takes `hover:bg-hover`; one with its own fill (`bg-card`, `bg-secondary`, `bg-field`) takes `hover:bg-hover-layer`, which paints the veil over the fill. Primary and destructive use `/90`. A surface that shows content, like a catalog tile, keeps its fill and answers with a `border-interactive` ring
+- **Selected**: the current item in a sidebar, pagination, dock, tree, table or toggle takes `bg-selected`, the same veil almost twice as strong, and keeps it on hover. In themes with a brand hue this is where the hue shows
 - **Disabled**: `opacity-50` and no pointer events.
 
 ### Floating Surfaces
@@ -189,7 +193,7 @@ Every surface anchored to a trigger shares one recipe: `bg-popover text-popover-
 
 - Menu-like containers (dropdown, context menu, select content, navigation menu) use `p-1`.
 - Content-like containers (popover, hover card) use `p-4`.
-- Menu items share `rounded-sm px-2 py-1.5 gap-2 text-sm` with a `bg-muted` highlight on hover and focus. Select keeps extra right padding for its check mark. Group labels use the same `px-2` so text lines up.
+- Menu items share `rounded-sm px-2 py-1.5 gap-2 text-sm` with a `bg-hover` highlight on hover and focus. Select keeps extra right padding for its check mark. Group labels use the same `px-2` so text lines up.
 - Tooltips are the exception: an inverted `bg-foreground text-background` chip with `rounded-sm` and no shadow.
 
 ### Cards & Containers

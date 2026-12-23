@@ -83,7 +83,7 @@ El orden de apilado de la interfaz, desde el lienzo hasta las capas flotantes.
 | `--background`    | `bg-background`    | El lienzo de la página                                   |
 | `--card`          | `bg-card`          | Paneles y tarjetas elevadas sobre el lienzo              |
 | `--popover`       | `bg-popover`       | Capas flotantes: dropdowns, popovers, tooltips           |
-| `--surface-muted` | `bg-surface-muted` | Islas, cabeceras de panel, filas en hover                |
+| `--surface-muted` | `bg-surface-muted` | Islas y cabeceras de panel                               |
 | `--well`          | `bg-well`          | Tracks hundidos: tabs, toggles, slider, switch, progress |
 | `--field`         | `bg-field`         | Campos: input, select, textarea, casillas de OTP         |
 
@@ -105,11 +105,13 @@ El orden de apilado de la interfaz, desde el lienzo hasta las capas flotantes.
 | ------------- | -------------- | ----------------------------------------------------- |
 | `--primary`   | `bg-primary`   | La acción principal de una pantalla                   |
 | `--secondary` | `bg-secondary` | Acciones de apoyo                                     |
-| `--accent`    | `bg-accent`    | Estados de hover y resalte sobre superficies neutras  |
+| `--accent`    | `bg-accent`    | Relleno sólido de una zona seleccionada               |
 | `--muted`     | `bg-muted`     | Zonas rellenas pero inertes                           |
+| `--hover`     | `bg-hover`     | Hover y resaltado de menú, translúcido                |
+| `--selected`  | `bg-selected`  | Relleno translúcido del ítem seleccionado             |
 | `--inverse`   | `bg-inverse`   | Contraste invertido a propósito, por ejemplo tooltips |
 
-Los cinco tienen su contraparte `-foreground`.
+Todos menos `--hover` y `--selected` tienen su contraparte `-foreground`. En un elemento con relleno propio, `bg-hover-layer` pinta el hover sobre ese relleno en vez de reemplazarlo.
 
 ### Estructura y foco
 
@@ -308,7 +310,7 @@ La regla existe por cómo falla la cascada acá. Un tema que omite `--success-su
 Así que cuando escribas un tema, recorré el contrato:
 
 - **Superficies**: `background`, `card`, `popover`, `surface-muted`, `well`, `field` y sus foregrounds
-- **Interacción**: `primary`, `secondary`, `accent`, `muted`, `inverse` y sus foregrounds, más `muted-strong`
+- **Interacción**: `primary`, `secondary`, `accent`, `muted`, `inverse` y sus foregrounds, más `muted-strong`, `hover` y `selected`
 - **Estructura**: `border`, `border-interactive`, `input`, `ring`, `rule`, `grid-color`
 - **Feedback**: los cinco roles de `destructive`, `warning`, `success` e `info`
 - **Scrim, elevación y relieve**: `overlay`, `elevation-xs`, `elevation-sm`, `elevation-md`, `elevation-lg`, `relief-fill`, `relief-well`, `relief-field`

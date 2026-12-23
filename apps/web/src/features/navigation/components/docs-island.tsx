@@ -25,7 +25,7 @@ type Heading = { id: string; text: string; level: number };
 const HEADINGS_SELECTOR = '[data-doc-prose] :is(h2, h3)[id]';
 
 const roundButton =
-  'text-muted-foreground hover:text-foreground hover:bg-muted inline-flex size-11 items-center justify-center rounded-full transition-colors';
+  'text-muted-foreground hover:text-foreground hover:bg-hover inline-flex size-11 items-center justify-center rounded-full transition-colors';
 
 function readHeadings(): Heading[] {
   const seen = new Set<string>();
@@ -95,9 +95,7 @@ export function DocsIsland() {
           <MenuIcon size={18} aria-hidden="true" className="shrink-0" />
           <span className="flex min-w-0 flex-col leading-tight">
             {group && <span className="truncate text-xs opacity-75">{group.title}</span>}
-            <span className="truncate text-[15px] font-medium">
-              {page?.title ?? tHeader('menu')}
-            </span>
+            <span className="truncate text-sm font-medium">{page?.title ?? tHeader('menu')}</span>
           </span>
         </button>
         <div className="bg-popover text-popover-foreground pointer-events-auto flex h-13 items-center rounded-full px-1 shadow-md">
@@ -152,7 +150,7 @@ export function DocsIsland() {
                   type="button"
                   onClick={() => goTo(heading.id)}
                   className={cn(
-                    'hover:bg-muted focus-visible:ring-ring flex min-h-11 w-full items-center rounded-md px-2.5 text-start text-[15px] transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                    'hover:bg-hover focus-visible:ring-ring flex min-h-11 w-full items-center rounded-md px-2.5 text-start text-[15px] transition-colors focus-visible:ring-2 focus-visible:outline-none',
                     heading.level === 3 ? 'text-muted-foreground ps-6' : 'text-foreground',
                   )}
                 >

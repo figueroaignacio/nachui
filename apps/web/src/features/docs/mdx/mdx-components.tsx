@@ -38,11 +38,11 @@ import { foundationsComponents } from '@/features/docs-content/foundations';
 import { guidelinesComponents } from '@/features/docs-content/guidelines';
 
 const headingStyles = {
-  h1: 'font-heading mt-2 scroll-m-20 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground lg:text-4xl',
-  h2: 'font-heading mt-16 mb-5 scroll-m-20 text-xl leading-tight font-normal tracking-[-0.025em] first:mt-0 text-foreground md:text-2xl',
-  h3: 'font-heading mt-10 mb-3 scroll-m-20 text-lg font-medium tracking-[-0.02em] text-foreground',
-  h4: 'font-heading mt-8 mb-2 scroll-m-20 text-base font-medium tracking-tight text-foreground/90 md:text-[17px]',
-  h5: 'font-heading mt-6 scroll-m-20 text-base font-medium text-foreground/90 md:text-[17px]',
+  h1: 'font-heading mt-2 scroll-m-20 text-[1.625rem] font-semibold leading-[1.2] tracking-[-0.03em] text-foreground lg:text-[1.75rem]',
+  h2: 'font-heading mt-12 mb-2 scroll-m-20 text-[17px] leading-snug font-medium tracking-[-0.02em] first:mt-0 text-foreground',
+  h3: 'font-heading mt-8 mb-2 scroll-m-20 text-base font-medium tracking-[-0.015em] text-foreground',
+  h4: 'font-heading mt-8 mb-2 scroll-m-20 text-[15px] font-medium tracking-[-0.01em] text-foreground',
+  h5: 'font-heading mt-6 scroll-m-20 text-[15px] font-medium text-foreground/90',
   h6: 'font-heading mt-6 scroll-m-20 text-xs font-medium text-muted-foreground',
 } as const;
 
@@ -63,8 +63,8 @@ function Paragraph({ className, ...props }: React.HTMLAttributes<HTMLDivElement>
   return (
     <div
       className={cn(
-        'text-foreground/80 font-serif text-base leading-[1.75] md:text-[17px]',
-        'not-first:mt-4',
+        'text-foreground/80 max-w-[36rem] font-serif text-[15px] leading-[1.65]',
+        'not-first:mt-4 [:is(h2,h3,h4)+&]:mt-2',
         className,
       )}
       {...props}
@@ -91,7 +91,10 @@ function Link({ className, children, ...props }: React.AnchorHTMLAttributes<HTML
 function UnorderedList({ className, ...props }: React.HTMLAttributes<HTMLUListElement>) {
   return (
     <ul
-      className={cn('marker:text-muted-foreground/60 my-4 ml-5 list-disc space-y-1', className)}
+      className={cn(
+        'marker:text-muted-foreground/60 my-4 ml-5 max-w-[34.75rem] list-disc space-y-1',
+        className,
+      )}
       {...props}
     />
   );
@@ -101,7 +104,7 @@ function OrderedList({ className, ...props }: React.HTMLAttributes<HTMLOListElem
   return (
     <ol
       className={cn(
-        'marker:text-muted-foreground/70 my-4 ml-5 list-decimal space-y-1 marker:font-medium',
+        'marker:text-muted-foreground/70 my-4 ml-5 max-w-[34.75rem] list-decimal space-y-1 marker:font-medium',
         className,
       )}
       {...props}
@@ -113,7 +116,7 @@ function ListItem({ className, ...props }: React.HTMLAttributes<HTMLLIElement>) 
   return (
     <li
       className={cn(
-        'text-foreground/80 pl-1 font-serif text-base leading-[1.7] md:text-[17px]',
+        'text-foreground/80 pl-1 font-serif text-[15px] leading-[1.65]',
         '[&>ol]:my-1.5 [&>ul]:my-1.5',
         className,
       )}
@@ -191,7 +194,7 @@ function Blockquote({ className, children, ...props }: React.HTMLAttributes<HTML
       <div className="bg-background mt-0.5 shrink-0 rounded-md p-1.5">
         <AlertTriangleIcon className="stroke-warning-text size-4" />
       </div>
-      <div className="text-[15px] leading-[1.7] [&>div]:mt-0 [&>p]:mt-0">{children}</div>
+      <div className="text-[15px] leading-[1.65] [&>div]:mt-0 [&>p]:mt-0">{children}</div>
     </blockquote>
   );
 }

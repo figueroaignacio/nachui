@@ -55,10 +55,10 @@ export async function SpriteView({ id }: { id: string }) {
         <div className="bg-surface-muted mt-6 flex flex-wrap items-end gap-8 rounded-lg px-7 pt-7 pb-6 shadow-xs">
           <Sprite seed={member.seed} parts={member.parts} state="loop" size={132} />
           <div className="flex-1 pb-1">
-            <h1 className="font-heading text-foreground text-3xl leading-[1.1] font-semibold tracking-[-0.03em] lg:text-4xl">
+            <h1 className="font-heading text-foreground text-[1.625rem] leading-[1.2] font-semibold tracking-[-0.03em] lg:text-[1.75rem]">
               {t(`cast.${member.id}.name`)}
             </h1>
-            <p className="text-muted-strong mt-2 text-lg leading-relaxed md:text-xl">
+            <p className="text-muted-strong mt-2 text-base leading-relaxed">
               {t(`cast.${member.id}.note`)}
             </p>
           </div>

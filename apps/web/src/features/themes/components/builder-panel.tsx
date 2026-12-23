@@ -114,7 +114,7 @@ export function BuilderPanel({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h2 id="themes-builder" className="text-lg font-medium tracking-[-0.01em]">
+          <h2 id="themes-builder" className="text-[17px] font-medium tracking-[-0.01em]">
             {t('builder.heading')}
           </h2>
           <p className="text-foreground flex items-center gap-2 text-sm font-medium">

@@ -57,7 +57,7 @@ function ProjectName({ name, onRename }: { name: string; onRename?: (name: strin
       }}
       aria-label={COPY.workspace.renameLabel(name)}
       title={COPY.workspace.renameLabel(name)}
-      className="hover:bg-muted focus-visible:ring-ring max-w-56 min-w-0 truncate rounded-full px-2.5 py-1 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none"
+      className="hover:bg-hover focus-visible:ring-ring max-w-56 min-w-0 truncate rounded-full px-2.5 py-1 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none"
     >
       {name}
     </button>

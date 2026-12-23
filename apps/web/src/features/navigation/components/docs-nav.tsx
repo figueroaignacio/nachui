@@ -25,7 +25,7 @@ export const docsRow = cn(
   focusRingInset,
 );
 
-const ROW_SIZE = { desk: 'h-9 text-[15px]', touch: 'h-11 text-base' };
+const ROW_SIZE = { desk: 'h-8 text-sm', touch: 'h-11 text-base' };
 
 const list = 'hide-scrollbar overflow-y-auto overscroll-contain scroll-auto pb-10';
 
@@ -140,7 +140,7 @@ export function DocsNav({ size = 'desk', extraLinks = [], onNavigate, className 
         data-group={entry.id}
         aria-current={entry.id === current?.id ? 'true' : undefined}
         onClick={() => slideTo({ group: entry.id, isOpen: true })}
-        className={cn(row, 'text-foreground hover:bg-muted cursor-pointer')}
+        className={cn(row, 'text-foreground hover:bg-hover cursor-pointer')}
       >
         <span className="min-w-0 flex-1 truncate">{entry.title}</span>
         {entry.id === current?.id && (
@@ -174,7 +174,7 @@ export function DocsNav({ size = 'desk', extraLinks = [], onNavigate, className 
           leftIcon={<SearchIcon size={16} />}
           className={cn(
             'ps-9.5',
-            size === 'touch' ? 'h-11 pe-11 text-base md:text-base' : 'pe-9 md:text-[15px]',
+            size === 'touch' ? 'h-11 pe-11 text-base md:text-base' : 'pe-9 md:text-sm',
           )}
         />
         {query && (
@@ -222,7 +222,7 @@ export function DocsNav({ size = 'desk', extraLinks = [], onNavigate, className 
               onClick={() => slideTo({ group: view.group, isOpen: false })}
               className={cn(
                 row,
-                'text-foreground hover:bg-muted shrink-0 cursor-pointer gap-2 ps-2 font-semibold',
+                'text-foreground hover:bg-hover shrink-0 cursor-pointer gap-2 ps-2 font-semibold',
               )}
             >
               <ChevronLeftIcon
@@ -256,7 +256,7 @@ export function DocsNav({ size = 'desk', extraLinks = [], onNavigate, className 
                 <li key={item.href}>{renderLink(item, item.category)}</li>
               ))}
             </ul>
-            <p role="status" className="text-muted-foreground px-3 py-2 text-[15px] leading-normal">
+            <p role="status" className="text-muted-foreground px-3 py-2 text-sm leading-normal">
               {results.length === 0 && tSearch('noResults', { query: query.trim() })}
             </p>
           </ScrollFade>
@@ -287,8 +287,8 @@ function DocsNavLink({ item, detail, isActive, onClick, className }: DocsNavLink
       className={cn(
         className,
         isActive
-          ? 'bg-accent text-accent-foreground'
-          : 'text-muted-foreground hover:text-foreground hover:bg-muted',
+          ? 'bg-selected text-accent-foreground'
+          : 'text-muted-foreground hover:text-foreground hover:bg-hover',
       )}
     >
       <span className="min-w-0 flex-1 truncate">{item.title}</span>

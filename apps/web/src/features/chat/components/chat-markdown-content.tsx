@@ -21,7 +21,7 @@ export function ChatMarkdownContent({ content }: MarkdownContentProps) {
           h1: ({ children }) => (
             <Typography
               variant="h1"
-              className="text-foreground wrap-break-words mt-8 mb-4 text-3xl font-bold tracking-tight first:mt-0"
+              className="text-foreground wrap-break-words mt-6 mb-3 text-lg font-semibold tracking-tight first:mt-0"
             >
               {children}
             </Typography>
@@ -29,7 +29,7 @@ export function ChatMarkdownContent({ content }: MarkdownContentProps) {
           h2: ({ children }) => (
             <Typography
               variant="h2"
-              className="text-foreground wrap-break-words mt-8 mb-4 text-2xl font-semibold tracking-tight first:mt-0"
+              className="text-foreground wrap-break-words mt-6 mb-3 text-[17px] font-semibold tracking-tight first:mt-0"
             >
               {children}
             </Typography>
@@ -37,7 +37,7 @@ export function ChatMarkdownContent({ content }: MarkdownContentProps) {
           h3: ({ children }) => (
             <Typography
               variant="h3"
-              className="text-foreground wrap-break-words mt-6 mb-3 text-xl font-semibold tracking-tight"
+              className="text-foreground wrap-break-words mt-5 mb-2 text-base font-semibold tracking-tight"
             >
               {children}
             </Typography>
@@ -45,7 +45,7 @@ export function ChatMarkdownContent({ content }: MarkdownContentProps) {
           h4: ({ children }) => (
             <Typography
               variant="h4"
-              className="text-foreground wrap-break-words mt-4 mb-2 text-lg font-semibold tracking-tight"
+              className="text-foreground wrap-break-words mt-4 mb-2 text-[15px] font-semibold tracking-tight"
             >
               {children}
             </Typography>
@@ -100,7 +100,7 @@ export function ChatMarkdownContent({ content }: MarkdownContentProps) {
           ),
           thead: ({ children }) => <Table.Header>{children}</Table.Header>,
           tbody: ({ children }) => <Table.Body>{children}</Table.Body>,
-          tr: ({ children }) => <Table.Row className="hover:bg-muted/50">{children}</Table.Row>,
+          tr: ({ children }) => <Table.Row className="hover:bg-hover">{children}</Table.Row>,
           th: ({ children }) => (
             <Table.Head className="text-foreground px-4 py-3 text-left font-bold">
               {children}

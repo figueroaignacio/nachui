@@ -68,7 +68,7 @@ export function BrickPreview({
           <div>
             <h2
               id={`brick-${id}-title`}
-              className="font-heading text-foreground text-lg leading-snug font-medium"
+              className="font-heading text-foreground text-[17px] leading-snug font-medium"
             >
               {name}
             </h2>

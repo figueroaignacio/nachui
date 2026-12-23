@@ -62,7 +62,7 @@ export async function ComponentDocView({ doc, preview }: ComponentDocViewProps) 
           <header className="mt-2 mb-12">
             <h1 className="section-label tracking-[0.08em] uppercase">{doc.title}</h1>
             {doc.description && (
-              <p className="font-heading text-foreground mt-4 text-2xl leading-snug font-semibold tracking-[-0.02em] text-pretty md:text-[1.75rem]">
+              <p className="font-heading text-foreground mt-4 text-xl leading-snug font-semibold tracking-[-0.02em] text-pretty md:text-[1.375rem]">
                 {doc.description}
               </p>
             )}

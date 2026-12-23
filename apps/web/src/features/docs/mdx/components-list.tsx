@@ -34,7 +34,7 @@ export function ComponentsList({ section = 'ui' }: { section?: string }) {
   return (
     <div className="mt-6 grid gap-3 @xl:grid-cols-2 @5xl:grid-cols-3">
       {buildCatalogEntries(match, previews).map((entry) => (
-        <CatalogTile key={entry.href} entry={entry} />
+        <CatalogTile key={entry.href} entry={entry} ground="island" />
       ))}
     </div>
   );

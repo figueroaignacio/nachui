@@ -28,7 +28,7 @@ export function PresetGrid({ presets, selected, onSelect }: PresetGridProps) {
 
   return (
     <section aria-labelledby="themes-presets">
-      <h2 id="themes-presets" className="text-lg font-medium tracking-[-0.01em]">
+      <h2 id="themes-presets" className="text-[17px] font-medium tracking-[-0.01em]">
         {t('presetsHeading')}
       </h2>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
@@ -39,7 +39,7 @@ export function PresetGrid({ presets, selected, onSelect }: PresetGridProps) {
               key={preset.name}
               className={cn(
                 'bg-card relative flex flex-col rounded-lg p-2 shadow-sm transition-colors',
-                active ? 'ring-foreground ring-2' : 'hover:bg-muted',
+                active ? 'ring-foreground ring-2' : 'hover:bg-hover-layer',
               )}
             >
               <div

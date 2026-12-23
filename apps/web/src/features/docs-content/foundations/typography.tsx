@@ -106,7 +106,7 @@ export function TypeRoles({ locale = 'en' }: { locale?: Locale }) {
               </p>
               <p className="text-muted-foreground text-[13px] leading-relaxed">
                 {text.use}{' '}
-                <span className="text-muted-foreground/80">
+                <span className="text-muted-foreground">
                   {t.family}: {role.family}.
                 </span>
               </p>

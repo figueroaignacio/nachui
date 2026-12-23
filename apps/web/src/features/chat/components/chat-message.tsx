@@ -91,7 +91,7 @@ export function ChatMessage({ message, isStreaming, isActive, onRegenerate }: Ch
               <Link
                 key={source.slug}
                 href={`/docs/${source.slug}`}
-                className="text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:ring-ring flex items-baseline gap-2 rounded-md px-2 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                className="text-muted-foreground hover:text-foreground hover:bg-hover focus-visible:ring-ring flex items-baseline gap-2 rounded-md px-2 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
               >
                 <span className="text-foreground/90 min-w-0 truncate">{source.title}</span>
                 <span className="min-w-0 truncate font-mono text-xs">{`/docs/${source.slug}`}</span>

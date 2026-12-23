@@ -71,9 +71,9 @@ function tintNeutrals(tree: TokenGroup, tint: NeutralTint, skipPrimary: boolean)
 }
 
 export function readableForeground(tree: TokenGroup, background: ColorValue) {
-  const candidates = [findColor(tree, 'background'), findColor(tree, 'foreground')].filter(
-    (color): color is ColorValue => color !== undefined,
-  );
+  const candidates = ['background', 'card', 'foreground']
+    .map((name) => findColor(tree, name))
+    .filter((color): color is ColorValue => color !== undefined);
   const target = colorToRgb(background);
   let best: ColorValue | undefined;
   let bestRatio = 0;

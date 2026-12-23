@@ -103,7 +103,7 @@ describe('modeVariables', () => {
   it('keeps the light radius in dark mode', () => {
     const variables = modeVariables(preset('nachui').tokens, 'dark');
     expect(variables['--radius']).toBe('0.5rem');
-    expect(variables['--background']).toBe('oklch(14% 0.003 66)');
+    expect(variables['--background']).toBe('oklch(14% 0.004 70)');
   });
 });
 

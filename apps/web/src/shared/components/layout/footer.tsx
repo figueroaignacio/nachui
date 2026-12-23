@@ -10,7 +10,7 @@ import { focusRing } from '@/lib/styles';
 type NavItem = { title: string; href: string };
 
 const navLink = cn(
-  'text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center rounded-sm text-[15px] font-medium transition-colors',
+  'text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center rounded-sm text-sm font-medium transition-colors',
   focusRing,
 );
 
