@@ -18,11 +18,11 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={(e) => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark', e)}
       className={cn('text-muted-foreground hover:text-foreground size-8', className)}
     >
-      <span className="dark:hidden">
+      <span className="in-[html.dark]:hidden">
         <SunIcon size={16} aria-hidden="true" />
         <span className="sr-only">{t('themeDark')}</span>
       </span>
-      <span className="hidden dark:block">
+      <span className="hidden in-[html.dark]:block">
         <MoonIcon size={16} aria-hidden="true" />
         <span className="sr-only">{t('themeLight')}</span>
       </span>

@@ -39,7 +39,29 @@
     "headline": "Llevate el código.",
     "nav": "Pie de página",
     "github": "NachUI en GitHub",
-    "reportIssue": "Reportar un problema"
+    "reportIssue": "Reportar un problema",
+    "links": [
+      {
+        "title": "Elementos AI",
+        "href": "/docs/elements/ai"
+      },
+      {
+        "title": "Componentes",
+        "href": "/docs/elements/ui"
+      },
+      {
+        "title": "Íconos",
+        "href": "/docs/elements/icons"
+      },
+      {
+        "title": "Docs",
+        "href": "/docs"
+      },
+      {
+        "title": "Temas",
+        "href": "/themes"
+      }
+    ]
   },
   "faq": {
     "title": "Preguntas antes de copiar el primer archivo",
