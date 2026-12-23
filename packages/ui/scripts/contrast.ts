@@ -50,6 +50,8 @@ export function pairsFor(tokens: Record<string, Oklch>): Pair[] {
     'popover',
     'muted',
     'surface-muted',
+    'accent',
+    'secondary',
     'well',
     'field',
     'code',
@@ -88,6 +90,10 @@ export function pairsFor(tokens: Record<string, Oklch>): Pair[] {
     bg: 'background',
     min: AA_NON_TEXT,
   });
+
+  for (const surface of ['background', 'surface-muted', 'card', 'popover', 'field']) {
+    pairs.push({ name: `ring on ${surface}`, fg: 'ring', bg: surface, min: AA_NON_TEXT });
+  }
 
   return pairs.filter((p) => tokens[p.fg] && tokens[p.bg]);
 }

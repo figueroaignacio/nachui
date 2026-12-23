@@ -23,15 +23,15 @@ describe('foundations MDX components', () => {
 
   it('renders the token values from the theme files', () => {
     const html = renderToStaticMarkup(createElement(foundationsComponents.ColorPalette));
-    expect(html).toContain('oklch(97% 0 0)');
-    expect(html).toContain('oklch(14.5% 0 0)');
+    expect(html).toContain('oklch(94.6% 0.0105 84)');
+    expect(html).toContain('oklch(14% 0.003 66)');
     expect(html).toContain('--muted-foreground');
     expect(html).toContain('text-muted-foreground');
   });
 
   it('shows a grade for every contrast pair', () => {
     const html = renderToStaticMarkup(createElement(foundationsComponents.ContrastTable));
-    expect(html).toContain('18.46:1');
+    expect(html).toContain('16.72:1');
     expect(html).not.toContain('>fail<');
   });
 });

@@ -7,6 +7,8 @@ packages/ui/tokens/themes/<theme>/light.tokens.json
 packages/ui/tokens/themes/<theme>/dark.tokens.json
 ```
 
+`nachui` also has `primitives.tokens.json` (ivory, sand, taupe, charcoal). A token linked with `$extensions["tech.nachui.primitive"]` takes its value from that step on build: edit the step or the link, not `$value`.
+
 Themes today: `nachui` (the site), `default`, `google`, `microsoft`, `mr-robot`.
 
 - `color.<group>.<name>`: `$type: "color"`, `$value: { colorSpace: "oklch" | "srgb", components: [...], alpha?, hex }`. Groups: `surface`, `interactive`, `structure`, `feedback`, `code`. The CSS variable is the leaf name (`--muted-foreground`).

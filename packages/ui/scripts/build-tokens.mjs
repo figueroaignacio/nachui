@@ -1,8 +1,8 @@
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { fillHex, flatten } from '../tokens/lib/format.ts';
+import { applyPrimitives, fillHex, flatten } from '../tokens/lib/format.ts';
 import { block, tailwindMapping, themeStylesheet } from '../tokens/lib/stylesheet.ts';
 
 const UI_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,10 +48,18 @@ const themes = new Map();
 
 for (const name of readdirSync(THEMES_DIR).sort()) {
   const theme = {};
+  const primitivesFile = join(THEMES_DIR, name, 'primitives.tokens.json');
+  const primitives = existsSync(primitivesFile)
+    ? JSON.parse(readFileSync(primitivesFile, 'utf8'))
+    : null;
+  if (primitives && fillHex(primitives)) {
+    emit(primitivesFile, `${JSON.stringify(primitives, null, 2)}\n`);
+  }
   for (const mode of ['light', 'dark']) {
     const file = join(THEMES_DIR, name, `${mode}.tokens.json`);
     const tree = JSON.parse(readFileSync(file, 'utf8'));
-    if (fillHex(tree)) emit(file, `${JSON.stringify(tree, null, 2)}\n`);
+    const resolved = primitives ? applyPrimitives(tree, primitives) : false;
+    if (fillHex(tree) || resolved) emit(file, `${JSON.stringify(tree, null, 2)}\n`);
     theme[mode] = tree;
   }
   const lightNames = tokenNames(theme.light);

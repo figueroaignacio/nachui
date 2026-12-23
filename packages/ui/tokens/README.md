@@ -7,6 +7,7 @@ themes/
   nachui/        the theme the docs site and the components are designed on
     light.tokens.json
     dark.tokens.json
+    primitives.tokens.json   the neutral scales the two modes draw from
   default/ google/ microsoft/ mr-robot/
 ```
 
@@ -26,6 +27,20 @@ The build writes:
 - the `hex` fallback inside these JSON files
 
 `pnpm checks` fails when any of those is out of date, so a token never changes in one place only.
+
+## Primitives
+
+A theme may ship a `primitives.tokens.json`. A color token points to a step with `$extensions`, and the build writes the value of that step into `$value`:
+
+```json
+"background": {
+  "$type": "color",
+  "$extensions": { "tech.nachui.primitive": "ivory.100" },
+  "$value": { "colorSpace": "oklch", "components": [0.979, 0.007, 84], "hex": "#faf8f3" }
+}
+```
+
+Every reader still gets a complete DTCG file, so nothing downstream resolves references. To change a neutral, edit the step in the primitives file; editing `$value` of a linked token is undone by the next build. A token without the extension keeps its own value. `alpha` always belongs to the token.
 
 ## Adding a theme
 

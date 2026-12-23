@@ -22,6 +22,8 @@ const TEXT_PAIRS: Array<[string, string]> = [
   ['primary-foreground', 'primary'],
   ['secondary-foreground', 'secondary'],
   ['accent-foreground', 'accent'],
+  ['foreground', 'muted'],
+  ['muted-strong', 'muted'],
   ['inverse-foreground', 'inverse'],
   ['destructive-foreground', 'destructive'],
   ['destructive-text', 'destructive-surface'],

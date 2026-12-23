@@ -1,0 +1,304 @@
+{
+  "color": {
+    "ivory": {
+      "25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.998, 0.002, 84],
+          "hex": "#fffefd"
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.99, 0.004, 84],
+          "hex": "#fdfcf9"
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.979, 0.007, 84],
+          "hex": "#faf8f3"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.964, 0.009, 84],
+          "hex": "#f6f3ec"
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.946, 0.0105, 84],
+          "hex": "#f0ede5"
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.925, 0.0115, 84],
+          "hex": "#eae6de"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.901, 0.0125, 84],
+          "hex": "#e2ded5"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.874, 0.013, 84],
+          "hex": "#d9d5cc"
+        }
+      },
+      "$description": "Warm ivory. The ground of light mode and the text of dark mode."
+    },
+    "sand": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.952, 0.012, 79],
+          "hex": "#f4eee6"
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.934, 0.0135, 79],
+          "hex": "#eee8df"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.913, 0.015, 79],
+          "hex": "#e8e1d7"
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.889, 0.016, 79],
+          "hex": "#e0d9cf"
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.862, 0.017, 79],
+          "hex": "#d8d1c6"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.832, 0.0175, 79],
+          "hex": "#cec7bc"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.799, 0.0175, 79],
+          "hex": "#c4bcb1"
+        }
+      },
+      "$description": "Soft beige. Quiet fills: secondary controls, hover and selection."
+    },
+    "taupe": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.88, 0.011, 73],
+          "hex": "#dcd6d0"
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.82, 0.0125, 73],
+          "hex": "#c9c3bb"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.76, 0.0135, 73],
+          "hex": "#b6b0a8"
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.7, 0.014, 73],
+          "hex": "#a49d95"
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.64, 0.014, 73],
+          "hex": "#918b83"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.58, 0.0135, 73],
+          "hex": "#7f7972"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.52, 0.013, 73],
+          "hex": "#6e6861"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.46, 0.012, 73],
+          "hex": "#5c5751"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.4, 0.0105, 73],
+          "hex": "#4b4742"
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.34, 0.009, 73],
+          "hex": "#3b3733"
+        }
+      },
+      "$description": "Warm gray. Lines and secondary text in both modes."
+    },
+    "charcoal": {
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.405, 0.0065, 66],
+          "hex": "#4c4845"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.374, 0.006, 66],
+          "hex": "#43403d"
+        }
+      },
+      "550": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.344, 0.0058, 66],
+          "hex": "#3b3836"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.315, 0.0055, 66],
+          "hex": "#34312f"
+        }
+      },
+      "650": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.287, 0.005, 66],
+          "hex": "#2c2a28"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.26, 0.0046, 66],
+          "hex": "#262422"
+        }
+      },
+      "750": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.234, 0.0042, 66],
+          "hex": "#1f1d1c"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.209, 0.0039, 66],
+          "hex": "#191816"
+        }
+      },
+      "850": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.185, 0.0035, 66],
+          "hex": "#141211"
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.162, 0.0032, 66],
+          "hex": "#0f0d0c"
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.14, 0.003, 66],
+          "hex": "#0a0908"
+        }
+      },
+      "$description": "Carbon. The ground of dark mode, the ink and the main action of light mode."
+    }
+  }
+}

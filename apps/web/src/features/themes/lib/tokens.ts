@@ -34,5 +34,5 @@ export function modeVariables(theme: ThemeTokens, mode: 'light' | 'dark'): CssVa
 }
 
 export function serializeTokens(tree: TokenGroup) {
-  return `${JSON.stringify(tree, null, 2)}\n`;
+  return `${JSON.stringify(tree, (key, value) => (key === '$extensions' ? undefined : value), 2)}\n`;
 }

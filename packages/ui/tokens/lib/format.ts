@@ -21,8 +21,14 @@ export interface ShadowValue {
   inset?: boolean;
 }
 
+export const PRIMITIVE_KEY = 'tech.nachui.primitive';
+
+export interface TokenExtensions {
+  [PRIMITIVE_KEY]?: string;
+}
+
 export type Token =
-  | { $type: 'color'; $value: ColorValue; $description?: string }
+  | { $type: 'color'; $value: ColorValue; $description?: string; $extensions?: TokenExtensions }
   | { $type: 'dimension'; $value: DimensionValue; $description?: string }
   | { $type: 'shadow'; $value: ShadowValue | ShadowValue[]; $description?: string };
 
@@ -153,6 +159,35 @@ export function fillHex(tree: TokenGroup): boolean {
     for (const { token } of tokens) {
       if (token.$type === 'color') fill(token.$value);
       if (token.$type === 'shadow') for (const layer of [token.$value].flat()) fill(layer.color);
+    }
+  }
+  return changed;
+}
+
+export function applyPrimitives(tree: TokenGroup, primitives: TokenGroup): boolean {
+  const steps = new Map<string, Token>(
+    flatten(primitives).flatMap(({ group, tokens }) =>
+      tokens.map(({ name, token }) => [`${group.replace(/^color\./, '')}.${name}`, token] as const),
+    ),
+  );
+  let changed = false;
+  for (const { tokens } of flatten(tree)) {
+    for (const { name, token } of tokens) {
+      if (token.$type !== 'color') continue;
+      const step = token.$extensions?.[PRIMITIVE_KEY];
+      if (!step) continue;
+      const source = steps.get(step);
+      if (source?.$type !== 'color') {
+        throw new Error(`Token "${name}" points to "${step}", which is not a primitive.`);
+      }
+      const { colorSpace, components } = source.$value;
+      const same =
+        token.$value.colorSpace === colorSpace &&
+        components.every((value, index) => value === token.$value.components[index]);
+      if (same) continue;
+      token.$value.colorSpace = colorSpace;
+      token.$value.components = [...components];
+      changed = true;
     }
   }
   return changed;
