@@ -1,34 +1,14 @@
 {
   "home": {
-    "subheading1": "An open source design system you own, ready for you and your agent",
-    "headline": "<t>An open</t> <theme>source</theme> <t>design system you own,</t> <soft>ready for</soft> <me>you</me> <soft>and</soft> <agent>your agent</agent>",
-    "themeSwitch": "Dark theme",
+    "headline": "An open source design system you own, <soft>ready for you and your agent</soft>",
     "description": "Tokens, components, patterns and themes for React. Copied into your repo as plain source, so you and your agent read the same thing.",
-    "actions": [
-      {
-        "label": "Get started",
-        "href": "/docs",
-        "variant": "default"
-      },
-      {
-        "label": "Browse components",
-        "href": "/docs/elements/ui",
-        "variant": "secondary"
-      }
-    ],
-    "announcement": {
-      "badge": "new",
-      "text": "The icon catalog now lives in the docs"
+    "actions": {
+      "start": "Get started",
+      "browse": "Browse components"
     },
     "catalog": {
-      "heading": "{ai, plural, one {# AI element} other {# AI elements}}, {ui, plural, one {# component} other {# components}}, {icons, plural, one {# icon} other {# icons}}",
-      "description": "One file per component. Copy it into your repo and it is yours.",
-      "action": "See the whole catalog",
-      "iconsCaption": "Icons",
-      "tags": {
-        "ai": "AI",
-        "ui": "UI"
-      }
+      "icons": "{count, plural, one {# icon} other {# icons}}",
+      "themes": "{count, plural, one {# theme} other {# themes}}"
     }
   },
   "bricks": {

@@ -1,34 +1,14 @@
 {
   "home": {
-    "subheading1": "Un sistema de diseño de código abierto que es tuyo, listo para vos y tu agente",
-    "headline": "<t>Un sistema de diseño de código</t> <theme>abierto</theme> <t>que es tuyo,</t> <soft>listo para</soft> <me>vos</me> <soft>y</soft> <agent>tu agente</agent>",
-    "themeSwitch": "Tema oscuro",
+    "headline": "Un sistema de diseño de código abierto que es tuyo, <soft>listo para vos y tu agente</soft>",
     "description": "Tokens, componentes, patrones y temas para React. Se copian a tu repo como código plano, así vos y tu agente leen lo mismo.",
-    "actions": [
-      {
-        "label": "Empezar",
-        "href": "/docs",
-        "variant": "default"
-      },
-      {
-        "label": "Ver componentes",
-        "href": "/docs/elements/ui",
-        "variant": "secondary"
-      }
-    ],
-    "announcement": {
-      "badge": "nuevo",
-      "text": "El catálogo de íconos ya vive en los docs"
+    "actions": {
+      "start": "Empezar",
+      "browse": "Ver componentes"
     },
     "catalog": {
-      "heading": "{ai, plural, one {# elemento de IA} other {# elementos de IA}}, {ui, plural, one {# componente} other {# componentes}}, {icons, plural, one {# ícono} other {# íconos}}",
-      "description": "Un archivo por componente. Lo copiás a tu repo y pasa a ser tuyo.",
-      "action": "Ver todo el catálogo",
-      "iconsCaption": "Íconos",
-      "tags": {
-        "ai": "AI",
-        "ui": "UI"
-      }
+      "icons": "{count, plural, one {# ícono} other {# íconos}}",
+      "themes": "{count, plural, one {# tema} other {# temas}}"
     }
   },
   "bricks": {

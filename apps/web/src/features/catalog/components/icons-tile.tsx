@@ -16,7 +16,14 @@ import { HomeIcon } from '@nachui/ui/icons/home';
 import { SearchIcon } from '@nachui/ui/icons/search';
 import { SparklesIcon } from '@nachui/ui/icons/sparkles';
 import { cn } from '@nachui/ui/lib/cn';
-import { TileArrow, tileClassName, tileFooterClassName, tileStageClassName } from './tile-parts';
+import {
+  TileArrow,
+  tileClassName,
+  tileFooterClassName,
+  tileGroundClassName,
+  tileStageClassName,
+  type TileGround,
+} from './tile-parts';
 
 const SAMPLE = [
   SparklesIcon,
@@ -40,13 +47,21 @@ const SAMPLE = [
 interface IconsTileProps {
   caption: string;
   limit?: number;
-  tag?: string;
+  ground?: TileGround;
   className?: string;
 }
 
-export function IconsTile({ caption, limit = SAMPLE.length, tag, className }: IconsTileProps) {
+export function IconsTile({
+  caption,
+  limit = SAMPLE.length,
+  ground = 'page',
+  className,
+}: IconsTileProps) {
   return (
-    <Link href="/docs/elements/icons" className={cn(tileClassName, className)}>
+    <Link
+      href="/docs/elements/icons"
+      className={cn(tileClassName, tileGroundClassName[ground], className)}
+    >
       <div
         aria-hidden="true"
         className={cn(
@@ -65,8 +80,7 @@ export function IconsTile({ caption, limit = SAMPLE.length, tag, className }: Ic
       </div>
       <div className={tileFooterClassName}>
         <span className="truncate">{caption}</span>
-        {tag && <span className="section-label ms-auto uppercase">{tag}</span>}
-        <TileArrow className={tag ? undefined : 'ms-auto'} />
+        <TileArrow className="ms-auto" />
       </div>
     </Link>
   );

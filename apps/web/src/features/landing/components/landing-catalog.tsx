@@ -1,59 +1,74 @@
-import { CatalogTile } from '@/features/catalog/components/catalog-tile';
-import { IconsTile } from '@/features/catalog/components/icons-tile';
-import { buildCatalogGroups, pickCatalogEntries } from '@/features/catalog/lib/catalog';
-import { getSidebarPreviews } from '@/lib/sidebar-previews';
-import { ICON_CATALOG } from '@/features/icons/lib/icons';
-import { Link } from '@/i18n/navigation';
-import { ContentRepository } from '@/lib/content-repository';
-import { getDocsSections } from '@/lib/docs-navigation';
 import { ArrowRightIcon } from '@nachui/ui/icons/arrow-right';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { cn } from '@nachui/ui/lib/cn';
+import { useTranslations } from 'next-intl';
 
-const PICKS = [
-  '/docs/elements/ai/response',
-  '/docs/elements/ai/terminal',
-  '/docs/elements/ai/model-selector',
-  '/docs/elements/ui/button',
-  '/docs/elements/ui/input-otp',
-] as const;
+import { CATALOG_FAMILIES } from '@/features/catalog/lib/catalog';
+import { ICON_CATALOG } from '@/features/icons/lib/icons';
+import { THEME_PRESETS } from '@/features/themes/lib/presets';
+import { Link } from '@/i18n/navigation';
+import { getDocsSections } from '@/lib/docs-navigation';
 
-export async function LandingCatalog() {
-  const locale = await getLocale();
-  const t = await getTranslations('sections.home.catalog');
-  const tDocs = await getTranslations('docs');
-  const groups = buildCatalogGroups(
-    getDocsSections(tDocs),
-    getSidebarPreviews(ContentRepository.getDocs(), locale),
-  );
-  const count = (id: string) => groups.find((group) => group.id === id)?.entries.length ?? 0;
-  const tagOf = (href: string) => (href.includes('/elements/ai/') ? t('tags.ai') : t('tags.ui'));
+const focusRing =
+  'focus-visible:ring-ring rounded-sm focus-visible:ring-2 focus-visible:outline-none';
+
+export function LandingCatalog() {
+  const t = useTranslations('sections.home.catalog');
+  const sections = getDocsSections(useTranslations('docs'));
+  const more = [
+    { href: '/docs/elements/icons', label: t('icons', { count: ICON_CATALOG.length }) },
+    { href: '/themes', label: t('themes', { count: THEME_PRESETS.length }) },
+  ];
 
   return (
-    <section className="mx-auto w-full max-w-[70rem] pt-16 md:pt-20">
-      <h2 className="font-heading text-foreground text-2xl leading-tight font-normal tracking-[-0.025em] text-balance md:text-center md:text-3xl">
-        {t('heading', { ai: count('ai'), ui: count('ui'), icons: ICON_CATALOG.length })}
-      </h2>
-      <p className="text-muted-foreground mt-2 md:text-center">{t('description')}</p>
-      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {pickCatalogEntries(groups, PICKS).map((entry) => (
-          <CatalogTile key={entry.href} entry={entry} tag={tagOf(entry.href)} />
+    <div className="divide-border border-border mx-auto w-full max-w-[70rem] divide-y border-t">
+      {CATALOG_FAMILIES.map((id) => {
+        const section = sections.find((candidate) => candidate.id === id);
+        if (!section) return null;
+        return (
+          <section
+            key={id}
+            aria-labelledby={`landing-${id}`}
+            className="grid gap-x-10 gap-y-1.5 py-5 md:grid-cols-[11.25rem_minmax(0,1fr)] md:py-6.5"
+          >
+            <h2 id={`landing-${id}`} className="text-foreground text-sm font-medium md:leading-8.5">
+              {section.title}{' '}
+              <span className="text-muted-foreground font-normal tabular-nums">
+                {section.items.length}
+              </span>
+            </h2>
+            <ul className="font-heading text-muted-foreground flex flex-wrap gap-x-3 text-base leading-7 font-medium tracking-[-0.015em] md:gap-x-4.5 md:text-[21px] md:leading-8.5">
+              {section.items.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={cn(
+                      'hover:text-foreground whitespace-nowrap transition-colors',
+                      focusRing,
+                    )}
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+      <div className="flex flex-wrap gap-x-7 pt-3">
+        {more.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className={cn(
+              'text-foreground inline-flex min-h-11 items-center gap-2 text-[15px] font-medium',
+              focusRing,
+            )}
+          >
+            {link.label}
+            <ArrowRightIcon size={15} aria-hidden="true" className="rtl:-scale-x-100" />
+          </Link>
         ))}
-        <IconsTile
-          caption={t('iconsCaption')}
-          limit={10}
-          tag={String(ICON_CATALOG.length)}
-          className="h-72"
-        />
       </div>
-      <div className="mt-6 flex md:justify-center">
-        <Link
-          href="/components"
-          className="bg-popover text-foreground hover:bg-muted focus-visible:ring-ring focus-visible:ring-offset-background inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-medium shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none md:w-auto"
-        >
-          {t('action')}
-          <ArrowRightIcon size={15} aria-hidden="true" className="rtl:-scale-x-100" />
-        </Link>
-      </div>
-    </section>
+    </div>
   );
 }

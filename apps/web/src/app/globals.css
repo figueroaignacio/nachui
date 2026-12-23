@@ -68,13 +68,18 @@ html:has([data-chat-launcher]) {
 }
 
 .site-footer {
+  --footer-ground: var(--background);
   --haze-solid: calc(6rem + var(--haze-extra, 0rem));
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background-color: var(--background);
+  background-color: var(--footer-ground);
   color: var(--foreground);
   color-scheme: dark;
+}
+
+html.dark .site-footer {
+  --footer-ground: var(--surface-muted);
 }
 
 body:has([data-chat-launcher]) .site-footer {
@@ -112,9 +117,9 @@ body:has([data-chat-launcher]) .site-footer {
 
 .footer-blob {
   background: radial-gradient(
-    closest-side,
+    closest-side in oklab,
     var(--blob) 0%,
-    color-mix(in oklch, var(--blob) 60%, transparent) 45%,
+    color-mix(in oklab, var(--blob) 60%, transparent) 45%,
     transparent 100%
   );
   animation: footer-drift 9s ease-in-out infinite alternate;
@@ -143,9 +148,9 @@ body:has([data-chat-launcher]) .site-footer {
   inset-inline-start: 0;
   width: 200%;
   background-image: radial-gradient(
-    closest-side,
+    closest-side in oklab,
     var(--wave) 0%,
-    color-mix(in oklch, var(--wave) 55%, transparent) 50%,
+    color-mix(in oklab, var(--wave) 55%, transparent) 50%,
     transparent 100%
   );
   background-repeat: repeat-x;
@@ -183,7 +188,7 @@ body:has([data-chat-launcher]) .site-footer {
 }
 
 .footer-wave-4 {
-  --wave: var(--background);
+  --wave: var(--footer-ground);
   --wave-speed: 15s;
   --bob-speed: 4.4s;
   bottom: calc(var(--haze-solid) + 3rem);
@@ -364,116 +369,11 @@ body:has([data-chat-launcher]) .site-footer {
   }
 }
 
-.hero-stage {
-  --hero-inset: 0.5rem;
-  --hero-mark: min(25rem, 106vw);
-  --hero-copy: calc(var(--hero-mark) * 0.68);
-  --hero-drop: max(0px, (100svh - 2 * var(--hero-inset) - var(--hero-copy) - 29rem) / 2);
-  --hero-soft: oklch(52% 0.013 73);
-  --hero-lip: oklch(79.9% 0.0175 79);
-  position: relative;
-  margin-block-start: calc(var(--hero-inset) - var(--site-header-height));
-  margin-inline: calc(var(--hero-inset) - var(--frame-bleed));
-  min-height: calc(100svh - 2 * var(--hero-inset));
-  padding-block: calc(var(--hero-drop) + var(--hero-copy)) 1.5rem;
-  padding-inline: 1.5rem;
-  overflow: clip;
-}
-
-.dark .hero-stage {
-  --hero-soft: oklch(64% 0.014 73);
-  --hero-lip: oklch(12% 0.003 65);
-}
-
-.text-hero-soft {
-  color: var(--hero-soft);
-}
-
-.hero-mark {
-  position: absolute;
-  top: calc(var(--hero-drop) + 3rem);
-  left: -1rem;
-  width: var(--hero-mark);
-  height: var(--hero-mark);
-  overflow: visible;
-  pointer-events: none;
-}
-
-.hero-mark-block {
-  fill: color-mix(in oklab, var(--card) 75%, var(--island));
-}
-
-.hero-mark-piece {
-  fill: var(--primary);
-  animation: hero-lift 900ms cubic-bezier(0.3, 1.45, 0.55, 1) 300ms both;
-}
-
-.hero-mark-rim-top {
-  stop-color: oklch(0% 0 0 / 0.09);
-}
-
-.hero-mark-rim-low {
-  stop-color: oklch(0% 0 0 / 0.05);
-}
-
-.dark .hero-mark-rim-top {
-  stop-color: oklch(100% 0 0 / 0.17);
-}
-
-.dark .hero-mark-rim-low {
-  stop-color: oklch(100% 0 0 / 0.05);
-}
-
-.hero-chip {
-  position: relative;
-  display: inline-block;
-  width: 0.74em;
-  height: 0.74em;
-  vertical-align: -0.06em;
-  overflow: hidden;
-}
-
-.hero-key {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 0.92em;
-  height: 0.74em;
-  border-radius: 0.2em;
-  vertical-align: top;
-  top: 0.16em;
-  box-shadow:
-    0 0.07em 0 var(--hero-lip),
-    var(--elevation-xs);
-  transition:
-    translate 120ms ease-out,
-    box-shadow 120ms ease-out;
-}
-
-.hero-key:active {
-  translate: 0 0.06em;
-  box-shadow:
-    0 0.01em 0 var(--hero-lip),
-    var(--elevation-xs);
-}
-
-.hero-switch {
-  --hero-switch: 1.3;
-  position: relative;
-  display: inline-block;
-  width: calc(2.25rem * var(--hero-switch));
-  height: calc(1.25rem * var(--hero-switch));
-  vertical-align: -0.06em;
-  letter-spacing: 0;
-}
-
-.hero-switch > * {
-  position: absolute;
-  top: 0;
-  left: 0;
-  scale: var(--hero-switch);
-  transform-origin: 0 0;
+.landing-stage {
+  --stage-inset: 0.5rem;
+  margin-block-start: calc(var(--stage-inset) - var(--site-header-height));
+  margin-inline: calc(var(--stage-inset) - var(--frame-bleed));
+  margin-block-end: var(--stage-inset);
 }
 
 .hero-rise {
@@ -481,33 +381,8 @@ body:has([data-chat-launcher]) .site-footer {
 }
 
 @media (min-width: 48rem) {
-  .hero-stage {
-    --hero-inset: 0.625rem;
-    --hero-mark: clamp(34rem, min(150svh - 24rem, 88vw), 76rem);
-    --hero-copy: calc(var(--hero-mark) * 0.405);
-    --hero-drop: max(0px, (100svh - 2 * var(--hero-inset) - var(--hero-copy) - 27rem) / 2);
-    padding-block-end: 3rem;
-  }
-
-  .hero-mark {
-    top: calc(var(--hero-drop) + var(--hero-mark) * 0.033);
-    left: calc(50% - var(--hero-mark) * 0.41);
-  }
-
-  .hero-switch {
-    --hero-switch: 1.73;
-  }
-}
-
-@media (min-width: 64rem) {
-  .hero-switch {
-    --hero-switch: 2.02;
-  }
-}
-
-@keyframes hero-lift {
-  from {
-    transform: translate(-18px, 18px);
+  .landing-stage {
+    --stage-inset: 0.625rem;
   }
 }
 
@@ -526,7 +401,6 @@ body:has([data-chat-launcher]) .site-footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-mark-piece,
   .hero-rise {
     animation: none;
   }
@@ -553,10 +427,9 @@ body:has([data-chat-launcher]) .site-footer {
 :root {
   --page: var(--background);
   --island: var(--surface-muted);
-  --island-hover: var(--accent);
   --brand: var(--primary);
   --brand-text: var(--ring);
-  --brand-soft: var(--accent);
+  --brand-soft: var(--selected);
   --brand-line: var(--border-interactive);
   --brand-highlight: var(--primary);
   --brand-highlight-foreground: var(--primary-foreground);
@@ -565,7 +438,6 @@ body:has([data-chat-launcher]) .site-footer {
 @theme inline {
   --color-page: var(--page);
   --color-island: var(--island);
-  --color-island-hover: var(--island-hover);
   --color-brand: var(--brand);
   --color-brand-text: var(--brand-text);
   --color-brand-soft: var(--brand-soft);
@@ -575,10 +447,9 @@ body:has([data-chat-launcher]) .site-footer {
 }
 
 .dark {
-  --island-hover: var(--card);
   --brand: var(--primary);
   --brand-text: var(--ring);
-  --brand-soft: var(--accent);
+  --brand-soft: var(--selected);
   --brand-line: var(--border-interactive);
   --brand-highlight: var(--primary);
   --brand-highlight-foreground: var(--primary-foreground);
@@ -592,7 +463,7 @@ body:has([data-chat-launcher]) .site-footer {
   background-image: linear-gradient(var(--page) 45%, transparent);
 }
 
-body:has(.hero-stage) .site-header {
+body:has(.landing-stage) .site-header {
   background-image: none;
 }
 

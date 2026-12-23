@@ -47,8 +47,3 @@ export function buildCatalogGroups(
     return [{ id, title: section.title, entries: buildCatalogEntries(section, previews) }];
   });
 }
-
-export function pickCatalogEntries(groups: CatalogGroup[], hrefs: readonly string[]) {
-  const all = groups.flatMap((group) => group.entries);
-  return hrefs.flatMap((href) => all.find((entry) => entry.href === href) ?? []);
-}

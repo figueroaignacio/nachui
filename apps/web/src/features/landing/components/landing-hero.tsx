@@ -1,40 +1,28 @@
-import type { CSSProperties } from 'react';
-import { Link } from '@/i18n/navigation';
+import type { CSSProperties, ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
-import { HeroActions, type HeroAction } from './hero-actions';
-import { HeroHeadline } from './hero-headline';
-import { HeroMark } from './hero-mark';
+
+import { HeroActions } from './hero-actions';
+
+const delay = (value: string) => ({ '--e': value }) as CSSProperties;
+
+const soft = (chunks: ReactNode) => <span className="text-muted-foreground">{chunks}</span>;
 
 export function LandingHero() {
   const t = useTranslations('sections.home');
-  const actions: HeroAction[] = t.raw('actions');
 
   return (
-    <section className="hero-stage bg-island rounded-lg shadow-xs sm:rounded-xl">
-      <HeroMark />
-      <div className="relative flex w-full flex-col md:items-center md:text-center">
-        <Link
-          href="/docs/elements/icons"
-          className="hero-rise bg-secondary text-foreground focus-visible:ring-ring mb-5 hidden min-h-8 items-center gap-2 rounded-full py-1 ps-1 pe-3.5 text-[13px] font-medium shadow-xs focus-visible:ring-2 focus-visible:outline-none md:inline-flex"
-        >
-          <span className="bg-inverse text-inverse-foreground rounded-full px-2 py-0.5 font-mono text-xs">
-            {t('announcement.badge')}
-          </span>
-          {t('announcement.text')}
-        </Link>
-
-        <HeroHeadline />
-
-        <p
-          style={{ '--e': '220ms' } as CSSProperties}
-          className="hero-rise text-muted-strong mt-4 max-w-[60ch] text-base leading-relaxed md:mt-5 md:text-lg md:text-balance"
-        >
-          {t('description')}
-        </p>
-
-        <div className="hero-rise" style={{ '--e': '330ms' } as CSSProperties}>
-          <HeroActions actions={actions} />
-        </div>
+    <section className="mx-auto w-full max-w-[36rem] pt-36 pb-16 md:pt-44 md:pb-20">
+      <h1 className="hero-rise font-heading text-foreground text-[1.75rem] leading-[1.2] font-semibold tracking-[-0.035em] text-balance md:text-[2.125rem]">
+        {t.rich('headline', { soft })}
+      </h1>
+      <p
+        style={delay('90ms')}
+        className="hero-rise text-muted-strong mt-4 text-[15px] leading-relaxed text-pretty md:text-base"
+      >
+        {t('description')}
+      </p>
+      <div style={delay('180ms')} className="hero-rise">
+        <HeroActions start={t('actions.start')} browse={t('actions.browse')} />
       </div>
     </section>
   );
