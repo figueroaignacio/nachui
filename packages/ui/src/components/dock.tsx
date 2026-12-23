@@ -204,7 +204,7 @@ const DockItem = ({
           whileTap={reduceMotion ? undefined : tap}
           transition={springs.snappy}
           className={cn(
-            'hover:bg-muted data-[active=true]:bg-muted/70 relative flex min-w-0 shrink items-center justify-center rounded-full transition-colors',
+            'hover:bg-muted data-[active=true]:bg-accent relative flex min-w-0 shrink items-center justify-center rounded-full transition-colors',
             containerClassName,
           )}
           data-active={active ? 'true' : undefined}

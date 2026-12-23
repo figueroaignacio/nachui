@@ -502,7 +502,7 @@ const MenubarTrigger = ({
         'text-foreground flex items-center rounded-sm px-3 py-1.5 text-sm font-medium outline-none select-none',
         'hover:bg-muted data-[state=open]:bg-muted transition-colors duration-150',
         'ring-offset-background focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2',
-        'disabled:pointer-events-none disabled:opacity-40',
+        'disabled:pointer-events-none disabled:opacity-50',
         className,
       )}
       {...props}
@@ -719,7 +719,7 @@ const itemClassName = (disabled: boolean, variant: 'default' | 'destructive') =>
     'relative flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none',
     'transition-colors duration-150',
     'focus:bg-muted pointer-coarse:py-2.5',
-    disabled && 'pointer-events-none opacity-40',
+    disabled && 'pointer-events-none opacity-50',
     variant === 'destructive' && 'text-destructive-text focus:text-destructive-text',
   );
 

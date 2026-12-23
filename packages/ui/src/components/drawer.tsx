@@ -492,7 +492,7 @@ const DrawerIndent = ({ children, className, ...props }: React.HTMLAttributes<HT
   }, [indented]);
 
   return (
-    <div className="bg-black">
+    <div className="bg-foreground dark:bg-background">
       <div
         ref={ref}
         data-drawer-indent=""

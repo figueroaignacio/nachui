@@ -45,7 +45,7 @@ const datePickerTriggerVariants = cva(
     'hover:bg-field/60',
     'focus-visible:ring-ring focus-visible:ring-2',
     'aria-invalid:ring-2 aria-invalid:ring-destructive',
-    'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40',
+    'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
     'data-[placeholder=true]:text-muted-foreground',
   ],
   {
@@ -128,7 +128,7 @@ type PickerValue = PlainDate | DateRange | null;
 const footerButtonClass = cn(
   'text-foreground inline-flex h-8 items-center justify-center rounded-md px-3 text-xs font-medium outline-none transition-colors',
   'hover:bg-muted ring-offset-background focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2',
-  'disabled:pointer-events-none disabled:opacity-40',
+  'disabled:pointer-events-none disabled:opacity-50',
 );
 
 function startOf(value: PickerValue) {

@@ -256,7 +256,7 @@ const InputOTPRoot = ({
         data-invalid={invalid ? '' : undefined}
         data-complete={value.length === length ? '' : undefined}
         className={cn(
-          'relative flex w-fit items-center gap-2 data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
+          'relative flex w-fit items-center gap-2 data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
           className,
         )}
         {...props}

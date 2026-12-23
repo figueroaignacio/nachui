@@ -17,7 +17,7 @@ function Switch({
   return (
     <label
       className={cn(
-        'has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-background relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-transparent transition-colors has-disabled:cursor-not-allowed has-disabled:opacity-40 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:outline-none',
+        'has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-background relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-transparent transition-colors has-disabled:cursor-not-allowed has-disabled:opacity-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:outline-none',
         'before:absolute before:-inset-x-1 before:-inset-y-1 before:rounded-full pointer-coarse:before:-inset-x-1.5 pointer-coarse:before:-inset-y-3',
         className,
       )}
@@ -35,7 +35,7 @@ function Switch({
       />
       <div
         aria-hidden="true"
-        className="bg-well peer-checked:bg-primary/70 pointer-events-none absolute -inset-px rounded-full inset-shadow-sm transition-colors"
+        className="bg-well peer-checked:bg-primary pointer-events-none absolute -inset-px rounded-full inset-shadow-sm transition-colors"
       />
       <span
         aria-hidden="true"

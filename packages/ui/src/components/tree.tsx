@@ -480,8 +480,8 @@ const TreeItem = ({
         className={cn(
           'flex items-center gap-1.5 rounded-md px-1.5 py-1 select-none',
           'transition-colors motion-reduce:transition-none',
-          disabled ? 'cursor-not-allowed opacity-40' : 'hover:bg-muted cursor-pointer',
-          showSelected && 'bg-muted text-foreground font-medium',
+          disabled ? 'cursor-not-allowed opacity-50' : 'hover:bg-muted/60 cursor-pointer',
+          showSelected && 'bg-muted text-foreground hover:bg-muted font-medium',
           className,
         )}
       >

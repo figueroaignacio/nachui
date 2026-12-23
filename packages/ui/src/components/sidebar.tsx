@@ -596,7 +596,7 @@ const SidebarItem = ({
       {badge != null && !iconOnly ? (
         <span
           data-slot="sidebar-menu-badge"
-          className="text-muted-foreground ms-auto shrink-0 text-xs tabular-nums"
+          className="text-muted-foreground in-data-active:text-accent-foreground ms-auto shrink-0 text-xs tabular-nums"
         >
           {badge}
         </span>
@@ -614,8 +614,8 @@ const SidebarItem = ({
     onClick: handleClick,
     className: cn(
       'text-muted-strong hover:bg-muted hover:text-foreground focus-visible:ring-ring flex h-8 w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-sm px-2 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset',
-      'aria-disabled:pointer-events-none aria-disabled:opacity-40 disabled:pointer-events-none disabled:opacity-40',
-      active && 'bg-muted text-foreground font-medium',
+      'aria-disabled:pointer-events-none aria-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50',
+      active && 'bg-accent text-accent-foreground hover:bg-accent font-medium',
       iconOnly && 'size-8 justify-center gap-0 px-0',
       slot?.props.className,
       className,

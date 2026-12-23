@@ -100,8 +100,8 @@ describe('Pagination', () => {
     );
     const current = screen.getByRole('link', { name: '2' });
     expect(current).toHaveAttribute('aria-current', 'page');
-    expect(current).toHaveClass('bg-muted', 'text-foreground');
-    expect(screen.getByRole('link', { name: '1' })).not.toHaveClass('bg-muted');
+    expect(current).toHaveClass('bg-accent', 'text-accent-foreground');
+    expect(screen.getByRole('link', { name: '1' })).not.toHaveClass('bg-accent');
     await expectNoAxeViolations(container);
   });
 });

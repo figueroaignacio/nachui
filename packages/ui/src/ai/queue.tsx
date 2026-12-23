@@ -289,7 +289,7 @@ const QueueItemAction = ({
       title={label}
       data-slot="queue-item-action"
       className={cn(
-        'text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:ring-ring inline-flex size-6 items-center justify-center rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 pointer-coarse:size-9 [&_svg]:size-3.5',
+        'text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:ring-ring inline-flex size-6 items-center justify-center rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 pointer-coarse:size-9 [&_svg]:size-3.5',
         className,
       )}
       {...props}

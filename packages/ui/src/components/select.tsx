@@ -132,7 +132,7 @@ const selectTriggerVariants = cva(
     'hover:bg-field/60',
     'focus-visible:ring-ring focus-visible:ring-2',
     'aria-invalid:ring-2 aria-invalid:ring-destructive',
-    'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40',
+    'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
     'data-[placeholder=true]:text-muted-foreground',
   ],
   {
@@ -651,7 +651,7 @@ const SelectItem = ({
         'relative flex cursor-pointer items-center gap-2 rounded-sm py-1.5 ps-2 pe-8 text-sm outline-none select-none',
         'transition-colors duration-150',
         'hover:bg-muted focus:bg-muted',
-        disabled && 'pointer-events-none opacity-40',
+        disabled && 'pointer-events-none opacity-50',
         className,
       )}
     >

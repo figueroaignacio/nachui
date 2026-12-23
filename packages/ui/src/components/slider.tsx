@@ -359,7 +359,7 @@ function SliderRoot({
         className={cn(
           'relative flex touch-none items-center select-none',
           horizontal ? 'h-5 w-full' : 'h-40 w-5 flex-col',
-          'data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
+          'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
           className,
         )}
         onPointerDown={handlePointerDown}

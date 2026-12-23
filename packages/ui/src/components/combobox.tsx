@@ -913,7 +913,7 @@ const ComboboxInput = ({
         'hover:bg-field/60',
         'focus-within:ring-ring focus-within:ring-2',
         'has-[input[aria-invalid=true]]:ring-destructive has-[input[aria-invalid=true]]:ring-2',
-        'data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-40',
+        'data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
         className,
       )}
     >
@@ -1237,7 +1237,7 @@ const ComboboxItem = ({
       className={cn(
         ITEM_CLASS,
         'pe-8',
-        disabled && 'pointer-events-none opacity-40',
+        disabled && 'pointer-events-none opacity-50',
         !visible && 'hidden',
         className,
       )}

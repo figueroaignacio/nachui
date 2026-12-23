@@ -413,7 +413,7 @@ function NumberFieldGroup({ className, ref, ...props }: NumberFieldGroupProps) {
         'text-foreground bg-field inset-shadow-field flex h-9 w-full items-stretch overflow-hidden rounded-md transition-[color,box-shadow]',
         'hover:bg-field/60 focus-within:ring-ring focus-within:ring-2',
         'has-[[aria-invalid=true]]:ring-destructive has-[[aria-invalid=true]]:ring-destructive has-[[aria-invalid=true]]:ring-2',
-        'data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40',
+        'data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
         className,
       )}
       {...props}
@@ -548,7 +548,7 @@ function NumberFieldStepper({
       data-disabled={enabled ? undefined : ''}
       className={cn(
         'text-muted-foreground flex w-9 shrink-0 cursor-pointer items-center justify-center bg-transparent transition-colors outline-none select-none',
-        'hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-40',
+        'hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50',
         increment ? 'border-s' : 'border-e',
         className,
       )}

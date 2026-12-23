@@ -186,7 +186,7 @@ const RatingRoot = ({
         'inline-flex items-center gap-2',
         mode === 'slider' &&
           'focus-visible:ring-ring ring-offset-background rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-1',
-        disabled && 'cursor-not-allowed opacity-40',
+        disabled && 'cursor-not-allowed opacity-50',
         className,
       )}
       {...props}
