@@ -33,22 +33,19 @@ Every logo comes in five colorways: `ink`, `paper`, `two-tone`, `two-tone-revers
 
 ## Color
 
-| Name       | Hex       | OKLCH                    | Role                                                                    |
-| ---------- | --------- | ------------------------ | ----------------------------------------------------------------------- |
-| Ink        | `#141414` | `oklch(19% 0 0)`         | The mark on light grounds, dark tiles                                   |
-| Night      | `#070707` | `oklch(13% 0 0)`         | Darkest ground, matches the site                                        |
-| Graphite   | `#585858` | `oklch(46% 0 0)`         | Secondary text                                                          |
-| Line       | `#d9d9d9` | `oklch(88.5% 0 0)`       | Rules and borders                                                       |
-| Island     | `#f2f2f2` | `oklch(96.2% 0 0)`       | Soft panels                                                             |
-| Paper      | `#ffffff` | `oklch(100% 0 0)`        | The mark on dark grounds                                                |
-| Pino       | `#046242` | `oklch(44% 0.095 162)`   | The piece on light grounds, fills, accent text and focus rings on white |
-| Pino Dark  | `#1a7551` | `oklch(50% 0.1 162)`     | The piece on dark grounds, fills in dark mode                           |
-| Pino Light | `#5ac293` | `oklch(74% 0.12 162)`    | Accent text and focus rings on dark grounds                             |
-| Pino Wash  | `#ebf7f0` | `oklch(96.5% 0.016 162)` | Tinted surfaces                                                         |
+| Name     | Hex       | OKLCH                    | Role                                  |
+| -------- | --------- | ------------------------ | ------------------------------------- |
+| Ink      | `#191816` | `oklch(20.9% 0.0039 66)` | The mark on light grounds, dark tiles |
+| Night    | `#0a0908` | `oklch(14% 0.003 66)`    | Darkest ground, matches the site      |
+| Graphite | `#5c5751` | `oklch(46% 0.012 73)`    | Secondary text                        |
+| Stone    | `#7f7972` | `oklch(58% 0.0135 73)`   | The piece in the two-tone mark        |
+| Line     | `#dcd6d0` | `oklch(88% 0.011 73)`    | Rules and borders                     |
+| Island   | `#f6f3ec` | `oklch(96.4% 0.009 84)`  | Soft panels                           |
+| Paper    | `#faf8f3` | `oklch(97.9% 0.007 84)`  | The mark on dark grounds              |
 
-Pino and Pino Dark are the site's `primary` token in `packages/ui/tokens/themes/nachui`, and Pino and Pino Light are its `ring`, so the brand and the product never drift. Text on both fills is `#fafafa`. Pino is the only brand hue. In the two-tone mark only the piece takes it, because the piece is the part that becomes yours.
+These are the neutrals of the `nachui` theme in `packages/ui/tokens/themes/nachui`, so the brand and the product never drift. There is no brand hue. The site, the icons and the share images use the mark in one color, Ink on light and Paper on dark. In the two-tone mark only the piece takes Stone, because the piece is the part that becomes yours.
 
-Contrast: Pino on Paper 7.4:1, `#fafafa` on Pino 7.1:1, `#fafafa` on Pino Dark 5.5:1, Pino Dark on Night 3.5:1, Pino Dark on Ink 3.2:1, Pino Light on Night 9.2:1, Graphite on Paper 7.1:1. Pino Dark works on dark grounds as a fill and in the mark, never as text: that takes Pino Light.
+Contrast: Ink on Paper 16.7:1, Graphite on Paper 6.7:1, Stone on Paper 4.1:1. Stone works in the mark and never as text.
 
 ## Typography
 
@@ -70,7 +67,7 @@ These are the fonts the docs site already ships, so nothing new has to load.
 
 - Don't move, resize or rotate the piece, or close the gap.
 - Don't round the cut corners or square the outer ones.
-- Don't color the block in Pino or the piece in anything but Pino, Pino Dark or the mark's own color.
+- Don't color the block in Stone, or the piece in anything but Stone or the mark's own color.
 - Don't add gradients, shadows, outlines or effects.
 - Don't stretch, rotate or rebuild the wordmark in a font.
 - Don't place the mark on busy images or on grounds without enough contrast.

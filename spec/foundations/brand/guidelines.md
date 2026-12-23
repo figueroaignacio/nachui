@@ -2,8 +2,8 @@
 title: Brand Guidelines
 description: How a product's Brand Guidelines are written — what the brand is and how it is used anywhere, part by part, where each value lives and the tool that checks it
 owner: figueroaignacio
-version: "1.1"
-updated: "2026-12-02"
+version: "1.2"
+updated: "2026-12-23"
 source: spec/foundations/brand/guidelines.md@1.1
 ---
 
@@ -16,7 +16,7 @@ from the product**: its promise and traits come from the `Business`, never inven
 ([`DEC-45`](https://github.com/openpedd/openpedd/blob/main/spec/decisions/DEC-45-brand-identity.md)). Written by `/brand`
 ([the brand](https://github.com/openpedd/openpedd/blob/main/spec/modules/design/brand.md)).
 
-**Written in the code today.** The Lift logo, the palette with Pino, the icons and the share images, with the tools that generate them, are in [`packages/brand/README.md`](../../../packages/brand/README.md). `/brand --extract` writes them here, with the promise and traits they come from.
+**Written in the code today.** The Lift logo, the ivory and carbon palette, the icons and the share images, with the tools that generate them, are in [`packages/brand/README.md`](../../../packages/brand/README.md). `/brand --extract` writes them here, with the promise and traits they come from.
 
 ## What they declare
 

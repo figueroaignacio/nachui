@@ -4,7 +4,7 @@ import { argv, stdout } from 'node:process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const uiPackage = join(dirname(fileURLToPath(import.meta.url)), '../../packages/ui/package.json');
+const uiPackage = join(dirname(fileURLToPath(import.meta.url)), '../../ui/package.json');
 const { chromium } = createRequire(uiPackage)('playwright');
 
 const jobs = JSON.parse(readFileSync(argv[2], 'utf8'));
