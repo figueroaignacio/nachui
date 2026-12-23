@@ -26,7 +26,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer data-site-footer className="site-footer dark @container">
+    <footer data-site-footer className="site-footer dark @container rounded-lg sm:rounded-xl">
       <div className="footer-haze" aria-hidden="true">
         <span className="footer-blob footer-blob-1" />
         <span className="footer-blob footer-blob-2" />

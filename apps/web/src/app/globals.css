@@ -68,11 +68,13 @@ html:has([data-chat-launcher]) {
 }
 
 .site-footer {
+  --stage-inset: 0.5rem;
   --footer-ground: var(--background);
   --haze-solid: calc(6rem + var(--haze-extra, 0rem));
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  margin: 0 var(--stage-inset) var(--stage-inset);
   background-color: var(--footer-ground);
   color: var(--foreground);
   color-scheme: dark;
@@ -381,7 +383,8 @@ body:has([data-chat-launcher]) .site-footer {
 }
 
 @media (min-width: 48rem) {
-  .landing-stage {
+  .landing-stage,
+  .site-footer {
     --stage-inset: 0.625rem;
   }
 }
