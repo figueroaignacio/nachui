@@ -63,7 +63,8 @@ export function tailwindMapping(groups: TokenBucket[]) {
     '  --inset-shadow-sm: var(--relief-well);',
     '  --inset-shadow-field: var(--relief-field);',
   ].join('\n');
-  return `${colors}\n\n${radius}\n\n${shadow}`;
+  const layer = '  --background-image-hover-layer: linear-gradient(var(--hover), var(--hover));';
+  return `${colors}\n\n${layer}\n\n${radius}\n\n${shadow}`;
 }
 
 export function themeStylesheet(theme: ThemeTokens) {

@@ -20,8 +20,10 @@
   --secondary: #f1f3f4;
   --secondary-foreground: #202124;
   --accent: #e8f0fe;
-  --accent-foreground: #1967d2;
+  --accent-foreground: #185abc;
   --muted: #f8f9fa;
+  --hover: rgba(32, 33, 36, 0.06);
+  --selected: rgba(26, 115, 232, 0.12);
   --muted-foreground: #5f6368;
   --muted-strong: oklch(41.5% 0.009 253.9);
 
@@ -110,7 +112,9 @@
   --accent: #3b506c;
   --accent-foreground: #aecbfa;
   --muted: #303134;
-  --muted-foreground: #9aa0a6;
+  --hover: rgba(232, 234, 237, 0.07);
+  --selected: rgba(138, 180, 248, 0.2);
+  --muted-foreground: #a9aeb4;
   --muted-strong: oklch(78.1% 0.011 248);
 
   --border: #5f6368;
@@ -199,6 +203,8 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted-strong: var(--muted-strong);
 
@@ -230,6 +236,8 @@
   --color-info-border: var(--info-border);
 
   --color-code: var(--code);
+
+  --background-image-hover-layer: linear-gradient(var(--hover), var(--hover));
 
   --radius-sm: calc(var(--radius) * 0.66);
   --radius-md: var(--radius);

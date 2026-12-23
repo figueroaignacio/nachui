@@ -122,7 +122,7 @@ const LABEL_OPTIONS: Intl.DateTimeFormatOptions = {
 
 const navButtonClass = cn(
   'text-foreground inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-card outline-none transition-colors shadow-sm',
-  'hover:bg-muted ring-offset-background focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2',
+  'hover:bg-hover ring-offset-background focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2',
   'disabled:pointer-events-none disabled:opacity-50',
 );
 
@@ -496,10 +496,9 @@ const CalendarRoot = (props: CalendarProps): React.JSX.Element => {
                               onFocus={handleDayHover}
                               className={cn(
                                 'relative inline-flex size-9 items-center justify-center rounded-md text-sm tabular-nums transition-colors outline-none',
-                                'hover:bg-muted ring-offset-background focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2',
+                                'hover:bg-hover ring-offset-background focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2',
                                 isToday && 'inset-ring-border-interactive font-medium inset-ring',
                                 isOutside && 'text-muted-foreground opacity-60',
-                                rangeMiddle && 'hover:bg-foreground/5',
                                 (mode === 'single' ? selected : rangeStart || rangeEnd) &&
                                   'bg-primary text-primary-foreground hover:bg-primary/90 inset-shadow-xs',
                                 disabled &&

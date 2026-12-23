@@ -36,7 +36,7 @@ A theme may ship a `primitives.tokens.json`. A color token points to a step with
 "background": {
   "$type": "color",
   "$extensions": { "tech.nachui.primitive": "ivory.100" },
-  "$value": { "colorSpace": "oklch", "components": [0.979, 0.007, 84], "hex": "#faf8f3" }
+  "$value": { "colorSpace": "oklch", "components": [0.976, 0.007, 82], "hex": "#f9f7f2" }
 }
 ```
 

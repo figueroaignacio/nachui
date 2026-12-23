@@ -303,7 +303,7 @@ const NavigationMenuLink = ({
   const { setOpen } = useNavigationMenuItem();
 
   const rowClassName = cn(
-    'group/navlink hover:bg-muted focus-visible:ring-ring flex items-start gap-3 rounded-md px-2.5 py-2.5 transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
+    'group/navlink hover:bg-hover focus-visible:ring-ring flex items-start gap-3 rounded-md px-2.5 py-2.5 transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
     className,
   );
 

@@ -63,8 +63,8 @@ const collapsibleTriggerVariants = cva(
     variants: {
       variant: {
         default: 'hover:opacity-80',
-        bordered: 'p-4 hover:bg-muted/50',
-        card: 'p-4 hover:bg-muted/50',
+        bordered: 'p-4 hover:bg-hover',
+        card: 'p-4 hover:bg-hover',
       },
     },
     defaultVariants: {

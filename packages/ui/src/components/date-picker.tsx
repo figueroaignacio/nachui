@@ -42,7 +42,7 @@ function CalendarIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
 const datePickerTriggerVariants = cva(
   [
     'bg-field inset-shadow-field text-foreground flex w-full items-center gap-2 rounded-md text-start transition-[color,box-shadow] outline-none',
-    'hover:bg-field/60',
+    'hover:bg-hover-layer',
     'focus-visible:ring-ring focus-visible:ring-2',
     'aria-invalid:ring-2 aria-invalid:ring-destructive',
     'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
@@ -127,7 +127,7 @@ type PickerValue = PlainDate | DateRange | null;
 
 const footerButtonClass = cn(
   'text-foreground inline-flex h-8 items-center justify-center rounded-md px-3 text-xs font-medium outline-none transition-colors',
-  'hover:bg-muted ring-offset-background focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2',
+  'hover:bg-hover ring-offset-background focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2',
   'disabled:pointer-events-none disabled:opacity-50',
 );
 
@@ -332,7 +332,7 @@ const DatePicker = (props: DatePickerProps): React.JSX.Element => {
                     onClick={() =>
                       commit(typeof preset.value === 'function' ? preset.value() : preset.value)
                     }
-                    className="text-foreground hover:bg-muted focus-visible:bg-muted flex items-center rounded-sm px-2 py-1.5 text-start text-sm transition-colors outline-none"
+                    className="text-foreground hover:bg-hover focus-visible:bg-hover flex items-center rounded-sm px-2 py-1.5 text-start text-sm transition-colors outline-none"
                   >
                     {preset.label}
                   </button>

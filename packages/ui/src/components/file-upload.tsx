@@ -532,7 +532,7 @@ const FileUploadDropzone = ({
       data-disabled={disabled ? '' : undefined}
       className={cn(
         'border-border bg-card text-muted-foreground flex min-h-40 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-6 text-center text-sm transition-colors outline-none',
-        'hover:bg-muted/50 focus-visible:ring-ring ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2',
+        'hover:bg-hover-layer focus-visible:ring-ring ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2',
         'data-[dragging]:ring-primary data-[dragging]:bg-primary/5 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[dragging]:ring-2',
         '[&_svg]:size-6',
         className,
@@ -575,7 +575,7 @@ const FileUploadTrigger = ({
       data-slot="file-upload-trigger"
       disabled={disabled || disabledProp}
       className={cn(
-        'text-foreground hover:bg-muted focus-visible:ring-ring ring-offset-background bg-card inline-flex h-9 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium whitespace-nowrap shadow-sm transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4',
+        'text-foreground hover:bg-hover-layer focus-visible:ring-ring ring-offset-background bg-card inline-flex h-9 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium whitespace-nowrap shadow-sm transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4',
         className,
       )}
       onClick={(event) => {
@@ -740,7 +740,7 @@ const FileUploadItemRemove = ({
       data-slot="file-upload-item-remove"
       disabled={disabled}
       className={cn(
-        'text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring relative inline-flex size-7 shrink-0 items-center justify-center rounded-md transition-colors outline-none before:absolute before:-inset-1 focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4',
+        'text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring relative inline-flex size-7 shrink-0 items-center justify-center rounded-md transition-colors outline-none before:absolute before:-inset-1 focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4',
         className,
       )}
       onClick={(event) => {

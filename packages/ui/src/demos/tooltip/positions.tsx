@@ -42,7 +42,7 @@ export function Positions() {
             <button
               type="button"
               aria-label={action.label}
-              className="text-muted-foreground hover:bg-muted hover:text-foreground flex size-9 items-center justify-center rounded-md transition-colors"
+              className="text-muted-foreground hover:bg-hover hover:text-foreground flex size-9 items-center justify-center rounded-md transition-colors"
             >
               <action.icon size={18} />
             </button>

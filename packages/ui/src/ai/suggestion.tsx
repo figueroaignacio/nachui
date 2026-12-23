@@ -12,9 +12,9 @@ const suggestionVariants = cva(
   {
     variants: {
       variant: {
-        outline: 'bg-card hover:bg-muted text-foreground shadow-sm',
-        secondary: 'bg-secondary text-secondary-foreground shadow-xs hover:bg-muted',
-        ghost: 'bg-card text-muted-foreground hover:text-foreground hover:bg-muted shadow-sm',
+        outline: 'bg-card hover:bg-hover-layer text-foreground shadow-sm',
+        secondary: 'bg-secondary text-secondary-foreground shadow-xs hover:bg-hover-layer',
+        ghost: 'bg-card text-muted-foreground hover:text-foreground hover:bg-hover-layer shadow-sm',
       },
       size: {
         sm: 'h-7 px-2.5 text-xs',

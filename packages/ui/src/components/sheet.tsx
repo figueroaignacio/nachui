@@ -302,7 +302,7 @@ const SheetContent = ({
                 whileTap={shouldReduceMotion ? undefined : tap}
                 transition={springs.snappy}
                 className={cn(
-                  'text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring absolute z-10 rounded-full p-2 transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                  'text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring absolute z-10 rounded-full p-2 transition-colors focus-visible:ring-2 focus-visible:outline-none',
                   CLOSE_TOP[side],
                   CLOSE_RIGHT[side],
                 )}

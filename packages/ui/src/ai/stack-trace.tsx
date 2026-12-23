@@ -253,7 +253,7 @@ const StackTraceFrames = ({
                 <button
                   type="button"
                   onClick={() => onFrameSelect(frame)}
-                  className="hover:bg-muted/60 focus-visible:ring-ring flex w-full items-center gap-3 rounded-md px-1.5 py-1 text-start font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:py-2"
+                  className="hover:bg-hover focus-visible:ring-ring flex w-full items-center gap-3 rounded-md px-1.5 py-1 text-start font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:py-2"
                 >
                   {body}
                 </button>

@@ -36,7 +36,7 @@ export function Streaming() {
         <button
           type="button"
           onClick={() => setRunning((previous) => !previous)}
-          className="bg-card hover:bg-muted w-fit rounded-full px-3 py-1.5 text-xs shadow-sm transition-colors"
+          className="bg-card hover:bg-hover-layer w-fit rounded-full px-3 py-1.5 text-xs shadow-sm transition-colors"
         >
           {running ? 'Stop stream' : 'Start stream'}
         </button>

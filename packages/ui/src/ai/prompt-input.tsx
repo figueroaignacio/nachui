@@ -589,8 +589,8 @@ const PromptInputButton = ({
       title={label}
       className={cn(
         'text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex h-8 items-center justify-center gap-1.5 rounded-full px-2 text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0',
-        variant === 'ghost' && 'hover:bg-muted',
-        variant === 'outline' && 'hover:bg-muted',
+        variant === 'ghost' && 'hover:bg-hover',
+        variant === 'outline' && 'hover:bg-hover-layer',
         className,
       )}
       {...props}

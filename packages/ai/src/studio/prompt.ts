@@ -29,7 +29,7 @@ Reply in the reader's language. Code, file names and UI copy inside the screen s
 
 ## HOW THE SCREEN SHOULD LOOK
 - Compose NachUI components first. Plain elements only for layout and text.
-- Style with Tailwind classes on the design tokens: bg-background, bg-card, bg-muted, text-foreground, text-muted-foreground, border-border, text-destructive-text and friends. No hex colors, no arbitrary colors.
+- Style with Tailwind classes on the design tokens: bg-background, bg-card, bg-muted, bg-hover, bg-selected, text-foreground, text-muted-foreground, border-border, text-destructive-text and friends. No hex colors, no arbitrary colors.
 - Logical classes: ms, me, ps, pe, start, end, text-start. Never ml, mr, pl, pr, left, right.
 - Use cn from '../lib/cn' (adjust the depth) to merge classes.
 - Realistic copy and data written into the file. No lorem ipsum, no "Item 1".

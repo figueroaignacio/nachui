@@ -38,7 +38,7 @@ const tabsTriggerVariants = cva(
         underline:
           'text-muted-foreground hover:text-foreground data-[state=active]:text-foreground rounded-none bg-transparent px-4 pb-3 pt-2',
         ghost:
-          'text-muted-foreground hover:text-foreground data-[state=active]:text-foreground hover:bg-muted/50 rounded-md',
+          'text-muted-foreground hover:text-foreground data-[state=active]:text-foreground hover:bg-hover rounded-md',
       },
       size: {
         default: 'text-sm',

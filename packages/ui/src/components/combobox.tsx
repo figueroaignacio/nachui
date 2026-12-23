@@ -260,7 +260,7 @@ const CONTENT_CLOSED = {
 } as const;
 
 const ITEM_CLASS =
-  'relative flex cursor-pointer items-center gap-2 rounded-sm py-1.5 ps-2 text-sm outline-none select-none transition-colors duration-150 data-highlighted:bg-muted';
+  'relative flex cursor-pointer items-center gap-2 rounded-sm py-1.5 ps-2 text-sm outline-none select-none transition-colors duration-150 data-highlighted:bg-hover';
 
 const ComboboxContext = React.createContext<ComboboxContextValue | null>(null);
 
@@ -910,7 +910,7 @@ const ComboboxInput = ({
       data-disabled={disabled || undefined}
       className={cn(
         'text-foreground bg-field inset-shadow-field flex min-h-9 w-full cursor-text items-center gap-2 rounded-md px-3 text-sm transition-[color,box-shadow]',
-        'hover:bg-field/60',
+        'hover:bg-hover-layer',
         'focus-within:ring-ring focus-within:ring-2',
         'has-[input[aria-invalid=true]]:ring-destructive has-[input[aria-invalid=true]]:ring-2',
         'data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
@@ -944,7 +944,7 @@ const ComboboxInput = ({
                     removeValue(item);
                     inputRef.current?.focus();
                   }}
-                  className="text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:ring-ring relative flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors outline-none before:absolute before:-inset-1.5 focus-visible:ring-2"
+                  className="text-muted-foreground hover:text-foreground hover:bg-hover focus-visible:ring-ring relative flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors outline-none before:absolute before:-inset-1.5 focus-visible:ring-2"
                 >
                   <XIcon size={12} className="size-3" />
                 </button>
@@ -1030,7 +1030,7 @@ const ComboboxClear = ({
         inputRef.current?.focus();
       }}
       className={cn(
-        'text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:ring-ring relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm transition-colors outline-none before:absolute before:-inset-1.5 focus-visible:ring-2',
+        'text-muted-foreground hover:text-foreground hover:bg-hover focus-visible:ring-ring relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm transition-colors outline-none before:absolute before:-inset-1.5 focus-visible:ring-2',
         className,
       )}
     >

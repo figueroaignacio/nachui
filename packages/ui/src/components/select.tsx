@@ -129,7 +129,7 @@ interface SelectSeparatorProps {
 const selectTriggerVariants = cva(
   [
     'bg-field inset-shadow-field text-foreground flex w-full items-center justify-between gap-2 rounded-md text-start transition-[color,box-shadow] outline-none',
-    'hover:bg-field/60',
+    'hover:bg-hover-layer',
     'focus-visible:ring-ring focus-visible:ring-2',
     'aria-invalid:ring-2 aria-invalid:ring-destructive',
     'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
@@ -650,7 +650,7 @@ const SelectItem = ({
       className={cn(
         'relative flex cursor-pointer items-center gap-2 rounded-sm py-1.5 ps-2 pe-8 text-sm outline-none select-none',
         'transition-colors duration-150',
-        'hover:bg-muted focus:bg-muted',
+        'hover:bg-hover focus:bg-hover',
         disabled && 'pointer-events-none opacity-50',
         className,
       )}

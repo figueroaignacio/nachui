@@ -493,7 +493,7 @@ const SidebarGroup = ({
       >
         <Collapsible.Trigger
           data-slot="sidebar-group-label"
-          className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring h-8 rounded-sm px-2 text-xs font-medium hover:opacity-100 focus-visible:ring-2 focus-visible:ring-offset-0 focus-visible:ring-inset"
+          className="text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring h-8 rounded-sm px-2 text-xs font-medium hover:opacity-100 focus-visible:ring-2 focus-visible:ring-offset-0 focus-visible:ring-inset"
         >
           {label}
         </Collapsible.Trigger>
@@ -613,9 +613,9 @@ const SidebarItem = ({
     'aria-current': active ? ('page' as const) : undefined,
     onClick: handleClick,
     className: cn(
-      'text-muted-strong hover:bg-muted hover:text-foreground focus-visible:ring-ring flex h-8 w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-sm px-2 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset',
+      'text-muted-strong hover:bg-hover hover:text-foreground focus-visible:ring-ring flex h-8 w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-sm px-2 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset',
       'aria-disabled:pointer-events-none aria-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50',
-      active && 'bg-accent text-accent-foreground hover:bg-accent font-medium',
+      active && 'bg-selected text-accent-foreground hover:bg-selected font-medium',
       iconOnly && 'size-8 justify-center gap-0 px-0',
       slot?.props.className,
       className,

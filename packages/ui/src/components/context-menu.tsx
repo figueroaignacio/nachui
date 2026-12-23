@@ -351,7 +351,7 @@ const itemClassName = (disabled: boolean, variant: 'default' | 'destructive') =>
   cn(
     'relative flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none',
     'transition-colors duration-150',
-    'focus:bg-muted pointer-coarse:py-2.5',
+    'focus:bg-hover pointer-coarse:py-2.5',
     disabled && 'pointer-events-none opacity-50',
     variant === 'destructive' && 'text-destructive-text focus:text-destructive-text',
   );

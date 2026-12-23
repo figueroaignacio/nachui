@@ -304,7 +304,7 @@ const TestResultsSuite = ({
         aria-expanded={open}
         aria-controls={open ? `${id}-content` : undefined}
         onClick={() => setOpen(!open)}
-        className="hover:bg-muted/60 focus-visible:ring-ring flex w-full items-center gap-2 rounded-md px-1.5 py-1.5 text-start font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        className="hover:bg-hover focus-visible:ring-ring flex w-full items-center gap-2 rounded-md px-1.5 py-1.5 text-start font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
       >
         <span
           key={status}

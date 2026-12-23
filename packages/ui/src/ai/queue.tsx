@@ -229,7 +229,7 @@ const QueueItem = ({
       data-slot="queue-item"
       data-state={done ? 'done' : 'queued'}
       className={cn(
-        'group/queue-item hover:bg-muted/60 relative flex origin-left items-start gap-2.5 rounded-md px-1.5 py-1.5 text-sm transition-colors',
+        'group/queue-item hover:bg-hover relative flex origin-left items-start gap-2.5 rounded-md px-1.5 py-1.5 text-sm transition-colors',
         arrived && ARRIVE,
         className,
       )}
@@ -289,7 +289,7 @@ const QueueItemAction = ({
       title={label}
       data-slot="queue-item-action"
       className={cn(
-        'text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:ring-ring inline-flex size-6 items-center justify-center rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 pointer-coarse:size-9 [&_svg]:size-3.5',
+        'text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring inline-flex size-6 items-center justify-center rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 pointer-coarse:size-9 [&_svg]:size-3.5',
         className,
       )}
       {...props}

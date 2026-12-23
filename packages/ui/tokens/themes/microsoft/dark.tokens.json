@@ -156,6 +156,24 @@
           "hex": "#292827"
         }
       },
+      "hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.952941, 0.94902, 0.945098],
+          "alpha": 0.07,
+          "hex": "#f3f2f1"
+        }
+      },
+      "selected": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.156863, 0.6, 0.960784],
+          "alpha": 0.24,
+          "hex": "#2899f5"
+        }
+      },
       "muted-foreground": {
         "$type": "color",
         "$value": {

@@ -296,7 +296,7 @@ const DropdownMenuTrigger = ({
       className={cn(
         'inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium',
         'text-foreground',
-        'hover:bg-muted transition-colors',
+        'hover:bg-hover transition-colors',
         'ring-offset-background focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
         className,
       )}
@@ -444,7 +444,7 @@ const itemClassName = (disabled: boolean, variant: 'default' | 'destructive') =>
   cn(
     'relative flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none',
     'transition-colors duration-150',
-    'focus:bg-muted pointer-coarse:py-2.5',
+    'focus:bg-hover pointer-coarse:py-2.5',
     disabled && 'pointer-events-none opacity-50',
     variant === 'destructive' && 'text-destructive-text focus:text-destructive-text',
   );

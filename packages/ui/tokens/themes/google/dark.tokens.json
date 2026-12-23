@@ -156,12 +156,30 @@
           "hex": "#303134"
         }
       },
+      "hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.909804, 0.917647, 0.929412],
+          "alpha": 0.07,
+          "hex": "#e8eaed"
+        }
+      },
+      "selected": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.541176, 0.705882, 0.972549],
+          "alpha": 0.2,
+          "hex": "#8ab4f8"
+        }
+      },
       "muted-foreground": {
         "$type": "color",
         "$value": {
           "colorSpace": "srgb",
-          "components": [0.603922, 0.627451, 0.65098],
-          "hex": "#9aa0a6"
+          "components": [0.662745, 0.682353, 0.705882],
+          "hex": "#a9aeb4"
         }
       },
       "muted-strong": {

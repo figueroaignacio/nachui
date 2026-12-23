@@ -229,7 +229,7 @@ const SourcesItem = ({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'group/source text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:ring-ring flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none',
+        'group/source text-muted-foreground hover:text-foreground hover:bg-hover focus-visible:ring-ring flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none',
         arrived && ARRIVE,
         className,
       )}

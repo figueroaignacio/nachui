@@ -237,7 +237,7 @@ describe('ContextMenu layering, touch and keyboard', () => {
     await user.hover(screen.getByText('Delete'));
 
     expect(screen.getByText('Delete')).toHaveFocus();
-    expect(screen.getByText('Delete').className).not.toContain('hover:bg-muted');
+    expect(screen.getByText('Delete').className).not.toContain('hover:bg-hover');
   });
 
   it('keeps a long press alive through small finger jitter', () => {

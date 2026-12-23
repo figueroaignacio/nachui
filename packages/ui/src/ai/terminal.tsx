@@ -329,7 +329,7 @@ const TerminalCopyButton = ({
           );
         }}
         className={cn(
-          'text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:ring-ring data-[copied]:text-success-text inline-flex size-7 shrink-0 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:size-9',
+          'text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring data-[copied]:text-success-text inline-flex size-7 shrink-0 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:size-9',
           className,
         )}
         {...props}

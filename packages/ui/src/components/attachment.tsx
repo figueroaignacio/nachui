@@ -472,7 +472,7 @@ function joinIds(...ids: (string | undefined)[]) {
 }
 
 const actionClassName =
-  'text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 pointer-coarse:before:absolute';
+  'text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 pointer-coarse:before:absolute';
 
 interface AttachmentRemoveProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   label?: string;
@@ -500,7 +500,7 @@ const AttachmentRemove = ({
         variant === 'chip'
           ? 'size-6 pointer-coarse:before:-inset-1.5 [&_svg]:size-3'
           : 'size-7 pointer-coarse:before:-inset-0.5 [&_svg]:size-3.5',
-        variant === 'card' && 'bg-background/80 backdrop-blur-sm',
+        variant === 'card' && 'bg-background/80 hover:bg-hover-layer backdrop-blur-sm',
         className,
       )}
       {...props}
@@ -537,7 +537,7 @@ const AttachmentDownload = ({
         variant === 'chip'
           ? 'size-6 pointer-coarse:before:-inset-1.5 [&_svg]:size-3'
           : 'size-7 pointer-coarse:before:-inset-0.5 [&_svg]:size-3.5',
-        variant === 'card' && 'bg-background/80 backdrop-blur-sm',
+        variant === 'card' && 'bg-background/80 hover:bg-hover-layer backdrop-blur-sm',
         className,
       )}
       {...props}

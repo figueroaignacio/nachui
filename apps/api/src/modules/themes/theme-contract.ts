@@ -16,6 +16,8 @@ export const THEME_CONTRACT = [
   '--accent',
   '--accent-foreground',
   '--muted',
+  '--hover',
+  '--selected',
   '--muted-foreground',
   '--muted-strong',
   '--inverse',

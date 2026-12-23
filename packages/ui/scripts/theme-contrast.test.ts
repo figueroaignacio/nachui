@@ -33,6 +33,23 @@ const TEXT_PAIRS: Array<[string, string]> = [
   ['destructive-text', 'background'],
 ];
 
+const STATE_SURFACES = ['background', 'surface-muted', 'card', 'popover', 'field'];
+const STATE_TEXT: Array<[string, string]> = [
+  ['foreground', 'hover'],
+  ['muted-foreground', 'hover'],
+  ['foreground', 'selected'],
+  ['accent-foreground', 'selected'],
+];
+
+function layer(top: ColorValue, base: ColorValue): ColorValue {
+  const alpha = top.alpha ?? 1;
+  const under = colorToRgb(base);
+  const [r, g, b] = colorToRgb(top).map(
+    (channel, index) => channel * alpha + (under[index] ?? 0) * (1 - alpha),
+  );
+  return { colorSpace: 'srgb', components: [r ?? 0, g ?? 0, b ?? 0] };
+}
+
 function ratio(a: ColorValue, b: ColorValue) {
   return contrastRatio(colorToRgb(a), colorToRgb(b));
 }
@@ -56,6 +73,24 @@ describe.each(readdirSync(THEMES))('theme %s', (theme) => {
       .map(([text, surface]) => ({
         pair: `${text} on ${surface}`,
         value: ratio(colors[text] as ColorValue, colors[surface] as ColorValue),
+      }))
+      .filter(({ value }) => value < AA_NORMAL_TEXT)
+      .map(({ pair, value }) => `${pair}: ${value.toFixed(2)}`);
+    expect(failures).toEqual([]);
+  });
+
+  it.each(['light', 'dark'] as const)('keeps text at AA over hover and selected in %s', (mode) => {
+    const colors = readColors(theme, mode);
+    const pairs = STATE_TEXT.flatMap(([text, state]) =>
+      STATE_SURFACES.map((surface) => [text, state, surface] as const),
+    );
+    const failures = [...pairs, ['secondary-foreground', 'hover', 'secondary'] as const]
+      .map(([text, state, surface]) => ({
+        pair: `${text} on ${state} over ${surface}`,
+        value: ratio(
+          colors[text] as ColorValue,
+          layer(colors[state] as ColorValue, colors[surface] as ColorValue),
+        ),
       }))
       .filter(({ value }) => value < AA_NORMAL_TEXT)
       .map(({ pair, value }) => `${pair}: ${value.toFixed(2)}`);

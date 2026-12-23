@@ -370,7 +370,7 @@ const DrawerContent = ({
                   type="button"
                   whileTap={shouldReduceMotion ? undefined : CLOSE_BUTTON_TAP}
                   onClick={() => setOpen(false)}
-                  className="hover:bg-muted focus-visible:ring-ring absolute end-3 top-4 inline-flex size-9 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:size-11"
+                  className="hover:bg-hover focus-visible:ring-ring absolute end-3 top-4 inline-flex size-9 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:size-11"
                   aria-label={closeLabel}
                 >
                   <XIcon size={16} />

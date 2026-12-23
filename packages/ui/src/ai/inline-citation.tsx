@@ -57,7 +57,7 @@ const InlineCitation = ({
             type="button"
             aria-label={`${chip}, ${sourcesLabel(sources.length)}`}
             data-slot="inline-citation-trigger"
-            className="bg-muted text-muted-strong hover:bg-secondary hover:text-foreground focus-visible:ring-ring inline-flex h-5 items-center rounded-sm px-1.5 align-[0.1em] text-[11px] leading-none font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            className="bg-muted text-muted-strong hover:bg-hover-layer hover:text-foreground focus-visible:ring-ring inline-flex h-5 items-center rounded-sm px-1.5 align-[0.1em] text-[11px] leading-none font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
           >
             {chip}
           </button>
@@ -70,7 +70,7 @@ const InlineCitation = ({
                   href={source.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:bg-muted focus-visible:bg-muted flex flex-col gap-0.5 rounded-sm px-2 py-1.5 outline-none"
+                  className="hover:bg-hover focus-visible:bg-hover flex flex-col gap-0.5 rounded-sm px-2 py-1.5 outline-none"
                 >
                   <span className="text-muted-foreground truncate text-[11px]">
                     {hostname(source.url)}

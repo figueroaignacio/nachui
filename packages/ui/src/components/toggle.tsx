@@ -8,13 +8,13 @@ import { springs, tap } from '../lib/motion';
 import { useControllableState } from '../lib/use-controllable-state';
 
 const toggleVariants = cva(
-  'relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium text-muted-foreground outline-none select-none transition-colors ring-offset-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=off]:hover:bg-muted/60 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
+  'relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium text-muted-foreground outline-none select-none transition-colors ring-offset-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=off]:hover:bg-hover data-[state=on]:bg-selected data-[state=on]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
   {
     variants: {
       variant: {
         default: 'bg-transparent',
         outline:
-          'bg-secondary shadow-xs data-[state=on]:bg-well data-[state=on]:shadow-none data-[state=on]:inset-shadow-sm',
+          'bg-secondary shadow-xs data-[state=off]:hover:bg-hover-layer data-[state=on]:bg-well data-[state=on]:shadow-none data-[state=on]:inset-shadow-sm',
       },
       size: {
         sm: 'h-8 min-w-8 px-2',

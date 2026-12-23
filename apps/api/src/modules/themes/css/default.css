@@ -22,6 +22,8 @@
   --accent: oklch(97% 0 0);
   --accent-foreground: oklch(20.5% 0 0);
   --muted: oklch(97% 0 0);
+  --hover: oklch(14.5% 0 0 / 0.04);
+  --selected: oklch(14.5% 0 0 / 0.09);
   --muted-foreground: oklch(52% 0 0);
   --muted-strong: oklch(41.9% 0 0);
 
@@ -110,6 +112,8 @@
   --accent: oklch(26.8% 0 0);
   --accent-foreground: oklch(98.5% 0 0);
   --muted: oklch(26.8% 0 0);
+  --hover: oklch(98.5% 0 0 / 0.08);
+  --selected: oklch(98.5% 0 0 / 0.13);
   --muted-foreground: oklch(70.8% 0 0);
   --muted-strong: oklch(80% 0 0);
 
@@ -199,6 +203,8 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted-strong: var(--muted-strong);
 
@@ -230,6 +236,8 @@
   --color-info-border: var(--info-border);
 
   --color-code: var(--code);
+
+  --background-image-hover-layer: linear-gradient(var(--hover), var(--hover));
 
   --radius-sm: calc(var(--radius) * 0.66);
   --radius-md: var(--radius);

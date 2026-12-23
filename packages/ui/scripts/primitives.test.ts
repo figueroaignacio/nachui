@@ -26,7 +26,7 @@ describe('applyPrimitives', () => {
     expect(applyPrimitives(tree, scales)).toBe(true);
     expect(token.$value).toMatchObject({
       colorSpace: 'oklch',
-      components: [0.979, 0.007, 84],
+      components: [0.976, 0.007, 82],
       alpha: 0.5,
     });
     expect(applyPrimitives(tree, scales)).toBe(false);
