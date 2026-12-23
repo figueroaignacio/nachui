@@ -6,11 +6,12 @@
   "searcher": {
     "clear": "Limpiar búsqueda",
     "results": "Resultados de búsqueda",
-    "label": "Buscar",
-    "placeholder": "Buscar componentes, docs e íconos",
+    "label": "Buscar o preguntar",
     "noResults": "No hay resultados para “{query}”",
     "tryAnother": "Probá con un nombre, como Dialog o Toast.",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "ask": "Preguntar a la IA",
+    "askAbout": "Preguntar a la IA: {query}"
   },
   "docsPagination": {
     "previous": "Anterior",

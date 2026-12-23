@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useSyncExternalStore } from 'react';
+import { useEffect, useEffectEvent } from 'react';
 
 const MODIFIERS = ['mod', 'meta', 'cmd', 'ctrl', 'shift', 'alt'];
 
@@ -17,13 +17,6 @@ function isEditableTarget(target: EventTarget | null) {
   if (target.isContentEditable) return true;
   const tag = target.tagName;
   return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-}
-
-const subscribeNoop = () => () => {};
-
-export function useModKeyLabel() {
-  const isMac = useSyncExternalStore(subscribeNoop, isMacPlatform, () => false);
-  return isMac ? '⌘' : 'ctrl';
 }
 
 export function useKbdShortcut(

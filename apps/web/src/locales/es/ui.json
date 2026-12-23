@@ -83,16 +83,8 @@
     "searchPlaceholder": "Buscar componentes, docs e íconos",
     "tabs": [
       {
-        "title": "Elementos AI",
-        "href": "/docs/elements/ai"
-      },
-      {
         "title": "Componentes",
-        "href": "/docs/elements/ui"
-      },
-      {
-        "title": "Íconos",
-        "href": "/docs/elements/icons"
+        "href": "/components"
       },
       {
         "title": "Docs",

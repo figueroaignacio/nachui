@@ -15,12 +15,14 @@ import { SearchResults } from './search-results';
 type SearcherProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onAsk: (question: string) => void;
 };
 
-export function Searcher({ open, onOpenChange }: SearcherProps) {
+export function Searcher({ open, onOpenChange, onAsk }: SearcherProps) {
   const t = useTranslations('components.searcher');
   const router = useRouter();
-  const { query, setQuery, results, selectedIndex, setSelectedIndex, moveSelection } = useSearch();
+  const { query, setQuery, results, askIndex, selectedIndex, setSelectedIndex, moveSelection } =
+    useSearch();
 
   const listboxId = useId();
   const optionId = useCallback((index: number) => `${listboxId}-option-${index}`, [listboxId]);
@@ -33,6 +35,11 @@ export function Searcher({ open, onOpenChange }: SearcherProps) {
     if (!open) setQuery('');
   }, [open, setQuery]);
 
+  const ask = () => {
+    onOpenChange(false);
+    onAsk(term);
+  };
+
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.nativeEvent.isComposing) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -41,7 +48,7 @@ export function Searcher({ open, onOpenChange }: SearcherProps) {
     } else if (event.key === 'Enter') {
       event.preventDefault();
       const active = results[selectedIndex];
-      if (!active) return;
+      if (!active) return ask();
       router.push(active.href);
       onOpenChange(false);
     }
@@ -61,24 +68,12 @@ export function Searcher({ open, onOpenChange }: SearcherProps) {
             onKeyDown={handleKeyDown}
             label={t('label')}
             listboxId={listboxId}
-            expanded={hasResults}
-            activeOptionId={hasResults ? optionId(selectedIndex) : undefined}
+            activeOptionId={optionId(selectedIndex)}
           />
           <Dialog.Close className="text-muted-foreground focus-visible:ring-ring h-11 shrink-0 rounded-md px-3 text-[15px] focus-visible:ring-2 focus-visible:outline-none md:hidden">
             {t('close')}
           </Dialog.Close>
         </div>
-        {hasResults && (
-          <SearchResults
-            results={results}
-            selectedIndex={selectedIndex}
-            onHighlight={setSelectedIndex}
-            onNavigate={() => onOpenChange(false)}
-            listboxId={listboxId}
-            optionId={optionId}
-            label={t('results')}
-          />
-        )}
         <div role="status">
           {term && !hasResults && (
             <p className="text-muted-foreground px-3.5 pt-1 pb-3 text-[15px] [overflow-wrap:anywhere]">
@@ -86,6 +81,18 @@ export function Searcher({ open, onOpenChange }: SearcherProps) {
             </p>
           )}
         </div>
+        <SearchResults
+          results={results}
+          selectedIndex={selectedIndex}
+          onHighlight={setSelectedIndex}
+          onNavigate={() => onOpenChange(false)}
+          askIndex={askIndex}
+          askLabel={term ? t('askAbout', { query: term }) : t('ask')}
+          onAsk={ask}
+          listboxId={listboxId}
+          optionId={optionId}
+          label={t('results')}
+        />
       </Dialog.Content>
     </Dialog>
   );

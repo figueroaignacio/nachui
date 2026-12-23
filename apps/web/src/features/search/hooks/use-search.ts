@@ -12,7 +12,8 @@ export function useSearch() {
 
   const items = useMemo(() => flattenNavigationItems(navigation), [navigation]);
   const results = useMemo(() => searchItems(items, query), [items, query]);
-  const count = results.length;
+  const askIndex = results.length;
+  const count = askIndex + 1;
 
   const setQuery = useCallback((next: string) => {
     setQueryValue(next);
@@ -21,10 +22,10 @@ export function useSearch() {
 
   const moveSelection = useCallback(
     (step: 1 | -1) => {
-      if (count > 0) setSelectedIndex((current) => (current + step + count) % count);
+      setSelectedIndex((current) => (current + step + count) % count);
     },
     [count],
   );
 
-  return { query, setQuery, results, selectedIndex, setSelectedIndex, moveSelection };
+  return { query, setQuery, results, askIndex, selectedIndex, setSelectedIndex, moveSelection };
 }

@@ -1,22 +1,15 @@
 'use client';
 
 import { useCallback } from 'react';
-import { GitHubIcon } from '@/components/common/github-icon';
-import { LocaleSwitcher } from '@/components/common/locale-switcher';
 import { Logo } from '@/components/common/logo';
-import { ThemeToggle } from '@/components/common/theme-toggle';
 import { useChatStore } from '@/features/chat/store/chat-store';
 import { MobileMenuPanel } from '@/features/navigation/components/mobile-menu';
 import { Searcher } from '@/features/search/components/searcher';
 import { useSearchStore } from '@/features/search/store/search-store';
-import { useModKeyLabel } from '@/hooks/use-kbd-shortcut';
 import { Link, usePathname } from '@/i18n/navigation';
-import { GITHUB_REPO_URL } from '@/lib/domains';
 import { Button } from '@nachui/ui/components/button';
-import { Kbd } from '@nachui/ui/components/kbd';
 import { MenuIcon } from '@nachui/ui/icons/menu';
 import { SearchIcon } from '@nachui/ui/icons/search';
-import { SparklesIcon } from '@nachui/ui/icons/sparkles';
 import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 
@@ -40,17 +33,23 @@ function findActiveTab(tabs: NavItem[], pathname: string) {
 }
 
 const pill =
-  'bg-popover text-popover-foreground pointer-events-auto flex h-11 items-center rounded-full shadow-md';
+  'bg-popover text-popover-foreground pointer-events-auto flex h-12 items-center rounded-full shadow-md';
 
 const roundButton =
-  'text-muted-foreground hover:text-foreground hover:bg-hover inline-flex size-8 items-center justify-center rounded-full transition-colors';
+  'text-muted-foreground hover:text-foreground hover:bg-hover inline-flex size-11 items-center justify-center rounded-full transition-colors';
 
 export function SiteHeader() {
   const t = useTranslations('ui');
   const tSearch = useTranslations('components.searcher');
   const pathname = usePathname();
-  const modKey = useModKeyLabel();
   const openChat = useChatStore((state) => state.openChat);
+  const ask = useCallback(
+    (question: string) => {
+      openChat();
+      if (question) void useChatStore.getState().sendMessage(question);
+    },
+    [openChat],
+  );
 
   const menuOpen = useMenuStore((state) => state.isOpen);
   const toggleMenu = useMenuStore((state) => state.toggle);
@@ -67,106 +66,51 @@ export function SiteHeader() {
       <header data-site-header className="site-header pointer-events-none sticky top-0 z-40">
         <div className="page-frame-outer">
           <div className="page-frame">
-            <div className="hidden h-(--site-header-height) items-center justify-center gap-2 lg:flex">
-              <Link
-                href="/"
-                aria-label={t('header.homeLink')}
-                className={cn(pill, focusRing, 'ps-2.5 pe-4')}
-              >
-                <Logo withText size={20} />
-              </Link>
-
-              <nav aria-label={t('header.sections')} className={cn(pill, 'gap-0.5 px-1')}>
-                {tabs.map((tab) => {
-                  const active = tab.href === activeTab;
-                  return (
-                    <Link
-                      key={tab.href}
-                      href={tab.href}
-                      aria-current={active ? 'page' : undefined}
-                      className={cn(
-                        'flex h-8.5 items-center rounded-full px-3 text-sm whitespace-nowrap transition-colors',
-                        focusRing,
-                        active
-                          ? 'bg-secondary text-foreground font-medium shadow-xs'
-                          : 'text-muted-foreground hover:text-foreground hover:bg-hover',
-                      )}
-                    >
-                      {tab.title}
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <Button
-                variant="ghost"
-                onClick={() => setSearchOpen(true)}
-                leftIcon={<SearchIcon size={15} aria-hidden="true" />}
-                rightIcon={
-                  <span className="flex items-center gap-0.5" aria-hidden="true">
-                    <Kbd size="sm">{modKey}</Kbd>
-                    <Kbd size="sm">K</Kbd>
-                  </span>
-                }
-                className={cn(
-                  pill,
-                  'text-muted-foreground hover:text-foreground hover:bg-popover ps-3.5 pe-2 text-[13px] font-normal 2xl:w-64 2xl:justify-start 2xl:[&>span]:w-full 2xl:[&>span>span:nth-child(2)]:min-w-0 2xl:[&>span>span:nth-child(2)]:flex-1',
-                )}
-              >
-                <span className="sr-only 2xl:not-sr-only 2xl:block 2xl:truncate 2xl:text-start">
-                  {tSearch('placeholder')}
-                </span>
-              </Button>
-              <Button
-                variant="ghost"
-                onClick={openChat}
-                leftIcon={<SparklesIcon size={15} aria-hidden="true" />}
-                className={cn(pill, 'hover:bg-hover-layer px-4 text-[13px] whitespace-nowrap')}
-              >
-                {t('header.ask')}
-              </Button>
-
-              <div className={cn(pill, 'gap-0.5 px-1.5')}>
-                <a
-                  href={GITHUB_REPO_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={t('header.github')}
-                  className={roundButton}
+            <div className="flex h-(--site-header-height) items-center justify-center">
+              <div className={cn(pill, 'w-full ps-3 pe-1 sm:max-w-md lg:w-auto lg:max-w-none')}>
+                <Link
+                  href="/"
+                  aria-label={t('header.homeLink')}
+                  className={cn(
+                    'me-auto inline-flex h-11 items-center rounded-full pe-2 lg:me-2',
+                    focusRing,
+                  )}
                 >
-                  <GitHubIcon size={16} />
-                </a>
-                <ThemeToggle />
-                <LocaleSwitcher />
-              </div>
-            </div>
+                  <Logo withText size={20} />
+                </Link>
 
-            <div className="flex h-(--site-header-height) items-center gap-2 lg:hidden">
-              <Link
-                href="/"
-                aria-label={t('header.homeLink')}
-                className={cn(pill, focusRing, 'me-auto ps-2.5 pe-4')}
-              >
-                <Logo withText size={20} />
-              </Link>
-              <div className={cn(pill, 'px-0')}>
+                <nav aria-label={t('header.sections')} className="hidden items-center lg:flex">
+                  {tabs.map((tab) => {
+                    const active = tab.href === activeTab;
+                    return (
+                      <Link
+                        key={tab.href}
+                        href={tab.href}
+                        aria-current={active ? 'page' : undefined}
+                        className={cn(
+                          'flex h-9 items-center rounded-full px-3.5 text-sm whitespace-nowrap transition-colors',
+                          focusRing,
+                          active
+                            ? 'bg-selected text-accent-foreground font-medium'
+                            : 'text-muted-foreground hover:text-foreground hover:bg-hover',
+                        )}
+                      >
+                        {tab.title}
+                      </Link>
+                    );
+                  })}
+                </nav>
+
                 <Button
                   variant="ghost"
                   size="icon"
                   aria-label={tSearch('label')}
+                  aria-haspopup="dialog"
+                  aria-keyshortcuts="Control+K Meta+K"
                   onClick={() => setSearchOpen(true)}
-                  className={cn(roundButton, 'size-11')}
+                  className={cn(roundButton, 'lg:ms-0.5 lg:size-9')}
                 >
-                  <SearchIcon size={18} aria-hidden="true" />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={t('header.ask')}
-                  onClick={openChat}
-                  className={cn(roundButton, 'size-11')}
-                >
-                  <SparklesIcon size={18} aria-hidden="true" />
+                  <SearchIcon size={17} aria-hidden="true" />
                 </Button>
                 <Button
                   variant="ghost"
@@ -176,7 +120,7 @@ export function SiteHeader() {
                   aria-expanded={menuOpen}
                   aria-controls="mobile-menu"
                   onClick={toggleMenu}
-                  className={cn(roundButton, 'text-foreground size-11')}
+                  className={cn(roundButton, 'text-foreground lg:hidden')}
                 >
                   <MenuIcon size={19} aria-hidden="true" />
                 </Button>
@@ -185,7 +129,7 @@ export function SiteHeader() {
           </div>
         </div>
       </header>
-      <Searcher open={searchOpen} onOpenChange={setSearchOpen} />
+      <Searcher open={searchOpen} onOpenChange={setSearchOpen} onAsk={ask} />
       <MobileMenuPanel open={menuOpen} onClose={closeMenu} />
     </>
   );
