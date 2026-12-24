@@ -7,34 +7,32 @@ export interface BrickDefinition {
   component: string;
 }
 
+export type BrickSlug = 'login' | 'signup' | 'pricing' | 'dashboard' | 'settings';
+
 export interface BrickCategory {
-  slug: string;
-  name: string;
-  description: string;
+  slug: BrickSlug;
   bricks: BrickDefinition[];
 }
 
 export const BRICK_CATEGORIES: BrickCategory[] = [
   {
     slug: 'login',
-    name: 'Login',
-    description: 'Authentication login forms with various layouts and styles.',
     bricks: [
       {
         id: 'login-01',
-        name: 'Simple Login',
+        name: 'Simple login',
         description: 'A simple login form with email and password.',
         component: 'login-01',
       },
       {
         id: 'login-02',
-        name: 'Login with Social',
+        name: 'Login with social accounts',
         description: 'A login form with social provider buttons and separator.',
         component: 'login-02',
       },
       {
         id: 'login-03',
-        name: 'Split Screen Login',
+        name: 'Split screen login',
         description: 'A two-column login page with a cover image and testimonial.',
         component: 'login-03',
       },
@@ -42,18 +40,16 @@ export const BRICK_CATEGORIES: BrickCategory[] = [
   },
   {
     slug: 'signup',
-    name: 'Signup',
-    description: 'Registration and signup forms for new users.',
     bricks: [
       {
         id: 'signup-01',
-        name: 'Simple Signup',
+        name: 'Simple sign-up',
         description: 'A registration form with name, email, and password fields.',
         component: 'signup-01',
       },
       {
         id: 'signup-02',
-        name: 'Signup with Social',
+        name: 'Sign-up with social accounts',
         description: 'A registration form with social providers and email.',
         component: 'signup-02',
       },
@@ -61,18 +57,16 @@ export const BRICK_CATEGORIES: BrickCategory[] = [
   },
   {
     slug: 'pricing',
-    name: 'Pricing',
-    description: 'Pricing sections and plan comparison layouts.',
     bricks: [
       {
         id: 'pricing-01',
-        name: 'Pricing Tiers',
+        name: 'Pricing tiers',
         description: 'A 3-tier pricing grid with features and CTA buttons.',
         component: 'pricing-01',
       },
       {
         id: 'pricing-02',
-        name: 'Plan Comparison',
+        name: 'Plan comparison',
         description: 'A comparison table with a monthly/yearly toggle.',
         component: 'pricing-02',
       },
@@ -80,18 +74,16 @@ export const BRICK_CATEGORIES: BrickCategory[] = [
   },
   {
     slug: 'dashboard',
-    name: 'Dashboard',
-    description: 'Dashboard overview sections, tables, and progress widgets.',
     bricks: [
       {
         id: 'dashboard-01',
-        name: 'Overview + Table',
+        name: 'Overview and table',
         description: 'KPI cards and a recent invoices table.',
         component: 'dashboard-01',
       },
       {
         id: 'dashboard-02',
-        name: 'Setup Checklist',
+        name: 'Setup checklist',
         description: 'A setup checklist with steps and progress.',
         component: 'dashboard-02',
       },
@@ -99,18 +91,16 @@ export const BRICK_CATEGORIES: BrickCategory[] = [
   },
   {
     slug: 'settings',
-    name: 'Settings',
-    description: 'Account settings, preferences, and notification panels.',
     bricks: [
       {
         id: 'settings-01',
-        name: 'Tabbed Settings',
+        name: 'Settings in tabs',
         description: 'Profile, security, and billing settings with tabs.',
         component: 'settings-01',
       },
       {
         id: 'settings-02',
-        name: 'Notification Preferences',
+        name: 'Notification preferences',
         description: 'A preferences panel with an advanced drawer.',
         component: 'settings-02',
       },

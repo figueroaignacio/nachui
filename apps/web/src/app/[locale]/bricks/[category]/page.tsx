@@ -4,7 +4,7 @@ import { getAssetUrl } from '@/lib/domains';
 import { pageMetadata } from '@/lib/metadata';
 import { LOCALES, type Locale } from '@/lib/constants';
 import type { Metadata } from 'next';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
 type PageProps = {
@@ -42,16 +42,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: 'Bricks' };
   }
 
-  const { name, description, bricks } = brickCategory;
+  const t = await getTranslations({ locale, namespace: 'sections.bricks.pages' });
+  const title = t(`${brickCategory.slug}.title`);
+  const description = t(`${brickCategory.slug}.description`);
   const ogUrl = new URL(getAssetUrl('/api/og/bricks'));
-  ogUrl.searchParams.set('title', name);
+  ogUrl.searchParams.set('title', title);
   ogUrl.searchParams.set('description', description);
-  ogUrl.searchParams.set('count', String(bricks.length));
+  ogUrl.searchParams.set('count', String(brickCategory.bricks.length));
 
   return pageMetadata({
     locale,
     path: `/bricks/${category}`,
-    title: `${name} Bricks`,
+    title,
     description,
     image: ogUrl.toString(),
   });

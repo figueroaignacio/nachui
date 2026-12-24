@@ -7,8 +7,10 @@
       "browse": "Ver componentes"
     },
     "catalog": {
-      "icons": "{count, plural, one {# ícono} other {# íconos}}",
-      "themes": "{count, plural, one {# tema} other {# temas}}"
+      "title": "Todos los componentes",
+      "play": "Reproducir",
+      "pause": "Pausar",
+      "all": "Todos los componentes"
     }
   },
   "bricks": {
@@ -31,6 +33,35 @@
       "copy": "Copiar el comando de instalación",
       "copied": "Copiado",
       "missingSource": "El código de «{name}» no está disponible."
+    },
+    "browseAll": "Ver todos",
+    "count": "{count, plural, one {# brick} other {# bricks}}",
+    "pages": {
+      "login": {
+        "name": "Login",
+        "title": "Páginas de login",
+        "description": "Tres formas de entrar: email y contraseña, redes sociales y pantalla partida."
+      },
+      "signup": {
+        "name": "Registro",
+        "title": "Páginas de registro",
+        "description": "Dos formularios de registro, con y sin redes sociales."
+      },
+      "pricing": {
+        "name": "Precios",
+        "title": "Páginas de precios",
+        "description": "Una grilla de planes y una tabla para comparar precios mensuales y anuales."
+      },
+      "dashboard": {
+        "name": "Dashboard",
+        "title": "Dashboards",
+        "description": "Un resumen con métricas y facturas, y una lista de primeros pasos."
+      },
+      "settings": {
+        "name": "Ajustes",
+        "title": "Páginas de ajustes",
+        "description": "Ajustes de cuenta en pestañas y un panel de preferencias de notificaciones."
+      }
     }
   },
   "footer": {
@@ -102,11 +133,26 @@
   },
   "about": {
     "title": "Acerca de",
+    "eyebrow": "Sobre el autor",
+    "role": "Desarrollador de software, Buenos Aires, Argentina.",
     "subtitle": "Por qué creé este proyecto",
     "content1": "Empecé NachUI para aprender cómo se hace un sistema de diseño.",
     "content2": "Unos pocos componentes se convirtieron en un asistente que responde desde los docs, una API, un CLI y una suite de tests.",
     "content3": "Lo mantengo gratis y sin ataduras porque es la librería que yo quería usar.",
-    "content4": "Lo hago por amor al arte."
+    "content4": "Lo hago por amor al arte.",
+    "statsLabel": "El proyecto en números",
+    "stats": {
+      "components": "componentes",
+      "icons": "íconos",
+      "themes": "temas",
+      "locales": "idiomas"
+    },
+    "profilesLabel": "Dónde encontrarme",
+    "profiles": {
+      "portfolio": "Portfolio",
+      "code": "Código",
+      "linkedin": "LinkedIn"
+    }
   },
   "sprites": {
     "eyebrow": "NachUI · Sprite",
@@ -327,8 +373,8 @@
     }
   },
   "catalog": {
-    "title": "Catálogo",
-    "description": "Cada tarjeta es el componente real, corriendo. Abrila, probala y copiá el archivo.",
+    "title": "Todos los componentes",
+    "description": "Cada componente, corriendo. Abrí uno, probalo y copiá el archivo.",
     "metaDescription": "Todos los componentes, elementos de IA e íconos de NachUI en una página, cada uno corriendo en vivo y a un clic de su código.",
     "search": "Buscar en {count, plural, one {# componente} other {# componentes}}",
     "filterLabel": "Filtrar por sección",

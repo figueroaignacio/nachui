@@ -1,31 +1,42 @@
+import { ICON_CATALOG } from '@/features/icons/lib/icons';
+import { THEME_PRESETS } from '@/features/themes/lib/presets';
+import { LOCALES } from '@/lib/constants';
+import { getDocsSections } from '@/lib/docs-navigation';
 import { Badge } from '@nachui/ui/components/badge';
 import { Separator } from '@nachui/ui/components/separator';
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 
-const actions = [
-  { label: 'ignaciofigueroa.dev', href: 'https://ignaciofigueroa.dev', meta: 'Portfolio' },
+const PROFILES = [
+  { id: 'portfolio', label: 'ignaciofigueroa.dev', href: 'https://ignaciofigueroa.dev' },
   {
+    id: 'code',
     label: 'github.com/figueroaignacio',
     href: 'https://github.com/figueroaignacio',
-    meta: 'Source Code',
   },
   {
+    id: 'linkedin',
     label: 'in/figueroa-ignacio',
     href: 'https://www.linkedin.com/in/figueroa-ignacio/',
-    meta: 'Professional',
   },
-];
+] as const;
 
-const stats = [
-  { value: '40+', label: 'UI elements' },
-  { value: '2', label: 'Locales' },
-  { value: '100%', label: 'Open source' },
-  { value: '0', label: 'npm deps' },
-];
+const COMPONENT_FAMILIES = ['ai', 'ui', 'layout'];
 
 export async function AboutView() {
   const t = await getTranslations('sections.about');
+  const sections = getDocsSections(await getTranslations('docs'));
+  const stats = [
+    {
+      id: 'components',
+      value: sections
+        .filter((section) => COMPONENT_FAMILIES.includes(section.id))
+        .reduce((sum, section) => sum + section.items.length, 0),
+    },
+    { id: 'icons', value: ICON_CATALOG.length },
+    { id: 'themes', value: THEME_PRESETS.length },
+    { id: 'locales', value: LOCALES.length },
+  ] as const;
 
   const profileSchema = {
     '@context': 'https://schema.org',
@@ -64,13 +75,11 @@ export async function AboutView() {
               />
             </div>
             <div className="pt-1">
-              <p className="text-muted-foreground mb-1 font-mono text-xs">About the author</p>
+              <p className="text-muted-foreground mb-1 font-mono text-xs">{t('eyebrow')}</p>
               <h1 className="font-heading text-foreground text-[1.625rem] leading-[1.2] font-semibold tracking-[-0.03em] lg:text-[1.75rem]">
                 Ignacio Figueroa
               </h1>
-              <p className="text-muted-strong mt-2 text-base leading-relaxed">
-                Software Developer, Buenos Aires, Argentina.
-              </p>
+              <p className="text-muted-strong mt-2 text-base leading-relaxed">{t('role')}</p>
             </div>
           </div>
           <Separator className="mb-10" />
@@ -85,20 +94,20 @@ export async function AboutView() {
           <div
             className="bg-card mb-14 grid grid-cols-4 divide-x overflow-hidden rounded-lg shadow-sm max-sm:grid-cols-2 max-sm:divide-y"
             role="list"
-            aria-label="Project statistics"
+            aria-label={t('statsLabel')}
           >
             {stats.map((s) => (
-              <div key={s.label} className="px-4 py-5 text-center" role="listitem">
+              <div key={s.id} className="px-4 py-5 text-center" role="listitem">
                 <div className="text-foreground mb-1 font-serif text-2xl tracking-tight">
                   {s.value}
                 </div>
-                <div className="text-muted-foreground font-mono text-xs">{s.label}</div>
+                <div className="text-muted-foreground font-mono text-xs">{t(`stats.${s.id}`)}</div>
               </div>
             ))}
           </div>
 
-          <nav className="border-border border-t pt-5" aria-label="External profiles">
-            {actions.map((action) => (
+          <nav className="border-border border-t pt-5" aria-label={t('profilesLabel')}>
+            {PROFILES.map((action) => (
               <a
                 key={action.href}
                 href={action.href}
@@ -111,7 +120,7 @@ export async function AboutView() {
                     variant="outline"
                     className="bg-muted text-muted-foreground font-mono text-xs"
                   >
-                    {action.meta}
+                    {t(`profiles.${action.id}`)}
                   </Badge>
                   <span className="text-muted-foreground group-hover:text-foreground text-sm transition-colors">
                     {action.label}

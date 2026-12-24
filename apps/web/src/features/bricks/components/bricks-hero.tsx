@@ -1,22 +1,24 @@
 import { ScrollFade } from '@/components/scroll-fade';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
-import { BRICK_CATEGORIES } from '../lib/bricks-registry';
+import { BRICK_CATEGORIES, type BrickSlug } from '../lib/bricks-registry';
 
 interface BricksHeroProps {
-  activeSlug?: string;
+  activeSlug?: BrickSlug;
 }
 
 export function BricksHero({ activeSlug }: BricksHeroProps) {
   const t = useTranslations('sections.bricks');
+  const title = activeSlug ? t(`pages.${activeSlug}.title`) : t('title');
+  const description = activeSlug ? t(`pages.${activeSlug}.description`) : t('description');
 
   return (
     <section className="bg-background relative pt-8 pb-0 sm:pt-12">
       <div className="max-w-2xl pb-6">
         <h1 className="font-heading text-foreground text-[1.625rem] leading-[1.2] font-semibold tracking-[-0.03em] lg:text-[1.75rem]">
-          {t('title')}
+          {title}
         </h1>
-        <p className="text-muted-strong mt-3 text-base leading-relaxed">{t('description')}</p>
+        <p className="text-muted-strong mt-3 text-base leading-relaxed">{description}</p>
       </div>
 
       <nav aria-label={t('categories')} className="border-border bleed-x border-b">
@@ -33,17 +35,19 @@ export function BricksHero({ activeSlug }: BricksHeroProps) {
                     : 'text-muted-foreground hover:text-foreground px-4 pb-3 font-mono text-[13px] whitespace-nowrap transition-colors'
                 }
               >
-                {category.name}
+                {t(`pages.${category.slug}.name`)}
               </Link>
             ))}
           </ScrollFade>
 
-          <Link
-            href="/bricks/login"
-            className="text-muted-foreground hover:text-foreground hidden pb-3 font-mono text-[13px] whitespace-nowrap transition-colors sm:block"
-          >
-            Browse all →
-          </Link>
+          {activeSlug && (
+            <Link
+              href="/bricks"
+              className="text-muted-foreground hover:text-foreground hidden pb-3 font-mono text-[13px] whitespace-nowrap transition-colors sm:block"
+            >
+              {t('browseAll')}
+            </Link>
+          )}
         </div>
       </nav>
     </section>

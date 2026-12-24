@@ -7,8 +7,10 @@
       "browse": "Browse components"
     },
     "catalog": {
-      "icons": "{count, plural, one {# icon} other {# icons}}",
-      "themes": "{count, plural, one {# theme} other {# themes}}"
+      "title": "All the components",
+      "play": "Play",
+      "pause": "Pause",
+      "all": "All components"
     }
   },
   "bricks": {
@@ -31,6 +33,35 @@
       "copy": "Copy install command",
       "copied": "Copied",
       "missingSource": "The source of “{name}” is not available."
+    },
+    "browseAll": "Browse all",
+    "count": "{count, plural, one {# brick} other {# bricks}}",
+    "pages": {
+      "login": {
+        "name": "Login",
+        "title": "Login pages",
+        "description": "Three ways to sign in: email and password, social accounts, and a split screen."
+      },
+      "signup": {
+        "name": "Sign-up",
+        "title": "Sign-up pages",
+        "description": "Two registration forms, with and without social accounts."
+      },
+      "pricing": {
+        "name": "Pricing",
+        "title": "Pricing pages",
+        "description": "A grid of plans and a comparison table with monthly and yearly prices."
+      },
+      "dashboard": {
+        "name": "Dashboard",
+        "title": "Dashboards",
+        "description": "An overview with metrics and invoices, and a setup checklist."
+      },
+      "settings": {
+        "name": "Settings",
+        "title": "Settings pages",
+        "description": "Account settings in tabs, and a panel for notification preferences."
+      }
     }
   },
   "footer": {
@@ -102,11 +133,26 @@
   },
   "about": {
     "title": "About",
+    "eyebrow": "About the author",
+    "role": "Software developer, Buenos Aires, Argentina.",
     "subtitle": "Why I created this project",
     "content1": "I started NachUI to learn how a design system is made.",
     "content2": "A few components turned into an assistant that answers from the docs, an API, a CLI and a test suite.",
     "content3": "I keep it free and without lock-in because it's the library I wanted to use.",
-    "content4": "In Spanish we'd call it amor al arte."
+    "content4": "In Spanish we'd call it amor al arte.",
+    "statsLabel": "The project in numbers",
+    "stats": {
+      "components": "components",
+      "icons": "icons",
+      "themes": "themes",
+      "locales": "languages"
+    },
+    "profilesLabel": "Where to find me",
+    "profiles": {
+      "portfolio": "Portfolio",
+      "code": "Source code",
+      "linkedin": "LinkedIn"
+    }
   },
   "sprites": {
     "eyebrow": "NachUI · Sprite",
@@ -327,8 +373,8 @@
     }
   },
   "catalog": {
-    "title": "Catalog",
-    "description": "Every tile is the real component, running. Open it, try it and copy the file.",
+    "title": "All components",
+    "description": "Every component, running. Open one, try it and copy the file.",
     "metaDescription": "Every NachUI component, AI element and icon on one page, each one running live and one click away from its code.",
     "search": "Search {count, plural, one {# component} other {# components}}",
     "filterLabel": "Filter by section",

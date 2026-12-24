@@ -7,8 +7,11 @@ import { ArrowRightIcon } from '@nachui/ui/icons/arrow-right';
 import { Flex } from '@nachui/ui/layout/flex';
 import { Grid } from '@nachui/ui/layout/grid';
 import { Stack } from '@nachui/ui/layout/stack';
+import { useTranslations } from 'next-intl';
 
 export function BricksView() {
+  const t = useTranslations('sections.bricks');
+
   return (
     <div className="bg-background relative min-h-svh overflow-hidden pb-16">
       <BricksHero />
@@ -25,26 +28,26 @@ export function BricksView() {
                   size="lg"
                   className="bg-surface-muted rounded-md text-lg font-bold shadow-sm"
                 >
-                  {category.name.charAt(0)}
+                  {t(`pages.${category.slug}.name`).charAt(0)}
                 </IconTile>
                 <div>
                   <Typography
                     variant="h3"
                     className="text-foreground text-lg font-semibold tracking-tight"
                   >
-                    {category.name}
+                    {t(`pages.${category.slug}.name`)}
                   </Typography>
                   <Typography
                     variant="p"
                     className="text-muted-foreground mt-2 line-clamp-2 text-sm leading-relaxed"
                   >
-                    {category.description}
+                    {t(`pages.${category.slug}.description`)}
                   </Typography>
                 </div>
               </Stack>
               <Flex align="center" className="mt-6 text-sm font-medium">
                 <span className="text-muted-foreground group-hover:text-foreground transition-colors">
-                  {category.bricks.length} {category.bricks.length === 1 ? 'brick' : 'bricks'}
+                  {t('count', { count: category.bricks.length })}
                 </span>
                 <span className="text-foreground ml-auto -translate-x-2 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">
                   <ArrowRightIcon size={16} />
