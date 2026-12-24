@@ -32,9 +32,7 @@ Sets up NachUI in your project. This is the **first command you should run**. It
 4. Write the `cn` helper to `src/lib/cn.ts`.
 5. Offer to install `clsx` and `tailwind-merge`.
 
-<div className="my-12">
-  <Command command="pnpm dlx nachui init" />
-</div>
+<Command command="pnpm dlx nachui init" />
 
 If your stylesheet already has styles, `init` asks before replacing them. The default answer keeps them and adds the tokens at the end. Running `init` again replaces the tokens from the previous run instead of adding a second copy. Pass `--yes` to accept the defaults without prompts; it never replaces your files.
 
@@ -56,15 +54,7 @@ After running `init`, your project will contain a `nachui.json` file like this:
 
 Adds one or more components from the registry. Requires `nachui.json` to exist (run `init` first).
 
-<div className="my-12">
-  <Command command="pnpm dlx nachui add <component>" />
-</div>
-
-**Example:**
-
-<div className="my-12">
-  <Command command="pnpm dlx nachui add button" />
-</div>
+<Command command="pnpm dlx nachui add button" />
 
 **What it does:**
 
@@ -102,9 +92,7 @@ A name that more than one component has, like `tool`, needs its full name: `nach
 
 Lists all components currently available in the NachUI registry.
 
-<div className="my-12">
-  <Command command="pnpm dlx nachui list" />
-</div>
+<Command command="pnpm dlx nachui list" />
 
 **Output example:**
 
@@ -117,21 +105,11 @@ Lists all components currently available in the NachUI registry.
 
 Each entry shows the full name you pass to `add`, `update` and `remove`, the display name, and the npm packages it imports.
 
----
-
 ### update
 
 Fetches the latest version of an installed component and replaces your local file.
 
-<div className="my-12">
-  <Command command="pnpm dlx nachui update <component>" />
-</div>
-
-**Example:**
-
-<div className="my-12">
-  <Command command="pnpm dlx nachui update button" />
-</div>
+<Command command="pnpm dlx nachui update button" />
 
 <Callout variant="warning" className="mt-4">
   <Callout.Title>Warning</Callout.Title>
@@ -152,15 +130,7 @@ The command will:
 
 Removes an installed component by deleting its file.
 
-<div className="my-12">
-  <Command command="pnpm dlx nachui remove <component>" />
-</div>
-
-**Example:**
-
-<div className="my-12">
-  <Command command="pnpm dlx nachui remove button" />
-</div>
+<Command command="pnpm dlx nachui remove button" />
 
 The command looks for the component in every folder under `baseDir` (`ui/`, `ai/`, `layout/` and the rest) and asks for confirmation before deleting it. Shared files such as `lib/cn.ts` are kept, because other components may use them. Pass `--yes` to skip the confirmation.
 
@@ -170,32 +140,6 @@ The command looks for the component in every folder under `baseDir` (`ui/`, `ai/
     This action cannot be undone. Make sure you no longer need the component before confirming.
   </Callout.Content>
 </Callout>
-
-## Typical workflow
-
-<Steps>
-
-#### Initialize NachUI in your project
-
-<Command command="pnpm dlx nachui init" />
-
-#### Browse available components
-
-<Command command="pnpm dlx nachui list" />
-
-#### Add a component
-
-<Command command="pnpm dlx nachui add button" />
-
-#### Update a component to the latest version
-
-<Command command="pnpm dlx nachui update button" />
-
-#### Remove a component you no longer need
-
-<Command command="pnpm dlx nachui remove button" />
-
-</Steps>
 
 ## Configuration file
 

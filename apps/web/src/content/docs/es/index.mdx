@@ -8,21 +8,7 @@ date: 2026-11-09
 locale: 'es'
 ---
 
-![NachUI](/nachui-logo-dark-bg.svg)
-
-NachUI es un sistema de diseño de código abierto para React. Sumalo a tu proyecto y empezá a construir.
-
-Junta en un solo lugar lo que necesita un equipo de producto: tokens de diseño, más de 90 componentes de UI, IA y layout, guías para saber cuándo usar cada uno y temas que podés hacer tuyos. Todo se copia a tu repo como React y CSS plano, así vos y el agente de tu editor leen el mismo código.
-
-## Empezar con IA
-
-Pegá esto en tu herramienta de IA y dejá que haga la configuración:
-
-```text
-Configurá NachUI en este proyecto. Primero leé https://nachui.tech/llms.txt.
-Corré `npx nachui init --theme nachui --yes` y después `npx nachui add button card`.
-Mostrá una Card con un Button en la página de inicio para comprobar que todo funciona.
-```
+NachUI junta en un solo lugar lo que necesita un equipo de producto: tokens de diseño, más de 90 componentes de UI, IA y layout, guías para saber cuándo usar cada uno y temas que podés hacer tuyos. Todo se copia a tu repo como React y CSS plano, así vos y el agente de tu editor leen el mismo código.
 
 ## Instalar
 
@@ -44,6 +30,16 @@ import { Button } from '@/components/button';
 export function Hero() {
   return <Button>Publicar</Button>;
 }
+```
+
+## O que lo haga tu agente
+
+Pegá esto en tu herramienta de IA y dejá que haga la configuración:
+
+```text
+Configurá NachUI en este proyecto. Primero leé https://nachui.tech/llms.txt.
+Corré `pnpm dlx nachui init --theme nachui --yes` y después `pnpm dlx nachui add button card`.
+Mostrá una Card con un Button en la página de inicio para comprobar que todo funciona.
 ```
 
 ## Qué trae el sistema
