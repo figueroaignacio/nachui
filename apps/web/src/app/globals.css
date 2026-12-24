@@ -324,15 +324,6 @@ body:has([data-chat-launcher]) .site-footer {
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .grid-cascade > * {
-    opacity: 0;
-  }
-
-  .grid-cascade-in > * {
-    animation: cell-cascade 0.35s ease-out both;
-    animation-delay: calc(var(--cascade-i, 0) * 18ms);
-  }
-
   .chat-welcome-item {
     opacity: 0;
     animation: cell-cascade 0.35s ease-out both;
@@ -386,6 +377,30 @@ body:has([data-chat-launcher]) .site-footer {
   .landing-stage,
   .site-footer {
     --stage-inset: 0.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .name-drift {
+    animation: name-drift 120s linear infinite;
+  }
+
+  .letter-focus {
+    animation: letter-focus 420ms var(--ease-snappy) backwards;
+  }
+}
+
+@keyframes letter-focus {
+  from {
+    opacity: 0.2;
+    filter: blur(6px);
+    transform: scale(0.85);
+  }
+}
+
+@keyframes name-drift {
+  to {
+    transform: translateX(-50%);
   }
 }
 

@@ -3,7 +3,7 @@ import { LandingHero } from '@/features/landing/components/landing-hero';
 
 export function HomeView() {
   return (
-    <div className="landing-stage bg-island flex flex-col rounded-lg px-5 pb-16 shadow-xs sm:rounded-xl md:px-8">
+    <div className="landing-stage bg-island flex flex-col rounded-lg px-5 shadow-xs sm:rounded-xl md:px-8">
       <LandingHero />
       <LandingCatalog />
     </div>
