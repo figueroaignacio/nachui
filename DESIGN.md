@@ -228,6 +228,18 @@ Every surface anchored to a trigger shares one recipe: `bg-popover text-popover-
 - **Page Frame**: `--frame-gutter` and `--frame-pad` grow with the viewport and drive `.page-frame`, `.rule-bleed` and `.bleed-x`
 - **Scroll Behavior**: smooth scroll enabled globally
 
+### Demo Widths
+
+Every demo in the docs uses one of three widths, so the page does not jump from one component to the next:
+
+| Width   | Class       | For                                                      |
+| ------- | ----------- | -------------------------------------------------------- |
+| Control | `max-w-sm`  | A field, a slider, a card: what usually sits in a column |
+| Content | `max-w-lg`  | A banner, a list, a message, most AI elements            |
+| Wide    | `max-w-3xl` | Tables, sidebars and page sections                       |
+
+A lone button or trigger keeps its own size. The stage centers a demo at the height of its content and never stretches it.
+
 ### Accessibility
 
 - **Reduced Motion**: `prefers-reduced-motion: reduce` shortens CSS animations and transitions globally, and every animated component swaps to a fade (section 7)

@@ -31,7 +31,7 @@ export function Streaming() {
   }, [running]);
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-4">
+    <div className="flex w-full max-w-lg flex-col gap-4">
       <div className="flex items-center gap-2">
         <button
           type="button"

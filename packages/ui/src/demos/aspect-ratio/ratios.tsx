@@ -9,7 +9,7 @@ const ratios = [
 
 export function Ratios() {
   return (
-    <div className="grid w-full max-w-md grid-cols-2 gap-4">
+    <div className="grid w-full max-w-lg grid-cols-2 gap-4">
       {ratios.map((ratio) => (
         <div key={ratio.label} className="flex flex-col gap-1.5">
           <AspectRatio

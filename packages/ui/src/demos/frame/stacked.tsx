@@ -10,7 +10,7 @@ const SERVICES = [
 
 export function Stacked() {
   return (
-    <Frame stacked dense className="max-w-md">
+    <Frame stacked dense className="max-w-lg">
       <Frame.Header>
         <Frame.Title>Services</Frame.Title>
         <Frame.Description>Status across regions, updated every minute.</Frame.Description>

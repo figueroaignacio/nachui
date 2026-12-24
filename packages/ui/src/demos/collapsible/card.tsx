@@ -29,7 +29,7 @@ const incidents = [
 
 export function Card() {
   return (
-    <div className="w-full max-w-md space-y-3">
+    <div className="w-full max-w-lg space-y-3">
       {incidents.map((incident, index) => (
         <Collapsible key={incident.title} variant="card" defaultOpen={index === 0}>
           <Collapsible.Trigger>

@@ -34,7 +34,7 @@ export function Default() {
   return (
     <div
       {...rootProps}
-      className="bg-card h-72 w-full max-w-md overflow-hidden rounded-lg shadow-sm"
+      className="bg-card h-72 w-full max-w-lg overflow-hidden rounded-lg shadow-sm"
     >
       <Conversation className="h-full">
         <Conversation.Content>

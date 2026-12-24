@@ -25,7 +25,7 @@ const causes = [
 
 export function Multiple() {
   return (
-    <Accordion type="multiple" className="w-full max-w-md">
+    <Accordion type="multiple" className="w-full max-w-lg">
       {causes.map((cause) => (
         <Accordion.Item key={cause.value} value={cause.value}>
           <Accordion.Trigger value={cause.value}>{cause.trigger}</Accordion.Trigger>

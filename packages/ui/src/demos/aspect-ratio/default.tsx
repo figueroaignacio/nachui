@@ -2,7 +2,7 @@ import { AspectRatio } from '../../layout/aspect-ratio';
 
 export function Default() {
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-lg">
       <AspectRatio ratio={16 / 9} className="rounded-lg">
         <img src="https://picsum.photos/seed/aspect/960/540" alt="Office at golden hour" />
       </AspectRatio>

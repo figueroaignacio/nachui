@@ -31,7 +31,7 @@ const MILESTONES = [
 
 export function Alternate() {
   return (
-    <Timeline alternate value={2} className="w-full max-w-xl">
+    <Timeline alternate value={2} className="w-full max-w-lg">
       {MILESTONES.map((milestone) => (
         <Timeline.Item key={milestone.step} step={milestone.step}>
           <Timeline.Header>

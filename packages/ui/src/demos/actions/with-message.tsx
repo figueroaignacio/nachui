@@ -8,7 +8,7 @@ const ANSWER = 'Done. I moved the open state up to the root and the region follo
 
 export function WithMessage() {
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-lg">
       <Message>
         <Message.Content>
           <Message.Header>Assistant</Message.Header>

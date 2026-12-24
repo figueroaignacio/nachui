@@ -4,7 +4,7 @@ import { Stack } from '../../layout/stack';
 
 export function Variants() {
   return (
-    <Stack gap="3" className="w-full max-w-md">
+    <Stack gap="3" className="w-full max-w-lg">
       <Flex align="center" justify="between" gap="4" className="bg-muted/50 rounded-lg px-3 py-2">
         <span className="truncate text-sm">Open the command palette</span>
         <KbdGroup>

@@ -9,7 +9,7 @@ export function Default() {
   const { step, playing, rootProps } = usePlayback(4, 1000);
 
   return (
-    <div {...rootProps} className="flex min-h-96 w-full max-w-xl flex-col gap-2">
+    <div {...rootProps} className="flex min-h-96 w-full max-w-lg flex-col gap-2">
       <Subagent defaultOpen status={playing ? 'running' : 'complete'}>
         <Subagent.Header
           name="code-explorer"

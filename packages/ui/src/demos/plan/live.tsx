@@ -25,7 +25,7 @@ export function Live() {
     index < current ? 'complete' : index === current ? 'active' : 'pending';
 
   return (
-    <div className="flex w-full max-w-md flex-col items-start gap-3">
+    <div className="flex w-full max-w-lg flex-col items-start gap-3">
       <Plan>
         <Plan.Header
           title="Fix the failing checkout test"

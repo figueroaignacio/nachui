@@ -14,7 +14,7 @@ export function Default() {
   const [frame, setFrame] = useState<StackFrame | null>(null);
 
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3">
+    <div className="flex w-full max-w-lg flex-col gap-3">
       <StackTrace stack={STACK}>
         <StackTrace.Header>
           <StackTrace.CopyButton />

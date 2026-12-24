@@ -17,7 +17,7 @@ export function Approval() {
   };
 
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-lg">
       <Tool status={status}>
         <Tool.Header name="send_contact_email" description={describe[status]} />
         <Tool.Content>

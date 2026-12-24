@@ -11,7 +11,7 @@ const outline = [
 
 export function Headings() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-4">
+    <div className="flex w-full max-w-lg flex-col gap-4">
       {outline.map((entry) => (
         <Typography key={entry.variant} variant={entry.variant}>
           {entry.text}

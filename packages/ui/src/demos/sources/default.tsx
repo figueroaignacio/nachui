@@ -22,7 +22,7 @@ export function Default() {
   const found = ITEMS.slice(0, step);
 
   return (
-    <div {...rootProps} className="min-h-36 w-full max-w-md">
+    <div {...rootProps} className="min-h-36 w-full max-w-lg">
       <Sources
         getFavicon={googleFavicon}
         count={found.length}

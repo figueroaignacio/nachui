@@ -18,7 +18,7 @@ const features = [
 
 export function Disabled() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-4">
+    <div className="flex w-full max-w-lg flex-col gap-4">
       {features.map((feature) => (
         <div key={feature.id} className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1">

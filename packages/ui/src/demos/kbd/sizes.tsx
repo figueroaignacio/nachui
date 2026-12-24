@@ -32,7 +32,7 @@ const rows: Row[] = [
 
 export function Sizes() {
   return (
-    <Stack gap="3" className="w-full max-w-md">
+    <Stack gap="3" className="w-full max-w-lg">
       {rows.map((row) => (
         <Flex
           key={row.size}

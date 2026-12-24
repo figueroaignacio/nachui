@@ -6,7 +6,7 @@ import { Message } from '../../components/message';
 
 export function Grouped() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-4">
+    <div className="flex w-full max-w-lg flex-col gap-4">
       <Message.Group>
         <Message align="start">
           <Message.Avatar>

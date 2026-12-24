@@ -45,7 +45,7 @@ export function Default() {
   const open = React.useSyncExternalStore(subscribe, readOpen, () => true);
 
   return (
-    <div className="bg-card h-[520px] w-full overflow-hidden rounded-lg shadow-sm">
+    <div className="bg-card h-[520px] w-full max-w-3xl overflow-hidden rounded-lg shadow-sm">
       <Sidebar.Provider
         open={open}
         onOpenChange={writeOpen}

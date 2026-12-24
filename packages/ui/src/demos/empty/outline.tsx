@@ -4,7 +4,7 @@ import { SearchIcon } from '../../icons/search';
 
 export function Outline() {
   return (
-    <Empty variant="outline" className="max-w-md">
+    <Empty variant="outline" className="max-w-lg">
       <Empty.Header>
         <Empty.Media variant="icon">
           <SearchIcon size={24} />

@@ -16,7 +16,7 @@ export function Default() {
   const status: ToolStatus = step < 6 ? 'pending' : step < 30 ? 'running' : 'complete';
 
   return (
-    <div {...rootProps} className="w-full max-w-md">
+    <div {...rootProps} className="w-full max-w-lg">
       <Tool status={status} defaultOpen>
         <Tool.Header name="search_code" description="Finds where a symbol is used" />
         <Tool.Content>

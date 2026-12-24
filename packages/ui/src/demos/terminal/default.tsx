@@ -19,7 +19,7 @@ export function Default() {
   const { step, playing, rootProps } = usePlayback(LINES.length, 380);
 
   return (
-    <div {...rootProps} className="w-full max-w-xl">
+    <div {...rootProps} className="w-full max-w-lg">
       <Terminal
         command="pnpm test src/checkout"
         output={LINES.slice(0, Math.max(step, 1)).join('\n')}

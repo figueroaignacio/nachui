@@ -9,7 +9,7 @@ const sizes = [
 
 export function Sizes() {
   return (
-    <div className="grid w-full max-w-md grid-cols-4 gap-3">
+    <div className="grid w-full max-w-lg grid-cols-4 gap-3">
       {sizes.map((entry) => (
         <div
           key={entry.size}

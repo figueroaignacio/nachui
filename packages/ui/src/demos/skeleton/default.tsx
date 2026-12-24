@@ -4,7 +4,7 @@ const rows = ['first', 'second'];
 
 export function Default() {
   return (
-    <div className="bg-card w-full max-w-md rounded-lg p-4 shadow-sm">
+    <div className="bg-card w-full max-w-lg rounded-lg p-4 shadow-sm">
       <div className="mb-4 flex items-center justify-between">
         <p className="text-sm font-medium">Members</p>
         <Skeleton className="h-4 w-16" />

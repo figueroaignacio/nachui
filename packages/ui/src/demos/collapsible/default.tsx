@@ -11,7 +11,7 @@ const advanced = [
 
 export function Default() {
   return (
-    <div className="bg-card w-full max-w-md space-y-4 rounded-lg p-4 shadow-sm">
+    <div className="bg-card w-full max-w-lg space-y-4 rounded-lg p-4 shadow-sm">
       <div>
         <p className="text-sm font-medium">Build settings</p>
         <p className="text-muted-foreground text-xs">

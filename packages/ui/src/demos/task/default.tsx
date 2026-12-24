@@ -7,7 +7,7 @@ export function Default() {
   const { step, playing, rootProps } = usePlayback(4, 900);
 
   return (
-    <div {...rootProps} className="w-full max-w-md">
+    <div {...rootProps} className="w-full max-w-lg">
       <Task defaultOpen>
         <Task.Trigger
           title={playing ? 'Scanning the component registry' : 'Scanned the component registry'}

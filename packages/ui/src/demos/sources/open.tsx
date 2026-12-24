@@ -4,7 +4,7 @@ import { googleFavicon, Sources } from '../../ai/sources';
 
 export function Open() {
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-lg">
       <Sources defaultOpen getFavicon={googleFavicon}>
         <Sources.Trigger />
         <Sources.Content>

@@ -42,28 +42,30 @@ const endpoints = [
 
 export function Striped() {
   return (
-    <Table>
-      <Table.Caption>Traffic by endpoint over the last 24 hours.</Table.Caption>
-      <Table.Header>
-        <Table.Row>
-          <Table.Head>Endpoint</Table.Head>
-          <Table.Head className="text-right">Requests</Table.Head>
-          <Table.Head className="text-right">Error rate</Table.Head>
-          <Table.Head>Status</Table.Head>
-        </Table.Row>
-      </Table.Header>
-      <Table.Body>
-        {endpoints.map((endpoint, index) => (
-          <Table.Row key={endpoint.route} className={cn(index % 2 === 0 && 'bg-muted/30')}>
-            <Table.Cell className="font-mono font-medium">{endpoint.route}</Table.Cell>
-            <Table.Cell className="text-right tabular-nums">{endpoint.requests}</Table.Cell>
-            <Table.Cell className="text-right tabular-nums">{endpoint.errorRate}</Table.Cell>
-            <Table.Cell>
-              <Badge variant={endpoint.tone}>{endpoint.status}</Badge>
-            </Table.Cell>
+    <div className="w-full max-w-3xl">
+      <Table>
+        <Table.Caption>Traffic by endpoint over the last 24 hours.</Table.Caption>
+        <Table.Header>
+          <Table.Row>
+            <Table.Head>Endpoint</Table.Head>
+            <Table.Head className="text-right">Requests</Table.Head>
+            <Table.Head className="text-right">Error rate</Table.Head>
+            <Table.Head>Status</Table.Head>
           </Table.Row>
-        ))}
-      </Table.Body>
-    </Table>
+        </Table.Header>
+        <Table.Body>
+          {endpoints.map((endpoint, index) => (
+            <Table.Row key={endpoint.route} className={cn(index % 2 === 0 && 'bg-muted/30')}>
+              <Table.Cell className="font-mono font-medium">{endpoint.route}</Table.Cell>
+              <Table.Cell className="text-right tabular-nums">{endpoint.requests}</Table.Cell>
+              <Table.Cell className="text-right tabular-nums">{endpoint.errorRate}</Table.Cell>
+              <Table.Cell>
+                <Badge variant={endpoint.tone}>{endpoint.status}</Badge>
+              </Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    </div>
   );
 }

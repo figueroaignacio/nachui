@@ -4,7 +4,7 @@ import { Confirmation } from '../../ai/confirmation';
 
 export function Default() {
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-lg">
       <Confirmation>
         <Confirmation.Title>Send the weekly report to the whole team?</Confirmation.Title>
         <Confirmation.Description>

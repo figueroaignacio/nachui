@@ -18,7 +18,7 @@ export function Default() {
     index < step ? 'complete' : index === step ? 'active' : 'pending';
 
   return (
-    <div {...rootProps} className="w-full max-w-md">
+    <div {...rootProps} className="w-full max-w-lg">
       <Plan>
         <Plan.Header title="Fix the failing checkout test" completed={step} total={STEPS.length} />
         <Plan.Content>

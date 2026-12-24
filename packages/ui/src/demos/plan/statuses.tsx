@@ -4,7 +4,7 @@ import { Plan } from '../../ai/plan';
 
 export function Statuses() {
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-lg">
       <Plan>
         <Plan.Header title="Fix the failing checkout test" completed={1} total={5} />
         <Plan.Content>

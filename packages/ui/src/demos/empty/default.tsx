@@ -4,7 +4,7 @@ import { FolderIcon } from '../../icons/folder';
 
 export function Default() {
   return (
-    <Empty className="max-w-md">
+    <Empty className="max-w-lg">
       <Empty.Header>
         <Empty.Media variant="icon">
           <FolderIcon size={24} />

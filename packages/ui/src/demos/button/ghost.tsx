@@ -8,7 +8,7 @@ export function Ghost() {
       align="center"
       justify="between"
       gap="2"
-      className="bg-card w-full max-w-md rounded-lg p-2 pl-4 shadow-sm"
+      className="bg-card w-full max-w-lg rounded-lg p-2 pl-4 shadow-sm"
     >
       <div className="min-w-0">
         <p className="truncate text-sm font-medium">q3-roadmap.md</p>

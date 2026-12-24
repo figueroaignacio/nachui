@@ -7,7 +7,7 @@ export function Streaming() {
   const [streaming, setStreaming] = useState(false);
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-4">
+    <div className="flex w-full max-w-lg flex-col gap-4">
       <button
         type="button"
         onClick={() => setStreaming((previous) => !previous)}

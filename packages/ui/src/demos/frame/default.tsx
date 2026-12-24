@@ -5,7 +5,7 @@ import { Frame } from '../../components/frame';
 
 export function Default() {
   return (
-    <Frame className="max-w-md">
+    <Frame className="max-w-lg">
       <Frame.Header>
         <Frame.Title>Workspace</Frame.Title>
         <Frame.Description>Plan and usage for the acme team.</Frame.Description>

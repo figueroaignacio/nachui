@@ -17,7 +17,7 @@ export function Chips() {
   const [files, setFiles] = React.useState(initial);
 
   return (
-    <div className="bg-card flex w-full max-w-md flex-col gap-3 rounded-lg p-3 shadow-sm">
+    <div className="bg-card flex w-full max-w-lg flex-col gap-3 rounded-lg p-3 shadow-sm">
       <Textarea
         aria-label="Message"
         placeholder="Write a message to the payments team"

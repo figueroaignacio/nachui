@@ -31,7 +31,7 @@ const faq = [
 
 export function Default() {
   return (
-    <Accordion type="single" className="w-full max-w-md" defaultValue="seats">
+    <Accordion type="single" className="w-full max-w-lg" defaultValue="seats">
       {faq.map((item) => (
         <Accordion.Item key={item.value} value={item.value}>
           <Accordion.Trigger value={item.value}>{item.question}</Accordion.Trigger>

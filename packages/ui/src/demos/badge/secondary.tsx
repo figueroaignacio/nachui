@@ -13,7 +13,7 @@ const members = [
 
 export function Secondary() {
   return (
-    <Stack gap="4" className="bg-card w-full max-w-md rounded-lg p-4 shadow-sm">
+    <Stack gap="4" className="bg-card w-full max-w-lg rounded-lg p-4 shadow-sm">
       {members.map((member) => (
         <Flex key={member.email} align="center" justify="between" gap="4">
           <Flex align="center" gap="3" className="min-w-0">

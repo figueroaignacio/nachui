@@ -16,53 +16,55 @@ export function WithActions() {
   const [revoked, setRevoked] = useState<string[]>([]);
 
   return (
-    <Table>
-      <Table.Caption>API keys for the storefront-api project.</Table.Caption>
-      <Table.Header>
-        <Table.Row>
-          <Table.Head>Name</Table.Head>
-          <Table.Head>Key</Table.Head>
-          <Table.Head>Status</Table.Head>
-          <Table.Head className="text-right">Actions</Table.Head>
-        </Table.Row>
-      </Table.Header>
-      <Table.Body>
-        {apiKeys.map((apiKey) => {
-          const isRevoked = revoked.includes(apiKey.id);
+    <div className="w-full max-w-3xl">
+      <Table>
+        <Table.Caption>API keys for the storefront-api project.</Table.Caption>
+        <Table.Header>
+          <Table.Row>
+            <Table.Head>Name</Table.Head>
+            <Table.Head>Key</Table.Head>
+            <Table.Head>Status</Table.Head>
+            <Table.Head className="text-right">Actions</Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          {apiKeys.map((apiKey) => {
+            const isRevoked = revoked.includes(apiKey.id);
 
-          return (
-            <Table.Row key={apiKey.id}>
-              <Table.Cell className="font-medium">{apiKey.name}</Table.Cell>
-              <Table.Cell className="font-mono">{apiKey.secret}</Table.Cell>
-              <Table.Cell>
-                {isRevoked ? (
-                  <Badge variant="secondary">Revoked</Badge>
-                ) : (
-                  <span className="flex items-center gap-2">
-                    <Badge variant="success">Active</Badge>
-                    <span className="text-muted-foreground">Used {apiKey.lastUsed}</span>
-                  </span>
-                )}
-              </Table.Cell>
-              <Table.Cell className="text-right">
-                <div className="flex justify-end gap-2">
-                  <Button variant="ghost" className="h-8 px-2 text-xs" disabled={isRevoked}>
-                    Copy
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    className="text-destructive-text h-8 px-2 text-xs"
-                    disabled={isRevoked}
-                    onClick={() => setRevoked((keys) => [...keys, apiKey.id])}
-                  >
-                    Revoke
-                  </Button>
-                </div>
-              </Table.Cell>
-            </Table.Row>
-          );
-        })}
-      </Table.Body>
-    </Table>
+            return (
+              <Table.Row key={apiKey.id}>
+                <Table.Cell className="font-medium">{apiKey.name}</Table.Cell>
+                <Table.Cell className="font-mono">{apiKey.secret}</Table.Cell>
+                <Table.Cell>
+                  {isRevoked ? (
+                    <Badge variant="secondary">Revoked</Badge>
+                  ) : (
+                    <span className="flex items-center gap-2">
+                      <Badge variant="success">Active</Badge>
+                      <span className="text-muted-foreground">Used {apiKey.lastUsed}</span>
+                    </span>
+                  )}
+                </Table.Cell>
+                <Table.Cell className="text-right">
+                  <div className="flex justify-end gap-2">
+                    <Button variant="ghost" className="h-8 px-2 text-xs" disabled={isRevoked}>
+                      Copy
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      className="text-destructive-text h-8 px-2 text-xs"
+                      disabled={isRevoked}
+                      onClick={() => setRevoked((keys) => [...keys, apiKey.id])}
+                    >
+                      Revoke
+                    </Button>
+                  </div>
+                </Table.Cell>
+              </Table.Row>
+            );
+          })}
+        </Table.Body>
+      </Table>
+    </div>
   );
 }

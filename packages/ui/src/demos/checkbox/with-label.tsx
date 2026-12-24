@@ -24,7 +24,7 @@ const alerts = [
 
 export function WithLabel() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-4">
+    <div className="flex w-full max-w-lg flex-col gap-4">
       <p className="text-sm font-medium">Email me when</p>
       {alerts.map((alert) => (
         <div key={alert.id} className="flex items-start gap-2.5">

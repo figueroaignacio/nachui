@@ -23,7 +23,7 @@ export function Default() {
   const queued = ITEMS.slice(step).filter((item) => !removed.includes(item.id));
 
   return (
-    <div {...rootProps} className="w-full max-w-md">
+    <div {...rootProps} className="w-full max-w-lg">
       <Queue>
         <Queue.Section>
           <Queue.SectionTrigger count={queued.length}>Queued</Queue.SectionTrigger>

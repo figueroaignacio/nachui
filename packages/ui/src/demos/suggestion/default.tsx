@@ -15,7 +15,7 @@ export function Default() {
   const { step, rootProps } = usePlayback(SUGGESTIONS.length, 220);
 
   return (
-    <div {...rootProps} className="min-h-9 w-full max-w-md">
+    <div {...rootProps} className="min-h-9 w-full max-w-lg">
       <Suggestion.Group>
         {SUGGESTIONS.slice(0, step).map((suggestion) => (
           <Suggestion key={suggestion} suggestion={suggestion} />

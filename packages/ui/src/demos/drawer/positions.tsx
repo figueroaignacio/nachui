@@ -43,7 +43,7 @@ const panels = [
 
 export function Positions() {
   return (
-    <div className="grid w-full max-w-md grid-cols-2 gap-4">
+    <div className="grid w-full max-w-lg grid-cols-2 gap-4">
       {panels.map((panel) => (
         <Drawer key={panel.side}>
           <Drawer.Trigger variant="outline" className="w-full justify-between gap-2">

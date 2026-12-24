@@ -18,7 +18,7 @@ const preferences = [
 
 export function WithLabel() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-4">
+    <div className="flex w-full max-w-lg flex-col gap-4">
       {preferences.map((preference) => (
         <div key={preference.id} className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1">

@@ -17,7 +17,7 @@ export function Default() {
 
   if (files.length === 0 && !playing) {
     return (
-      <div {...rootProps} className="w-full max-w-md">
+      <div {...rootProps} className="w-full max-w-lg">
         <Attachments>
           <Attachments.Empty>Everything removed, reload the demo to start over</Attachments.Empty>
         </Attachments>
@@ -26,7 +26,7 @@ export function Default() {
   }
 
   return (
-    <div {...rootProps} className="min-h-28 w-full max-w-md">
+    <div {...rootProps} className="min-h-28 w-full max-w-lg">
       <Attachments>
         {files.map((file) => (
           <Attachments.Item

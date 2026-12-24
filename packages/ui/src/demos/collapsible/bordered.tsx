@@ -34,7 +34,7 @@ const usage = [
 
 export function Bordered() {
   return (
-    <div className="w-full max-w-md space-y-3">
+    <div className="w-full max-w-lg space-y-3">
       {usage.map((group, index) => (
         <Collapsible key={group.title} variant="bordered" defaultOpen={index === 0}>
           <Collapsible.Trigger>

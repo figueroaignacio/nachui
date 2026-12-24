@@ -5,7 +5,7 @@ import { PaperclipIcon } from '../../icons/paperclip';
 
 export function Compact() {
   return (
-    <FileUpload className="max-w-md" multiple accept="image/*,.pdf">
+    <FileUpload className="max-w-lg" multiple accept="image/*,.pdf">
       <div className="flex items-center gap-3">
         <FileUpload.Trigger>
           <PaperclipIcon />

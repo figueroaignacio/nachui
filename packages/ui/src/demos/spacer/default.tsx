@@ -9,7 +9,7 @@ import { Spacer } from '../../layout/spacer';
 
 export function Default() {
   return (
-    <Flex align="center" gap="2" className="bg-card w-full max-w-md rounded-lg px-3 py-2 shadow-sm">
+    <Flex align="center" gap="2" className="bg-card w-full max-w-lg rounded-lg px-3 py-2 shadow-sm">
       <span className="px-2 text-sm font-semibold">Northwind</span>
       <Spacer />
       <Button variant="ghost" size="icon" aria-label="Search">

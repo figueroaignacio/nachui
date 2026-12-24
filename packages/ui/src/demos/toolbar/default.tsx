@@ -12,7 +12,7 @@ import { UnderlineIcon } from '../../icons/underline';
 
 export function Default() {
   return (
-    <Toolbar aria-label="Text formatting" className="w-full max-w-md">
+    <Toolbar aria-label="Text formatting" className="w-full max-w-lg">
       <ToggleGroup type="multiple" defaultValue={['bold']} aria-label="Text style">
         <ToggleGroup.Item value="bold" aria-label="Bold">
           <BoldIcon size={16} />

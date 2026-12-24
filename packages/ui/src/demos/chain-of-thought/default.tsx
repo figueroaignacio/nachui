@@ -10,7 +10,7 @@ export function Default() {
     index < step ? 'complete' : index === step ? 'active' : 'pending';
 
   return (
-    <div {...rootProps} className="w-full max-w-md">
+    <div {...rootProps} className="w-full max-w-lg">
       <ChainOfThought defaultOpen>
         <ChainOfThought.Header />
         <ChainOfThought.Content>

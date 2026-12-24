@@ -28,7 +28,7 @@ const products = [
 
 export function Default() {
   return (
-    <NavigationMenu className="min-h-64 items-start">
+    <NavigationMenu>
       <NavigationMenu.Item>
         <NavigationMenu.Trigger className="text-sm">Products</NavigationMenu.Trigger>
         <NavigationMenu.Content>

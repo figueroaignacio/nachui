@@ -5,7 +5,7 @@ import { ImagePlusIcon } from '../../icons/image-plus';
 
 export function Images() {
   return (
-    <FileUpload className="max-w-md" multiple accept="image/*" maxFiles={6}>
+    <FileUpload className="max-w-lg" multiple accept="image/*" maxFiles={6}>
       <FileUpload.Dropzone className="min-h-32">
         <ImagePlusIcon />
         <p className="text-foreground font-medium">Drop images here</p>

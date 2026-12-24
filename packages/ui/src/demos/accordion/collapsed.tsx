@@ -31,7 +31,7 @@ const sections = [
 
 export function Collapsed() {
   return (
-    <Accordion type="single" className="w-full max-w-md">
+    <Accordion type="single" className="w-full max-w-lg">
       {sections.map((section) => (
         <Accordion.Item key={section.value} value={section.value}>
           <Accordion.Trigger value={section.value}>{section.trigger}</Accordion.Trigger>

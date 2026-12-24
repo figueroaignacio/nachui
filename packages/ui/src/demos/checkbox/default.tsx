@@ -8,7 +8,7 @@ const invoices = [
 
 export function Default() {
   return (
-    <div className="bg-card w-full max-w-md rounded-lg shadow-sm">
+    <div className="bg-card w-full max-w-lg rounded-lg shadow-sm">
       {invoices.map((invoice) => (
         <div
           key={invoice.id}

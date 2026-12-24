@@ -3,7 +3,7 @@ import { Section } from '../../layout/section';
 
 export function Centered() {
   return (
-    <Section size="md" bordered className="w-full max-w-2xl">
+    <Section size="md" bordered className="w-full max-w-3xl">
       <Section.Header align="center" spacing="sm">
         <Section.Eyebrow>Pricing</Section.Eyebrow>
         <Section.Title>Pay for what you deploy</Section.Title>

@@ -32,7 +32,7 @@ export function Streaming() {
   }, [count, running]);
 
   return (
-    <div className="flex w-full max-w-xl flex-col items-start gap-3">
+    <div className="flex w-full max-w-lg flex-col items-start gap-3">
       <Terminal
         command="pnpm build"
         output={LINES.slice(0, count).join('\n')}

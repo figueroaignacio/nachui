@@ -41,27 +41,31 @@ const deployments = [
 
 export function Compact() {
   return (
-    <Table>
-      <Table.Header>
-        <Table.Row>
-          <Table.Head className="h-auto py-2 text-xs">Deployment</Table.Head>
-          <Table.Head className="h-auto py-2 text-xs">Branch</Table.Head>
-          <Table.Head className="h-auto py-2 text-xs">Status</Table.Head>
-          <Table.Head className="h-auto py-2 text-right text-xs">Duration</Table.Head>
-        </Table.Row>
-      </Table.Header>
-      <Table.Body>
-        {deployments.map((deployment) => (
-          <Table.Row key={deployment.id}>
-            <Table.Cell className="py-2 font-mono font-medium">{deployment.id}</Table.Cell>
-            <Table.Cell className="text-muted-foreground py-2">{deployment.branch}</Table.Cell>
-            <Table.Cell className="py-2">
-              <Badge variant={deployment.tone}>{deployment.status}</Badge>
-            </Table.Cell>
-            <Table.Cell className="py-2 text-right tabular-nums">{deployment.duration}</Table.Cell>
+    <div className="w-full max-w-3xl">
+      <Table>
+        <Table.Header>
+          <Table.Row>
+            <Table.Head className="h-auto py-2 text-xs">Deployment</Table.Head>
+            <Table.Head className="h-auto py-2 text-xs">Branch</Table.Head>
+            <Table.Head className="h-auto py-2 text-xs">Status</Table.Head>
+            <Table.Head className="h-auto py-2 text-right text-xs">Duration</Table.Head>
           </Table.Row>
-        ))}
-      </Table.Body>
-    </Table>
+        </Table.Header>
+        <Table.Body>
+          {deployments.map((deployment) => (
+            <Table.Row key={deployment.id}>
+              <Table.Cell className="py-2 font-mono font-medium">{deployment.id}</Table.Cell>
+              <Table.Cell className="text-muted-foreground py-2">{deployment.branch}</Table.Cell>
+              <Table.Cell className="py-2">
+                <Badge variant={deployment.tone}>{deployment.status}</Badge>
+              </Table.Cell>
+              <Table.Cell className="py-2 text-right tabular-nums">
+                {deployment.duration}
+              </Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    </div>
   );
 }

@@ -5,7 +5,7 @@ import { CloudUploadIcon } from '../../icons/cloud-upload';
 
 export function Default() {
   return (
-    <FileUpload className="max-w-md" maxSize={5 * 1024 * 1024}>
+    <FileUpload className="max-w-lg" maxSize={5 * 1024 * 1024}>
       <FileUpload.Dropzone>
         <CloudUploadIcon />
         <p className="text-foreground font-medium">Drop a file here or browse your files</p>

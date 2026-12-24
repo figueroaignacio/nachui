@@ -6,7 +6,7 @@ const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, 
 
 export function Async() {
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-lg">
       <Confirmation approvedLabel="Merged into main" deniedLabel="Left open for review">
         <Confirmation.Title>Merge pull request #482 into main?</Confirmation.Title>
         <Confirmation.Description>

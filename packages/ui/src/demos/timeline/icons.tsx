@@ -35,7 +35,7 @@ const STEPS = [
 
 export function Icons() {
   return (
-    <Timeline value={3} className="max-w-md">
+    <Timeline value={3} className="max-w-lg">
       {STEPS.map((item) => (
         <Timeline.Item key={item.step} step={item.step} className="ps-10">
           <Timeline.Header>

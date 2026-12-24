@@ -12,7 +12,7 @@ const regions = [
 
 export function Horizontal() {
   return (
-    <ScrollArea orientation="horizontal" className="w-full max-w-md">
+    <ScrollArea orientation="horizontal" className="w-full max-w-lg">
       <div className="flex gap-3 p-1 pb-3">
         {regions.map((region) => (
           <div

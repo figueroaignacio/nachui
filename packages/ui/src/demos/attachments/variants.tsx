@@ -9,7 +9,7 @@ const FILES: AttachmentData[] = [
 
 export function Variants() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-6">
+    <div className="flex w-full max-w-lg flex-col gap-6">
       {(['grid', 'inline', 'list'] as const).map((variant) => (
         <div key={variant} className="flex flex-col gap-2">
           <span className="text-muted-foreground font-mono text-[11px]">{variant}</span>

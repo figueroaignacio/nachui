@@ -4,7 +4,7 @@ import { Subagent } from '../../ai/subagent';
 
 export function Statuses() {
   return (
-    <div className="flex w-full max-w-xl flex-col gap-2">
+    <div className="flex w-full max-w-lg flex-col gap-2">
       <Subagent status="pending" defaultOpen={false}>
         <Subagent.Header name="docs-writer" task="Update the checkout docs" meta="After the fix" />
         <Subagent.Content>

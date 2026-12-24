@@ -31,7 +31,7 @@ const EVENTS = [
 
 export function Default() {
   return (
-    <Timeline value={2} className="max-w-md">
+    <Timeline value={2} className="max-w-lg">
       {EVENTS.map((event) => (
         <Timeline.Item key={event.step} step={event.step}>
           <Timeline.Header>

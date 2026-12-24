@@ -20,7 +20,7 @@ export function Both() {
     <ScrollArea
       orientation="both"
       type="always"
-      className="bg-card h-56 w-full max-w-md rounded-lg shadow-sm"
+      className="bg-card h-56 w-full max-w-lg rounded-lg shadow-sm"
     >
       <table className="w-max min-w-full text-left text-sm">
         <thead className="bg-muted/60 text-muted-foreground sticky top-0 text-xs">

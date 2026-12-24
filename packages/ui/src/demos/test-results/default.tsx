@@ -10,7 +10,7 @@ export function Default() {
   const finished = step >= 3;
 
   return (
-    <div {...rootProps} className="min-h-96 w-full max-w-xl">
+    <div {...rootProps} className="min-h-96 w-full max-w-lg">
       <TestResults
         summary={{
           passed: PASSED[step] ?? 12,

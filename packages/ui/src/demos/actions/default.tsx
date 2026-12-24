@@ -15,7 +15,7 @@ export function Default() {
   const [vote, setVote] = useState<'up' | 'down' | null>(null);
 
   return (
-    <div {...rootProps} className="flex min-h-28 w-full max-w-md flex-col gap-2">
+    <div {...rootProps} className="flex min-h-28 w-full max-w-lg flex-col gap-2">
       <p className="text-foreground/90 text-sm leading-relaxed">
         <StreamText text={WORDS.slice(0, step).join(' ')} />
       </p>

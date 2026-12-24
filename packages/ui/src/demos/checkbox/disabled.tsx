@@ -18,7 +18,7 @@ const policies = [
 
 export function Disabled() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-4">
+    <div className="flex w-full max-w-lg flex-col gap-4">
       <p className="text-sm font-medium">Workspace security</p>
       {policies.map((policy) => (
         <div key={policy.id} className="flex items-start gap-2.5">

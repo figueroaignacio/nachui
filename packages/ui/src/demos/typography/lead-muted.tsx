@@ -2,7 +2,7 @@ import { Typography } from '../../components/typography';
 
 export function LeadMuted() {
   return (
-    <article className="flex w-full max-w-md flex-col gap-3">
+    <article className="flex w-full max-w-lg flex-col gap-3">
       <Typography variant="h3">Rebuilding search on a small budget</Typography>
       <Typography variant="muted">By Lucia Mendez, 6 min read, updated Mar 14</Typography>
       <Typography variant="lead">

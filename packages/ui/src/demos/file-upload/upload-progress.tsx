@@ -40,7 +40,7 @@ function UploadRow({ file }: { file: FileWithPreview }) {
 
 export function UploadProgress() {
   return (
-    <FileUpload className="max-w-md" multiple maxFiles={4}>
+    <FileUpload className="max-w-lg" multiple maxFiles={4}>
       <FileUpload.Dropzone>
         <CloudUploadIcon />
         <p className="text-foreground font-medium">Drop files to start uploading</p>

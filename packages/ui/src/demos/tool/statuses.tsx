@@ -4,7 +4,7 @@ import { Tool } from '../../ai/tool';
 
 export function Statuses() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-3">
+    <div className="flex w-full max-w-lg flex-col gap-3">
       <Tool status="pending">
         <Tool.Header name="analyze_job_description" description="Starts after the previous call" />
         <Tool.Content>

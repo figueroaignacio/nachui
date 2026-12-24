@@ -6,7 +6,7 @@ import { CloudUploadIcon } from '../../icons/cloud-upload';
 export function Multiple() {
   return (
     <FileUpload
-      className="max-w-md"
+      className="max-w-lg"
       multiple
       maxFiles={3}
       maxSize={2 * 1024 * 1024}

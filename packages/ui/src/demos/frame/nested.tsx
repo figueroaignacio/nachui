@@ -3,7 +3,7 @@ import { Frame } from '../../components/frame';
 
 export function Nested() {
   return (
-    <Frame className="max-w-md">
+    <Frame className="max-w-lg">
       <Frame.Header>
         <Frame.Title>Production</Frame.Title>
         <Frame.Description>Everything deployed from the main branch.</Frame.Description>

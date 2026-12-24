@@ -4,7 +4,7 @@ import { Task } from '../../ai/task';
 
 export function Statuses() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-4">
+    <div className="flex w-full max-w-lg flex-col gap-4">
       <Task defaultOpen={false}>
         <Task.Trigger title="Read the docs" status="complete" />
         <Task.Content>

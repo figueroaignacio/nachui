@@ -5,7 +5,7 @@ const frame = 'bg-hatch h-24 w-full rounded-lg p-1.5';
 
 export function Axis() {
   return (
-    <div className="grid w-full max-w-md grid-cols-1 gap-4 sm:grid-cols-3">
+    <div className="grid w-full max-w-lg grid-cols-1 gap-4 sm:grid-cols-3">
       <div className="flex flex-col gap-1.5">
         <Center className={frame}>
           <span className={chip}>both</span>

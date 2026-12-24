@@ -11,7 +11,7 @@ export function Default() {
   const { step, rootProps } = usePlayback(3, 800);
 
   return (
-    <div {...rootProps} className="flex min-h-40 w-full max-w-md flex-col gap-3">
+    <div {...rootProps} className="flex min-h-40 w-full max-w-lg flex-col gap-3">
       <Message align="end">
         <Message.Content>
           <Bubble>
