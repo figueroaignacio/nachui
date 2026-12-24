@@ -121,7 +121,7 @@ export function DemoStage({
       <div
         data-stage-shell
         data-stage-mode={mode}
-        className="grid min-w-0 gap-2.5 transition-[grid-template-columns] duration-300 ease-out motion-reduce:transition-none lg:grid-cols-[minmax(0,1fr)_0rem] lg:gap-x-0 lg:data-[stage-mode=code]:grid-cols-[minmax(0,1fr)_minmax(0,44%)] lg:data-[stage-mode=code]:gap-x-2.5"
+        className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2.5 transition-[grid-template-columns] duration-300 ease-out motion-reduce:transition-none lg:grid-cols-[minmax(0,1fr)_0rem] lg:gap-x-0 lg:data-[stage-mode=code]:grid-cols-[minmax(0,1fr)_minmax(0,44%)] lg:data-[stage-mode=code]:gap-x-2.5"
       >
         <section
           aria-label={t('label', { title })}
@@ -174,9 +174,11 @@ export function DemoStage({
           <div
             ref={setDemoBox}
             data-no-select
-            className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-6 *:min-w-0 sm:p-10"
+            className="flex min-h-0 flex-1 overflow-auto p-6 sm:p-10"
           >
-            {defaultDemo}
+            <div className="m-auto flex w-full min-w-0 items-center justify-center *:min-w-0">
+              {defaultDemo}
+            </div>
           </div>
           <PlayButton
             container={demoBox}

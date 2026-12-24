@@ -41,7 +41,7 @@ export function ExportPanel({ preset, theme, css, dirty }: ExportPanelProps) {
         {t('heading')}
       </h2>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="bg-card flex flex-col gap-3 rounded-lg p-4 shadow-sm">
           <h3 className="text-foreground text-sm font-medium">{t('cli')}</h3>
           {dirty ? (

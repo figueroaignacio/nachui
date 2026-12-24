@@ -114,7 +114,7 @@ export function DocActions({
         <Button
           variant="outline"
           size="sm"
-          className="h-8 gap-2 rounded-s-md border-e-0 px-4"
+          className="h-8 gap-2 rounded-s-md border-e-0 px-3 sm:px-4"
           onClick={handleExplain}
           leftIcon={<SparklesIcon size={14} aria-hidden="true" />}
         >
@@ -124,7 +124,7 @@ export function DocActions({
       <Button
         variant="outline"
         size="sm"
-        className={cn('h-8 gap-2 border-e-0 px-4', hideExplain && 'rounded-s-md')}
+        className={cn('h-8 gap-2 border-e-0 px-3 sm:px-4', hideExplain && 'rounded-s-md')}
         onClick={copyMarkdown}
         leftIcon={isCopied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
       >
