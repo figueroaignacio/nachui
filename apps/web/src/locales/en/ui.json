@@ -5,9 +5,6 @@
       "href": "/docs"
     }
   ],
-  "componentGrid": {
-    "wip": "More components on the way"
-  },
   "elementsMenu": {
     "label": "Product",
     "items": [
@@ -27,7 +24,7 @@
         "href": "/docs/elements/ai"
       },
       {
-        "title": "Catalog",
+        "title": "All components",
         "description": "Every component, AI element and icon, running live on one page.",
         "href": "/components"
       },

@@ -106,7 +106,7 @@ export function FittedDemo({
         className="absolute top-1/2 left-1/2 flex items-center justify-center"
         style={{ width: stageWidth, transform: `translate(-50%, -50%) scale(${scale})` }}
       >
-        <div ref={contentRef} className="flex max-w-full justify-center">
+        <div ref={contentRef} className="flex w-full justify-center">
           <DemoBoundary>
             <Demo />
           </DemoBoundary>

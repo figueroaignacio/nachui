@@ -44,8 +44,7 @@
         {
           "title": "Actions",
           "href": "/docs/elements/ai/actions",
-          "description": "The row of copy, retry and feedback buttons under an answer.",
-          "badge": "updated"
+          "description": "The row of copy, retry and feedback buttons under an answer."
         },
         {
           "title": "Attachments",
@@ -60,8 +59,7 @@
         {
           "title": "Checkpoint",
           "href": "/docs/elements/ai/checkpoint",
-          "description": "A point in the conversation to go back to, before the agent changed things.",
-          "badge": "new"
+          "description": "A point in the conversation to go back to, before the agent changed things."
         },
         {
           "title": "Code Block",
@@ -71,8 +69,7 @@
         {
           "title": "Confirmation",
           "href": "/docs/elements/ai/confirmation",
-          "description": "Ask the reader to approve or deny an action before the agent runs it.",
-          "badge": "new"
+          "description": "Ask the reader to approve or deny an action before the agent runs it."
         },
         {
           "title": "Context",
@@ -87,26 +84,22 @@
         {
           "title": "File Tree",
           "href": "/docs/elements/ai/file-tree",
-          "description": "The files an agent changed, with what happened to each one.",
-          "badge": "new"
+          "description": "The files an agent changed, with what happened to each one."
         },
         {
           "title": "Inline Citation",
           "href": "/docs/elements/ai/inline-citation",
-          "description": "A source inside the sentence it supports, one hover or tap away.",
-          "badge": "new"
+          "description": "A source inside the sentence it supports, one hover or tap away."
         },
         {
           "title": "Model Selector",
           "href": "/docs/elements/ai/model-selector",
-          "description": "A compact menu to pick the model, or how hard it thinks, next to the prompt.",
-          "badge": "new"
+          "description": "A compact menu to pick the model, or how hard it thinks, next to the prompt."
         },
         {
           "title": "Plan",
           "href": "/docs/elements/ai/plan",
-          "description": "The steps an agent means to take and how far it got.",
-          "badge": "new"
+          "description": "The steps an agent means to take and how far it got."
         },
         {
           "title": "Prompt Input",
@@ -116,8 +109,7 @@
         {
           "title": "Queue",
           "href": "/docs/elements/ai/queue",
-          "description": "What is lined up for the agent and what it already did.",
-          "badge": "new"
+          "description": "What is lined up for the agent and what it already did."
         },
         {
           "title": "Reasoning",
@@ -142,14 +134,12 @@
         {
           "title": "Stack Trace",
           "href": "/docs/elements/ai/stack-trace",
-          "description": "An error with its call stack, app frames first.",
-          "badge": "new"
+          "description": "An error with its call stack, app frames first."
         },
         {
           "title": "Subagent",
           "href": "/docs/elements/ai/subagent",
-          "description": "Work handed to another agent, folded into one row.",
-          "badge": "new"
+          "description": "Work handed to another agent, folded into one row."
         },
         {
           "title": "Suggestion",
@@ -164,20 +154,17 @@
         {
           "title": "Terminal",
           "href": "/docs/elements/ai/terminal",
-          "description": "A command and its output, live while it streams.",
-          "badge": "new"
+          "description": "A command and its output, live while it streams."
         },
         {
           "title": "Test Results",
           "href": "/docs/elements/ai/test-results",
-          "description": "A test run at a glance, failures open first.",
-          "badge": "new"
+          "description": "A test run at a glance, failures open first."
         },
         {
           "title": "Tool",
           "href": "/docs/elements/ai/tool",
-          "description": "A tool call with its status, input and output, folded into a card.",
-          "badge": "updated"
+          "description": "A tool call with its status, input and output, folded into a card."
         }
       ]
     },
@@ -193,8 +180,7 @@
         {
           "title": "Alert Dialog",
           "href": "/docs/elements/ui/alert-dialog",
-          "description": "Ask before something destructive, with Cancel focused first and async actions that wait.",
-          "badge": "new"
+          "description": "Asks before something destructive. Cancel gets focus first, and async actions wait."
         },
         {
           "title": "Attachment",
@@ -229,13 +215,12 @@
         {
           "title": "Button",
           "href": "/docs/elements/ui/button",
-          "description": "Starts an action, with variants by importance and sizes."
+          "description": "Starts an action. Six variants by importance, and a loading state."
         },
         {
           "title": "Calendar",
           "href": "/docs/elements/ui/calendar",
-          "description": "A month grid for picking a day or a range, with full keyboard support.",
-          "badge": "new"
+          "description": "A month grid for picking a day or a range, with full keyboard support."
         },
         {
           "title": "Callout",
@@ -260,8 +245,7 @@
         {
           "title": "Combobox",
           "href": "/docs/elements/ui/combobox",
-          "description": "Text input with a filtered list. Single or multiple picks, creatable and async.",
-          "badge": "new"
+          "description": "Text input with a filtered list. Single or multiple picks, creatable and async."
         },
         {
           "title": "Command",
@@ -276,8 +260,7 @@
         {
           "title": "Date Picker",
           "href": "/docs/elements/ui/date-picker",
-          "description": "A form field that opens a calendar in a popover, for a day or a range.",
-          "badge": "new"
+          "description": "A form field that opens a calendar in a popover, for a day or a range."
         },
         {
           "title": "Dialog",
@@ -293,7 +276,8 @@
           "title": "Drawer",
           "href": "/docs/elements/ui/drawer",
           "badge": "updated",
-          "description": "A panel that slides in from the edge of the screen to display supplementary content."
+          "description": "A panel that slides in from an edge and closes with a drag. Made for touch screens.",
+          "since": "2026-12-11"
         },
         {
           "title": "Dropdown Menu",
@@ -318,8 +302,7 @@
         {
           "title": "Form",
           "href": "/docs/elements/ui/form",
-          "description": "Form state on top of Field with native and zod validation, an error summary and server errors.",
-          "badge": "new"
+          "description": "Form state on top of Field with native and zod validation, an error summary and server errors."
         },
         {
           "title": "Frame",
@@ -339,13 +322,12 @@
         {
           "title": "Input",
           "href": "/docs/elements/ui/input",
-          "description": "A text input field with label, error handling, icon slots, and size variants."
+          "description": "A text field with a label, an error message, icons and three sizes."
         },
         {
           "title": "Input OTP",
           "href": "/docs/elements/ui/input-otp",
-          "description": "One-time code input with one slot per character, SMS autofill and paste.",
-          "badge": "new"
+          "description": "One-time code input with one slot per character, SMS autofill and paste."
         },
         {
           "title": "Kbd",
@@ -360,8 +342,7 @@
         {
           "title": "Menubar",
           "href": "/docs/elements/ui/menubar",
-          "description": "A row of menus like the top of a desktop app, with one tab stop and full keyboard support.",
-          "badge": "new"
+          "description": "A row of menus like the top of a desktop app, with one tab stop and full keyboard support."
         },
         {
           "title": "Message",
@@ -376,7 +357,6 @@
         {
           "title": "Number Field",
           "href": "/docs/elements/ui/number-field",
-          "badge": "new",
           "description": "Type or step through a number. Locale aware formatting, limits and form support."
         },
         {
@@ -413,7 +393,8 @@
           "title": "Scroll Area",
           "href": "/docs/elements/ui/scroll-area",
           "description": "A scrollable region with a custom, theme-aware scrollbar.",
-          "badge": "updated"
+          "badge": "updated",
+          "since": "2026-12-11"
         },
         {
           "title": "Select",
@@ -433,8 +414,7 @@
         {
           "title": "Sidebar",
           "href": "/docs/elements/ui/sidebar",
-          "description": "App shell navigation that collapses offcanvas or to an icon rail and turns into a sheet on mobile.",
-          "badge": "new"
+          "description": "App shell navigation that collapses offcanvas or to an icon rail and turns into a sheet on mobile."
         },
         {
           "title": "Skeleton",
@@ -444,8 +424,7 @@
         {
           "title": "Slider",
           "href": "/docs/elements/ui/slider",
-          "description": "Pick a value or a range by dragging. Works with pointer, keyboard and forms.",
-          "badge": "new"
+          "description": "Pick a value or a range by dragging. Works with pointer, keyboard and forms."
         },
         {
           "title": "Spinner",
@@ -461,7 +440,8 @@
           "title": "Swipe Item",
           "href": "/docs/elements/ui/swipe-item",
           "badge": "new",
-          "description": "A row a finger swipes to archive or delete, with the same action on a visible button."
+          "description": "A row a finger swipes to archive or delete, with the same action on a visible button.",
+          "since": "2026-12-11"
         },
         {
           "title": "Switch",
@@ -472,13 +452,15 @@
           "title": "Table",
           "href": "/docs/elements/ui/table",
           "description": "Rows and columns of data, with scroll hints when it is wider than the page.",
-          "badge": "updated"
+          "badge": "updated",
+          "since": "2026-12-11"
         },
         {
           "title": "Tabs",
           "href": "/docs/elements/ui/tabs",
           "description": "Switch between views of the same subject without leaving the page.",
-          "badge": "updated"
+          "badge": "updated",
+          "since": "2026-12-11"
         },
         {
           "title": "Textarea",
@@ -494,30 +476,28 @@
           "title": "Toast",
           "href": "/docs/elements/ui/toast",
           "badge": "updated",
-          "description": "A notification system with stackable toasts, variants, and auto-dismiss."
+          "description": "A short notice that stacks in a corner and leaves on its own.",
+          "since": "2026-12-11"
         },
         {
           "title": "Toggle",
           "href": "/docs/elements/ui/toggle",
-          "description": "A two-state button that turns a setting on or off.",
-          "badge": "new"
+          "description": "A button with two states that turns a setting on or off."
         },
         {
           "title": "Toggle Group",
           "href": "/docs/elements/ui/toggle-group",
-          "description": "A set of toggles with single or multiple selection and arrow key navigation.",
-          "badge": "new"
+          "description": "A set of toggles where you pick one or several and move with the arrow keys."
         },
         {
           "title": "Toolbar",
           "href": "/docs/elements/ui/toolbar",
-          "description": "Groups related controls behind a single tab stop with arrow key navigation.",
-          "badge": "new"
+          "description": "Groups related controls behind a single tab stop with arrow key navigation."
         },
         {
           "title": "Tooltip",
           "href": "/docs/elements/ui/tooltip",
-          "description": "A popup that displays contextual information associated with an element when it receives keyboard focus or when the user hovers over it with the mouse."
+          "description": "A short hint that shows when you hover or focus an element."
         },
         {
           "title": "Tree",
@@ -527,7 +507,7 @@
         {
           "title": "Typography",
           "href": "/docs/elements/ui/typography",
-          "description": "A polymorphic text component for headings, paragraphs, and inline styles."
+          "description": "Headings, paragraphs, lead text and inline code with one consistent style."
         }
       ]
     },
@@ -589,8 +569,7 @@
         {
           "title": "All icons",
           "href": "/docs/elements/icons",
-          "description": "Search, filter and copy every icon in the set.",
-          "badge": "new"
+          "description": "Search, filter and copy every icon in the set."
         }
       ]
     },
@@ -622,7 +601,8 @@
           "title": "MCP server",
           "href": "/docs/concepts/mcp",
           "description": "Browse and add components from your agent.",
-          "badge": "updated"
+          "badge": "updated",
+          "since": "2026-12-12"
         },
         {
           "title": "llms.txt",
@@ -734,7 +714,7 @@
     "overview": "Overview",
     "hide": "Hide sidebar",
     "show": "Show sidebar",
-    "catalog": "Catalog"
+    "catalog": "All components"
   },
   "componentsList": {
     "emptyTitle": "No components found",

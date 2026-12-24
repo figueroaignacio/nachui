@@ -1,6 +1,5 @@
-import { ComponentGrid } from '@/components/common/component-grid';
 import { CatalogTile } from '@/features/catalog/components/catalog-tile';
-import { CATALOG_FAMILIES, buildCatalogEntries } from '@/features/catalog/lib/catalog';
+import { buildCatalogEntries } from '@/features/catalog/lib/catalog';
 import { getSidebarPreviews } from '@/lib/sidebar-previews';
 import { useDocsSections } from '@/hooks/use-docs-sections';
 import { ContentRepository } from '@/lib/content-repository';
@@ -23,10 +22,6 @@ export function ComponentsList({ section = 'ui' }: { section?: string }) {
         </Empty.Header>
       </Empty>
     );
-  }
-
-  if (!(CATALOG_FAMILIES as readonly string[]).includes(id)) {
-    return <ComponentGrid items={match.items} className="mt-6" />;
   }
 
   const previews = getSidebarPreviews(ContentRepository.getDocs(), locale);

@@ -44,8 +44,7 @@
         {
           "title": "Actions",
           "href": "/docs/elements/ai/actions",
-          "description": "La fila de botones de copiar, reintentar y feedback debajo de una respuesta.",
-          "badge": "updated"
+          "description": "La fila de botones de copiar, reintentar y feedback debajo de una respuesta."
         },
         {
           "title": "Attachments",
@@ -60,8 +59,7 @@
         {
           "title": "Checkpoint",
           "href": "/docs/elements/ai/checkpoint",
-          "description": "Un punto de la conversación al que volver, antes de que el agente cambiara cosas.",
-          "badge": "new"
+          "description": "Un punto de la conversación al que volver, antes de que el agente cambiara cosas."
         },
         {
           "title": "Code Block",
@@ -71,8 +69,7 @@
         {
           "title": "Confirmation",
           "href": "/docs/elements/ai/confirmation",
-          "description": "Pedir que se apruebe o rechace una acción antes de que el agente la ejecute.",
-          "badge": "new"
+          "description": "Pedir que se apruebe o rechace una acción antes de que el agente la ejecute."
         },
         {
           "title": "Context",
@@ -87,26 +84,22 @@
         {
           "title": "File Tree",
           "href": "/docs/elements/ai/file-tree",
-          "description": "Los archivos que cambió un agente y qué le pasó a cada uno.",
-          "badge": "new"
+          "description": "Los archivos que cambió un agente y qué le pasó a cada uno."
         },
         {
           "title": "Inline Citation",
           "href": "/docs/elements/ai/inline-citation",
-          "description": "Una fuente dentro de la oración que respalda, a un hover o un toque.",
-          "badge": "new"
+          "description": "Una fuente dentro de la oración que respalda, a un hover o un toque."
         },
         {
           "title": "Model Selector",
           "href": "/docs/elements/ai/model-selector",
-          "description": "Un menú compacto para elegir el modelo, o cuánto piensa, al lado del prompt.",
-          "badge": "new"
+          "description": "Un menú compacto para elegir el modelo, o cuánto piensa, al lado del prompt."
         },
         {
           "title": "Plan",
           "href": "/docs/elements/ai/plan",
-          "description": "Los pasos que piensa dar un agente y cuánto avanzó.",
-          "badge": "new"
+          "description": "Los pasos que piensa dar un agente y cuánto avanzó."
         },
         {
           "title": "Prompt Input",
@@ -116,8 +109,7 @@
         {
           "title": "Queue",
           "href": "/docs/elements/ai/queue",
-          "description": "Lo que el agente tiene en fila y lo que ya hizo.",
-          "badge": "new"
+          "description": "Lo que el agente tiene en fila y lo que ya hizo."
         },
         {
           "title": "Reasoning",
@@ -142,14 +134,12 @@
         {
           "title": "Stack Trace",
           "href": "/docs/elements/ai/stack-trace",
-          "description": "Un error con su pila de llamadas, primero el código de la app.",
-          "badge": "new"
+          "description": "Un error con su pila de llamadas, primero el código de la app."
         },
         {
           "title": "Subagent",
           "href": "/docs/elements/ai/subagent",
-          "description": "Trabajo que se le pasó a otro agente, plegado en una fila.",
-          "badge": "new"
+          "description": "Trabajo que se le pasó a otro agente, plegado en una fila."
         },
         {
           "title": "Suggestion",
@@ -164,20 +154,17 @@
         {
           "title": "Terminal",
           "href": "/docs/elements/ai/terminal",
-          "description": "Un comando y su salida, en vivo mientras llega.",
-          "badge": "new"
+          "description": "Un comando y su salida, en vivo mientras llega."
         },
         {
           "title": "Test Results",
           "href": "/docs/elements/ai/test-results",
-          "description": "Una corrida de tests de un vistazo, con las fallas primero.",
-          "badge": "new"
+          "description": "Una corrida de tests de un vistazo, con las fallas primero."
         },
         {
           "title": "Tool",
           "href": "/docs/elements/ai/tool",
-          "description": "Una llamada a herramienta con su estado, entrada y salida, plegada en una tarjeta.",
-          "badge": "updated"
+          "description": "Una llamada a herramienta con su estado, entrada y salida, plegada en una tarjeta."
         }
       ]
     },
@@ -193,8 +180,7 @@
         {
           "title": "Alert Dialog",
           "href": "/docs/elements/ui/alert-dialog",
-          "description": "Preguntar antes de algo destructivo, con Cancelar enfocado primero y acciones async que esperan.",
-          "badge": "new"
+          "description": "Pregunta antes de algo destructivo. Cancelar recibe el foco primero y las acciones async esperan."
         },
         {
           "title": "Attachment",
@@ -229,13 +215,12 @@
         {
           "title": "Button",
           "href": "/docs/elements/ui/button",
-          "description": "Inicia una acción, con variantes según su importancia y tamaños."
+          "description": "Inicia una acción. Seis variantes según la importancia y un estado de carga."
         },
         {
           "title": "Calendar",
           "href": "/docs/elements/ui/calendar",
-          "description": "Una grilla mensual para elegir un día o un rango, con soporte completo de teclado.",
-          "badge": "new"
+          "description": "Una grilla mensual para elegir un día o un rango, con soporte completo de teclado."
         },
         {
           "title": "Callout",
@@ -260,8 +245,7 @@
         {
           "title": "Combobox",
           "href": "/docs/elements/ui/combobox",
-          "description": "Campo de texto con lista filtrada. Selección simple o múltiple, creable y asíncrona.",
-          "badge": "new"
+          "description": "Campo de texto con lista filtrada. Selección simple o múltiple, creable y asíncrona."
         },
         {
           "title": "Command",
@@ -276,8 +260,7 @@
         {
           "title": "Date Picker",
           "href": "/docs/elements/ui/date-picker",
-          "description": "Un campo de formulario que abre un calendario en un popover, para un día o un rango.",
-          "badge": "new"
+          "description": "Un campo de formulario que abre un calendario en un popover, para un día o un rango."
         },
         {
           "title": "Dialog",
@@ -293,7 +276,8 @@
           "title": "Drawer",
           "href": "/docs/elements/ui/drawer",
           "badge": "updated",
-          "description": "Un panel que se desliza desde el borde de la pantalla para mostrar contenido complementario."
+          "description": "Un panel que entra desde un borde y se cierra arrastrándolo. Pensado para pantallas táctiles.",
+          "since": "2026-12-11"
         },
         {
           "title": "Dropdown Menu",
@@ -318,8 +302,7 @@
         {
           "title": "Form",
           "href": "/docs/elements/ui/form",
-          "description": "Estado de formulario sobre Field con validación nativa y zod, resumen de errores y errores del servidor.",
-          "badge": "new"
+          "description": "Estado de formulario sobre Field con validación nativa y zod, resumen de errores y errores del servidor."
         },
         {
           "title": "Frame",
@@ -339,13 +322,12 @@
         {
           "title": "Input",
           "href": "/docs/elements/ui/input",
-          "description": "Un campo de texto con label, manejo de errores, slots de íconos y variantes de tamaño."
+          "description": "Un campo de texto con label, mensaje de error, íconos y tres tamaños."
         },
         {
           "title": "Input OTP",
           "href": "/docs/elements/ui/input-otp",
-          "description": "Campo para códigos de un solo uso, una casilla por carácter, con autocompletado de SMS y pegado.",
-          "badge": "new"
+          "description": "Campo para códigos de un solo uso, una casilla por carácter, con autocompletado de SMS y pegado."
         },
         {
           "title": "Kbd",
@@ -360,8 +342,7 @@
         {
           "title": "Menubar",
           "href": "/docs/elements/ui/menubar",
-          "description": "Una fila de menús como la de una app de escritorio, con un solo tab stop y teclado completo.",
-          "badge": "new"
+          "description": "Una fila de menús como la de una app de escritorio, con un solo tab stop y teclado completo."
         },
         {
           "title": "Message",
@@ -376,7 +357,6 @@
         {
           "title": "Number Field",
           "href": "/docs/elements/ui/number-field",
-          "badge": "new",
           "description": "Escribí un número o movelo de a pasos. Formato según el idioma, límites y soporte para formularios."
         },
         {
@@ -413,7 +393,8 @@
           "title": "Scroll Area",
           "href": "/docs/elements/ui/scroll-area",
           "description": "Una región con scroll y una barra propia acorde al tema.",
-          "badge": "updated"
+          "badge": "updated",
+          "since": "2026-12-11"
         },
         {
           "title": "Select",
@@ -433,8 +414,7 @@
         {
           "title": "Sidebar",
           "href": "/docs/elements/ui/sidebar",
-          "description": "Navegación lateral que se oculta o queda como riel de íconos y en mobile se abre como sheet.",
-          "badge": "new"
+          "description": "Navegación lateral que se oculta o queda como riel de íconos y en mobile se abre como sheet."
         },
         {
           "title": "Skeleton",
@@ -444,8 +424,7 @@
         {
           "title": "Slider",
           "href": "/docs/elements/ui/slider",
-          "description": "Elegí un valor o un rango arrastrando. Funciona con puntero, teclado y formularios.",
-          "badge": "new"
+          "description": "Elegí un valor o un rango arrastrando. Funciona con puntero, teclado y formularios."
         },
         {
           "title": "Spinner",
@@ -461,7 +440,8 @@
           "title": "Swipe Item",
           "href": "/docs/elements/ui/swipe-item",
           "badge": "new",
-          "description": "Una fila que se desliza con el dedo para archivar o eliminar, con la misma acción en un botón visible."
+          "description": "Una fila que se desliza con el dedo para archivar o eliminar, con la misma acción en un botón visible.",
+          "since": "2026-12-11"
         },
         {
           "title": "Switch",
@@ -472,13 +452,15 @@
           "title": "Table",
           "href": "/docs/elements/ui/table",
           "description": "Filas y columnas de datos, con indicadores de scroll cuando es más ancha que la página.",
-          "badge": "updated"
+          "badge": "updated",
+          "since": "2026-12-11"
         },
         {
           "title": "Tabs",
           "href": "/docs/elements/ui/tabs",
           "description": "Cambiá entre vistas del mismo tema sin salir de la página.",
-          "badge": "updated"
+          "badge": "updated",
+          "since": "2026-12-11"
         },
         {
           "title": "Textarea",
@@ -494,30 +476,28 @@
           "title": "Toast",
           "href": "/docs/elements/ui/toast",
           "badge": "updated",
-          "description": "Un sistema de notificaciones apilables con variantes y auto-dismiss."
+          "description": "Un aviso corto que se apila en una esquina y se va solo.",
+          "since": "2026-12-11"
         },
         {
           "title": "Toggle",
           "href": "/docs/elements/ui/toggle",
-          "description": "Un botón de dos estados que prende o apaga una opción.",
-          "badge": "new"
+          "description": "Un botón de dos estados que prende o apaga una opción."
         },
         {
           "title": "Toggle Group",
           "href": "/docs/elements/ui/toggle-group",
-          "description": "Un conjunto de toggles con selección simple o múltiple y navegación con flechas.",
-          "badge": "new"
+          "description": "Un conjunto de toggles donde elegís uno o varios y te movés con las flechas."
         },
         {
           "title": "Toolbar",
           "href": "/docs/elements/ui/toolbar",
-          "description": "Agrupa controles relacionados en una sola parada de Tab con navegación con flechas.",
-          "badge": "new"
+          "description": "Agrupa controles relacionados en una sola parada de Tab con navegación con flechas."
         },
         {
           "title": "Tooltip",
           "href": "/docs/elements/ui/tooltip",
-          "description": "Un popup que muestra información contextual asociada a un elemento."
+          "description": "Una pista corta que aparece al pasar el cursor o enfocar un elemento."
         },
         {
           "title": "Tree",
@@ -527,7 +507,7 @@
         {
           "title": "Typography",
           "href": "/docs/elements/ui/typography",
-          "description": "Un componente de texto polimórfico para encabezados, párrafos y estilos en línea."
+          "description": "Títulos, párrafos, texto destacado y código en línea con un mismo estilo."
         }
       ]
     },
@@ -589,8 +569,7 @@
         {
           "title": "Todos los íconos",
           "href": "/docs/elements/icons",
-          "description": "Buscá, filtrá y copiá cada ícono del set.",
-          "badge": "new"
+          "description": "Buscá, filtrá y copiá cada ícono del set."
         }
       ]
     },
@@ -622,7 +601,8 @@
           "title": "Servidor MCP",
           "href": "/docs/concepts/mcp",
           "description": "Explorá y agregá componentes desde tu agente.",
-          "badge": "updated"
+          "badge": "updated",
+          "since": "2026-12-12"
         },
         {
           "title": "llms.txt",
@@ -734,7 +714,7 @@
     "overview": "Introducción",
     "hide": "Ocultar la barra lateral",
     "show": "Mostrar la barra lateral",
-    "catalog": "Catálogo"
+    "catalog": "Todos los componentes"
   },
   "componentsList": {
     "emptyTitle": "No hay componentes",

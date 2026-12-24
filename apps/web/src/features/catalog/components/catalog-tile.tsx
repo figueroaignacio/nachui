@@ -48,9 +48,13 @@ export function CatalogTile({ entry, ground = 'page', className }: CatalogTilePr
   const demo = useDemo(entry.component, entry.demo, near);
 
   return (
-    <Link
-      href={entry.href}
-      className={cn(tileClassName, tileGroundClassName[ground], 'h-72', className)}
+    <div
+      className={cn(
+        tileClassName,
+        tileGroundClassName[ground],
+        'has-focus-visible:ring-ring relative h-72 has-focus-visible:ring-2',
+        className,
+      )}
     >
       <div ref={stageRef} inert aria-hidden="true" data-no-select className={tileStageClassName}>
         {demo.status === 'ready' && (
@@ -61,10 +65,15 @@ export function CatalogTile({ entry, ground = 'page', className }: CatalogTilePr
         )}
       </div>
       <div className={tileFooterClassName}>
-        <span className="truncate">{entry.title}</span>
+        <Link
+          href={entry.href}
+          className="truncate outline-none after:absolute after:inset-0 after:rounded-lg"
+        >
+          {entry.title}
+        </Link>
         <NavBadge badge={entry.badge} />
         <TileArrow className="ms-auto" />
       </div>
-    </Link>
+    </div>
   );
 }

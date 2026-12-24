@@ -23,7 +23,7 @@ export function CatalogBrowser({ groups, iconCount }: CatalogBrowserProps) {
   const [query, setQuery] = useState('');
   const [family, setFamily] = useState<string>(ALL);
 
-  const total = groups.reduce((sum, group) => sum + group.entries.length, 0) + iconCount;
+  const total = groups.reduce((sum, group) => sum + group.entries.length, 0);
   const normalized = query.trim().toLowerCase();
   const matches = (text: string) => text.toLowerCase().includes(normalized);
 

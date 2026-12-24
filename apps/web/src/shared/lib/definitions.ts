@@ -6,6 +6,7 @@ export interface DocItem {
   description?: string;
   target?: string;
   badge?: DocBadge;
+  since?: string;
 }
 
 export interface DocSection {
