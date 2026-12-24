@@ -1,6 +1,6 @@
 ---
 title: Tooltip
-description: Explicar elementos al hacer hover. Interfaz minimalista. Educar usuarios.
+description: Una pista corta que aparece al pasar el cursor o enfocar un elemento.
 published: true
 date: 2025-10-22
 locale: es
@@ -39,80 +39,19 @@ Usá `asChild` para engancharlo a tu propio botón. Sin `asChild` el trigger env
 
 ## Composición
 
-Usá la siguiente composición para construir un `Tooltip`:
-
 ```tree
 Tooltip
 ├── Tooltip.Trigger
 └── Tooltip.Content
 ```
 
-## Características
+## Ejemplos
 
-- **Múltiples posiciones** - Colocación arriba, abajo, izquierda o derecha
-- **Control de retraso** - Retraso de hover configurable
-- **Animaciones suaves** - Efectos de entrada con desvanecimiento y desenfoque
-- **Indicador de flecha** - Puntero visual al elemento activador
-
-## Variantes
-
-### Posiciones (Positions)
+### Posiciones
 
 <ComponentPreview component="tooltip" demo="positions" />
 
-## Referencia de API
-
-### Tooltip
-
-| Prop            | Tipo                      | Por defecto | Descripción                                      |
-| --------------- | ------------------------- | ----------- | ------------------------------------------------ |
-| `delayDuration` | `number`                  | `200`       | Retraso antes de mostrar (ms)                    |
-| `defaultOpen`   | `boolean`                 | `false`     | Estado abierto inicial cuando no está controlado |
-| `open`          | `boolean`                 | -           | Estado abierto controlado                        |
-| `onOpenChange`  | `(open: boolean) => void` | -           | Callback cuando cambia el estado                 |
-
-### Tooltip.Trigger
-
-| Prop        | Tipo      | Por defecto | Descripción                   |
-| ----------- | --------- | ----------- | ----------------------------- |
-| `asChild`   | `boolean` | `false`     | Renderizar como elemento hijo |
-| `className` | `string`  | -           | Clases CSS adicionales        |
-
-### Tooltip.Content
-
-| Prop         | Tipo                                     | Por defecto | Descripción                  |
-| ------------ | ---------------------------------------- | ----------- | ---------------------------- |
-| `side`       | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'`     | Posición del tooltip         |
-| `sideOffset` | `number`                                 | `4`         | Distancia del activador (px) |
-| `className`  | `string`                                 | -           | Clases CSS adicionales       |
-
-## Variantes
-
-### Diferentes Posiciones
-
-```tsx
-// Arriba (por defecto)
-<Tooltip>
-  <Tooltip.Trigger asChild>
-    <Button>Arriba</Button>
-  </Tooltip.Trigger>
-  <Tooltip.Content side="top">
-    <p>Tooltip arriba</p>
-  </Tooltip.Content>
-</Tooltip>
-
-// Abajo
-<Tooltip>
-  <Tooltip.Trigger asChild>
-    <Button>Abajo</Button>
-  </Tooltip.Trigger>
-  <Tooltip.Content side="bottom">
-    <p>Tooltip abajo</p>
-  </Tooltip.Content>
-</Tooltip>
-```
-
-### Retraso Personalizado
+### Retraso propio
 
 ```tsx
 <Tooltip delayDuration={500}>
@@ -124,3 +63,24 @@ Tooltip
   </Tooltip.Content>
 </Tooltip>
 ```
+
+## Referencia de API
+
+`Tooltip.Trigger` acepta `asChild` y `className`.
+
+### Tooltip
+
+| Prop            | Tipo                      | Por defecto | Descripción                                      |
+| --------------- | ------------------------- | ----------- | ------------------------------------------------ |
+| `delayDuration` | `number`                  | `200`       | Retraso antes de mostrar (ms)                    |
+| `defaultOpen`   | `boolean`                 | `false`     | Estado abierto inicial cuando no está controlado |
+| `open`          | `boolean`                 | -           | Estado abierto controlado                        |
+| `onOpenChange`  | `(open: boolean) => void` | -           | Callback cuando cambia el estado                 |
+
+### Tooltip.Content
+
+| Prop         | Tipo                                     | Por defecto | Descripción                  |
+| ------------ | ---------------------------------------- | ----------- | ---------------------------- |
+| `side`       | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'`     | Posición del tooltip         |
+| `sideOffset` | `number`                                 | `4`         | Distancia del activador (px) |
+| `className`  | `string`                                 | -           | Clases CSS adicionales       |

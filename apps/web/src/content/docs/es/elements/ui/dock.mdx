@@ -72,24 +72,24 @@ Por defecto la barra queda fija abajo y al centro del viewport. Usá `floating={
 
 ### Dock
 
-| Prop            | Type      | Default | Descripción                                                   |
-| --------------- | --------- | ------- | ------------------------------------------------------------- |
-| `label`         | `string`  | -       | Nombre accesible del landmark de navegación. Obligatorio.     |
-| `hidden`        | `boolean` | `false` | Desliza la barra fuera de la vista y desactiva el puntero.    |
-| `floating`      | `boolean` | `true`  | Fija la barra abajo y al centro del viewport.                 |
-| `magnify`       | `boolean` | `true`  | Agranda los ítems cerca del puntero.                          |
-| `itemSize`      | `number`  | `40`    | Tamaño en reposo de cada ítem, en píxeles.                    |
-| `magnifiedSize` | `number`  | `60`    | Tamaño del ítem justo debajo del puntero.                     |
-| `range`         | `number`  | `120`   | Distancia en píxeles en la que la magnificación se desvanece. |
+| Prop            | Type      | Default | Descripción                                                  |
+| --------------- | --------- | ------- | ------------------------------------------------------------ |
+| `label`         | `string`  | -       | Nombre accesible del landmark de navegación. Obligatorio.    |
+| `hidden`        | `boolean` | `false` | Desliza la barra fuera de la vista y desactiva el puntero    |
+| `floating`      | `boolean` | `true`  | Fija la barra abajo y al centro del viewport                 |
+| `magnify`       | `boolean` | `true`  | Agranda los ítems cerca del puntero                          |
+| `itemSize`      | `number`  | `40`    | Tamaño en reposo de cada ítem, en píxeles                    |
+| `magnifiedSize` | `number`  | `60`    | Tamaño del ítem justo debajo del puntero                     |
+| `range`         | `number`  | `120`   | Distancia en píxeles en la que la magnificación se desvanece |
 
 ### Dock.Item
 
-| Prop                 | Type      | Default | Descripción                                                       |
-| -------------------- | --------- | ------- | ----------------------------------------------------------------- |
-| `label`              | `string`  |         | Nombre accesible y texto del tooltip. Obligatorio.                |
-| `active`             | `boolean` | `false` | Marca el ítem actual con un punto y `aria-current`.               |
-| `asChild`            | `boolean` | `false` | Renderiza el hijo en lugar de un botón.                           |
-| `containerClassName` | `string`  |         | Clases para la caja exterior, útil para ocultar ítems por tamaño. |
+| Prop                 | Type      | Default | Descripción                                                      |
+| -------------------- | --------- | ------- | ---------------------------------------------------------------- |
+| `label`              | `string`  |         | Nombre accesible y texto del tooltip. Obligatorio.               |
+| `active`             | `boolean` | `false` | Marca el ítem actual con un punto y `aria-current`               |
+| `asChild`            | `boolean` | `false` | Renderiza el hijo en lugar de un botón                           |
+| `containerClassName` | `string`  |         | Clases para la caja exterior, útil para ocultar ítems por tamaño |
 
 ### Dock.Separator
 
@@ -97,8 +97,8 @@ Una línea vertical entre grupos de ítems. Acepta `className`.
 
 ### useDockAutoHide
 
-| Opción       | Type     | Default | Descripción                                                   |
-| ------------ | -------- | ------- | ------------------------------------------------------------- |
-| `threshold`  | `number` | `12`    | Desplazamiento mínimo antes de cambiar el estado.             |
-| `revealZone` | `number` | `96`    | Distancia del puntero al borde inferior que vuelve a mostrar. |
-| `minScroll`  | `number` | `80`    | Posición de scroll por debajo de la cual nunca se oculta.     |
+| Opción       | Type     | Default | Descripción                                                  |
+| ------------ | -------- | ------- | ------------------------------------------------------------ |
+| `threshold`  | `number` | `12`    | Desplazamiento mínimo antes de cambiar el estado             |
+| `revealZone` | `number` | `96`    | Distancia del puntero al borde inferior que vuelve a mostrar |
+| `minScroll`  | `number` | `80`    | Posición de scroll por debajo de la cual nunca se oculta     |

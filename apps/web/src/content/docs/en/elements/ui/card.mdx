@@ -1,6 +1,6 @@
 ---
 title: Card
-description: Group related content. Build structured, scannable layouts.
+description: 'A surface that groups one subject: header, content and footer.'
 published: true
 date: 2025-10-22
 locale: en
@@ -37,8 +37,6 @@ import { Card } from '@/components/card';
 
 ## Composition
 
-Use the following composition to build a `Card`:
-
 ```tree
 Card
 ├── Card.Header
@@ -48,7 +46,7 @@ Card
 └── Card.Footer
 ```
 
-## Variants
+## Examples
 
 ### Outline
 
@@ -68,53 +66,48 @@ Cards with reduced padding for dense layouts.
 
 <ComponentPreview component="card" demo="compact" />
 
-## API Reference
+## API reference
+
+`Card.Description` takes `children` and `className`.
 
 ### Card
 
-| Prop        | Type                                    | Default     | Description                           |
-| ----------- | --------------------------------------- | ----------- | ------------------------------------- |
-| `variant`   | `"default"` \| `"outline"` \| `"ghost"` | `"default"` | Visual variant of the card.           |
-| `as`        | `React.ElementType`                     | `'div'`     | Changes the root element of the card. |
-| `className` | `string`                                | -           | Additional classes.                   |
-| `children`  | `React.ReactNode`                       | -           | Card content.                         |
+| Prop        | Type                                    | Default     | Description                          |
+| ----------- | --------------------------------------- | ----------- | ------------------------------------ |
+| `variant`   | `"default"` \| `"outline"` \| `"ghost"` | `"default"` | Visual variant of the card           |
+| `as`        | `React.ElementType`                     | `'div'`     | Changes the root element of the card |
+| `className` | `string`                                | -           | Additional CSS classes               |
+| `children`  | `React.ReactNode`                       | -           | Card content                         |
 
 ### Card.Header
 
-| Prop        | Type              | Default | Description                                   |
-| ----------- | ----------------- | ------- | --------------------------------------------- |
-| `compact`   | `boolean`         | `false` | Reduces top and bottom padding of the header. |
-| `className` | `string`          | -       | Additional classes.                           |
-| `children`  | `React.ReactNode` | -       | Header content.                               |
+| Prop        | Type              | Default | Description                                  |
+| ----------- | ----------------- | ------- | -------------------------------------------- |
+| `compact`   | `boolean`         | `false` | Reduces top and bottom padding of the header |
+| `className` | `string`          | -       | Additional CSS classes                       |
+| `children`  | `React.ReactNode` | -       | Header content                               |
 
 ### Card.Title
 
-| Prop        | Type                                                     | Default | Description                  |
-| ----------- | -------------------------------------------------------- | ------- | ---------------------------- |
-| `as`        | `'h1'` \| `'h2'` \| `'h3'` \| `'h4'` \| `'h5'` \| `'h6'` | `'h3'`  | HTML tag for the card title. |
-| `className` | `string`                                                 | -       | Additional classes.          |
-| `children`  | `React.ReactNode`                                        | -       | Title content.               |
-
-### Card.Description
-
-| Prop        | Type              | Default | Description         |
-| ----------- | ----------------- | ------- | ------------------- |
-| `className` | `string`          | -       | Additional classes. |
-| `children`  | `React.ReactNode` | -       | Description text.   |
+| Prop        | Type                                                     | Default | Description                 |
+| ----------- | -------------------------------------------------------- | ------- | --------------------------- |
+| `as`        | `'h1'` \| `'h2'` \| `'h3'` \| `'h4'` \| `'h5'` \| `'h6'` | `'h3'`  | HTML tag for the card title |
+| `className` | `string`                                                 | -       | Additional CSS classes      |
+| `children`  | `React.ReactNode`                                        | -       | Title content               |
 
 ### Card.Content
 
-| Prop        | Type              | Default | Description               |
-| ----------- | ----------------- | ------- | ------------------------- |
-| `compact`   | `boolean`         | `false` | Reduces content padding.  |
-| `className` | `string`          | -       | Additional classes.       |
-| `children`  | `React.ReactNode` | -       | Main content of the card. |
+| Prop        | Type              | Default | Description              |
+| ----------- | ----------------- | ------- | ------------------------ |
+| `compact`   | `boolean`         | `false` | Reduces content padding  |
+| `className` | `string`          | -       | Additional CSS classes   |
+| `children`  | `React.ReactNode` | -       | Main content of the card |
 
 ### Card.Footer
 
-| Prop        | Type                                              | Default   | Description                                  |
-| ----------- | ------------------------------------------------- | --------- | -------------------------------------------- |
-| `align`     | `'start'` \| `'center'` \| `'end'` \| `'between'` | `'start'` | Controls horizontal alignment of the footer. |
-| `compact`   | `boolean`                                         | `false`   | Reduces footer padding.                      |
-| `className` | `string`                                          | -         | Additional classes.                          |
-| `children`  | `React.ReactNode`                                 | -         | Footer content.                              |
+| Prop        | Type                                              | Default   | Description                                 |
+| ----------- | ------------------------------------------------- | --------- | ------------------------------------------- |
+| `align`     | `'start'` \| `'center'` \| `'end'` \| `'between'` | `'start'` | Controls horizontal alignment of the footer |
+| `compact`   | `boolean`                                         | `false`   | Reduces footer padding                      |
+| `className` | `string`                                          | -         | Additional CSS classes                      |
+| `children`  | `React.ReactNode`                                 | -         | Footer content                              |

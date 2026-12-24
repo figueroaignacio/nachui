@@ -30,6 +30,8 @@ The root wraps your content in a viewport that scrolls natively with the browser
 
 The edge that still has content fades out, and the fade goes away once you reach that end, so a list reads as scrollable even while the bar is hidden. It follows the writing direction and is off with `orientation="both"`. Turn it off with `fade={false}`.
 
+Vertical scrolling. With `type="hover"` (the default) the bar shows while the pointer is over the area or the content is scrolling.
+
 ## Composition
 
 ```tree
@@ -39,13 +41,7 @@ ScrollArea
 
 The root renders a `Bar` for each direction in `orientation`. Add a `Bar` yourself with `forceMount` when you need one that never hides.
 
-## Variants
-
-### Default
-
-Vertical scrolling. With `type="hover"` (the default) the bar shows while the pointer is over the area or the content is scrolling.
-
-<ComponentPreview component="scroll-area" demo="default" />
+## Examples
 
 ### Horizontal
 
@@ -59,7 +55,7 @@ Vertical scrolling. With `type="hover"` (the default) the bar shows while the po
 
 <ComponentPreview component="scroll-area" demo="both" />
 
-## API Reference
+## API reference
 
 ### ScrollArea
 

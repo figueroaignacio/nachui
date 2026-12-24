@@ -41,8 +41,6 @@ Para avisarle a quien usa lector de pantalla que llegó una respuesta, pasá un 
 
 ## Composición
 
-Usá la siguiente composición para construir un `Conversation`:
-
 ```tree
 Conversation
 ├── Conversation.Content
@@ -72,6 +70,8 @@ const { stuck, scrollToBottom } = useConversation();
 
 ## Referencia de API
 
+`Conversation.Content` y `Conversation.Empty` aceptan `className`.
+
 ### Conversation
 
 | Prop            | Type                       | Default          | Description                                                                   |
@@ -82,12 +82,6 @@ const { stuck, scrollToBottom } = useConversation();
 | `announcement`  | `string`                   | `''`             | Texto que el lector de pantalla lee una vez, ponelo cuando termina un mensaje |
 | `className`     | `string`                   | -                | Clases CSS adicionales, dale una altura                                       |
 
-### Conversation.Content
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |
-
 ### Conversation.ScrollButton
 
 | Prop        | Type        | Default              | Description                    |
@@ -95,9 +89,3 @@ const { stuck, scrollToBottom } = useConversation();
 | `label`     | `string`    | `'Scroll to bottom'` | Nombre accesible del botón     |
 | `children`  | `ReactNode` | -                    | Reemplaza el icono del chevron |
 | `className` | `string`    | -                    | Clases CSS adicionales         |
-
-### Conversation.Empty
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |

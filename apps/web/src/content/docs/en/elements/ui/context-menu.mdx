@@ -39,8 +39,6 @@ The menu opens at the pointer on right click, on long press on touch devices, an
 
 ## Composition
 
-Use the following composition to build a `ContextMenu`:
-
 ```tree
 ContextMenu
 ├── ContextMenu.Trigger
@@ -51,7 +49,9 @@ ContextMenu
     └── ContextMenu.Separator
 ```
 
-## API Reference
+## API reference
+
+`ContextMenu.Label` takes `children`.
 
 ### ContextMenu
 
@@ -77,12 +77,6 @@ ContextMenu
 | `variant`   | `'default' \| 'destructive'` | `'default'` | Visual style           |
 | `onSelect`  | `() => void`                 | -           | Callback when selected |
 | `className` | `string`                     | -           | Additional CSS classes |
-
-### ContextMenu.Label
-
-| Prop       | Type        | Default | Description |
-| ---------- | ----------- | ------- | ----------- |
-| `children` | `ReactNode` | -       | Label text  |
 
 ### ContextMenu.Shortcut
 

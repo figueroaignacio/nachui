@@ -1,6 +1,6 @@
 ---
 title: Command
-description: Display shell commands with one-click copy. Perfect for installation snippets and quick-start guides.
+description: A shell command with a copy button.
 published: true
 date: 2026-05-22
 locale: en
@@ -24,21 +24,15 @@ import { Command } from '@/components/command';
 <Command command="pnpm dlx nachui add button" />
 ```
 
-## Examples
-
-### Default
-
-<ComponentPreview component="command" demo="default" />
-
-## API Reference
+## API reference
 
 ### CliCommand
 
-| Prop         | Type                     | Default | Description                                                                                                                                                                                           |
-| ------------ | ------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `command`    | `string`                 | -       | The CLI command string to display and copy to clipboard.                                                                                                                                              |
-| `prefix`     | `string`                 | `"$"`   | Symbol displayed before the command (e.g. `$`, `>`, `%`).                                                                                                                                             |
-| `resetDelay` | `number`                 | `2000`  | Milliseconds before the copied state resets back to the copy icon.                                                                                                                                    |
-| `onCopied`   | `() => void`             | -       | Callback fired after the command is successfully copied.                                                                                                                                              |
-| `labels`     | `Partial<CommandLabels>` | -       | Labels: `copy` names the button (`"Copy command"`), `copyHint` is its tooltip (`"Copy to clipboard"`) and `copied` is announced to screen readers and shown as the tooltip after a copy (`"Copied"`). |
-| `className`  | `string`                 | -       | Additional CSS class names applied to the root element.                                                                                                                                               |
+| Prop         | Type                     | Default | Description                                                                                                                                                                                          |
+| ------------ | ------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `command`    | `string`                 | -       | The CLI command string to display and copy to clipboard                                                                                                                                              |
+| `prefix`     | `string`                 | `"$"`   | Symbol displayed before the command (e.g. `$`, `>`, `%`).                                                                                                                                            |
+| `resetDelay` | `number`                 | `2000`  | Milliseconds before the copied state resets back to the copy icon                                                                                                                                    |
+| `onCopied`   | `() => void`             | -       | Callback fired after the command is successfully copied                                                                                                                                              |
+| `labels`     | `Partial<CommandLabels>` | -       | Labels: `copy` names the button (`"Copy command"`), `copyHint` is its tooltip (`"Copy to clipboard"`) and `copied` is announced to screen readers and shown as the tooltip after a copy (`"Copied"`) |
+| `className`  | `string`                 | -       | Additional CSS classes                                                                                                                                                                               |

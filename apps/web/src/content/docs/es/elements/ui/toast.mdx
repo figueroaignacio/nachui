@@ -1,6 +1,6 @@
 ---
 title: Toast
-description: Feedback no intrusivo. Alertas automáticas. Confirmar éxito.
+description: Un aviso corto que se apila en una esquina y se va solo.
 published: true
 date: 2026-03-20
 locale: es
@@ -38,19 +38,15 @@ function MiComponente() {
 }
 ```
 
-## Variantes
+## Ejemplos
 
-### Predeterminado (Default)
-
-<ComponentPreview component="toast" demo="default" />
-
-### Todas las Variantes
+### Variantes
 
 Cinco variantes: `default`, `success`, `error`, `info` y `warning`.
 
 <ComponentPreview component="toast" demo="variants" />
 
-### Con Acción
+### Con acción
 
 Toast con un botón de acción. Los toasts con acción quedan 10 segundos en vez de 5, así hay tiempo de llegar al botón.
 
@@ -76,27 +72,27 @@ Elegí dónde aparecen los toasts en pantalla. Hacé click en una posición para
 
 | Prop        | Tipo                                                                 | Por defecto      | Descripción                                                                                                                                                                                                               |
 | ----------- | -------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `children`  | `React.ReactNode`                                                    | -                | El contenido de la app.                                                                                                                                                                                                   |
-| `maxToasts` | `number`                                                             | `5`              | Número máximo de toasts visibles.                                                                                                                                                                                         |
-| `position`  | `"top-left"` \| `"top-right"` \| `"bottom-left"` \| `"bottom-right"` | `"bottom-right"` | Dónde aparecen los toasts en pantalla.                                                                                                                                                                                    |
-| `labels`    | `Partial<ToastLabels>`                                               | -                | Nombres accesibles: `region` (`"Notifications"`) y `dismiss` (`"Dismiss notification"`).                                                                                                                                  |
+| `children`  | `React.ReactNode`                                                    | -                | El contenido de la app                                                                                                                                                                                                    |
+| `maxToasts` | `number`                                                             | `5`              | Número máximo de toasts visibles                                                                                                                                                                                          |
+| `position`  | `"top-left"` \| `"top-right"` \| `"bottom-left"` \| `"bottom-right"` | `"bottom-right"` | Dónde aparecen los toasts en pantalla                                                                                                                                                                                     |
+| `labels`    | `Partial<ToastLabels>`                                               | -                | Nombres accesibles: `region` (`"Notifications"`) y `dismiss` (`"Dismiss notification"`)                                                                                                                                   |
 | `hotkey`    | `string[]`                                                           | `["F8"]`         | Teclas que llevan el foco al toast más reciente. Usá nombres de modificadores (`"altKey"`, `"ctrlKey"`, `"metaKey"`, `"shiftKey"`) más un código de tecla, por ejemplo `["altKey", "KeyT"]`. Pasá `[]` para desactivarlo. |
 
 ### useToast()
 
 Devuelve un objeto con:
 
-| Método    | Tipo                                | Descripción                       |
-| --------- | ----------------------------------- | --------------------------------- |
-| `toast`   | `(options: ToastOptions) => string` | Muestra un toast, devuelve su ID. |
-| `dismiss` | `(id: string) => void`              | Cierra un toast por su ID.        |
+| Método    | Tipo                                | Descripción                      |
+| --------- | ----------------------------------- | -------------------------------- |
+| `toast`   | `(options: ToastOptions) => string` | Muestra un toast, devuelve su ID |
+| `dismiss` | `(id: string) => void`              | Cierra un toast por su ID        |
 
 ### ToastOptions
 
 | Prop          | Tipo                                                               | Por defecto | Descripción                                                                                                        |
 | ------------- | ------------------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `title`       | `string`                                                           | -           | Título del toast (requerido).                                                                                      |
-| `description` | `string`                                                           | -           | Descripción opcional.                                                                                              |
-| `variant`     | `"default"` \| `"success"` \| `"error"` \| `"info"` \| `"warning"` | `"default"` | Variante visual.                                                                                                   |
+| `title`       | `string`                                                           | -           | Título del toast (requerido)                                                                                       |
+| `description` | `string`                                                           | -           | Descripción opcional                                                                                               |
+| `variant`     | `"default"` \| `"success"` \| `"error"` \| `"info"` \| `"warning"` | `"default"` | Variante visual                                                                                                    |
 | `duration`    | `number`                                                           | `5000`      | Delay de auto-cierre en ms. `10000` cuando hay `action`. Usá `0` o `Infinity` para que quede hasta que lo cierren. |
-| `action`      | `{ label: string; onClick: () => void }`                           | -           | Botón de acción opcional.                                                                                          |
+| `action`      | `{ label: string; onClick: () => void }`                           | -           | Botón de acción opcional                                                                                           |

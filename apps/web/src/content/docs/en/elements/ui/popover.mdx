@@ -1,6 +1,6 @@
 ---
 title: Popover
-description: Contextual details on demand. Non-blocking UI. Keep context.
+description: A floating panel with interactive content that opens from a trigger.
 published: true
 date: 2026-03-20
 locale: en
@@ -37,8 +37,6 @@ The content is a `dialog` named after its trigger. Pass `aria-label` or `aria-la
 
 ## Composition
 
-Use the following composition to build a `Popover`:
-
 ```tree
 Popover
 ├── Popover.Trigger
@@ -46,21 +44,17 @@ Popover
     └── Popover.Close
 ```
 
-## Examples
+## API reference
 
-### Default
-
-<ComponentPreview component="popover" demo="default" />
-
-## API Reference
+`Popover.Close` takes `asChild`.
 
 ### Popover
 
-| Prop           | Type                      | Default | Description                       |
-| -------------- | ------------------------- | ------- | --------------------------------- |
-| `defaultOpen`  | `boolean`                 | `false` | Initial open state.               |
-| `open`         | `boolean`                 | -       | Controlled open state.            |
-| `onOpenChange` | `(open: boolean) => void` | -       | Callback when open state changes. |
+| Prop           | Type                      | Default | Description                      |
+| -------------- | ------------------------- | ------- | -------------------------------- |
+| `defaultOpen`  | `boolean`                 | `false` | Initial open state               |
+| `open`         | `boolean`                 | -       | Controlled open state            |
+| `onOpenChange` | `(open: boolean) => void` | -       | Callback when open state changes |
 
 ### Popover.Trigger
 
@@ -72,15 +66,9 @@ Popover
 
 | Prop         | Type                                           | Default    | Description                                                                  |
 | ------------ | ---------------------------------------------- | ---------- | ---------------------------------------------------------------------------- |
-| `side`       | `"top"` \| `"bottom"` \| `"left"` \| `"right"` | `"bottom"` | Placement relative to trigger.                                               |
-| `sideOffset` | `number`                                       | `4`        | Offset from the trigger.                                                     |
-| `showClose`  | `boolean`                                      | `false`    | Shows a close button.                                                        |
-| `closeLabel` | `string`                                       | `"Close"`  | Accessible name of the close button.                                         |
+| `side`       | `"top"` \| `"bottom"` \| `"left"` \| `"right"` | `"bottom"` | Placement relative to trigger                                                |
+| `sideOffset` | `number`                                       | `4`        | Offset from the trigger                                                      |
+| `showClose`  | `boolean`                                      | `false`    | Shows a close button                                                         |
+| `closeLabel` | `string`                                       | `"Close"`  | Accessible name of the close button                                          |
 | `aria-label` | `string`                                       | -          | Name for the dialog. Without it (or `aria-labelledby`) the trigger names it. |
-| `className`  | `string`                                       | -          | Additional CSS classes.                                                      |
-
-### Popover.Close
-
-| Prop      | Type      | Default | Description              |
-| --------- | --------- | ------- | ------------------------ |
-| `asChild` | `boolean` | `false` | Render as child element. |
+| `className`  | `string`                                       | -          | Additional CSS classes                                                       |

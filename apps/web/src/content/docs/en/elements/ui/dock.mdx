@@ -68,28 +68,28 @@ function SiteDock() {
 
 By default the bar is fixed to the bottom center of the viewport. Use `floating={false}` to render it in place, for example inside a toolbar or a demo.
 
-## API Reference
+## API reference
 
 ### Dock
 
-| Prop            | Type      | Default | Description                                                |
-| --------------- | --------- | ------- | ---------------------------------------------------------- |
-| `label`         | `string`  | -       | Accessible name of the navigation landmark. Required.      |
-| `hidden`        | `boolean` | `false` | Slides the bar out and disables pointer events.            |
-| `floating`      | `boolean` | `true`  | Fixes the bar to the bottom center of the viewport.        |
-| `magnify`       | `boolean` | `true`  | Grow items near the pointer.                               |
-| `itemSize`      | `number`  | `40`    | Resting size of each item in pixels.                       |
-| `magnifiedSize` | `number`  | `60`    | Size of the item right under the pointer.                  |
-| `range`         | `number`  | `120`   | Distance in pixels over which the magnification fades out. |
+| Prop            | Type      | Default | Description                                               |
+| --------------- | --------- | ------- | --------------------------------------------------------- |
+| `label`         | `string`  | -       | Accessible name of the navigation landmark. Required.     |
+| `hidden`        | `boolean` | `false` | Slides the bar out and disables pointer events            |
+| `floating`      | `boolean` | `true`  | Fixes the bar to the bottom center of the viewport        |
+| `magnify`       | `boolean` | `true`  | Grow items near the pointer                               |
+| `itemSize`      | `number`  | `40`    | Resting size of each item in pixels                       |
+| `magnifiedSize` | `number`  | `60`    | Size of the item right under the pointer                  |
+| `range`         | `number`  | `120`   | Distance in pixels over which the magnification fades out |
 
 ### Dock.Item
 
-| Prop                 | Type      | Default | Description                                                     |
-| -------------------- | --------- | ------- | --------------------------------------------------------------- |
-| `label`              | `string`  |         | Accessible name and tooltip text. Required.                     |
-| `active`             | `boolean` | `false` | Marks the current item with a dot and `aria-current`.           |
-| `asChild`            | `boolean` | `false` | Render the child element instead of a button.                   |
-| `containerClassName` | `string`  |         | Classes for the outer box, useful to hide items per breakpoint. |
+| Prop                 | Type      | Default | Description                                                    |
+| -------------------- | --------- | ------- | -------------------------------------------------------------- |
+| `label`              | `string`  |         | Accessible name and tooltip text. Required.                    |
+| `active`             | `boolean` | `false` | Marks the current item with a dot and `aria-current`           |
+| `asChild`            | `boolean` | `false` | Render the child element instead of a button                   |
+| `containerClassName` | `string`  |         | Classes for the outer box, useful to hide items per breakpoint |
 
 ### Dock.Separator
 
@@ -97,8 +97,8 @@ A vertical rule between groups of items. Accepts the usual `className`.
 
 ### useDockAutoHide
 
-| Option       | Type     | Default | Description                                         |
-| ------------ | -------- | ------- | --------------------------------------------------- |
-| `threshold`  | `number` | `12`    | Minimum scroll delta before the state changes.      |
-| `revealZone` | `number` | `96`    | Pointer distance from the bottom edge that reveals. |
-| `minScroll`  | `number` | `80`    | Scroll position under which the bar never hides.    |
+| Option       | Type     | Default | Description                                        |
+| ------------ | -------- | ------- | -------------------------------------------------- |
+| `threshold`  | `number` | `12`    | Minimum scroll delta before the state changes      |
+| `revealZone` | `number` | `96`    | Pointer distance from the bottom edge that reveals |
+| `minScroll`  | `number` | `80`    | Scroll position under which the bar never hides    |

@@ -1,6 +1,6 @@
 ---
 title: Alert Dialog
-description: Ask before something destructive. Cancel gets focus first. Async actions wait.
+description: Asks before something destructive. Cancel gets focus first, and async actions wait.
 published: true
 date: 2026-11-09
 locale: en
@@ -40,8 +40,6 @@ import { AlertDialog } from '@/components/alert-dialog';
 
 ## Composition
 
-Use the following composition to build an `AlertDialog`:
-
 ```tree
 AlertDialog
 ├── AlertDialog.Trigger
@@ -60,13 +58,9 @@ Reach for it when the person has to answer before moving on, like deleting data 
 - Puts focus on `AlertDialog.Cancel` when it opens, so a stray `Enter` never confirms.
 - Needs both a `Title` and a `Description`. It logs an error in the console when one is missing.
 
-## Variants
+## Examples
 
-### Default
-
-<ComponentPreview component="alert-dialog" demo="default" />
-
-### Async Action
+### Async action
 
 When `onClick` on `AlertDialog.Action` returns a promise, the dialog waits for it. The button shows a spinner and is marked busy, Cancel and `Escape` are disabled, and the dialog closes once the promise resolves. If it rejects, the dialog stays open so you can show what went wrong.
 
@@ -90,7 +84,9 @@ Call `event.preventDefault()` inside `onClick` to keep the dialog open without a
 - Put `data-autofocus` on another element if Cancel is not the safest place for focus to start.
 - Page scroll is locked while it is open and focus goes back to the trigger when it closes.
 
-## API Reference
+## API reference
+
+`AlertDialog.Header`, `AlertDialog.Footer`, `AlertDialog.Title` and `AlertDialog.Description` take `className`. `AlertDialog.Trigger` takes `asChild` and `className`.
 
 ### AlertDialog
 
@@ -99,13 +95,6 @@ Call `event.preventDefault()` inside `onClick` to keep the dialog open without a
 | `open`         | `boolean`                 | -       | Controlled open state                |
 | `defaultOpen`  | `boolean`                 | `false` | Initial open state when uncontrolled |
 | `onOpenChange` | `(open: boolean) => void` | -       | Called when the open state changes   |
-
-### AlertDialog.Trigger
-
-| Prop        | Type      | Default | Description                                   |
-| ----------- | --------- | ------- | --------------------------------------------- |
-| `asChild`   | `boolean` | `false` | Renders the child element instead of a button |
-| `className` | `string`  | -       | Additional CSS classes                        |
 
 ### AlertDialog.Content
 
@@ -133,9 +122,3 @@ Renders a `Button` and accepts all of its props.
 | `asChild` | `boolean`                                         | `false`     | Renders the child element instead of a button                    |
 | `variant` | `ButtonProps['variant']`                          | `'default'` | Button variant, usually `'destructive'`                          |
 | `onClick` | `(event: MouseEvent) => void \| Promise<unknown>` | -           | Return a promise to wait for it. Call `preventDefault()` to stay |
-
-### AlertDialog.Header, AlertDialog.Footer, AlertDialog.Title, AlertDialog.Description
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |

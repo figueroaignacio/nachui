@@ -31,9 +31,9 @@ import { Combobox } from '@/components/combobox';
 </Combobox>
 ```
 
-## Composición
+En modo simple el input muestra la etiqueta del elemento elegido. Escribir filtra la lista y, si salís sin elegir, el texto vuelve a la selección actual. Borrá el texto y salí para limpiar el valor.
 
-Utilizá la siguiente composición para construir un `Combobox`:
+## Composición
 
 ```tree
 Combobox
@@ -52,21 +52,15 @@ Combobox
 
 Los grupos sin elementos que coincidan se ocultan solos, los separadores se ocultan mientras hay una búsqueda y `Combobox.Empty` aparece cuando nada coincide y no hay nada para crear.
 
-## Variantes
+## Ejemplos
 
-### Predeterminado (Default)
-
-En modo simple el input muestra la etiqueta del elemento elegido. Escribir filtra la lista y, si salís sin elegir, el texto vuelve a la selección actual. Borrá el texto y salí para limpiar el valor.
-
-<ComponentPreview component="combobox" demo="default" />
-
-### Múltiple (Multiple)
+### Múltiple
 
 Pasá `multiple` y el valor pasa a ser un `string[]`. Los elementos elegidos aparecen como chips dentro del campo, la lista queda abierta después de cada elección y el texto se limpia para que sigas. Para quitar uno, hacé click de nuevo en el elemento, usá el botón del chip o apretá `Backspace` con el input vacío. Si queda texto sin elegir, se limpia cuando el input pierde el foco.
 
 <ComponentPreview component="combobox" demo="multiple" />
 
-### Creable (Creatable)
+### Creable
 
 `Combobox.Create` aparece cuando hay texto y ningún elemento coincide exactamente. Llama a `onCreate` con el texto sin espacios de más. Devolvé el valor del elemento nuevo y queda seleccionado en el momento.
 
@@ -84,7 +78,7 @@ Pasá `multiple` y el valor pasa a ser un `string[]`. Los elementos elegidos apa
 </Combobox.Create>
 ```
 
-### Asíncrono (Async)
+### Asíncrono
 
 Cuando los resultados vienen de un servidor, filtrá de tu lado. Poné `filter={false}` para que el combobox muestre todos los elementos que renderices, controlá `inputValue` para saber qué buscar y pasá `loading` mientras corre la request. La lista muestra una fila con spinner y `loadingLabel`, y cuando llegan los resultados una región `aria-live="polite"` anuncia cuántos hay, medio segundo después del último cambio, así los lectores de pantalla no se saturan con cada tecla.
 
@@ -168,6 +162,8 @@ El combobox sigue el patrón combobox de WAI-ARIA con un listbox emergente.
 
 ## Referencia de API
 
+`Combobox.Empty`, `Combobox.Group`, `Combobox.Label` y `Combobox.Separator` aceptan `className`.
+
 ### Combobox
 
 | Prop                 | Tipo                                                      | Por defecto                         | Descripción                                                                                       |
@@ -191,7 +187,7 @@ El combobox sigue el patrón combobox de WAI-ARIA con un listbox emergente.
 | `name`               | `string`                                                  | -                                   | Renderiza inputs ocultos para que el valor se envíe con formularios, uno por elemento en múltiple |
 | `required`           | `boolean`                                                 | -                                   | Bloquea el envío del formulario hasta que se elija un valor                                       |
 | `form`               | `string`                                                  | -                                   | Id de un formulario fuera del combobox al que pertenece el valor                                  |
-| `className`          | `string`                                                  | -                                   | Clases CSS adicionales para el contenedor                                                         |
+| `className`          | `string`                                                  | -                                   | Clases CSS adicionales                                                                            |
 
 ### Combobox.Input
 
@@ -202,7 +198,7 @@ Acepta todos los atributos de `input`, así que `id`, `aria-label`, `aria-invali
 | `placeholder` | `string`                    | -            | Se muestra cuando está vacío. En modo múltiple se oculta cuando hay chips |
 | `removeLabel` | `(label: string) => string` | `Remove ...` | Nombre accesible de cada botón para quitar un chip                        |
 | `children`    | `ReactNode`                 | -            | Se renderiza al final del campo, antes del chevron                        |
-| `className`   | `string`                    | -            | Clases CSS adicionales para el campo                                      |
+| `className`   | `string`                    | -            | Clases CSS adicionales                                                    |
 
 ### Combobox.Content
 
@@ -238,9 +234,3 @@ Solo se renderiza cuando hay texto o un valor para limpiar.
 | ----------- | -------- | ------------------- | -------------------------- |
 | `label`     | `string` | `'Clear selection'` | Nombre accesible del botón |
 | `className` | `string` | -                   | Clases CSS adicionales     |
-
-### Combobox.Empty, Combobox.Group, Combobox.Label, Combobox.Separator
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |

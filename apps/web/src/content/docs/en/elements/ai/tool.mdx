@@ -36,8 +36,6 @@ A tool call starts closed. The name and the status are what the reader needs at 
 
 ## Composition
 
-Use the following composition to build a `Tool`:
-
 ```tree
 Tool
 ├── Tool.Header
@@ -47,7 +45,9 @@ Tool
     └── Confirmation (with awaiting-approval)
 ```
 
-## Statuses
+## Examples
+
+### Statuses
 
 `status` lives on the root and drives the indicator in the header: `pending` waits with a dot, `running` spins, `complete` checks off, `error` flags, and `awaiting-approval` and `denied` cover calls that need the reader's go-ahead. Pair `error` with `<Tool.Output error />` so the payload reads as the failure it is.
 
@@ -59,7 +59,9 @@ Some calls should not run until the reader says so. Set `status="awaiting-approv
 
 <ComponentPreview component="tool" demo="approval" />
 
-## API Reference
+## API reference
+
+`Tool.Content` takes `className`.
 
 ### Tool
 
@@ -79,12 +81,6 @@ Some calls should not run until the reader says so. Set `status="awaiting-approv
 | `description`  | `string`                          | -       | One line under the name              |
 | `statusLabels` | `Partial<Record<Status, string>>` | -       | Screen reader labels for each status |
 | `className`    | `string`                          | -       | Additional CSS classes               |
-
-### Tool.Content
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
 
 ### Tool.Input
 

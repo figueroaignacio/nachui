@@ -36,8 +36,6 @@ Una tarea arranca abierta, porque lo interesante de la corrida de un agente suel
 
 ## Composición
 
-Usá la siguiente composición para construir un `Task`:
-
 ```tree
 Task
 ├── Task.Trigger
@@ -46,13 +44,17 @@ Task
         └── Task.File
 ```
 
-## Estados
+## Ejemplos
+
+### Estados
 
 `status` define el icono y su color: `pending` espera, `active` gira, `complete` tilda y `error` marca el problema. Apilá varias tareas y la corrida entera se lee de un vistazo.
 
 <ComponentPreview component="task" demo="statuses" />
 
 ## Referencia de API
+
+`Task.Content`, `Task.Item` y `Task.File` aceptan `className`.
 
 ### Task
 
@@ -72,21 +74,3 @@ Task
 | `statusLabels` | `Partial<Record<status, string>>`                | `Pending`, `Running`, `Done`, `Failed` | Estado que leen los lectores de pantalla después del título |
 | `children`     | `ReactNode`                                      | -                                      | Reemplaza el título si se pasa                              |
 | `className`    | `string`                                         | -                                      | Clases CSS adicionales                                      |
-
-### Task.Content
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |
-
-### Task.Item
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |
-
-### Task.File
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |

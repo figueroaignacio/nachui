@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: Slide-in context. Preserve page state. Seamless mobile UX.
+description: A panel that slides in from an edge and closes with a drag. Made for touch screens.
 published: true
 date: 2025-10-22
 locale: en
@@ -37,8 +37,6 @@ import { Drawer } from '@/components/drawer';
 
 ## Composition
 
-Use the following composition to build a `Drawer`:
-
 ```tree
 Drawer
 ├── Drawer.Trigger
@@ -48,7 +46,7 @@ Drawer
         └── Drawer.Description
 ```
 
-## Features
+## Behavior
 
 - **Multiple sides**: slides in from the bottom, top, left or right.
 - **Drag to close, by finger**: touch and pen drag it; a mouse never does, so text inside stays selectable. It closes past a quarter of its size or on a quick flick, and springs back otherwise.
@@ -61,7 +59,7 @@ Drawer
 - **Body scroll lock**: the page behind does not scroll while it is open.
 - **Reduced motion**: the drawer fades instead of sliding and the page is not set back.
 
-## Variants
+## Examples
 
 ### Positions
 
@@ -71,7 +69,9 @@ Drawer
 
 <ComponentPreview component="drawer" demo="form" />
 
-## API Reference
+## API reference
+
+`Drawer.Header`, `Drawer.Title` and `Drawer.Description` take `className`. `Drawer.Close` takes `children`.
 
 ### Drawer
 
@@ -101,30 +101,6 @@ Drawer
 | `showClose`      | `boolean`                                | `true`            | Shows the close button                                                  |
 | `closeLabel`     | `string`                                 | `'Close'`         | Accessible name of the close button                                     |
 | `className`      | `string`                                 | -                 | Additional CSS classes                                                  |
-
-### Drawer.Header
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
-### Drawer.Title
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
-### Drawer.Description
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
-### Drawer.Close
-
-| Prop       | Type        | Default | Description       |
-| ---------- | ----------- | ------- | ----------------- |
-| `children` | `ReactNode` | -       | Clickable content |
 
 ### Drawer.Footer
 

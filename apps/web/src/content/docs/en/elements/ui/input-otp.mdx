@@ -42,8 +42,6 @@ import { InputOTP } from '@/components/input-otp';
 
 ## Composition
 
-Use the following composition to build an `InputOTP`:
-
 ```tree
 InputOTP
 ├── InputOTP.Group
@@ -55,11 +53,7 @@ Without children it renders `length` slots in a single group. Pass groups and se
 
 Under the slots there is one real `<input>` that holds the whole code. The slots only draw it. That is why the code from an SMS shows up as a keyboard suggestion on iOS and Android, why pasting a full code fills every slot, and why password managers and screen readers treat it like any other text field.
 
-## Variants
-
-### Default
-
-<ComponentPreview component="input-otp" demo="default" />
+## Examples
 
 ### Alphanumeric
 
@@ -88,7 +82,9 @@ Clicking a slot moves the caret there, and typing replaces that character.
 - The input has `autocomplete="one-time-code"` and `inputmode="numeric"` for digits.
 - `aria-invalid` turns the slot borders red. Point `aria-describedby` at the error message.
 
-## API Reference
+## API reference
+
+`InputOTP.Group` and `InputOTP.Separator` take `className`.
 
 ### InputOTP
 
@@ -106,7 +102,7 @@ Clicking a slot moves the caret there, and typing replaces that character.
 | `autoFocus`      | `boolean`                              | `false`    | Focuses the input on mount                        |
 | `id`             | `string`                               | -          | Id of the real input, for `<label htmlFor>`       |
 | `aria-invalid`   | `boolean`                              | -          | Marks the code as invalid                         |
-| `className`      | `string`                               | -          | Additional CSS classes for the wrapper            |
+| `className`      | `string`                               | -          | Additional CSS classes                            |
 | `inputClassName` | `string`                               | -          | Additional CSS classes for the hidden input       |
 | `ref`            | `Ref<HTMLInputElement>`                | -          | Ref to the real input                             |
 
@@ -118,9 +114,3 @@ Clicking a slot moves the caret there, and typing replaces that character.
 | `className` | `string` | -       | Additional CSS classes             |
 
 Each slot sets `data-active` while the caret is on it and `data-filled` when it has a character.
-
-### InputOTP.Group, InputOTP.Separator
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |

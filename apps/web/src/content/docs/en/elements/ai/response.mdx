@@ -30,8 +30,6 @@ import { Response } from '@/ai/response';
 
 ## Composition
 
-Use the following composition to build a `Response`:
-
 ```tree
 Response
 ├── Response.Content
@@ -45,7 +43,9 @@ While `isStreaming` is true, a caret blinks after the last node and the root car
 
 <ComponentPreview component="response" demo="streaming" />
 
-## API Reference
+## API reference
+
+`Response.Content` and `Response.Caret` take `className`.
 
 ### Response
 
@@ -53,18 +53,6 @@ While `isStreaming` is true, a caret blinks after the last node and the root car
 | ------------- | --------- | ------- | ------------------------------------ |
 | `isStreaming` | `boolean` | `false` | Shows the caret and sets `aria-busy` |
 | `className`   | `string`  | -       | Additional CSS classes               |
-
-### Response.Content
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
-### Response.Caret
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
 
 ### Response.Skeleton
 

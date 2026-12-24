@@ -1,6 +1,6 @@
 ---
 title: Popover
-description: Detalles contextuales a demanda. UI no bloqueante. Mantener contexto.
+description: Un panel flotante con contenido interactivo que se abre desde un disparador.
 published: true
 date: 2026-03-20
 locale: es
@@ -37,8 +37,6 @@ El contenido es un `dialog` que toma el nombre de su trigger. Pasale `aria-label
 
 ## Composición
 
-Usá la siguiente composición para construir un `Popover`:
-
 ```tree
 Popover
 ├── Popover.Trigger
@@ -46,21 +44,17 @@ Popover
     └── Popover.Close
 ```
 
-## Ejemplos
-
-### Predeterminado (Default)
-
-<ComponentPreview component="popover" demo="default" />
-
 ## Referencia de API
+
+`Popover.Close` acepta `asChild`.
 
 ### Popover
 
-| Prop           | Tipo                      | Por defecto | Descripción                                   |
-| -------------- | ------------------------- | ----------- | --------------------------------------------- |
-| `defaultOpen`  | `boolean`                 | `false`     | Estado inicial de apertura.                   |
-| `open`         | `boolean`                 | -           | Estado controlado.                            |
-| `onOpenChange` | `(open: boolean) => void` | -           | Callback cuando cambia el estado de apertura. |
+| Prop           | Tipo                      | Por defecto | Descripción                                  |
+| -------------- | ------------------------- | ----------- | -------------------------------------------- |
+| `defaultOpen`  | `boolean`                 | `false`     | Estado inicial de apertura                   |
+| `open`         | `boolean`                 | -           | Estado controlado                            |
+| `onOpenChange` | `(open: boolean) => void` | -           | Callback cuando cambia el estado de apertura |
 
 ### Popover.Trigger
 
@@ -72,15 +66,9 @@ Popover
 
 | Prop         | Tipo                                           | Por defecto | Descripción                                                              |
 | ------------ | ---------------------------------------------- | ----------- | ------------------------------------------------------------------------ |
-| `side`       | `"top"` \| `"bottom"` \| `"left"` \| `"right"` | `"bottom"`  | Posición relativa al trigger.                                            |
-| `sideOffset` | `number`                                       | `4`         | Distancia desde el trigger.                                              |
-| `showClose`  | `boolean`                                      | `false`     | Muestra un botón de cerrar.                                              |
-| `closeLabel` | `string`                                       | `"Close"`   | Nombre accesible del botón de cierre.                                    |
+| `side`       | `"top"` \| `"bottom"` \| `"left"` \| `"right"` | `"bottom"`  | Posición relativa al trigger                                             |
+| `sideOffset` | `number`                                       | `4`         | Distancia desde el trigger                                               |
+| `showClose`  | `boolean`                                      | `false`     | Muestra un botón de cerrar                                               |
+| `closeLabel` | `string`                                       | `"Close"`   | Nombre accesible del botón de cierre                                     |
 | `aria-label` | `string`                                       | -           | Nombre del dialog. Sin esto (ni `aria-labelledby`) lo nombra el trigger. |
-| `className`  | `string`                                       | -           | Clases CSS adicionales.                                                  |
-
-### Popover.Close
-
-| Prop      | Tipo      | Por defecto | Descripción           |
-| --------- | --------- | ----------- | --------------------- |
-| `asChild` | `boolean` | `false`     | Renderizar como hijo. |
+| `className`  | `string`                                       | -           | Clases CSS adicionales                                                   |

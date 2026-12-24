@@ -40,8 +40,6 @@ import { Menubar } from '@/components/menubar';
 
 ## Composición
 
-Utilizá la siguiente composición para construir un `Menubar`:
-
 ```tree
 Menubar
 └── Menubar.Menu
@@ -61,15 +59,9 @@ Menubar
 
 Los menús se ven y se comportan como `DropdownMenu`: la misma superficie, los mismos elementos y la misma animación. Con un menú abierto, pasar el puntero por otro trigger lo abre sin hacer click, como en las barras de menú de escritorio.
 
-## Variantes
+## Ejemplos
 
-### Predeterminado (Default)
-
-La barra de un editor de texto con atajos, un submenú **Find**, un checkbox para mostrar la regla y un grupo de radio para el zoom.
-
-<ComponentPreview component="menubar" demo="default" />
-
-### Controlado (Controlled)
+### Controlado
 
 Pasale `value` y `onValueChange` para saber qué menú está abierto. Dale un `value` a cada `Menubar.Menu` para poder referenciarlo. Un string vacío significa que no hay ningún menú abierto.
 

@@ -58,7 +58,9 @@ Confirmation
 - The result line is a `status` region, so screen readers announce "Approved" or "Denied" without moving focus.
 - Approve is the only filled button. Deny comes first in reading order, so a stray Enter on the first focus does not approve.
 
-## API Reference
+## API reference
+
+`Confirmation.Title`, `Confirmation.Description` and `Confirmation.Actions` take `className`.
 
 ### Confirmation
 
@@ -78,9 +80,3 @@ Accept every [Button](/docs/elements/ui/button) prop. Approve defaults to `varia
 | Prop      | Type                                      | Default | Description                             |
 | --------- | ----------------------------------------- | ------- | --------------------------------------- |
 | `onClick` | `(event) => void \| PromiseLike<unknown>` | -       | Runs before the state changes; may wait |
-
-### Confirmation.Title, Confirmation.Description, Confirmation.Actions
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |

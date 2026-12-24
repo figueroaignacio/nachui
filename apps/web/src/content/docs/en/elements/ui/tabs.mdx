@@ -1,6 +1,6 @@
 ---
 title: Tabs
-description: Organize content into views. Avoid page reloads. Improve navigation.
+description: Switch between views of the same subject without leaving the page.
 published: true
 date: 2025-10-22
 locale: en
@@ -31,9 +31,9 @@ import { Tabs } from '@/components/tabs';
 </Tabs>
 ```
 
-## Composition
+When the triggers do not fit, the edge with more tabs fades out until you reach it.
 
-Use the following composition to build a `Tabs`:
+## Composition
 
 ```tree
 Tabs
@@ -42,21 +42,13 @@ Tabs
 └── Tabs.Content
 ```
 
-## Variants
+## Examples
 
 ### Vertical
 
 <ComponentPreview component="tabs" demo="vertical" />
 
-## Features
-
-- **Multiple variants** - Default, outline, underline, and ghost styles
-- **Animated indicator** - Smooth sliding active tab indicator
-- **Keyboard navigation** - Full keyboard support
-- **Scroll hint** - When the triggers overflow, the edge with more tabs fades out until you reach it
-- **Smooth transitions** - Animated content switching
-
-## API Reference
+## API reference
 
 ### Tabs
 

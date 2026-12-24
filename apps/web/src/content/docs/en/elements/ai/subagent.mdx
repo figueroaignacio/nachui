@@ -40,8 +40,6 @@ A subagent can make dozens of calls. In the main thread the reader mostly needs 
 
 ## Composition
 
-Use the following composition to build a `Subagent`:
-
 ```tree
 Subagent
 ├── Subagent.Header
@@ -50,7 +48,9 @@ Subagent
     └── Subagent.Result
 ```
 
-## Statuses
+## Examples
+
+### Statuses
 
 `status` goes on the root: `pending` is queued, `running` spins, `complete` checks off, `error` flags it and `stopped` covers a run the reader cancelled. `meta` is free text for the numbers you have, like tools used or time; it hides below 640px so the task keeps its room.
 
@@ -61,7 +61,7 @@ Subagent
 - The header is a button with `aria-expanded` that controls the content, which is a region named after it.
 - The status is read in words at the end of the header ("code-explorer, Find where the discount is applied, Done").
 
-## API Reference
+## API reference
 
 ### Subagent
 

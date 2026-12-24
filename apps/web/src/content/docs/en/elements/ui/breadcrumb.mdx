@@ -1,6 +1,6 @@
 ---
 title: Breadcrumb
-description: Clear navigation hierarchy. Keep users oriented at all times.
+description: The path from the top of the site to the current page, as links.
 published: true
 date: 2025-10-22
 locale: en
@@ -40,8 +40,6 @@ import { Breadcrumb } from '@/components/breadcrumb';
 
 ## Composition
 
-Use the following composition to build a `Breadcrumb`:
-
 ```tree
 Breadcrumb
 └── Breadcrumb.List
@@ -52,17 +50,19 @@ Breadcrumb
         └── Breadcrumb.Page
 ```
 
-## Variants
+## Examples
 
 ### Collapsed
 
 <ComponentPreview component="breadcrumb" demo="collapsed" />
 
-### Custom Separator
+### Custom separator
 
 <ComponentPreview component="breadcrumb" demo="custom-separator" />
 
-## API Reference
+## API reference
+
+`Breadcrumb.List`, `Breadcrumb.Item` and `Breadcrumb.Page` take `className`.
 
 ### Breadcrumb
 
@@ -71,29 +71,11 @@ Breadcrumb
 | `aria-label` | `string` | `"Breadcrumb"` | Name of the navigation landmark |
 | `className`  | `string` | -              | Additional CSS classes          |
 
-### Breadcrumb.List
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
-### Breadcrumb.Item
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
 ### Breadcrumb.Link
 
 | Prop        | Type     | Default | Description            |
 | ----------- | -------- | ------- | ---------------------- |
 | `href`      | `string` | -       | URL to navigate to     |
-| `className` | `string` | -       | Additional CSS classes |
-
-### Breadcrumb.Page
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
 | `className` | `string` | -       | Additional CSS classes |
 
 ### Breadcrumb.Separator

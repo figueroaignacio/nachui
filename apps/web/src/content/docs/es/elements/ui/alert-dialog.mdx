@@ -1,6 +1,6 @@
 ---
 title: Alert Dialog
-description: Preguntar antes de algo destructivo. Cancelar recibe el foco. Las acciones async esperan.
+description: Pregunta antes de algo destructivo. Cancelar recibe el foco primero y las acciones async esperan.
 published: true
 date: 2026-11-09
 locale: es
@@ -40,8 +40,6 @@ import { AlertDialog } from '@/components/alert-dialog';
 
 ## Composición
 
-Usá la siguiente composición para construir un `AlertDialog`:
-
 ```tree
 AlertDialog
 ├── AlertDialog.Trigger
@@ -60,13 +58,9 @@ Usalo cuando la persona tiene que responder antes de seguir, como al borrar dato
 - Pone el foco en `AlertDialog.Cancel` al abrirse, así un `Enter` de más nunca confirma.
 - Necesita un `Title` y una `Description`. Si falta alguno, deja un error en la consola.
 
-## Variantes
+## Ejemplos
 
-### Por defecto (Default)
-
-<ComponentPreview component="alert-dialog" demo="default" />
-
-### Acción async (Async Action)
+### Acción async
 
 Cuando el `onClick` de `AlertDialog.Action` devuelve una promesa, el diálogo la espera. El botón muestra un spinner y queda marcado como ocupado, Cancelar y `Escape` se desactivan, y el diálogo se cierra cuando la promesa se resuelve. Si se rechaza, queda abierto para que puedas mostrar qué salió mal.
 
@@ -92,6 +86,8 @@ Llamá a `event.preventDefault()` dentro de `onClick` para dejarlo abierto sin p
 
 ## Referencia de API
 
+`AlertDialog.Header`, `AlertDialog.Footer`, `AlertDialog.Title` y `AlertDialog.Description` aceptan `className`. `AlertDialog.Trigger` acepta `asChild` y `className`.
+
 ### AlertDialog
 
 | Prop           | Tipo                      | Por defecto | Descripción                              |
@@ -99,13 +95,6 @@ Llamá a `event.preventDefault()` dentro de `onClick` para dejarlo abierto sin p
 | `open`         | `boolean`                 | -           | Estado abierto controlado                |
 | `defaultOpen`  | `boolean`                 | `false`     | Estado abierto inicial sin controlar     |
 | `onOpenChange` | `(open: boolean) => void` | -           | Callback cuando cambia el estado abierto |
-
-### AlertDialog.Trigger
-
-| Prop        | Tipo      | Por defecto | Descripción                                   |
-| ----------- | --------- | ----------- | --------------------------------------------- |
-| `asChild`   | `boolean` | `false`     | Renderiza el elemento hijo en vez de un botón |
-| `className` | `string`  | -           | Clases CSS adicionales                        |
 
 ### AlertDialog.Content
 
@@ -133,9 +122,3 @@ Renderiza un `Button` y acepta todas sus props.
 | `asChild` | `boolean`                                         | `false`     | Renderiza el elemento hijo en vez de un botón                              |
 | `variant` | `ButtonProps['variant']`                          | `'default'` | Variante del botón, casi siempre `'destructive'`                           |
 | `onClick` | `(event: MouseEvent) => void \| Promise<unknown>` | -           | Devolvé una promesa para que la espere. `preventDefault()` lo deja abierto |
-
-### AlertDialog.Header, AlertDialog.Footer, AlertDialog.Title, AlertDialog.Description
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |

@@ -30,8 +30,6 @@ import { Response } from '@/ai/response';
 
 ## Composición
 
-Usá la siguiente composición para construir un `Response`:
-
 ```tree
 Response
 ├── Response.Content
@@ -47,24 +45,14 @@ Mientras `isStreaming` es true, un cursor parpadea después del último nodo y l
 
 ## Referencia de API
 
+`Response.Content` y `Response.Caret` aceptan `className`.
+
 ### Response
 
 | Prop          | Type      | Default | Description                           |
 | ------------- | --------- | ------- | ------------------------------------- |
 | `isStreaming` | `boolean` | `false` | Muestra el cursor y setea `aria-busy` |
 | `className`   | `string`  | -       | Clases CSS adicionales                |
-
-### Response.Content
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |
-
-### Response.Caret
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |
 
 ### Response.Skeleton
 

@@ -41,8 +41,6 @@ The root is a real `form`. Submitting calls `onSubmit` with `{ text, files }` an
 
 ## Composition
 
-Use the following composition to build a `PromptInput`:
-
 ```tree
 PromptInput
 ├── PromptInput.Header
@@ -55,14 +53,6 @@ PromptInput
     │   └── PromptInput.Button
     └── PromptInput.Submit
 ```
-
-## Keyboard
-
-Enter sends, Shift and Enter make a newline, and composition input from an IME is left alone so an unconfirmed candidate never gets submitted by accident. The textarea grows with the text up to `maxRows` and then scrolls.
-
-On touch screens Enter adds a newline instead, since the on-screen keyboard has no easy Shift and people send with the button. Set `submitOnEnter` on the textarea to force either behavior; with `true` the keyboard also shows a send key. Enter never sends while the prompt is `disabled` or the status is `submitted` or `streaming`.
-
-The textarea is named "Message" for screen readers. Pass `label` to change it, for example to translate it.
 
 ## Files
 
@@ -97,7 +87,17 @@ You can also set `status` and `disabled` on the root, which every part reads.
 
 <ComponentPreview component="prompt-input" demo="statuses" />
 
-## API Reference
+## Keyboard
+
+Enter sends, Shift and Enter make a newline, and composition input from an IME is left alone so an unconfirmed candidate never gets submitted by accident. The textarea grows with the text up to `maxRows` and then scrolls.
+
+On touch screens Enter adds a newline instead, since the on-screen keyboard has no easy Shift and people send with the button. Set `submitOnEnter` on the textarea to force either behavior; with `true` the keyboard also shows a send key. Enter never sends while the prompt is `disabled` or the status is `submitted` or `streaming`.
+
+The textarea is named "Message" for screen readers. Pass `label` to change it, for example to translate it.
+
+## API reference
+
+`PromptInput.Header`, `PromptInput.Body`, `PromptInput.Footer`, `PromptInput.Tools` and `PromptInput.Attachments` take `className`.
 
 ### PromptInput
 
@@ -149,9 +149,3 @@ You can also set `status` and `disabled` on the root, which every part reads.
 | ----------- | -------- | ------------- | ---------------------- |
 | `label`     | `string` | `'Add files'` | Accessible name        |
 | `className` | `string` | -             | Additional CSS classes |
-
-### PromptInput.Header / .Body / .Footer / .Tools / .Attachments
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |

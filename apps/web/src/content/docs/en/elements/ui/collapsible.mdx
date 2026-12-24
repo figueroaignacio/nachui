@@ -1,6 +1,6 @@
 ---
 title: Collapsible
-description: Hide secondary content. Reduce visual noise. Improve focus.
+description: One section the reader shows or hides, like details under a summary.
 published: true
 date: 2025-10-22
 locale: en
@@ -29,15 +29,13 @@ import { Collapsible } from '@/components/collapsible';
 
 ## Composition
 
-Use the following composition to build a `Collapsible`:
-
 ```tree
 Collapsible
 ├── Collapsible.Trigger
 └── Collapsible.Content
 ```
 
-## Variants
+## Examples
 
 ### Bordered
 
@@ -51,36 +49,36 @@ Collapsible with card styling including border, background, and shadow.
 
 <ComponentPreview component="collapsible" demo="card" />
 
-## API Reference
+## API reference
 
 ### Collapsible
 
-| Prop           | Type                                    | Default     | Description                                 |
-| -------------- | --------------------------------------- | ----------- | ------------------------------------------- |
-| `defaultOpen`  | `boolean`                               | `false`     | Initial open state (uncontrolled mode).     |
-| `open`         | `boolean`                               | -           | Controlled open state.                      |
-| `onOpenChange` | `(open: boolean) => void`               | -           | Callback fired when the open state changes. |
-| `disabled`     | `boolean`                               | `false`     | Disables interaction.                       |
-| `variant`      | `'default'` \| `'bordered'` \| `'card'` | `'default'` | Visual style of the collapsible container.  |
-| `className`    | `string`                                | -           | Additional classes.                         |
-| `children`     | `React.ReactNode`                       | -           | Content inside the collapsible.             |
+| Prop           | Type                                    | Default     | Description                                |
+| -------------- | --------------------------------------- | ----------- | ------------------------------------------ |
+| `defaultOpen`  | `boolean`                               | `false`     | Initial open state (uncontrolled mode)     |
+| `open`         | `boolean`                               | -           | Controlled open state                      |
+| `onOpenChange` | `(open: boolean) => void`               | -           | Callback fired when the open state changes |
+| `disabled`     | `boolean`                               | `false`     | Disables interaction                       |
+| `variant`      | `'default'` \| `'bordered'` \| `'card'` | `'default'` | Visual style of the collapsible container  |
+| `className`    | `string`                                | -           | Additional CSS classes                     |
+| `children`     | `React.ReactNode`                       | -           | Content inside the collapsible             |
 
 ### Collapsible.Trigger
 
-| Prop              | Type                                | Default   | Description                                           |
-| ----------------- | ----------------------------------- | --------- | ----------------------------------------------------- |
-| `showChevron`     | `boolean`                           | `true`    | Shows the chevron icon.                               |
-| `chevronIcon`     | `React.ReactNode`                   | -         | Custom icon for the chevron.                          |
-| `chevronPosition` | `'left'` \| `'right'`               | `'right'` | Position of the chevron icon.                         |
-| `asChild`         | `boolean`                           | `false`   | Allows passing a custom child element as the trigger. |
-| `children`        | `React.ReactNode`                   | -         | Trigger label or content.                             |
-| `onClick`         | `(event: React.MouseEvent) => void` | -         | Click handler (merged with open/close logic).         |
-| `className`       | `string`                            | -         | Additional classes.                                   |
+| Prop              | Type                                | Default   | Description                                          |
+| ----------------- | ----------------------------------- | --------- | ---------------------------------------------------- |
+| `showChevron`     | `boolean`                           | `true`    | Shows the chevron icon                               |
+| `chevronIcon`     | `React.ReactNode`                   | -         | Custom icon for the chevron                          |
+| `chevronPosition` | `'left'` \| `'right'`               | `'right'` | Position of the chevron icon                         |
+| `asChild`         | `boolean`                           | `false`   | Allows passing a custom child element as the trigger |
+| `children`        | `React.ReactNode`                   | -         | Trigger label or content                             |
+| `onClick`         | `(event: React.MouseEvent) => void` | -         | Click handler (merged with open/close logic)         |
+| `className`       | `string`                            | -         | Additional CSS classes                               |
 
 ### Collapsible.Content
 
 | Prop         | Type              | Default | Description                                                                                         |
 | ------------ | ----------------- | ------- | --------------------------------------------------------------------------------------------------- |
 | `forceMount` | `boolean`         | `false` | Keeps the content in the DOM while closed (useful for SSR). It stays hidden and inert until opened. |
-| `children`   | `React.ReactNode` | -       | Content to be revealed/collapsed.                                                                   |
-| `className`  | `string`          | -       | Additional classes.                                                                                 |
+| `children`   | `React.ReactNode` | -       | Content to be revealed/collapsed                                                                    |
+| `className`  | `string`          | -       | Additional CSS classes                                                                              |

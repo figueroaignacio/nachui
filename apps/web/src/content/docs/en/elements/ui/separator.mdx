@@ -1,6 +1,6 @@
 ---
 title: Separator
-description: Divide sections visually. Structure complex UIs. Create hierarchy.
+description: A line between groups of content, with an optional label.
 published: true
 date: 2026-03-20
 locale: en
@@ -24,27 +24,21 @@ import { Separator } from '@/components/separator';
 <Separator />
 ```
 
-## Variants
+## Examples
 
-### Default
-
-Horizontal and vertical separators.
-
-<ComponentPreview component="separator" demo="default" />
-
-### With Label
+### With label
 
 Separator with centered inline text.
 
 <ComponentPreview component="separator" demo="with-label" />
 
-## API Reference
+## API reference
 
 ### Separator
 
 | Prop          | Type                           | Default        | Description                                                                                                     |
 | ------------- | ------------------------------ | -------------- | --------------------------------------------------------------------------------------------------------------- |
-| `orientation` | `"horizontal"` \| `"vertical"` | `"horizontal"` | The direction of the separator.                                                                                 |
-| `decorative`  | `boolean`                      | `true`         | If `true`, uses `role="none"` for accessibility.                                                                |
+| `orientation` | `"horizontal"` \| `"vertical"` | `"horizontal"` | The direction of the separator                                                                                  |
+| `decorative`  | `boolean`                      | `true`         | If `true`, uses `role="none"` for accessibility                                                                 |
 | `label`       | `string`                       | -              | Optional text displayed within the separator. When `decorative` is `false` it also becomes the accessible name. |
-| `className`   | `string`                       | -              | Additional CSS class names.                                                                                     |
+| `className`   | `string`                       | -              | Additional CSS classes                                                                                          |

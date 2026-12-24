@@ -1,6 +1,6 @@
 ---
 title: Select
-description: Elegir de listas. Estilo personalizado. Simplificar opciones.
+description: Elegí una opción de una lista que se abre desde un campo.
 published: true
 date: 2026-03-19
 locale: es
@@ -32,8 +32,6 @@ import { Select } from '@/components/select';
 
 ## Composición
 
-Utilizá la siguiente composición para construir un `Select`:
-
 ```tree
 Select
 ├── Select.Trigger
@@ -46,13 +44,9 @@ Select
 
 El trigger muestra solo la etiqueta del elemento seleccionado. Pasale children únicamente cuando quieras renderizar otra cosa en su lugar.
 
-## Variantes
+## Ejemplos
 
-### Predeterminado (Default)
-
-<ComponentPreview component="select" demo="default" />
-
-### Opciones Agrupadas (Grouped Items)
+### Opciones agrupadas
 
 Envolvé los elementos relacionados en `Select.Group` y dale a cada grupo un `Select.Label`.
 
@@ -72,6 +66,8 @@ Envolvé los elementos relacionados en `Select.Group` y dale a cada grupo un `Se
 
 ## Referencia de API
 
+`Select.Group`, `Select.Label` y `Select.Separator` aceptan `className`.
+
 ### Select
 
 | Prop            | Tipo                      | Por defecto | Descripción                                                          |
@@ -85,7 +81,7 @@ Envolvé los elementos relacionados en `Select.Group` y dale a cada grupo un `Se
 | `disabled`      | `boolean`                 | `false`     | Deshabilita el trigger                                               |
 | `name`          | `string`                  | -           | Renderiza un input oculto para que el valor se envíe con formularios |
 | `required`      | `boolean`                 | -           | Bloquea el envío del formulario hasta que se elija un valor          |
-| `className`     | `string`                  | -           | Clases CSS adicionales para el contenedor                            |
+| `className`     | `string`                  | -           | Clases CSS adicionales                                               |
 
 ### Select.Trigger
 
@@ -113,9 +109,3 @@ Acepta todos los atributos de `button`, así que `id` y `aria-label` funcionan c
 | `textValue` | `string`  | -           | Etiqueta para el trigger cuando los children no son texto plano |
 | `disabled`  | `boolean` | `false`     | Lo salta en la navegación por teclado y bloquea la selección    |
 | `className` | `string`  | -           | Clases CSS adicionales                                          |
-
-### Select.Group, Select.Label, Select.Separator
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |

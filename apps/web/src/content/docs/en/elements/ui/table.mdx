@@ -1,6 +1,6 @@
 ---
 title: Table
-description: Organize dense data. Clean, readable rows. Facilitate analysis.
+description: Rows and columns of data, with scroll hints when it is wider than the page.
 published: true
 date: 2025-10-22
 locale: en
@@ -45,8 +45,6 @@ A wide table scrolls sideways inside its container, and a soft shadow on each si
 
 ## Composition
 
-Use the following composition to build a `Table`:
-
 ```tree
 Table
 ├── Table.Caption
@@ -61,9 +59,9 @@ Table
         └── Table.Cell
 ```
 
-## Variants
+## Examples
 
-### With Actions
+### With actions
 
 <ComponentPreview component="table" demo="with-actions" />
 
@@ -75,7 +73,9 @@ Table
 
 <ComponentPreview component="table" demo="compact" />
 
-## API Reference
+## API reference
+
+`Table.Header`, `Table.Body`, `Table.Footer`, `Table.Row`, `Table.Cell` and `Table.Caption` take `className`.
 
 ### Table
 
@@ -84,45 +84,9 @@ Table
 | `label`     | `string` | -       | Names the scroll container as a region and puts it in the tab order, so keyboard users can scroll a wide table. Set it on tables that can overflow |
 | `className` | `string` | -       | Additional CSS classes                                                                                                                             |
 
-### Table.Header
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
-### Table.Body
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
-### Table.Footer
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
-### Table.Row
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
 ### Table.Head
 
 | Prop        | Type                                         | Default | Description                                                                      |
 | ----------- | -------------------------------------------- | ------- | -------------------------------------------------------------------------------- |
 | `scope`     | `'col' \| 'row' \| 'colgroup' \| 'rowgroup'` | `'col'` | Which cells this header describes. Use `'row'` for headers at the start of a row |
 | `className` | `string`                                     | -       | Additional CSS classes                                                           |
-
-### Table.Cell
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
-### Table.Caption
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |

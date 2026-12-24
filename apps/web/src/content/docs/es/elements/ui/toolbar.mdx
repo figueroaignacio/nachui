@@ -1,6 +1,6 @@
 ---
 title: Toolbar
-description: Agrupar controles relacionados. Una sola parada de Tab. Flechas entre todos los controles.
+description: Agrupa controles relacionados en una sola parada de Tab con navegación con flechas.
 published: true
 date: 2026-11-09
 locale: es
@@ -41,8 +41,6 @@ import { ToggleGroup } from '@/components/toggle-group';
 ```
 
 ## Composición
-
-Utilizá la siguiente composición para construir un `Toolbar`:
 
 ```tree
 Toolbar
@@ -96,6 +94,8 @@ Los controles deshabilitados se saltean. Dentro de un campo de texto registrado 
 
 ## Referencia de API
 
+`Toolbar.Separator` acepta `className`.
+
 ### Toolbar
 
 Acepta también todos los atributos de `div`.
@@ -127,9 +127,3 @@ Un `a` con el estilo de un botón del toolbar. Acepta todos los atributos de un 
 | `asChild`   | `boolean` | `false`     | Registra el elemento hijo en lugar de renderizar un `button`           |
 | `disabled`  | `boolean` | `false`     | Saltea el control. Con `asChild` también cuenta el `disabled` del hijo |
 | `className` | `string`  | -           | Clases CSS adicionales, combinadas con las del hijo                    |
-
-### Toolbar.Separator
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |

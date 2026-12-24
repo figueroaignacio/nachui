@@ -38,8 +38,6 @@ Este es el lado de lectura. Para el selector y la zona de drop mirá [Prompt Inp
 
 ## Composición
 
-Usá la siguiente composición para construir un `Attachments`:
-
 ```tree
 Attachments
 ├── Attachments.Item
@@ -49,7 +47,9 @@ Attachments
 └── Attachments.Empty
 ```
 
-## Variantes
+## Ejemplos
+
+### Variantes
 
 `grid` acomoda tarjetas y esconde el botón de quitar hasta el hover, `inline` es una fila de píldoras que entra arriba del composer, y `list` es una fila de ancho completo por archivo con el botón de quitar al final.
 
@@ -72,6 +72,8 @@ interface AttachmentData {
 `formatSize` y `attachmentLabel` se exportan junto al componente, así el mismo texto aparece en cualquier lugar donde listes archivos.
 
 ## Referencia de API
+
+`Attachments.Empty` acepta `className`.
 
 ### Attachments
 
@@ -108,9 +110,3 @@ interface AttachmentData {
 | ----------- | ------------------------------------ | ---------- | ---------------------------------------------------------------------------------------------------------------- |
 | `label`     | `string \| (name: string) => string` | `'Remove'` | Prefijo del nombre accesible. Si ya incluye el nombre del archivo, o es una función, se usa como nombre completo |
 | `className` | `string`                             | -          | Clases CSS adicionales                                                                                           |
-
-### Attachments.Empty
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |

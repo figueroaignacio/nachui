@@ -28,6 +28,8 @@ import { DatePicker } from '@/components/date-picker';
 
 Values are plain `YYYY-MM-DD` strings, the same as in `Calendar`.
 
+The trigger shows the date with `dateStyle: 'medium'` in the given `locale`. Picking a day closes the popover and gives focus back to the trigger.
+
 ## Composition
 
 `DatePicker` is a single component. It renders a trigger that looks like a field and a popover with the calendar inside:
@@ -45,13 +47,7 @@ DatePicker (data-slot="date-picker")
         └── date-picker-clear
 ```
 
-## Variants
-
-### Default
-
-The trigger shows the date with `dateStyle: 'medium'` in the given `locale`. Picking a day closes the popover and gives focus back to the trigger.
-
-<ComponentPreview component="date-picker" demo="default" />
+## Examples
 
 ### Range
 
@@ -101,7 +97,7 @@ data.getAll('timeOff');
 - The popover is a `dialog`. Give it a name with `dialogLabel`, otherwise it reuses the trigger's name.
 - When it opens, focus goes straight to the selected day, or today, or the first day that can be picked.
 
-## API Reference
+## API reference
 
 ### DatePicker
 
@@ -130,4 +126,4 @@ Also takes these [Calendar](/docs/elements/ui/calendar) props and passes them th
 | `disabled`          | `boolean`                                       | `false`                   | Disables the trigger                                        |
 | `size`              | `'sm' \| 'default' \| 'lg'`                     | `'default'`               | Height and padding of the trigger                           |
 | `calendarClassName` | `string`                                        | -                         | Additional CSS classes for the calendar                     |
-| `className`         | `string`                                        | -                         | Additional CSS classes for the trigger                      |
+| `className`         | `string`                                        | -                         | Additional CSS classes                                      |

@@ -38,8 +38,6 @@ This is the read side of the story. For the picker and the drop zone see [Prompt
 
 ## Composition
 
-Use the following composition to build an `Attachments`:
-
 ```tree
 Attachments
 ├── Attachments.Item
@@ -49,7 +47,9 @@ Attachments
 └── Attachments.Empty
 ```
 
-## Variants
+## Examples
+
+### Variants
 
 `grid` wraps cards and hides the remove button until hover, `inline` is a row of pills that fits above a composer, and `list` is one full width row per file where the remove button sits at the end.
 
@@ -71,7 +71,9 @@ interface AttachmentData {
 
 `formatSize` and `attachmentLabel` are exported next to the component, so the same wording shows up wherever you list files.
 
-## API Reference
+## API reference
+
+`Attachments.Empty` takes `className`.
 
 ### Attachments
 
@@ -108,9 +110,3 @@ interface AttachmentData {
 | ----------- | ------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------- |
 | `label`     | `string \| (name: string) => string` | `'Remove'` | Prefix of the accessible name. A label that already contains the file name, or a function, is used as the full name |
 | `className` | `string`                             | -          | Additional CSS classes                                                                                              |
-
-### Attachments.Empty
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |

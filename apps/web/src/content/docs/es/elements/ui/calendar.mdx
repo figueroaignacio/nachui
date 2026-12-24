@@ -26,6 +26,8 @@ import { Calendar } from '@/components/calendar';
 
 Las fechas son strings simples con formato `YYYY-MM-DD`, nunca objetos `Date`. Todos los cálculos se hacen sobre ese string en UTC con `lib/date`, así un día nunca se corre por la zona horaria del servidor o del navegador.
 
+Los nombres de meses y días salen de `Intl`. Pasá `locale` para fijar un idioma; si no, se usa el del navegador. El primer día de la semana también sigue al locale, salvo que definas `weekStartsOn`.
+
 ## Composición
 
 `Calendar` es un solo componente. Renderiza esta estructura y cada parte tiene un `data-slot` que podés usar desde CSS:
@@ -46,21 +48,15 @@ Calendar (data-slot="calendar")
 
 Cada botón de día expone su estado con atributos data: `data-selected`, `data-today`, `data-outside`, `data-disabled`, `data-range-start`, `data-range-end` y `data-range-middle`.
 
-## Variantes
+## Ejemplos
 
-### Predeterminado (Default)
-
-Los nombres de meses y días salen de `Intl`. Pasá `locale` para fijar un idioma; si no, se usa el del navegador. El primer día de la semana también sigue al locale, salvo que definas `weekStartsOn`.
-
-<ComponentPreview component="calendar" demo="default" />
-
-### Rango (Range)
+### Rango
 
 Con `mode="range"` el primer click marca el inicio y el segundo marca el fin. Si el segundo día es anterior, se invierten. Mientras falta el fin, pasar el mouse o el foco por un día muestra una vista previa del rango. `onValueChange` se llama una sola vez, con el `{ start, end }` completo.
 
 <ComponentPreview component="calendar" demo="range" />
 
-### Fechas deshabilitadas (Disabled Dates)
+### Fechas deshabilitadas
 
 Usá `min` y `max` para los límites fijos e `isDateDisabled` para todo lo demás. Los días deshabilitados igual pueden recibir el foco, así quien usa el teclado no pierde su lugar, pero no se pueden elegir.
 
@@ -113,4 +109,4 @@ También acepta todos los atributos de `div`.
 | `dir`                | `'ltr' \| 'rtl'`                               | heredado           | Dirección del texto, también invierte las flechas             |
 | `previousMonthLabel` | `string`                                       | `'Previous month'` | Etiqueta accesible del botón anterior                         |
 | `nextMonthLabel`     | `string`                                       | `'Next month'`     | Etiqueta accesible del botón siguiente                        |
-| `className`          | `string`                                       | -                  | Clases CSS adicionales para la raíz                           |
+| `className`          | `string`                                       | -                  | Clases CSS adicionales                                        |

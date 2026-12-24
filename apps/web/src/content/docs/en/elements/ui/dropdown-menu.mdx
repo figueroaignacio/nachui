@@ -1,6 +1,6 @@
 ---
 title: Dropdown Menu
-description: Group secondary actions. Save screen space. Keep UI clean.
+description: A list of actions that opens from a button.
 published: true
 date: 2025-10-22
 locale: en
@@ -37,8 +37,6 @@ import { DropdownMenu } from '@/components/dropdown-menu';
 
 ## Composition
 
-Use the following composition to build a `DropdownMenu`:
-
 ```tree
 DropdownMenu
 ├── DropdownMenu.Trigger
@@ -48,17 +46,19 @@ DropdownMenu
     └── DropdownMenu.Separator
 ```
 
-## Variants
+## Examples
 
 ### Checkboxes
 
 <ComponentPreview component="dropdown-menu" demo="checkboxes" />
 
-### Radio Group
+### Radio group
 
 <ComponentPreview component="dropdown-menu" demo="radio-group" />
 
-## API Reference
+## API reference
+
+`DropdownMenu.Trigger` takes `asChild` and `className`. `DropdownMenu.Label` takes `children`.
 
 ### DropdownMenu
 
@@ -67,13 +67,6 @@ DropdownMenu
 | `defaultOpen`  | `boolean`                 | `false` | Initial open state               |
 | `onOpenChange` | `(open: boolean) => void` | -       | Callback when open state changes |
 | `className`    | `string`                  | -       | Additional CSS classes           |
-
-### DropdownMenu.Trigger
-
-| Prop        | Type      | Default | Description             |
-| ----------- | --------- | ------- | ----------------------- |
-| `asChild`   | `boolean` | `false` | Render as child element |
-| `className` | `string`  | -       | Additional CSS classes  |
 
 ### DropdownMenu.Content
 
@@ -116,12 +109,6 @@ An item with `role="menuitemradio"` for picking one option out of a set. Render 
 | `closeOnSelect`   | `boolean`                    | `true`  | Close the menu after picking                 |
 | `disabled`        | `boolean`                    | `false` | Disable the item                             |
 | `className`       | `string`                     | -       | Additional CSS classes                       |
-
-### DropdownMenu.Label
-
-| Prop       | Type        | Default | Description |
-| ---------- | ----------- | ------- | ----------- |
-| `children` | `ReactNode` | -       | Label text  |
 
 ### DropdownSeparator
 

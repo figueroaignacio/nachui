@@ -1,6 +1,6 @@
 ---
 title: Table
-description: Organizar datos densos. Filas limpias. Facilitar análisis.
+description: Filas y columnas de datos, con indicadores de scroll cuando es más ancha que la página.
 published: true
 date: 2025-10-22
 locale: es
@@ -45,8 +45,6 @@ Una tabla ancha scrollea de costado dentro de su contenedor, y una sombra suave 
 
 ## Composición
 
-Usá la siguiente composición para construir un `Table`:
-
 ```tree
 Table
 ├── Table.Caption
@@ -61,68 +59,34 @@ Table
         └── Table.Cell
 ```
 
-## Variantes
+## Ejemplos
 
-### Con acciones (With Actions)
+### Con acciones
 
 <ComponentPreview component="table" demo="with-actions" />
 
-### Rayado (Striped)
+### Rayado
 
 <ComponentPreview component="table" demo="striped" />
 
-### Compacto (Compact)
+### Compacto
 
 <ComponentPreview component="table" demo="compact" />
 
 ## Referencia de API
+
+`Table.Header`, `Table.Body`, `Table.Footer`, `Table.Row`, `Table.Cell` y `Table.Caption` aceptan `className`.
 
 ### Table
 
 | Prop        | Tipo     | Default | Descripción                                                                                                                                                                     |
 | ----------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `label`     | `string` | -       | Nombra el contenedor con scroll como región y lo suma al orden de tabulación, para que se pueda scrollear una tabla ancha con el teclado. Usalo en tablas que pueden desbordar. |
-| `className` | `string` | -       | Clases adicionales.                                                                                                                                                             |
-
-### Table.Header
-
-| Prop        | Tipo     | Default | Descripción         |
-| ----------- | -------- | ------- | ------------------- |
-| `className` | `string` | -       | Clases adicionales. |
-
-### Table.Body
-
-| Prop        | Tipo     | Default | Descripción         |
-| ----------- | -------- | ------- | ------------------- |
-| `className` | `string` | -       | Clases adicionales. |
-
-### Table.Footer
-
-| Prop        | Tipo     | Default | Descripción         |
-| ----------- | -------- | ------- | ------------------- |
-| `className` | `string` | -       | Clases adicionales. |
-
-### Table.Row
-
-| Prop        | Tipo     | Default | Descripción         |
-| ----------- | -------- | ------- | ------------------- |
-| `className` | `string` | -       | Clases adicionales. |
+| `className` | `string` | -       | Clases CSS adicionales                                                                                                                                                          |
 
 ### Table.Head
 
 | Prop        | Tipo                                         | Default | Descripción                                                                            |
 | ----------- | -------------------------------------------- | ------- | -------------------------------------------------------------------------------------- |
 | `scope`     | `'col' \| 'row' \| 'colgroup' \| 'rowgroup'` | `'col'` | Qué celdas describe el encabezado. Usá `'row'` para encabezados al inicio de una fila. |
-| `className` | `string`                                     | -       | Clases adicionales.                                                                    |
-
-### Table.Cell
-
-| Prop        | Tipo     | Default | Descripción         |
-| ----------- | -------- | ------- | ------------------- |
-| `className` | `string` | -       | Clases adicionales. |
-
-### Table.Caption
-
-| Prop        | Tipo     | Default | Descripción         |
-| ----------- | -------- | ------- | ------------------- |
-| `className` | `string` | -       | Clases adicionales. |
+| `className` | `string`                                     | -       | Clases CSS adicionales                                                                 |

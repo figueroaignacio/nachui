@@ -1,6 +1,6 @@
 ---
 title: Dropdown Menu
-description: Agrupar acciones secundarias. Ahorrar espacio. Mantener UI limpia.
+description: Una lista de acciones que se abre desde un botón.
 published: true
 date: 2025-10-22
 locale: es
@@ -37,8 +37,6 @@ import { DropdownMenu } from '@/components/dropdown-menu';
 
 ## Composición
 
-Usá la siguiente composición para construir un `DropdownMenu`:
-
 ```tree
 DropdownMenu
 ├── DropdownMenu.Trigger
@@ -48,17 +46,19 @@ DropdownMenu
     └── DropdownMenu.Separator
 ```
 
-## Variantes
+## Ejemplos
 
-### Casillas de verificación (Checkboxes)
+### Casillas de verificación
 
 <ComponentPreview component="dropdown-menu" demo="checkboxes" />
 
-### Grupo de radio (Radio Group)
+### Grupo de radio
 
 <ComponentPreview component="dropdown-menu" demo="radio-group" />
 
 ## Referencia de API
+
+`DropdownMenu.Trigger` acepta `asChild` y `className`. `DropdownMenu.Label` acepta `children`.
 
 ### DropdownMenu
 
@@ -67,13 +67,6 @@ DropdownMenu
 | `defaultOpen`  | `boolean`                 | `false`     | Estado abierto inicial           |
 | `onOpenChange` | `(open: boolean) => void` | -           | Callback cuando cambia el estado |
 | `className`    | `string`                  | -           | Clases CSS adicionales           |
-
-### DropdownMenu.Trigger
-
-| Prop        | Tipo      | Por defecto | Descripción                   |
-| ----------- | --------- | ----------- | ----------------------------- |
-| `asChild`   | `boolean` | `false`     | Renderizar como elemento hijo |
-| `className` | `string`  | -           | Clases CSS adicionales        |
 
 ### DropdownMenu.Content
 
@@ -116,12 +109,6 @@ Un ítem con `role="menuitemradio"` para elegir una opción de un grupo. Renderi
 | `closeOnSelect`   | `boolean`                    | `true`      | Cierra el menú después de elegir              |
 | `disabled`        | `boolean`                    | `false`     | Deshabilita el ítem                           |
 | `className`       | `string`                     | -           | Clases CSS adicionales                        |
-
-### DropdownMenu.Label
-
-| Prop       | Tipo        | Por defecto | Descripción          |
-| ---------- | ----------- | ----------- | -------------------- |
-| `children` | `ReactNode` | -           | Texto de la etiqueta |
 
 ### DropdownMenu.Separator
 

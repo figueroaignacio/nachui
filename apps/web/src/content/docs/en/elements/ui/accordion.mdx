@@ -1,6 +1,6 @@
 ---
 title: Accordion
-description: Toggle content sections. Keep layouts clean. Focus user attention.
+description: Stacked sections the reader opens and closes, for FAQs and long settings.
 published: true
 date: 2025-10-22
 locale: en
@@ -29,9 +29,9 @@ import { Accordion } from '@/components/accordion';
 </Accordion>
 ```
 
-## Composition
+The `single` type allows only one item to be open at a time.
 
-Use the following composition to build an `Accordion`:
+## Composition
 
 ```tree
 Accordion
@@ -40,13 +40,7 @@ Accordion
     └── Accordion.Content
 ```
 
-## Variants
-
-### Single
-
-The `single` type allows only one item to be open at a time.
-
-<ComponentPreview component="accordion" demo="default" />
+## Examples
 
 ### Multiple
 
@@ -60,42 +54,42 @@ You can omit `defaultValue` to have the accordion start completely collapsed.
 
 <ComponentPreview component="accordion" demo="collapsed" />
 
-## API Reference
+## API reference
 
 ### Accordion
 
 | Prop           | Type                                   | Default     | Description                                                                      |
 | -------------- | -------------------------------------- | ----------- | -------------------------------------------------------------------------------- |
-| `type`         | `"single"` \| `"multiple"`             | `"single"`  | Controls whether only one item or multiple items can be open at the same time.   |
-| `defaultValue` | `string`                               | `undefined` | The initially opened item.                                                       |
-| `children`     | `React.ReactNode`                      | -           | Should be `AccordionItem` components.                                            |
-| `className`    | `string`                               | -           | Additional classes for the wrapper.                                              |
+| `type`         | `"single"` \| `"multiple"`             | `"single"`  | Controls whether only one item or multiple items can be open at the same time    |
+| `defaultValue` | `string`                               | `undefined` | The initially opened item                                                        |
+| `children`     | `React.ReactNode`                      | -           | Should be `AccordionItem` components                                             |
+| `className`    | `string`                               | -           | Additional CSS classes                                                           |
 | `headingLevel` | `1` \| `2` \| `3` \| `4` \| `5` \| `6` | `3`         | Heading level that wraps every trigger. Pick the one that fits the page outline. |
 
 ### Accordion.Item
 
-| Prop        | Type              | Default  | Description                                               |
-| ----------- | ----------------- | -------- | --------------------------------------------------------- |
-| `value`     | `string`          | -        | Unique identifier for the item. **Required.**             |
-| `children`  | `React.ReactNode` | -        | Should include `AccordionTrigger` and `AccordionContent`. |
-| `isOpen`    | `boolean`         | Internal | Determines whether the item is open.                      |
-| `onToggle`  | `() => void`      | Internal | Function to toggle open/closed state.                     |
-| `className` | `string`          | -        | Additional classes for the wrapper.                       |
+| Prop        | Type              | Default  | Description                                              |
+| ----------- | ----------------- | -------- | -------------------------------------------------------- |
+| `value`     | `string`          | -        | Unique identifier for the item. **Required.**            |
+| `children`  | `React.ReactNode` | -        | Should include `AccordionTrigger` and `AccordionContent` |
+| `isOpen`    | `boolean`         | Internal | Determines whether the item is open                      |
+| `onToggle`  | `() => void`      | Internal | Function to toggle open/closed state                     |
+| `className` | `string`          | -        | Additional CSS classes                                   |
 
 ### Accordion.Trigger
 
-| Prop           | Type                                   | Default          | Description                                        |
-| -------------- | -------------------------------------- | ---------------- | -------------------------------------------------- |
-| `children`     | `React.ReactNode`                      | -                | The title or content of the button.                |
-| `isOpen`       | `boolean`                              | Internal         | Whether the item is open (controls icon rotation). |
-| `onToggle`     | `() => void`                           | Internal         | Click handler for toggling.                        |
-| `className`    | `string`                               | -                | Additional classes for the trigger button.         |
-| `headingLevel` | `1` \| `2` \| `3` \| `4` \| `5` \| `6` | From `Accordion` | Overrides the heading level for this trigger only. |
+| Prop           | Type                                   | Default          | Description                                       |
+| -------------- | -------------------------------------- | ---------------- | ------------------------------------------------- |
+| `children`     | `React.ReactNode`                      | -                | The title or content of the button                |
+| `isOpen`       | `boolean`                              | Internal         | Whether the item is open (controls icon rotation) |
+| `onToggle`     | `() => void`                           | Internal         | Click handler for toggling                        |
+| `className`    | `string`                               | -                | Additional CSS classes                            |
+| `headingLevel` | `1` \| `2` \| `3` \| `4` \| `5` \| `6` | From `Accordion` | Overrides the heading level for this trigger only |
 
 ### Accordion.Content
 
-| Prop        | Type              | Default  | Description                                          |
-| ----------- | ----------------- | -------- | ---------------------------------------------------- |
-| `children`  | `React.ReactNode` | -        | Collapsible content.                                 |
-| `isOpen`    | `boolean`         | Internal | Controls open state and animations.                  |
-| `className` | `string`          | -        | Additional classes for the animated content wrapper. |
+| Prop        | Type              | Default  | Description                        |
+| ----------- | ----------------- | -------- | ---------------------------------- |
+| `children`  | `React.ReactNode` | -        | Collapsible content                |
+| `isOpen`    | `boolean`         | Internal | Controls open state and animations |
+| `className` | `string`          | -        | Additional CSS classes             |

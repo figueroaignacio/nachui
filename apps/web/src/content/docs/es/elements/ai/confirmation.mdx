@@ -60,6 +60,8 @@ El `onClick` de `Confirmation.Approve` o `Confirmation.Deny` puede devolver una 
 
 ## Referencia de API
 
+`Confirmation.Title`, `Confirmation.Description` y `Confirmation.Actions` aceptan `className`.
+
 ### Confirmation
 
 | Prop            | Tipo                                  | Default      | Descripción                                  |
@@ -78,9 +80,3 @@ Aceptan todas las props de [Button](/docs/elements/ui/button). Approve usa `vari
 | Prop      | Tipo                                      | Default | Descripción                                     |
 | --------- | ----------------------------------------- | ------- | ----------------------------------------------- |
 | `onClick` | `(event) => void \| PromiseLike<unknown>` | -       | Corre antes de cambiar el estado; puede esperar |
-
-### Confirmation.Title, Confirmation.Description, Confirmation.Actions
-
-| Prop        | Tipo     | Default | Descripción            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |

@@ -1,6 +1,6 @@
 ---
 title: Avatar
-description: Mostrar perfiles de usuario. Fallbacks robustos. Construir confianza.
+description: La foto de una persona, con sus iniciales cuando falta la foto.
 published: true
 date: 2026-03-19
 locale: es
@@ -29,33 +29,27 @@ import { Avatar } from '@/components/avatar';
 
 ## Composición
 
-Usá la siguiente composición para construir un `Avatar`:
-
 ```tree
 Avatar
 ├── Avatar.Image
 └── Avatar.Fallback
 ```
 
-## Variantes
+## Ejemplos
 
-### Predeterminado (Default)
-
-<ComponentPreview component="avatar" demo="default" />
-
-### Tamaños (Sizes)
+### Tamaños
 
 Podés cambiar el tamaño del componente mediante la prop `size`.
 
 <ComponentPreview component="avatar" demo="sizes" />
 
-### Con Respaldo (With Fallback)
+### Con fallback
 
 Si la imagen no carga o da error, se mostrará el texto de fallback.
 
 <ComponentPreview component="avatar" demo="with-fallback" />
 
-### Grupo de Avatares (Avatar Group)
+### Grupo de avatares
 
 Mostrá varios avatares solapados agrupándolos con `Avatar.Group`.
 

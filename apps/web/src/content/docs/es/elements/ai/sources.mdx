@@ -34,8 +34,6 @@ Las fuentes arrancan cerradas. El trigger cuenta los ítems solo y dice "Used 2 
 
 ## Composición
 
-Usá la siguiente composición para construir `Sources`:
-
 ```tree
 Sources
 ├── Sources.Trigger
@@ -59,6 +57,8 @@ Pasá `defaultOpen` cuando las citas son lo importante, por ejemplo en una vista
 
 ## Referencia de API
 
+`Sources.Content` acepta `className`.
+
 ### Sources
 
 | Prop           | Type                               | Default | Description                                                  |
@@ -77,12 +77,6 @@ Pasá `defaultOpen` cuando las citas son lo importante, por ejemplo en una vista
 | `label`     | `(count: number) => string` | `Used N sources` | Arma la etiqueta a partir de la cantidad |
 | `children`  | `ReactNode`                 | -                | Reemplaza la etiqueta cuando se pasa     |
 | `className` | `string`                    | -                | Clases CSS adicionales                   |
-
-### Sources.Content
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |
 
 ### Sources.Item
 

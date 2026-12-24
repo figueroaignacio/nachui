@@ -1,6 +1,6 @@
 ---
 title: Callout
-description: Emphasize important information. Guide users effectively.
+description: A note inside the page for tips, warnings and context the reader needs.
 published: true
 date: 2024-03-24
 locale: en
@@ -29,33 +29,31 @@ import { Callout } from '@/components/callout';
 
 ## Composition
 
-Use the following composition to build a `Callout`:
-
 ```tree
 Callout
 ├── Callout.Title
 └── Callout.Content
 ```
 
-## Variants
+## Examples
 
-### info
+### Info
 
 <ComponentPreview component="callout" demo="info" />
 
-### warning
+### Warning
 
 <ComponentPreview component="callout" demo="warning" />
 
-### danger
+### Danger
 
 <ComponentPreview component="callout" demo="danger" />
 
-### success
+### Success
 
 <ComponentPreview component="callout" demo="success" />
 
-### Custom Icon
+### Custom icon
 
 You can override the default icon by providing the `icon` prop to `Callout`.
 
@@ -66,27 +64,15 @@ You can override the default icon by providing the `icon` prop to `Callout`.
 </Callout>
 ```
 
-## API Reference
+## API reference
+
+`Callout.Title` and `Callout.Content` take `children` and `className`.
 
 ### Callout
 
-| Prop        | Type                                                                | Default     | Description                                       |
-| ----------- | ------------------------------------------------------------------- | ----------- | ------------------------------------------------- |
-| `variant`   | `"default"` \| `"info"` \| `"warning"` \| `"danger"` \| `"success"` | `"default"` | Controls the visual treatment and surface colors. |
-| `icon`      | `React.ReactNode`                                                   | -           | Optional custom icon.                             |
-| `className` | `string`                                                            | -           | Additional CSS class names.                       |
-| `children`  | `React.ReactNode`                                                   | -           | Compose the callout with Title and Content.       |
-
-### Callout.Title
-
-| Prop        | Type              | Default | Description                   |
-| ----------- | ----------------- | ------- | ----------------------------- |
-| `children`  | `React.ReactNode` | -       | Heading text for the callout. |
-| `className` | `string`          | -       | Additional CSS class names.   |
-
-### Callout.Content
-
-| Prop        | Type              | Default | Description                   |
-| ----------- | ----------------- | ------- | ----------------------------- |
-| `children`  | `React.ReactNode` | -       | Body copy inside the callout. |
-| `className` | `string`          | -       | Additional CSS class names.   |
+| Prop        | Type                                                                | Default     | Description                                      |
+| ----------- | ------------------------------------------------------------------- | ----------- | ------------------------------------------------ |
+| `variant`   | `"default"` \| `"info"` \| `"warning"` \| `"danger"` \| `"success"` | `"default"` | Controls the visual treatment and surface colors |
+| `icon`      | `React.ReactNode`                                                   | -           | Optional custom icon                             |
+| `className` | `string`                                                            | -           | Additional CSS classes                           |
+| `children`  | `React.ReactNode`                                                   | -           | Compose the callout with Title and Content       |

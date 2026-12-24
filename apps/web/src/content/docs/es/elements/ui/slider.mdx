@@ -31,8 +31,6 @@ import { Slider } from '@/components/slider';
 
 ## Composición
 
-Usá la siguiente composición para construir un `Slider`:
-
 ```tree
 Slider
 ├── Slider.Track
@@ -42,13 +40,9 @@ Slider
 
 El valor siempre es un array, con un número por thumb. Renderizá un `Slider.Thumb` por cada valor: dos valores y dos thumbs arman un rango. Cada thumb toma su índice según el orden, así que dejalos como hijos directos de `Slider`. Si envolvés uno en otro elemento, pasale `index` vos.
 
-## Variantes
+## Ejemplos
 
-### Predeterminado (Default)
-
-<ComponentPreview component="slider" demo="default" />
-
-### Rango (Range)
+### Rango
 
 Dos valores dan dos thumbs. Nunca se cruzan, y `minStepsBetweenThumbs` deja un espacio mínimo entre ellos. Con `getAriaValueText` los lectores de pantalla escuchan "$180" en lugar de "180".
 
@@ -99,6 +93,8 @@ En diseños de derecha a izquierda las flechas horizontales se invierten, así q
 
 ## Referencia de API
 
+`Slider.Track` y `Slider.Range` aceptan `className`.
+
 ### Slider
 
 | Prop                    | Tipo                                       | Por defecto    | Descripción                                                 |
@@ -133,9 +129,3 @@ Acepta cualquier atributo de `span`, así que `aria-label` y `aria-labelledby` v
 | `className` | `string` | -              | Clases CSS adicionales                                          |
 
 El thumb que se está arrastrando recibe `data-dragging`.
-
-### Slider.Track, Slider.Range
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |

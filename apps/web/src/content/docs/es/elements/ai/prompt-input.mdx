@@ -41,8 +41,6 @@ La raíz es un `form` de verdad. Al enviar llama a `onSubmit` con `{ text, files
 
 ## Composición
 
-Usá la siguiente composición para construir un `PromptInput`:
-
 ```tree
 PromptInput
 ├── PromptInput.Header
@@ -55,14 +53,6 @@ PromptInput
     │   └── PromptInput.Button
     └── PromptInput.Submit
 ```
-
-## Teclado
-
-Enter envía, Shift y Enter hacen un salto de línea, y la escritura por IME se deja en paz para que un candidato sin confirmar nunca se mande de casualidad. El textarea crece con el texto hasta `maxRows` y después scrollea.
-
-En pantallas táctiles Enter agrega un salto de línea, porque el teclado en pantalla no tiene un Shift cómodo y la gente envía con el botón. Poné `submitOnEnter` en el textarea para forzar uno u otro comportamiento; con `true` el teclado además muestra la tecla de enviar. Enter nunca envía mientras el prompt está `disabled` o el estado es `submitted` o `streaming`.
-
-El textarea se llama "Message" para los lectores de pantalla. Pasá `label` para cambiarlo, por ejemplo para traducirlo.
 
 ## Archivos
 
@@ -97,7 +87,17 @@ También podés poner `status` y `disabled` en la raíz, y todas las partes lo l
 
 <ComponentPreview component="prompt-input" demo="statuses" />
 
+## Teclado
+
+Enter envía, Shift y Enter hacen un salto de línea, y la escritura por IME se deja en paz para que un candidato sin confirmar nunca se mande de casualidad. El textarea crece con el texto hasta `maxRows` y después scrollea.
+
+En pantallas táctiles Enter agrega un salto de línea, porque el teclado en pantalla no tiene un Shift cómodo y la gente envía con el botón. Poné `submitOnEnter` en el textarea para forzar uno u otro comportamiento; con `true` el teclado además muestra la tecla de enviar. Enter nunca envía mientras el prompt está `disabled` o el estado es `submitted` o `streaming`.
+
+El textarea se llama "Message" para los lectores de pantalla. Pasá `label` para cambiarlo, por ejemplo para traducirlo.
+
 ## Referencia de API
+
+`PromptInput.Header`, `PromptInput.Body`, `PromptInput.Footer`, `PromptInput.Tools` y `PromptInput.Attachments` aceptan `className`.
 
 ### PromptInput
 
@@ -149,9 +149,3 @@ También podés poner `status` y `disabled` en la raíz, y todas las partes lo l
 | ----------- | -------- | ------------- | ---------------------- |
 | `label`     | `string` | `'Add files'` | Nombre accesible       |
 | `className` | `string` | -             | Clases CSS adicionales |
-
-### PromptInput.Header / .Body / .Footer / .Tools / .Attachments
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |

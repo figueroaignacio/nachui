@@ -33,8 +33,6 @@ Bubble is deliberately scoped to the surface itself. Sender name, timestamps, av
 
 ## Composition
 
-Use the following composition to build a `Bubble`:
-
 ```tree
 Bubble.Group
 └── Bubble
@@ -42,13 +40,17 @@ Bubble.Group
     └── Bubble.Reactions
 ```
 
-## Variants
+## Examples
+
+### Variants
 
 Seven variants cover both sides of a conversation and the states around it: `default` for the current user, `secondary` and `muted` for the other side, `tinted` for a subtle primary wash, `outline` and `ghost` for quiet content, and `destructive` for errors.
 
 <ComponentPreview component="bubble" demo="variants" />
 
-## API Reference
+## API reference
+
+`Bubble.Content` takes `asChild` and `className`.
 
 ### Bubble
 
@@ -57,13 +59,6 @@ Seven variants cover both sides of a conversation and the states around it: `def
 | `variant`   | `'default' \| 'secondary' \| 'muted' \| 'tinted' \| 'outline' \| 'ghost' \| 'destructive'` | `'default'` | Visual treatment of the surface |
 | `align`     | `'start' \| 'end'`                                                                         | `'start'`   | Which side the bubble hugs      |
 | `className` | `string`                                                                                   | -           | Additional CSS classes          |
-
-### Bubble.Content
-
-| Prop        | Type      | Default | Description                                      |
-| ----------- | --------- | ------- | ------------------------------------------------ |
-| `asChild`   | `boolean` | `false` | Merge styles into the child element, e.g. a link |
-| `className` | `string`  | -       | Additional CSS classes                           |
 
 ### Bubble.Reactions
 

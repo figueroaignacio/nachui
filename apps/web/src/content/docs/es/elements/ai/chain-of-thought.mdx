@@ -38,8 +38,6 @@ Donde [Reasoning](/docs/elements/ai/reasoning) muestra un bloque de pensamiento,
 
 ## Composición
 
-Usá la siguiente composición para construir un `ChainOfThought`:
-
 ```tree
 ChainOfThought
 ├── ChainOfThought.Header
@@ -62,6 +60,8 @@ Un paso toma un `label`, una `description` opcional y un `status` de `complete`,
 
 ## Referencia de API
 
+`ChainOfThought.SearchResults` y `ChainOfThought.SearchResult` aceptan `className`. `ChainOfThought.Header` acepta `children` y `className`.
+
 ### ChainOfThought
 
 | Prop           | Type                      | Default | Description                          |
@@ -70,13 +70,6 @@ Un paso toma un `label`, una `description` opcional y un `status` de `complete`,
 | `open`         | `boolean`                 | -       | Estado abierto controlado            |
 | `onOpenChange` | `(open: boolean) => void` | -       | Se llama al cambiar el estado        |
 | `className`    | `string`                  | -       | Clases CSS adicionales               |
-
-### ChainOfThought.Header
-
-| Prop        | Type        | Default              | Description            |
-| ----------- | ----------- | -------------------- | ---------------------- |
-| `children`  | `ReactNode` | `'Chain of thought'` | Etiqueta del trigger   |
-| `className` | `string`    | -                    | Clases CSS adicionales |
 
 ### ChainOfThought.Step
 
@@ -95,9 +88,3 @@ Un paso toma un `label`, una `description` opcional y un `status` de `complete`,
 | ----------- | ----------- | ------- | ---------------------- |
 | `caption`   | `ReactNode` | -       | Pie debajo del marco   |
 | `className` | `string`    | -       | Clases CSS adicionales |
-
-### ChainOfThought.SearchResults / ChainOfThought.SearchResult
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |

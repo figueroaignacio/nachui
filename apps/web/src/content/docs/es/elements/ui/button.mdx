@@ -1,6 +1,6 @@
 ---
 title: Button
-description: Impulsar acción del usuario. Variantes de alta conversión. Estados claros.
+description: Inicia una acción. Seis variantes según la importancia y un estado de carga.
 published: true
 date: 2025-10-22
 locale: es
@@ -24,7 +24,7 @@ import { Button } from '@/components/button';
 <Button variant="outline">Button</Button>
 ```
 
-## Variantes
+## Ejemplos
 
 ### Tamaños
 
@@ -56,23 +56,23 @@ import { Button } from '@/components/button';
 
 | Prop        | Tipo                                                                                    | Default       | Descripción                                                                                                 |
 | ----------- | --------------------------------------------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------- |
-| `variant`   | `"default"` \| `"destructive"` \| `"outline"` \| `"secondary"` \| `"ghost"` \| `"link"` | `"default"`   | Estilo del botón.                                                                                           |
-| `size`      | `"default"` \| `"sm"` \| `"lg"` \| `"icon"`                                             | `"default"`   | Tamaño del botón.                                                                                           |
+| `variant`   | `"default"` \| `"destructive"` \| `"outline"` \| `"secondary"` \| `"ghost"` \| `"link"` | `"default"`   | Estilo del botón                                                                                            |
+| `size`      | `"default"` \| `"sm"` \| `"lg"` \| `"icon"`                                             | `"default"`   | Tamaño del botón                                                                                            |
 | `loading`   | `boolean`                                                                               | `false`       | Muestra el loader e ignora los clicks. El botón sigue siendo enfocable y queda marcado con `aria-disabled`. |
-| `loader`    | `React.ReactNode`                                                                       | `<Loader2 />` | Componente loader personalizado para mostrar durante la carga.                                              |
-| `leftIcon`  | `React.ReactNode`                                                                       | -             | Ícono que aparece a la izquierda del contenido.                                                             |
-| `rightIcon` | `React.ReactNode`                                                                       | -             | Ícono que aparece a la derecha del contenido.                                                               |
-| `fullWidth` | `boolean`                                                                               | `false`       | Hace que el botón ocupe todo el ancho disponible.                                                           |
-| `disabled`  | `boolean`                                                                               | -             | Desactiva el botón.                                                                                         |
-| `className` | `string`                                                                                | -             | Clases adicionales.                                                                                         |
-| `type`      | `"button"` \| `"submit"` \| `"reset"`                                                   | `"button"`    | Tipo de botón.                                                                                              |
-| `children`  | `React.ReactNode`                                                                       | -             | Contenido del botón (texto, íconos, etc.).                                                                  |
+| `loader`    | `React.ReactNode`                                                                       | `<Loader2 />` | Componente loader personalizado para mostrar durante la carga                                               |
+| `leftIcon`  | `React.ReactNode`                                                                       | -             | Ícono que aparece a la izquierda del contenido                                                              |
+| `rightIcon` | `React.ReactNode`                                                                       | -             | Ícono que aparece a la derecha del contenido                                                                |
+| `fullWidth` | `boolean`                                                                               | `false`       | Hace que el botón ocupe todo el ancho disponible                                                            |
+| `disabled`  | `boolean`                                                                               | -             | Desactiva el botón                                                                                          |
+| `className` | `string`                                                                                | -             | Clases CSS adicionales                                                                                      |
+| `type`      | `"button"` \| `"submit"` \| `"reset"`                                                   | `"button"`    | Tipo de botón                                                                                               |
+| `children`  | `React.ReactNode`                                                                       | -             | Contenido del botón (texto, íconos, etc.)                                                                   |
 
 ### ButtonGroup
 
-| Prop          | Tipo                           | Default        | Descripción                                           |
-| ------------- | ------------------------------ | -------------- | ----------------------------------------------------- |
-| `orientation` | `"horizontal"` \| `"vertical"` | `"horizontal"` | Dirección del grupo de botones.                       |
-| `attached`    | `boolean`                      | `false`        | Une los botones (sin bordes redondeados entre ellos). |
-| `className`   | `string`                       | -              | Clases adicionales.                                   |
-| `children`    | `React.ReactNode`              | -              | Botones dentro del grupo.                             |
+| Prop          | Tipo                           | Default        | Descripción                                          |
+| ------------- | ------------------------------ | -------------- | ---------------------------------------------------- |
+| `orientation` | `"horizontal"` \| `"vertical"` | `"horizontal"` | Dirección del grupo de botones                       |
+| `attached`    | `boolean`                      | `false`        | Une los botones (sin bordes redondeados entre ellos) |
+| `className`   | `string`                       | -              | Clases CSS adicionales                               |
+| `children`    | `React.ReactNode`              | -              | Botones dentro del grupo                             |

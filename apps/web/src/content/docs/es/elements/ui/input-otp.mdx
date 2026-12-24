@@ -42,8 +42,6 @@ import { InputOTP } from '@/components/input-otp';
 
 ## Composición
 
-Usá la siguiente composición para construir un `InputOTP`:
-
 ```tree
 InputOTP
 ├── InputOTP.Group
@@ -55,13 +53,9 @@ Sin children renderiza `length` casillas en un solo grupo. Pasá grupos y separa
 
 Debajo de las casillas hay un único `<input>` real que guarda el código entero. Las casillas solo lo dibujan. Por eso el código de un SMS aparece como sugerencia del teclado en iOS y Android, pegar un código completo llena todas las casillas, y los gestores de contraseñas y lectores de pantalla lo tratan como cualquier campo de texto.
 
-## Variantes
+## Ejemplos
 
-### Por defecto (Default)
-
-<ComponentPreview component="input-otp" demo="default" />
-
-### Alfanumérico (Alphanumeric)
+### Alfanumérico
 
 Con `pattern="alphanumeric"` también acepta letras y el teclado del celular pasa a texto. Si querés normalizar el valor, por ejemplo pasarlo a mayúsculas, controlalo.
 
@@ -90,6 +84,8 @@ Hacer clic en una casilla mueve el cursor ahí, y lo que escribas reemplaza ese 
 
 ## Referencia de API
 
+`InputOTP.Group` y `InputOTP.Separator` aceptan `className`.
+
 ### InputOTP
 
 | Prop             | Tipo                                   | Por defecto | Descripción                                        |
@@ -106,7 +102,7 @@ Hacer clic en una casilla mueve el cursor ahí, y lo que escribas reemplaza ese 
 | `autoFocus`      | `boolean`                              | `false`     | Enfoca el input al montarse                        |
 | `id`             | `string`                               | -           | Id del input real, para `<label htmlFor>`          |
 | `aria-invalid`   | `boolean`                              | -           | Marca el código como inválido                      |
-| `className`      | `string`                               | -           | Clases CSS adicionales del contenedor              |
+| `className`      | `string`                               | -           | Clases CSS adicionales                             |
 | `inputClassName` | `string`                               | -           | Clases CSS adicionales del input oculto            |
 | `ref`            | `Ref<HTMLInputElement>`                | -           | Ref al input real                                  |
 
@@ -118,9 +114,3 @@ Hacer clic en una casilla mueve el cursor ahí, y lo que escribas reemplaza ese 
 | `className` | `string` | -           | Clases CSS adicionales            |
 
 Cada casilla lleva `data-active` mientras el cursor está en ella y `data-filled` cuando tiene un carácter.
-
-### InputOTP.Group, InputOTP.Separator
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |

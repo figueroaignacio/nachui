@@ -1,6 +1,6 @@
 ---
 title: Label
-description: Accessible form labels. Link text to inputs. Boost completion rates.
+description: Names a field, with a required mark, an optional hint and a description.
 published: true
 date: 2026-03-20
 locale: en
@@ -24,15 +24,9 @@ import { Label } from '@/components/label';
 <Label htmlFor="email">Email</Label>
 ```
 
-## Variants
+## Examples
 
-### Default
-
-A label paired with an input.
-
-<ComponentPreview component="label" demo="default" />
-
-### Required & Optional
+### Required and optional
 
 Use `required` to show a red asterisk, `optional` to show "(optional)" text, and `description` for helper text.
 
@@ -42,16 +36,16 @@ The description gets the id `{htmlFor}-label-description`, or the one you pass i
 
 <ComponentPreview component="label" demo="required" />
 
-## API Reference
+## API reference
 
 ### Label
 
-| Prop            | Type              | Default                       | Description                                                |
-| --------------- | ----------------- | ----------------------------- | ---------------------------------------------------------- |
-| `required`      | `boolean`         | -                             | Shows a red `*` indicator next to the label text.          |
-| `optional`      | `boolean`         | -                             | Shows "(optional)" text next to the label.                 |
-| `description`   | `string`          | -                             | Helper text displayed below the label.                     |
-| `descriptionId` | `string`          | `{htmlFor}-label-description` | Id of the description, for the input's `aria-describedby`. |
-| `htmlFor`       | `string`          | -                             | Associates the label with a form element.                  |
-| `className`     | `string`          | -                             | Additional CSS class names.                                |
-| `children`      | `React.ReactNode` | -                             | The label content.                                         |
+| Prop            | Type              | Default                       | Description                                               |
+| --------------- | ----------------- | ----------------------------- | --------------------------------------------------------- |
+| `required`      | `boolean`         | -                             | Shows a red `*` indicator next to the label text          |
+| `optional`      | `boolean`         | -                             | Shows "(optional)" text next to the label                 |
+| `description`   | `string`          | -                             | Helper text displayed below the label                     |
+| `descriptionId` | `string`          | `{htmlFor}-label-description` | Id of the description, for the input's `aria-describedby` |
+| `htmlFor`       | `string`          | -                             | Associates the label with a form element                  |
+| `className`     | `string`          | -                             | Additional CSS classes                                    |
+| `children`      | `React.ReactNode` | -                             | The label content                                         |

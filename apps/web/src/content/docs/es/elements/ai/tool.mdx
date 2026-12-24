@@ -36,8 +36,6 @@ Una llamada arranca cerrada. El nombre y el estado son lo que se lee de un vista
 
 ## Composición
 
-Usá la siguiente composición para construir un `Tool`:
-
 ```tree
 Tool
 ├── Tool.Header
@@ -47,7 +45,9 @@ Tool
     └── Confirmation (con awaiting-approval)
 ```
 
-## Estados
+## Ejemplos
+
+### Estados
 
 `status` va en la raíz y define el indicador del header: `pending` espera con un punto, `running` gira, `complete` tilda, `error` marca el problema, y `awaiting-approval` y `denied` cubren las llamadas que necesitan el visto bueno del usuario. Combiná `error` con `<Tool.Output error />` para que el payload se lea como la falla que es.
 
@@ -60,6 +60,8 @@ Algunas llamadas no deberían correr hasta que el usuario lo diga. Usá `status=
 <ComponentPreview component="tool" demo="approval" />
 
 ## Referencia de API
+
+`Tool.Content` acepta `className`.
 
 ### Tool
 
@@ -79,12 +81,6 @@ Algunas llamadas no deberían correr hasta que el usuario lo diga. Usá `status=
 | `description`  | `string`                          | -       | Una línea debajo del nombre                |
 | `statusLabels` | `Partial<Record<Status, string>>` | -       | Etiquetas de lector de pantalla por estado |
 | `className`    | `string`                          | -       | Clases CSS adicionales                     |
-
-### Tool.Content
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |
 
 ### Tool.Input
 

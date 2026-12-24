@@ -38,8 +38,6 @@ import { Input } from '@/components/input';
 
 ## Composición
 
-Utilizá la siguiente composición para construir un `Form`:
-
 ```tree
 Form
 ├── Form.ErrorSummary
@@ -72,9 +70,9 @@ Los mensajes incluidos están en inglés. Para traducirlos, pasá `getValidation
 <Form getValidationMessage={(el) => el.validationMessage}>{/* ... */}</Form>
 ```
 
-## Variantes
+## Ejemplos
 
-### Errores del servidor (Server Errors)
+### Errores del servidor
 
 Pasale a `errors` lo que devuelve tu action, con el nombre de cada campo como clave. Los errores del servidor se muestran en el campo y en el resumen igual que los del cliente, el foco va al primero, y un campo pierde su error del servidor apenas alguien lo edita.
 

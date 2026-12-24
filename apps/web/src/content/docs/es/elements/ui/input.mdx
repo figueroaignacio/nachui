@@ -1,6 +1,6 @@
 ---
 title: Input
-description: Capturar datos. Estados de validación integrados. Prevención de errores.
+description: Un campo de texto con label, mensaje de error, íconos y tres tamaños.
 published: true
 date: 2026-03-20
 locale: es
@@ -24,25 +24,21 @@ import { Input } from '@/components/input';
 <Input label="Email" placeholder="tu@ejemplo.com" />
 ```
 
-## Variantes
+## Ejemplos
 
-### Predeterminado (Default)
-
-<ComponentPreview component="input" demo="default" />
-
-### Con Label
+### Con label
 
 Input con label integrado usando la prop `label`.
 
 <ComponentPreview component="input" demo="with-label" />
 
-### Con Error
+### Con error
 
 Estado de error de validación con mensajes accesibles.
 
 <ComponentPreview component="input" demo="with-error" />
 
-### Con Íconos
+### Con íconos
 
 Input con slots de íconos a la izquierda y/o derecha.
 
@@ -54,13 +50,13 @@ Tres variantes de tamaño: `sm`, `default` y `lg`.
 
 <ComponentPreview component="input" demo="sizes" />
 
-### Deshabilitado (Disabled)
+### Deshabilitado
 
 Un estado deshabilitado previene toda interacción.
 
 <ComponentPreview component="input" demo="disabled" />
 
-## Componentes Compuestos
+## Layouts propios
 
 El Input también expone sub-componentes para layouts personalizados:
 
@@ -75,44 +71,25 @@ El Input también expone sub-componentes para layouts personalizados:
 
 ## Referencia de API
 
+`Input.Wrapper`, `Input.Description` y `Input.Error` aceptan `children` y `className`.
+
 ### Input
 
-| Prop          | Tipo                            | Por defecto | Descripción                                        |
-| ------------- | ------------------------------- | ----------- | -------------------------------------------------- |
-| `label`       | `string`                        | -           | Texto del label renderizado arriba del input.      |
-| `error`       | `string`                        | -           | Mensaje de error mostrado debajo del input.        |
-| `description` | `string`                        | -           | Texto de ayuda mostrado entre el label y el input. |
-| `size`        | `"sm"` \| `"default"` \| `"lg"` | `"default"` | El tamaño del campo de entrada.                    |
-| `leftIcon`    | `React.ReactNode`               | -           | Ícono mostrado a la izquierda del input.           |
-| `rightIcon`   | `React.ReactNode`               | -           | Ícono mostrado a la derecha del input.             |
-| `disabled`    | `boolean`                       | -           | Deshabilita el input.                              |
-| `className`   | `string`                        | -           | Clases CSS adicionales.                            |
-| `type`        | `string`                        | `"text"`    | El tipo del elemento input.                        |
-
-### Input.Wrapper
-
-| Prop        | Tipo              | Por defecto | Descripción             |
-| ----------- | ----------------- | ----------- | ----------------------- |
-| `className` | `string`          | -           | Clases CSS adicionales. |
-| `children`  | `React.ReactNode` | -           | El contenido.           |
+| Prop          | Tipo                            | Por defecto | Descripción                                       |
+| ------------- | ------------------------------- | ----------- | ------------------------------------------------- |
+| `label`       | `string`                        | -           | Texto del label renderizado arriba del input      |
+| `error`       | `string`                        | -           | Mensaje de error mostrado debajo del input        |
+| `description` | `string`                        | -           | Texto de ayuda mostrado entre el label y el input |
+| `size`        | `"sm"` \| `"default"` \| `"lg"` | `"default"` | El tamaño del campo de entrada                    |
+| `leftIcon`    | `React.ReactNode`               | -           | Ícono mostrado a la izquierda del input           |
+| `rightIcon`   | `React.ReactNode`               | -           | Ícono mostrado a la derecha del input             |
+| `disabled`    | `boolean`                       | -           | Deshabilita el input                              |
+| `className`   | `string`                        | -           | Clases CSS adicionales                            |
+| `type`        | `string`                        | `"text"`    | El tipo del elemento input                        |
 
 ### Input.Label
 
-| Prop        | Tipo     | Por defecto | Descripción                   |
-| ----------- | -------- | ----------- | ----------------------------- |
-| `htmlFor`   | `string` | -           | Asocia con un elemento input. |
-| `className` | `string` | -           | Clases CSS adicionales.       |
-
-### Input.Description
-
-| Prop        | Tipo              | Por defecto | Descripción                 |
-| ----------- | ----------------- | ----------- | --------------------------- |
-| `className` | `string`          | -           | Clases CSS adicionales.     |
-| `children`  | `React.ReactNode` | -           | El texto de la descripción. |
-
-### Input.Error
-
-| Prop        | Tipo              | Por defecto | Descripción             |
-| ----------- | ----------------- | ----------- | ----------------------- |
-| `className` | `string`          | -           | Clases CSS adicionales. |
-| `children`  | `React.ReactNode` | -           | El mensaje de error.    |
+| Prop        | Tipo     | Por defecto | Descripción                  |
+| ----------- | -------- | ----------- | ---------------------------- |
+| `htmlFor`   | `string` | -           | Asocia con un elemento input |
+| `className` | `string` | -           | Clases CSS adicionales       |

@@ -38,6 +38,8 @@ import { Attachment } from '@/components/attachment';
 
 `Attachment` solo muestra. No sabe cómo llegó el archivo, así que sirve para una cola de subida, un compositor de mensajes, un hilo de comentarios o una lista de archivos que ya están en el servidor. Combinalo con [File Upload](/docs/elements/ui/file-upload) cuando necesites el selector y la validación.
 
+La variante `row` por defecto, una lista apilada con ícono por tipo, nombre, tamaño y acciones.
+
 ## Composición
 
 ```tree
@@ -55,13 +57,7 @@ Attachment.List
         └── Attachment.Progress
 ```
 
-## Variantes
-
-### Filas
-
-La variante `row` por defecto, una lista apilada con ícono por tipo, nombre, tamaño y acciones.
-
-<ComponentPreview component="attachment" demo="default" />
+## Ejemplos
 
 ### Tarjetas
 

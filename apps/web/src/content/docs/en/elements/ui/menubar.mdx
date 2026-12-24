@@ -40,8 +40,6 @@ import { Menubar } from '@/components/menubar';
 
 ## Composition
 
-Use the following composition to build a `Menubar`:
-
 ```tree
 Menubar
 └── Menubar.Menu
@@ -61,13 +59,7 @@ Menubar
 
 The menus look and behave like `DropdownMenu`: same surface, same items, same animation. Once a menu is open, moving the pointer over another trigger opens that one without a click, the way desktop menu bars work.
 
-## Variants
-
-### Default
-
-A text editor menu bar with shortcuts, a **Find** submenu, a checkbox to show the ruler and a radio group for the zoom level.
-
-<ComponentPreview component="menubar" demo="default" />
+## Examples
 
 ### Controlled
 
@@ -108,7 +100,7 @@ In right-to-left layouts, `ArrowLeft` and `ArrowRight` swap.
 - Shortcuts are plain text. The menubar does not listen for them, so wire them up yourself if the app needs them.
 - The direction comes from `dir`, from a `DirectionProvider` or from the closest `dir` attribute, and submenus open towards the end of the line.
 
-## API Reference
+## API reference
 
 ### Menubar
 

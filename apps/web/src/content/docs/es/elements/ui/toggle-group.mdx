@@ -1,6 +1,6 @@
 ---
 title: Toggle Group
-description: Un conjunto de toggles. Elegir uno o varios. Moverse entre ellos con las flechas.
+description: Un conjunto de toggles donde elegís uno o varios y te movés con las flechas.
 published: true
 date: 2026-11-09
 locale: es
@@ -33,8 +33,6 @@ import { ToggleGroup } from '@/components/toggle-group';
 
 ## Composición
 
-Utilizá la siguiente composición para construir un `ToggleGroup`:
-
 ```tree
 ToggleGroup
 └── ToggleGroup.Item
@@ -42,13 +40,9 @@ ToggleGroup
 
 `type="single"` deja como mucho un item presionado y su valor es un `string`. `type="multiple"` permite presionar cualquier cantidad y su valor es un `string[]`. Con `type="single"` el item presionado se puede volver a soltar, y el valor queda en `''`. Agregá `required` cuando siempre tiene que haber uno, como en un grupo de radios.
 
-## Variantes
+## Ejemplos
 
-### Simple (Single)
-
-<ComponentPreview component="toggle-group" demo="default" />
-
-### Múltiple (Multiple)
+### Múltiple
 
 <ComponentPreview component="toggle-group" demo="multiple" />
 

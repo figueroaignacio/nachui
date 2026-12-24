@@ -30,6 +30,8 @@ La raíz envuelve tu contenido en un viewport que hace scroll nativo con la barr
 
 El borde que todavía tiene contenido se desvanece, y el fade se va cuando llegás a ese extremo, así que una lista se lee como scrolleable aunque la barra esté oculta. Sigue la dirección de escritura y no se aplica con `orientation="both"`. Apagalo con `fade={false}`.
 
+Scroll vertical. Con `type="hover"` (el valor por defecto) la barra aparece mientras el puntero está sobre el área o el contenido se desplaza.
+
 ## Composición
 
 ```tree
@@ -39,13 +41,7 @@ ScrollArea
 
 La raíz renderiza una `Bar` por cada dirección de `orientation`. Agregá una `Bar` propia con `forceMount` cuando necesites una que nunca se oculte.
 
-## Variantes
-
-### Predeterminado (Default)
-
-Scroll vertical. Con `type="hover"` (el valor por defecto) la barra aparece mientras el puntero está sobre el área o el contenido se desplaza.
-
-<ComponentPreview component="scroll-area" demo="default" />
+## Ejemplos
 
 ### Horizontal
 

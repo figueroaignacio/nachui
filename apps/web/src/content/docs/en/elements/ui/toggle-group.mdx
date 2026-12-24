@@ -1,6 +1,6 @@
 ---
 title: Toggle Group
-description: A set of toggles. Pick one or several. Move between them with the arrow keys.
+description: A set of toggles where you pick one or several and move with the arrow keys.
 published: true
 date: 2026-11-09
 locale: en
@@ -33,8 +33,6 @@ import { ToggleGroup } from '@/components/toggle-group';
 
 ## Composition
 
-Use the following composition to build a `ToggleGroup`:
-
 ```tree
 ToggleGroup
 └── ToggleGroup.Item
@@ -42,11 +40,7 @@ ToggleGroup
 
 `type="single"` keeps at most one item pressed and its value is a `string`. `type="multiple"` lets any number of items be pressed and its value is a `string[]`. With `type="single"` the pressed item can be turned off again, which sets the value to `''`. Add `required` when there must always be one, like a radio group.
 
-## Variants
-
-### Single
-
-<ComponentPreview component="toggle-group" demo="default" />
+## Examples
 
 ### Multiple
 
@@ -80,7 +74,7 @@ The arrows only move focus, they never change the value. Disabled items are skip
 - Inside a [Toolbar](/docs/elements/ui/toolbar) the group stops managing focus. Its items join the toolbar's arrow key navigation and the group adds no tab stop of its own.
 - Direction comes from `dir`, a `DirectionProvider` or the computed CSS direction, so the arrows match what you see in RTL layouts.
 
-## API Reference
+## API reference
 
 ### ToggleGroup
 

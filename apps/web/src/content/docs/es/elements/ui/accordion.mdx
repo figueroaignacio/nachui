@@ -1,6 +1,6 @@
 ---
 title: Accordion
-description: Alternar secciones de contenido. Mantener layouts limpios. Enfocar atención.
+description: Secciones apiladas que el lector abre y cierra, para preguntas frecuentes y ajustes largos.
 published: true
 date: 2025-10-22
 locale: es
@@ -29,9 +29,9 @@ import { Accordion } from '@/components/accordion';
 </Accordion>
 ```
 
-## Composición
+El tipo `single` permite que solo un ítem esté abierto a la vez.
 
-Usá la siguiente composición para construir un `Accordion`:
+## Composición
 
 ```tree
 Accordion
@@ -40,13 +40,7 @@ Accordion
     └── Accordion.Content
 ```
 
-## Variantes
-
-### Single
-
-El tipo `single` permite que solo un ítem esté abierto a la vez.
-
-<ComponentPreview component="accordion" demo="default" />
+## Ejemplos
 
 ### Multiple
 
@@ -66,36 +60,36 @@ Podés omitir `defaultValue` para que el acordeón inicie completamente cerrado.
 
 | Prop           | Tipo                                   | Default     | Descripción                                                                                         |
 | -------------- | -------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------- |
-| `type`         | `"single"` \| `"multiple"`             | `"single"`  | Controla si se puede abrir un solo ítem o varios simultáneamente.                                   |
-| `defaultValue` | `string`                               | `undefined` | Ítem inicial abierto.                                                                               |
-| `children`     | `React.ReactNode`                      | -           | Deben ser `AccordionItem`.                                                                          |
-| `className`    | `string`                               | -           | Clases adicionales para el contenedor.                                                              |
+| `type`         | `"single"` \| `"multiple"`             | `"single"`  | Controla si se puede abrir un solo ítem o varios simultáneamente                                    |
+| `defaultValue` | `string`                               | `undefined` | Ítem inicial abierto                                                                                |
+| `children`     | `React.ReactNode`                      | -           | Deben ser `AccordionItem`                                                                           |
+| `className`    | `string`                               | -           | Clases CSS adicionales                                                                              |
 | `headingLevel` | `1` \| `2` \| `3` \| `4` \| `5` \| `6` | `3`         | Nivel del encabezado que envuelve cada trigger. Elegí el que encaje con la estructura de la página. |
 
 ### Accordion.Item
 
-| Prop        | Tipo              | Default            | Descripción                                           |
-| ----------- | ----------------- | ------------------ | ----------------------------------------------------- |
-| `value`     | `string`          | -                  | ID único del ítem. **Obligatorio.**                   |
-| `children`  | `React.ReactNode` | -                  | Debe incluir `AccordionTrigger` y `AccordionContent`. |
-| `isOpen`    | `boolean`         | Controlado interno | Indica si el ítem está abierto.                       |
-| `onToggle`  | `() => void`      | Controlado interno | Función para abrir/cerrar.                            |
-| `className` | `string`          | -                  | Clases adicionales para el wrapper.                   |
+| Prop        | Tipo              | Default            | Descripción                                          |
+| ----------- | ----------------- | ------------------ | ---------------------------------------------------- |
+| `value`     | `string`          | -                  | ID único del ítem. **Obligatorio.**                  |
+| `children`  | `React.ReactNode` | -                  | Debe incluir `AccordionTrigger` y `AccordionContent` |
+| `isOpen`    | `boolean`         | Controlado interno | Indica si el ítem está abierto                       |
+| `onToggle`  | `() => void`      | Controlado interno | Función para abrir/cerrar                            |
+| `className` | `string`          | -                  | Clases CSS adicionales                               |
 
 ### Accordion.Trigger
 
-| Prop           | Tipo                                   | Default            | Descripción                                           |
-| -------------- | -------------------------------------- | ------------------ | ----------------------------------------------------- |
-| `children`     | `React.ReactNode`                      | -                  | Título o contenido del botón.                         |
-| `isOpen`       | `boolean`                              | Controlado interno | Estado abierto/cerrado (rota el ícono).               |
-| `onToggle`     | `() => void`                           | Controlado interno | Acción al hacer click.                                |
-| `className`    | `string`                               | -                  | Clases adicionales del botón.                         |
-| `headingLevel` | `1` \| `2` \| `3` \| `4` \| `5` \| `6` | El de `Accordion`  | Cambia el nivel de encabezado solo para este trigger. |
+| Prop           | Tipo                                   | Default            | Descripción                                          |
+| -------------- | -------------------------------------- | ------------------ | ---------------------------------------------------- |
+| `children`     | `React.ReactNode`                      | -                  | Título o contenido del botón                         |
+| `isOpen`       | `boolean`                              | Controlado interno | Estado abierto/cerrado (rota el ícono)               |
+| `onToggle`     | `() => void`                           | Controlado interno | Acción al hacer click                                |
+| `className`    | `string`                               | -                  | Clases CSS adicionales                               |
+| `headingLevel` | `1` \| `2` \| `3` \| `4` \| `5` \| `6` | El de `Accordion`  | Cambia el nivel de encabezado solo para este trigger |
 
 ### Accordion.Content
 
-| Prop        | Tipo              | Default            | Descripción                                    |
-| ----------- | ----------------- | ------------------ | ---------------------------------------------- |
-| `children`  | `React.ReactNode` | -                  | Contenido colapsable.                          |
-| `isOpen`    | `boolean`         | Controlado interno | Controla apertura y animación.                 |
-| `className` | `string`          | -                  | Clases adicionales para el contenedor animado. |
+| Prop        | Tipo              | Default            | Descripción                   |
+| ----------- | ----------------- | ------------------ | ----------------------------- |
+| `children`  | `React.ReactNode` | -                  | Contenido colapsable          |
+| `isOpen`    | `boolean`         | Controlado interno | Controla apertura y animación |
+| `className` | `string`          | -                  | Clases CSS adicionales        |

@@ -31,9 +31,9 @@ import { Combobox } from '@/components/combobox';
 </Combobox>
 ```
 
-## Composition
+In single mode the input shows the label of the picked item. Typing filters the list, and if you leave without picking, the text goes back to the current selection. Erase the text and leave to clear the value.
 
-Use the following composition to build a `Combobox`:
+## Composition
 
 ```tree
 Combobox
@@ -52,13 +52,7 @@ Combobox
 
 Groups with no matching items hide themselves, separators hide while there is a query, and `Combobox.Empty` shows up when nothing matches and there is nothing to create.
 
-## Variants
-
-### Default
-
-In single mode the input shows the label of the picked item. Typing filters the list, and if you leave without picking, the text goes back to the current selection. Erase the text and leave to clear the value.
-
-<ComponentPreview component="combobox" demo="default" />
+## Examples
 
 ### Multiple
 
@@ -164,7 +158,9 @@ The combobox follows the WAI-ARIA combobox pattern with a listbox popup.
 - A polite live region announces the number of results. Translate it with `resultsLabel` and `loadingLabel`.
 - `Combobox.Empty` and the loading row sit outside the listbox, so the list only ever contains options and groups.
 
-## API Reference
+## API reference
+
+`Combobox.Empty`, `Combobox.Group`, `Combobox.Label` and `Combobox.Separator` take `className`.
 
 ### Combobox
 
@@ -189,7 +185,7 @@ The combobox follows the WAI-ARIA combobox pattern with a listbox popup.
 | `name`               | `string`                                                  | -                                   | Renders hidden inputs so the value submits with forms, one per item in multiple |
 | `required`           | `boolean`                                                 | -                                   | Blocks form submission until a value is picked                                  |
 | `form`               | `string`                                                  | -                                   | Id of a form outside the combobox that the value belongs to                     |
-| `className`          | `string`                                                  | -                                   | Additional CSS classes for the wrapper                                          |
+| `className`          | `string`                                                  | -                                   | Additional CSS classes                                                          |
 
 ### Combobox.Input
 
@@ -200,7 +196,7 @@ Accepts every `input` attribute, so `id`, `aria-label`, `aria-invalid` and `auto
 | `placeholder` | `string`                    | -            | Shown while empty. Hidden in multiple mode once there are chips |
 | `removeLabel` | `(label: string) => string` | `Remove ...` | Accessible name of each chip remove button                      |
 | `children`    | `ReactNode`                 | -            | Rendered at the end of the field, before the chevron            |
-| `className`   | `string`                    | -            | Additional CSS classes for the field                            |
+| `className`   | `string`                    | -            | Additional CSS classes                                          |
 
 ### Combobox.Content
 
@@ -236,9 +232,3 @@ Only renders when there is text or a value to clear.
 | ----------- | -------- | ------------------- | ----------------------------- |
 | `label`     | `string` | `'Clear selection'` | Accessible name of the button |
 | `className` | `string` | -                   | Additional CSS classes        |
-
-### Combobox.Empty, Combobox.Group, Combobox.Label, Combobox.Separator
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |

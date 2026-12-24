@@ -38,8 +38,6 @@ Where [Reasoning](/docs/elements/ai/reasoning) shows one block of thinking, Chai
 
 ## Composition
 
-Use the following composition to build a `ChainOfThought`:
-
 ```tree
 ChainOfThought
 ├── ChainOfThought.Header
@@ -60,7 +58,9 @@ A step takes a `label`, an optional `description` and a `status` of `complete`, 
 
 `SearchResults` holds the sources a step consulted as small chips, and `Image` frames a screenshot or a chart with an optional caption under it. Both live inside the step they belong to, so the evidence stays attached to the reason for it.
 
-## API Reference
+## API reference
+
+`ChainOfThought.SearchResults` and `ChainOfThought.SearchResult` take `className`. `ChainOfThought.Header` takes `children` and `className`.
 
 ### ChainOfThought
 
@@ -70,13 +70,6 @@ A step takes a `label`, an optional `description` and a `status` of `complete`, 
 | `open`         | `boolean`                 | -       | Controlled open state              |
 | `onOpenChange` | `(open: boolean) => void` | -       | Called when the open state changes |
 | `className`    | `string`                  | -       | Additional CSS classes             |
-
-### ChainOfThought.Header
-
-| Prop        | Type        | Default              | Description            |
-| ----------- | ----------- | -------------------- | ---------------------- |
-| `children`  | `ReactNode` | `'Chain of thought'` | Label of the trigger   |
-| `className` | `string`    | -                    | Additional CSS classes |
 
 ### ChainOfThought.Step
 
@@ -95,9 +88,3 @@ A step takes a `label`, an optional `description` and a `status` of `complete`, 
 | ----------- | ----------- | ------- | ----------------------- |
 | `caption`   | `ReactNode` | -       | Caption under the frame |
 | `className` | `string`    | -       | Additional CSS classes  |
-
-### ChainOfThought.SearchResults / ChainOfThought.SearchResult
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |

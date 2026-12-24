@@ -38,8 +38,6 @@ Cada item declara su `step`. Los items cuyo step es menor o igual al `value` del
 
 ## Composición
 
-Usá la siguiente composición para construir un `Timeline`:
-
 ```tree
 Timeline
 └── Timeline.Item
@@ -51,7 +49,7 @@ Timeline
     └── Timeline.Content
 ```
 
-## Variantes
+## Ejemplos
 
 ### Horizontal
 
@@ -81,13 +79,13 @@ Desplazá el item con un margen y posicioná la fecha en el canal libre. Las pie
 
 ### Timeline
 
-| Prop          | Type                         | Default      | Description                                                                                                                                 |
-| ------------- | ---------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `value`       | `number`                     | `1`          | Los pasos menores o iguales a este valor están completados                                                                                  |
-| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Dirección del layout                                                                                                                        |
-| `alternate`   | `boolean`                    | `false`      | Refleja un item de cada dos a través de la línea (vertical, desde el breakpoint `sm`)                                                       |
-| `labels`      | `Partial<TimelineLabels>`    | -            | Texto para lectores de pantalla: `completed` (`"Done"`) se lee en los pasos terminados y `list` (`"Timeline"`) nombra el scroll horizontal. |
-| `className`   | `string`                     | -            | Clases CSS adicionales                                                                                                                      |
+| Prop          | Type                         | Default      | Description                                                                                                                                |
+| ------------- | ---------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `value`       | `number`                     | `1`          | Los pasos menores o iguales a este valor están completados                                                                                 |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Dirección del layout                                                                                                                       |
+| `alternate`   | `boolean`                    | `false`      | Refleja un item de cada dos a través de la línea (vertical, desde el breakpoint `sm`)                                                      |
+| `labels`      | `Partial<TimelineLabels>`    | -            | Texto para lectores de pantalla: `completed` (`"Done"`) se lee en los pasos terminados y `list` (`"Timeline"`) nombra el scroll horizontal |
+| `className`   | `string`                     | -            | Clases CSS adicionales                                                                                                                     |
 
 ### Timeline.Item
 

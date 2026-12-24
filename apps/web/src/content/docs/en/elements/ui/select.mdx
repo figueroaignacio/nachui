@@ -1,6 +1,6 @@
 ---
 title: Select
-description: Pick from lists. Custom styling. Simplify complex choices.
+description: Pick one option from a list that opens from a field.
 published: true
 date: 2026-03-19
 locale: en
@@ -32,8 +32,6 @@ import { Select } from '@/components/select';
 
 ## Composition
 
-Use the following composition to build a `Select`:
-
 ```tree
 Select
 ├── Select.Trigger
@@ -46,13 +44,9 @@ Select
 
 The trigger shows the label of the selected item on its own. Pass children to the trigger only when you want to render something else in its place.
 
-## Variants
+## Examples
 
-### Default
-
-<ComponentPreview component="select" demo="default" />
-
-### Grouped Items
+### Grouped items
 
 Wrap related items in `Select.Group` and give each group a `Select.Label`.
 
@@ -70,7 +64,9 @@ Wrap related items in `Select.Group` and give each group a `Select.Label`.
 | `Escape`                   | Close the list and return focus to the trigger |
 | `Tab`                      | Close the list and move on                     |
 
-## API Reference
+## API reference
+
+`Select.Group`, `Select.Label` and `Select.Separator` take `className`.
 
 ### Select
 
@@ -85,7 +81,7 @@ Wrap related items in `Select.Group` and give each group a `Select.Label`.
 | `disabled`      | `boolean`                 | `false` | Disables the trigger                                   |
 | `name`          | `string`                  | -       | Renders a hidden input so the value submits with forms |
 | `required`      | `boolean`                 | -       | Blocks form submission until a value is picked         |
-| `className`     | `string`                  | -       | Additional CSS classes for the wrapper                 |
+| `className`     | `string`                  | -       | Additional CSS classes                                 |
 
 ### Select.Trigger
 
@@ -113,9 +109,3 @@ Accepts every `button` attribute, so `id` and `aria-label` work as usual. Name t
 | `textValue` | `string`  | -       | Label shown in the trigger when children are not plain text |
 | `disabled`  | `boolean` | `false` | Skips the item in keyboard navigation and blocks selection  |
 | `className` | `string`  | -       | Additional CSS classes                                      |
-
-### Select.Group, Select.Label, Select.Separator
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |

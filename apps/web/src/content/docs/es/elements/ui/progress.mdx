@@ -1,6 +1,6 @@
 ---
 title: Progress
-description: Mostrar progreso. Manejar expectativas. Reducir abandono.
+description: Cuánto de una tarea está hecho, como una barra.
 published: true
 date: 2026-03-19
 locale: es
@@ -24,19 +24,15 @@ import { Progress } from '@/components/progress';
 <Progress value={33} />
 ```
 
-## Variantes
+## Ejemplos
 
-### Predeterminado (Default)
-
-<ComponentPreview component="progress" demo="default" />
-
-### Indeterminado (Indeterminate)
+### Indeterminado
 
 Cuando el `value` es nulo o no se proporciona, la barra se anima infinitamente para mostrar un proceso de duración desconocida.
 
 <ComponentPreview component="progress" demo="indeterminate" />
 
-### Con Valor (With Value Display)
+### Con valor
 
 Combiná este componente con etiquetas personalizadas que marquen el porcentaje.
 

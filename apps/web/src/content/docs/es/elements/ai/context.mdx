@@ -38,8 +38,6 @@ El trigger es un anillo que se llena junto con la ventana, con el porcentaje al 
 
 ## Composición
 
-Usá la siguiente composición para construir un `Context`:
-
 ```tree
 Context
 ├── Context.Trigger
@@ -59,6 +57,8 @@ Tanto `Header` como `Usage` renderizan contenido razonable si no les pasás hijo
 El panel se abre con hover o foco, sigue abierto mientras el puntero va del trigger al panel, y se cierra con Escape. Es detalle extra del trigger y no un diálogo, así que el trigger se describe con él y su nombre arranca con el mismo porcentaje que se ve.
 
 ## Referencia de API
+
+`Context.Trigger`, `Context.Header`, `Context.Body` y `Context.Footer` aceptan `className`.
 
 ### Context
 
@@ -86,9 +86,3 @@ El panel se abre con hover o foco, sigue abierto mientras el puntero va del trig
 | `tokens`    | `number`                                                   | -           | Cantidad mostrada a la derecha |
 | `tone`      | `'default' \| 'muted' \| 'success' \| 'info' \| 'warning'` | `'default'` | Color del punto                |
 | `className` | `string`                                                   | -           | Clases CSS adicionales         |
-
-### Context.Trigger / Context.Header / Context.Body / Context.Footer
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |

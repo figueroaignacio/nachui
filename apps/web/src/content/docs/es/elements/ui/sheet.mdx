@@ -42,13 +42,7 @@ import { Sheet } from '@/components/sheet';
 
 Un sheet va pegado al borde desde el que abre y lo cubre de punta a punta. Atrapa el foco, cierra con Escape y con el fondo, bloquea el scroll de la página y devuelve el foco al trigger cuando se va.
 
-## Sheet o Drawer
-
-Se parecen y son familia, pero responden preguntas distintas. [Drawer](/docs/elements/ui/drawer) es el táctil: una isla flotante con una manija que arrastrás para cerrar, cómodo en un teléfono. Sheet es el de escritorio: un panel lateral fijo sin arrastre, con tamaños en escalones, pensado para un riel de filtros, un formulario de edición o una vista de detalle. Si el contenido es algo que se completa, usá Sheet. Si es algo que se descarta con un gesto, usá Drawer.
-
 ## Composición
-
-Usá la siguiente composición para construir un `Sheet`:
 
 ```tree
 Sheet
@@ -64,17 +58,25 @@ Sheet
 
 `Header`, `Body` y `Footer` son layout: el cuerpo scrollea solo y el pie se queda abajo, así los formularios largos mantienen las acciones a mano.
 
-## Lados
+## Sheet o Drawer
+
+Se parecen y son familia, pero responden preguntas distintas. [Drawer](/docs/elements/ui/drawer) es el táctil: una isla flotante con una manija que arrastrás para cerrar, cómodo en un teléfono. Sheet es el de escritorio: un panel lateral fijo sin arrastre, con tamaños en escalones, pensado para un riel de filtros, un formulario de edición o una vista de detalle. Si el contenido es algo que se completa, usá Sheet. Si es algo que se descarta con un gesto, usá Drawer.
+
+## Ejemplos
+
+### Lados
 
 <ComponentPreview component="sheet" demo="sides" />
 
-## Tamaños
+### Tamaños
 
 `size` es un ancho a izquierda y derecha, y una altura máxima arriba y abajo. `full` cubre la pantalla.
 
 <ComponentPreview component="sheet" demo="sizes" />
 
 ## Referencia de API
+
+`Sheet.Header`, `Sheet.Body`, `Sheet.Footer`, `Sheet.Title` y `Sheet.Description` aceptan `className`. `Sheet.Trigger` y `Sheet.Close` aceptan `asChild` y `className`.
 
 ### Sheet
 
@@ -83,13 +85,6 @@ Sheet
 | `defaultOpen`  | `boolean`                 | `false` | Estado abierto cuando no se controla |
 | `open`         | `boolean`                 | -       | Estado abierto controlado            |
 | `onOpenChange` | `(open: boolean) => void` | -       | Se llama al cambiar el estado        |
-
-### Sheet.Trigger
-
-| Prop        | Type      | Default | Description                                       |
-| ----------- | --------- | ------- | ------------------------------------------------- |
-| `asChild`   | `boolean` | `false` | Renderiza el hijo como trigger en vez de un botón |
-| `className` | `string`  | -       | Clases CSS adicionales                            |
 
 ### Sheet.Content
 
@@ -100,16 +95,3 @@ Sheet
 | `showClose`  | `boolean`                                | `true`    | Muestra el botón de cerrar de la esquina |
 | `closeLabel` | `string`                                 | `'Close'` | Nombre accesible de ese botón            |
 | `className`  | `string`                                 | -         | Clases CSS adicionales                   |
-
-### Sheet.Close
-
-| Prop        | Type      | Default | Description                                        |
-| ----------- | --------- | ------- | -------------------------------------------------- |
-| `asChild`   | `boolean` | `false` | Renderiza el hijo como cerrador en vez de un botón |
-| `className` | `string`  | -       | Clases CSS adicionales                             |
-
-### Sheet.Header / Sheet.Body / Sheet.Footer / Sheet.Title / Sheet.Description
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |

@@ -38,6 +38,8 @@ import { Attachment } from '@/components/attachment';
 
 `Attachment` is display only. It does not know how the file got there, so it fits an upload queue, a message composer, a comment thread or a list of files already on the server. Pair it with [File Upload](/docs/elements/ui/file-upload) when you need the picker and the validation.
 
+The default `row` variant, a stacked list with a type icon, name, size and actions.
+
 ## Composition
 
 ```tree
@@ -55,13 +57,7 @@ Attachment.List
         └── Attachment.Progress
 ```
 
-## Variants
-
-### Rows
-
-The default `row` variant, a stacked list with a type icon, name, size and actions.
-
-<ComponentPreview component="attachment" demo="default" />
+## Examples
 
 ### Cards
 
@@ -85,7 +81,7 @@ The default `row` variant, a stacked list with a type icon, name, size and actio
 
 `formatFileSize(bytes, decimals?)` turns a byte count into `1.5 MB`. `Attachment.Size` calls it for you.
 
-## API Reference
+## API reference
 
 ### Attachment
 

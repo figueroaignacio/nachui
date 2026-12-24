@@ -44,8 +44,6 @@ import { Sidebar } from '@/components/sidebar';
 
 ## Composición
 
-Utilizá la siguiente composición para construir un `Sidebar`:
-
 ```tree
 Sidebar.Provider
 ├── Sidebar
@@ -68,9 +66,9 @@ Sidebar.Provider
 
 Por defecto el provider es `min-h-svh`, así que llena la pantalla. Para meterlo en una caja de alto fijo, pasale `className="h-full min-h-0"` como hacen los demos.
 
-## Variantes
+## Ejemplos
 
-### Riel de íconos (Icon)
+### Riel de íconos
 
 Con `collapsible="icon"` el sidebar colapsado queda como un riel angosto de íconos. Las etiquetas de grupo se ocultan y cada item muestra su texto en un tooltip al pasar el mouse o al enfocarlo. El texto sigue en el árbol de accesibilidad, así que los lectores de pantalla lo anuncian igual.
 
@@ -140,6 +138,8 @@ El provider define `--sidebar-width` (16rem) y `--sidebar-width-icon` (3.5rem). 
 
 ## Referencia de API
 
+`Sidebar.Header`, `Sidebar.Content`, `Sidebar.Footer`, `Sidebar.GroupLabel`, `Sidebar.Menu`, `Sidebar.Separator`, `Sidebar.Rail` y `Sidebar.Inset` aceptan `className`.
+
 ### Sidebar.Provider
 
 | Prop                 | Tipo                      | Por defecto | Descripción                                                               |
@@ -189,12 +189,6 @@ La raíz expone `data-state` (`expanded` o `collapsed`), `data-collapsible`, `da
 ### Sidebar.Trigger
 
 Acepta todas las props de `Button`. `aria-label` es `"Toggle sidebar"` por defecto. Pasale children para reemplazar el ícono.
-
-### Sidebar.Header, Sidebar.Content, Sidebar.Footer, Sidebar.GroupLabel, Sidebar.Menu, Sidebar.Separator, Sidebar.Rail, Sidebar.Inset
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |
 
 ### useSidebar()
 

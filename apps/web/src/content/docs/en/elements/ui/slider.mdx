@@ -31,8 +31,6 @@ import { Slider } from '@/components/slider';
 
 ## Composition
 
-Use the following composition to build a `Slider`:
-
 ```tree
 Slider
 ├── Slider.Track
@@ -42,11 +40,7 @@ Slider
 
 The value is always an array, with one number per thumb. Render one `Slider.Thumb` for each value: two values and two thumbs make a range. Thumbs pick up their index from their order, so keep them as direct children of `Slider`. If you wrap one in something else, pass `index` yourself.
 
-## Variants
-
-### Default
-
-<ComponentPreview component="slider" demo="default" />
+## Examples
 
 ### Range
 
@@ -97,7 +91,9 @@ In right to left layouts the horizontal arrows flip, so `ArrowLeft` moves toward
 - Clicking the track moves the closest thumb there and focuses it, so keyboard users and pointer users end up in the same place.
 - Each thumb has a hit area of at least 44 by 44 pixels, even though it is drawn at 18.
 
-## API Reference
+## API reference
+
+`Slider.Track` and `Slider.Range` take `className`.
 
 ### Slider
 
@@ -133,9 +129,3 @@ Accepts every `span` attribute, so `aria-label` and `aria-labelledby` go here.
 | `className` | `string` | -          | Additional CSS classes                                    |
 
 The thumb being dragged gets `data-dragging`.
-
-### Slider.Track, Slider.Range
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |

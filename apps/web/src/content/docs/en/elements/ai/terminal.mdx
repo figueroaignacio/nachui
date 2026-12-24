@@ -35,8 +35,6 @@ The header holds the command, the exit code and how long it took. A non zero exi
 
 ## Composition
 
-Use the following composition to build a `Terminal`:
-
 ```tree
 Terminal
 ├── Terminal.Header
@@ -56,7 +54,7 @@ Set `status="running"` and keep appending to `output`. A cursor blinks at the en
 - While running it is `aria-busy`. It does not announce each line, which would flood a screen reader; it says "Command finished with exit code 1" once at the end.
 - The copy button confirms "Copied" through a status message.
 
-## API Reference
+## API reference
 
 ### Terminal
 

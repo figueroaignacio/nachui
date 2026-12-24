@@ -31,8 +31,6 @@ El trigger escribe su propia etiqueta. Mientras `isStreaming` es true late en "T
 
 ## Composición
 
-Usá la siguiente composición para construir un `Reasoning`:
-
 ```tree
 Reasoning
 ├── Reasoning.Trigger
@@ -55,6 +53,8 @@ const { isStreaming, isOpen, setIsOpen, duration } = useReasoning();
 
 ## Referencia de API
 
+`Reasoning.Content` acepta `className`.
+
 ### Reasoning
 
 | Prop           | Type                      | Default | Description                                       |
@@ -73,9 +73,3 @@ const { isStreaming, isOpen, setIsOpen, duration } = useReasoning();
 | `getLabel`  | `(isStreaming: boolean, duration?: number) => ReactNode` | -       | Reemplaza el texto incluido                     |
 | `children`  | `ReactNode`                                              | -       | Etiqueta fija, tiene prioridad sobre `getLabel` |
 | `className` | `string`                                                 | -       | Clases CSS adicionales                          |
-
-### Reasoning.Content
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |

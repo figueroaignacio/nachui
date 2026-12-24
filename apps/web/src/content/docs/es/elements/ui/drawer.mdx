@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: Contexto lateral. Preservar estado de página. UX móvil impecable.
+description: Un panel que entra desde un borde y se cierra arrastrándolo. Pensado para pantallas táctiles.
 published: true
 date: 2025-10-22
 locale: es
@@ -37,8 +37,6 @@ import { Drawer } from '@/components/drawer';
 
 ## Composición
 
-Usá la siguiente composición para construir un `Drawer`:
-
 ```tree
 Drawer
 ├── Drawer.Trigger
@@ -48,7 +46,7 @@ Drawer
         └── Drawer.Description
 ```
 
-## Características
+## Comportamiento
 
 - **Varios lados**: entra desde abajo, arriba, la izquierda o la derecha.
 - **Se cierra arrastrando con el dedo**: el toque y el lápiz lo arrastran; el mouse no, así el texto de adentro se puede seleccionar. Se cierra al pasar un cuarto de su tamaño o con un gesto rápido, y si no, vuelve a su lugar.
@@ -61,17 +59,19 @@ Drawer
 - **Bloqueo de scroll**: la página de atrás no se mueve mientras está abierto.
 - **Movimiento reducido**: el drawer aparece con un fundido en vez de deslizarse y la página no se achica.
 
-## Variantes
+## Ejemplos
 
-### Posiciones (Positions)
+### Posiciones
 
 <ComponentPreview component="drawer" demo="positions" />
 
-### Formulario (Form)
+### Formulario
 
 <ComponentPreview component="drawer" demo="form" />
 
 ## Referencia de API
+
+`Drawer.Header`, `Drawer.Title` y `Drawer.Description` aceptan `className`. `Drawer.Close` acepta `children`.
 
 ### Drawer
 
@@ -101,30 +101,6 @@ Drawer
 | `showClose`      | `boolean`                                | `true`            | Muestra el botón de cierre                                   |
 | `closeLabel`     | `string`                                 | `'Close'`         | Nombre accesible del botón de cierre                         |
 | `className`      | `string`                                 | -                 | Clases CSS adicionales                                       |
-
-### Drawer.Header
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |
-
-### Drawer.Title
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |
-
-### Drawer.Description
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |
-
-### Drawer.Close
-
-| Prop       | Tipo        | Por defecto | Descripción        |
-| ---------- | ----------- | ----------- | ------------------ |
-| `children` | `ReactNode` | -           | Contenido clicable |
 
 ### Drawer.Footer
 

@@ -31,8 +31,6 @@ The trigger writes its own label. While `isStreaming` is true it pulses "Thinkin
 
 ## Composition
 
-Use the following composition to build a `Reasoning`:
-
 ```tree
 Reasoning
 ├── Reasoning.Trigger
@@ -53,7 +51,9 @@ Flipping `isStreaming` on opens the panel, and flipping it off closes it and rec
 const { isStreaming, isOpen, setIsOpen, duration } = useReasoning();
 ```
 
-## API Reference
+## API reference
+
+`Reasoning.Content` takes `className`.
 
 ### Reasoning
 
@@ -73,9 +73,3 @@ const { isStreaming, isOpen, setIsOpen, duration } = useReasoning();
 | `getLabel`  | `(isStreaming: boolean, duration?: number) => ReactNode` | -       | Replaces the built-in wording      |
 | `children`  | `ReactNode`                                              | -       | Static label, wins over `getLabel` |
 | `className` | `string`                                                 | -       | Additional CSS classes             |
-
-### Reasoning.Content
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |

@@ -1,6 +1,6 @@
 ---
 title: Toolbar
-description: Group related controls. One tab stop. Arrow keys between every control.
+description: Groups related controls behind a single tab stop with arrow key navigation.
 published: true
 date: 2026-11-09
 locale: en
@@ -41,8 +41,6 @@ import { ToggleGroup } from '@/components/toggle-group';
 ```
 
 ## Composition
-
-Use the following composition to build a `Toolbar`:
 
 ```tree
 Toolbar
@@ -94,7 +92,9 @@ Disabled controls are skipped. Inside a text field registered with `Toolbar.Item
 - `Toolbar.Separator` is a `role="separator"` with the opposite orientation: vertical in a horizontal toolbar.
 - Direction comes from `dir`, a `DirectionProvider` or the computed CSS direction, so the arrows match the layout in RTL.
 
-## API Reference
+## API reference
+
+`Toolbar.Separator` takes `className`.
 
 ### Toolbar
 
@@ -127,9 +127,3 @@ An `a` styled like a toolbar button. Accepts every anchor attribute.
 | `asChild`   | `boolean` | `false` | Registers the child element instead of rendering a `button`          |
 | `disabled`  | `boolean` | `false` | Skips the control. With `asChild`, the child's `disabled` counts too |
 | `className` | `string`  | -       | Additional CSS classes, merged with the child's                      |
-
-### Toolbar.Separator
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |

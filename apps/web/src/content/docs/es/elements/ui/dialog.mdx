@@ -1,6 +1,6 @@
 ---
 title: Dialog
-description: Enfocar atención del usuario. Bloquear interacción. Comandar acción.
+description: Una ventana sobre la página para una tarea que el lector termina o cancela.
 published: true
 date: 2025-10-22
 locale: es
@@ -42,8 +42,6 @@ import { Dialog } from '@/components/dialog';
 
 ## Composición
 
-Usá la siguiente composición para construir un `Dialog`:
-
 ```tree
 Dialog
 ├── Dialog.Trigger
@@ -55,13 +53,15 @@ Dialog
         └── Dialog.Close
 ```
 
-## Variantes
+## Ejemplos
 
-### Alerta (Alert)
+### Alerta
 
 <ComponentPreview component="dialog" demo="alert" />
 
 ## Referencia de API
+
+`Dialog.Header`, `Dialog.Title`, `Dialog.Description` y `Dialog.Footer` aceptan `className`. `Dialog.Trigger` y `DialogClose` aceptan `asChild` y `className`.
 
 ### Dialog
 
@@ -71,13 +71,6 @@ Dialog
 | `open`         | `boolean`                 | -           | Estado abierto controlado        |
 | `onOpenChange` | `(open: boolean) => void` | -           | Callback cuando cambia el estado |
 
-### Dialog.Trigger
-
-| Prop        | Tipo      | Por defecto | Descripción                   |
-| ----------- | --------- | ----------- | ----------------------------- |
-| `asChild`   | `boolean` | `false`     | Renderizar como elemento hijo |
-| `className` | `string`  | -           | Clases CSS adicionales        |
-
 ### Dialog.Content
 
 | Prop         | Tipo        | Por defecto | Descripción                              |
@@ -86,34 +79,3 @@ Dialog
 | `children`   | `ReactNode` | -           | Contenido del diálogo                    |
 | `showClose`  | `boolean`   | `true`      | Muestra el botón de cierre en la esquina |
 | `closeLabel` | `string`    | `'Close'`   | Nombre accesible del botón de cierre     |
-
-### Dialog.Header
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |
-
-### Dialog.Title
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |
-
-### Dialog.Description
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |
-
-### Dialog.Footer
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |
-
-### DialogClose
-
-| Prop        | Tipo      | Por defecto | Descripción                   |
-| ----------- | --------- | ----------- | ----------------------------- |
-| `asChild`   | `boolean` | `false`     | Renderizar como elemento hijo |
-| `className` | `string`  | -           | Clases CSS adicionales        |

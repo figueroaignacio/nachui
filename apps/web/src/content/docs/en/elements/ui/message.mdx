@@ -41,8 +41,6 @@ Message handles the layout around a message: who sent it, when, and on which sid
 
 ## Composition
 
-Use the following composition to build a `Message`:
-
 ```tree
 Message.Group
 └── Message
@@ -53,7 +51,7 @@ Message.Group
         └── Message.Footer
 ```
 
-## Variants
+## Examples
 
 ### Grouped
 
@@ -61,7 +59,7 @@ Wrap consecutive messages from the same sender in `Message.Group` and stack thei
 
 <ComponentPreview component="message" demo="grouped" />
 
-## API Reference
+## API reference
 
 ### Message
 

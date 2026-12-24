@@ -1,6 +1,6 @@
 ---
 title: Breadcrumb
-description: Jerarquía de navegación clara. Mantener usuarios orientados.
+description: El camino desde el inicio del sitio hasta la página actual, como enlaces.
 published: true
 date: 2025-10-22
 locale: es
@@ -40,8 +40,6 @@ import { Breadcrumb } from '@/components/breadcrumb';
 
 ## Composición
 
-Usá la siguiente composición para construir un `Breadcrumb`:
-
 ```tree
 Breadcrumb
 └── Breadcrumb.List
@@ -52,9 +50,9 @@ Breadcrumb
         └── Breadcrumb.Page
 ```
 
-## Variantes
+## Ejemplos
 
-### Contraído (Collapsed)
+### Contraído
 
 <ComponentPreview component="breadcrumb" demo="collapsed" />
 
@@ -64,6 +62,8 @@ Breadcrumb
 
 ## Referencia de API
 
+`Breadcrumb.List`, `Breadcrumb.Item` y `Breadcrumb.Page` aceptan `className`.
+
 ### Breadcrumb
 
 | Prop         | Tipo     | Por defecto    | Descripción                       |
@@ -71,29 +71,11 @@ Breadcrumb
 | `aria-label` | `string` | `"Breadcrumb"` | Nombre del landmark de navegación |
 | `className`  | `string` | -              | Clases CSS adicionales            |
 
-### Breadcrumb.List
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |
-
-### Breadcrumb.Item
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |
-
 ### Breadcrumb.Link
 
 | Prop        | Tipo     | Por defecto | Descripción            |
 | ----------- | -------- | ----------- | ---------------------- |
 | `href`      | `string` | -           | URL a la que navegar   |
-| `className` | `string` | -           | Clases CSS adicionales |
-
-### Breadcrumb.Page
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
 | `className` | `string` | -           | Clases CSS adicionales |
 
 ### Breadcrumb.Separator

@@ -1,6 +1,6 @@
 ---
 title: Tabs
-description: Organizar contenido en vistas. Evitar recargas. Mejorar navegación.
+description: Cambiá entre vistas del mismo tema sin salir de la página.
 published: true
 date: 2025-10-22
 locale: es
@@ -31,9 +31,9 @@ import { Tabs } from '@/components/tabs';
 </Tabs>
 ```
 
-## Composición
+Cuando los triggers no entran, el borde que tiene más pestañas se desvanece hasta que llegás a él.
 
-Usá la siguiente composición para construir un `Tabs`:
+## Composición
 
 ```tree
 Tabs
@@ -42,19 +42,11 @@ Tabs
 └── Tabs.Content
 ```
 
-## Variantes
+## Ejemplos
 
 ### Vertical
 
 <ComponentPreview component="tabs" demo="vertical" />
-
-## Características
-
-- **Múltiples variantes** - Estilos predeterminado, contorno, subrayado y fantasma
-- **Indicador animado** - Indicador de pestaña activa con deslizamiento suave
-- **Navegación por teclado** - Soporte completo de teclado
-- **Pista de scroll** - Si los triggers no entran, el borde con más pestañas se desvanece hasta que llegás
-- **Transiciones suaves** - Cambio de contenido animado
 
 ## Referencia de API
 

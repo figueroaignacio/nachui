@@ -72,7 +72,16 @@ file, a README. On this site every sprite is also a URL:
 The same seed always answers with the same image, so the response is cached as
 immutable.
 
-## Props
+## Accessibility
+
+By default the sprite is decorative and hidden from assistive tech. When it
+stands for a person, put the name next to it in text, or pass `label` when the
+drawing is the only thing there and it should be read as an image.
+
+With reduced motion turned on, every animation stops and each state holds a
+still pose. The rule ships inside `SPRITE_CSS`, so standalone SVGs follow it too.
+
+## API reference
 
 | Prop         | Type                                   | Default  | Description                                                                            |
 | ------------ | -------------------------------------- | -------- | -------------------------------------------------------------------------------------- |
@@ -82,12 +91,3 @@ immutable.
 | `size`       | `number`                               | `48`     | Width in pixels; height follows the grid.                                              |
 | `label`      | `string`                               | -        | Turns the sprite into a named image. Without it the SVG is hidden from assistive tech. |
 | `withStyles` | `boolean`                              | `false`  | Adds `SPRITE_CSS` to the page. It is added once, however many sprites ask for it.      |
-
-## Accessibility
-
-By default the sprite is decorative and hidden from assistive tech. When it
-stands for a person, put the name next to it in text, or pass `label` when the
-drawing is the only thing there and it should be read as an image.
-
-With reduced motion turned on, every animation stops and each state holds a
-still pose. The rule ships inside `SPRITE_CSS`, so standalone SVGs follow it too.

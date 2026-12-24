@@ -38,8 +38,6 @@ import { Input } from '@/components/input';
 
 ## Composition
 
-Use the following composition to build a `Form`:
-
 ```tree
 Form
 ├── Form.ErrorSummary
@@ -72,7 +70,7 @@ The built-in messages are in English. To translate them, pass `getValidationMess
 <Form getValidationMessage={(el) => el.validationMessage}>{/* ... */}</Form>
 ```
 
-## Variants
+## Examples
 
 ### Server errors
 
@@ -116,7 +114,7 @@ With only `onSubmit`, the form prevents the browser navigation for you and calls
 - Focus goes to the first invalid field in document order after a failed submit or when server errors arrive.
 - `Form.Submit` sets `aria-busy` while an action or an async `onSubmit` is pending and ignores extra clicks.
 
-## API Reference
+## API reference
 
 ### Form
 

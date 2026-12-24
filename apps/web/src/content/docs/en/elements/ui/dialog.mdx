@@ -1,6 +1,6 @@
 ---
 title: Dialog
-description: Focus user attention. Block background interaction. Command action.
+description: A window over the page for a task the reader finishes or cancels.
 published: true
 date: 2025-10-22
 locale: en
@@ -42,8 +42,6 @@ import { Dialog } from '@/components/dialog';
 
 ## Composition
 
-Use the following composition to build a `Dialog`:
-
 ```tree
 Dialog
 ├── Dialog.Trigger
@@ -55,13 +53,15 @@ Dialog
         └── Dialog.Close
 ```
 
-## Variants
+## Examples
 
 ### Alert
 
 <ComponentPreview component="dialog" demo="alert" />
 
-## API Reference
+## API reference
+
+`Dialog.Header`, `Dialog.Title`, `Dialog.Description` and `Dialog.Footer` take `className`. `Dialog.Trigger` and `Dialog.Close` take `asChild` and `className`.
 
 ### Dialog
 
@@ -71,13 +71,6 @@ Dialog
 | `open`         | `boolean`                 | -       | Controlled open state            |
 | `onOpenChange` | `(open: boolean) => void` | -       | Callback when open state changes |
 
-### Dialog.Trigger
-
-| Prop        | Type      | Default | Description             |
-| ----------- | --------- | ------- | ----------------------- |
-| `asChild`   | `boolean` | `false` | Render as child element |
-| `className` | `string`  | -       | Additional CSS classes  |
-
 ### Dialog.Content
 
 | Prop         | Type        | Default   | Description                          |
@@ -86,34 +79,3 @@ Dialog
 | `children`   | `ReactNode` | -         | Dialog content                       |
 | `showClose`  | `boolean`   | `true`    | Shows the close button in the corner |
 | `closeLabel` | `string`    | `'Close'` | Accessible name of the close button  |
-
-### Dialog.Header
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
-### Dialog.Title
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
-### Dialog.Description
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
-### Dialog.Footer
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
-### Dialog.Close
-
-| Prop        | Type      | Default | Description             |
-| ----------- | --------- | ------- | ----------------------- |
-| `asChild`   | `boolean` | `false` | Render as child element |
-| `className` | `string`  | -       | Additional CSS classes  |

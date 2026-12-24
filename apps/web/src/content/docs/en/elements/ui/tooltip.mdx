@@ -1,6 +1,6 @@
 ---
 title: Tooltip
-description: Explain UI elements on hover. Keep interface minimal. Educate users.
+description: A short hint that shows when you hover or focus an element.
 published: true
 date: 2025-10-22
 locale: en
@@ -39,80 +39,19 @@ Use `asChild` to attach the tooltip to your own button. Without it the trigger w
 
 ## Composition
 
-Use the following composition to build a `Tooltip`:
-
 ```tree
 Tooltip
 ├── Tooltip.Trigger
 └── Tooltip.Content
 ```
 
-## Features
-
-- **Multiple positions** - Top, bottom, left, or right placement
-- **Delay control** - Configurable hover delay
-- **Smooth animations** - Fade and blur entrance effects
-- **Arrow indicator** - Visual pointer to the trigger element
-
-## Variants
+## Examples
 
 ### Positions
 
 <ComponentPreview component="tooltip" demo="positions" />
 
-## API Reference
-
-### Tooltip
-
-| Prop            | Type                      | Default | Description                                  |
-| --------------- | ------------------------- | ------- | -------------------------------------------- |
-| `delayDuration` | `number`                  | `200`   | Delay before showing (ms)                    |
-| `defaultOpen`   | `boolean`                 | `false` | Open state on first render when uncontrolled |
-| `open`          | `boolean`                 | -       | Controlled open state                        |
-| `onOpenChange`  | `(open: boolean) => void` | -       | Callback when state changes                  |
-
-### Tooltip.Trigger
-
-| Prop        | Type      | Default | Description             |
-| ----------- | --------- | ------- | ----------------------- |
-| `asChild`   | `boolean` | `false` | Render as child element |
-| `className` | `string`  | -       | Additional CSS classes  |
-
-### Tooltip.Content
-
-| Prop         | Type                                     | Default | Description                |
-| ------------ | ---------------------------------------- | ------- | -------------------------- |
-| `side`       | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | Tooltip position           |
-| `sideOffset` | `number`                                 | `4`     | Distance from trigger (px) |
-| `className`  | `string`                                 | -       | Additional CSS classes     |
-
-## Variants
-
-### Different Positions
-
-```tsx
-// Top (default)
-<Tooltip>
-  <Tooltip.Trigger asChild>
-    <Button>Top</Button>
-  </Tooltip.Trigger>
-  <Tooltip.Content side="top">
-    <p>Tooltip on top</p>
-  </Tooltip.Content>
-</Tooltip>
-
-// Bottom
-<Tooltip>
-  <Tooltip.Trigger asChild>
-    <Button>Bottom</Button>
-  </Tooltip.Trigger>
-  <Tooltip.Content side="bottom">
-    <p>Tooltip on bottom</p>
-  </Tooltip.Content>
-</Tooltip>
-```
-
-### Custom Delay
+### Custom delay
 
 ```tsx
 <Tooltip delayDuration={500}>
@@ -124,3 +63,24 @@ Tooltip
   </Tooltip.Content>
 </Tooltip>
 ```
+
+## API reference
+
+`Tooltip.Trigger` takes `asChild` and `className`.
+
+### Tooltip
+
+| Prop            | Type                      | Default | Description                                  |
+| --------------- | ------------------------- | ------- | -------------------------------------------- |
+| `delayDuration` | `number`                  | `200`   | Delay before showing (ms)                    |
+| `defaultOpen`   | `boolean`                 | `false` | Open state on first render when uncontrolled |
+| `open`          | `boolean`                 | -       | Controlled open state                        |
+| `onOpenChange`  | `(open: boolean) => void` | -       | Callback when state changes                  |
+
+### Tooltip.Content
+
+| Prop         | Type                                     | Default | Description                |
+| ------------ | ---------------------------------------- | ------- | -------------------------- |
+| `side`       | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | Tooltip position           |
+| `sideOffset` | `number`                                 | `4`     | Distance from trigger (px) |
+| `className`  | `string`                                 | -       | Additional CSS classes     |

@@ -26,6 +26,8 @@ import { Calendar } from '@/components/calendar';
 
 Dates are plain strings in `YYYY-MM-DD` form, never `Date` objects. Every calculation runs on that string in UTC through `lib/date`, so a day never shifts because of the time zone of the server or the browser.
 
+Month and weekday names come from `Intl`. Pass `locale` to pin a language, otherwise the browser's is used. The first day of the week follows the locale too, unless you set `weekStartsOn`.
+
 ## Composition
 
 `Calendar` is a single component. It renders this structure, and every part carries a `data-slot` you can target from CSS:
@@ -46,13 +48,7 @@ Calendar (data-slot="calendar")
 
 Each day button exposes its state as data attributes: `data-selected`, `data-today`, `data-outside`, `data-disabled`, `data-range-start`, `data-range-end` and `data-range-middle`.
 
-## Variants
-
-### Default
-
-Month and weekday names come from `Intl`. Pass `locale` to pin a language, otherwise the browser's is used. The first day of the week follows the locale too, unless you set `weekStartsOn`.
-
-<ComponentPreview component="calendar" demo="default" />
+## Examples
 
 ### Range
 
@@ -60,7 +56,7 @@ With `mode="range"` the first click marks the start and the second one marks the
 
 <ComponentPreview component="calendar" demo="range" />
 
-### Disabled Dates
+### Disabled dates
 
 Use `min` and `max` for hard limits and `isDateDisabled` for anything else. Disabled days can still receive focus so keyboard users keep their place, but they can't be picked.
 
@@ -88,7 +84,7 @@ Moving focus onto a day from another month switches the visible month.
 - Only one day is in the tab order at a time: the selected day, then today, then the first enabled day of the month.
 - Without a `today` prop, today is worked out on the client after hydration, so the server never renders a date that could be wrong. Pass `today` and `locale` when you need the exact same markup on both sides.
 
-## API Reference
+## API reference
 
 ### Calendar
 
@@ -113,4 +109,4 @@ Accepts every `div` attribute as well.
 | `dir`                | `'ltr' \| 'rtl'`                                | inherited          | Text direction, also flips the arrow keys                       |
 | `previousMonthLabel` | `string`                                        | `'Previous month'` | Accessible label of the previous button                         |
 | `nextMonthLabel`     | `string`                                        | `'Next month'`     | Accessible label of the next button                             |
-| `className`          | `string`                                        | -                  | Additional CSS classes for the root                             |
+| `className`          | `string`                                        | -                  | Additional CSS classes                                          |

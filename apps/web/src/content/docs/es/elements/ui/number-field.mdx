@@ -32,8 +32,6 @@ import { NumberField } from '@/components/number-field';
 
 ## Composición
 
-Usá la siguiente composición para construir un `NumberField`:
-
 ```tree
 NumberField
 └── NumberField.Group
@@ -44,19 +42,15 @@ NumberField
 
 `NumberField.Group` solo dibuja la caja alrededor de las partes. Sacalo, o cambiá de lugar los botones, cuando tu diseño necesite otra cosa.
 
-## Variantes
+## Ejemplos
 
-### Predeterminado (Default)
-
-<ComponentPreview component="number-field" demo="default" />
-
-### Moneda (Currency)
+### Moneda
 
 Pasá cualquier opción de `Intl.NumberFormat` en `format`. El campo muestra el valor formateado, acepta lo que la gente escribe y lo ajusta a `step` cuando sale del campo.
 
 <ComponentPreview component="number-field" demo="currency" />
 
-### Porcentaje (Percent)
+### Porcentaje
 
 Con `style: 'percent'` el valor es una fracción, así que `0.15` se lee como 15%. Escribir `20` significa 20% y deja el valor en `0.2`. Este demo además activa `allowWheel`.
 
@@ -94,6 +88,8 @@ Los botones quedan fuera del orden de tabulación: todo lo que hacen está en la
 
 ## Referencia de API
 
+`NumberField.Group` acepta `className`.
+
 ### NumberField
 
 | Prop            | Tipo                              | Por defecto | Descripción                                                      |
@@ -115,7 +111,7 @@ Los botones quedan fuera del orden de tabulación: todo lo que hacen está en la
 | `readOnly`      | `boolean`                         | `false`     | Muestra el valor pero no deja cambiarlo                          |
 | `id`            | `string`                          | -           | Id del input, para `<label htmlFor>`                             |
 | `aria-invalid`  | `boolean`                         | -           | Marca el valor como inválido                                     |
-| `className`     | `string`                          | -           | Clases CSS adicionales del contenedor                            |
+| `className`     | `string`                          | -           | Clases CSS adicionales                                           |
 
 `aria-label`, `aria-labelledby` y `aria-describedby` puestos en la raíz pasan al input.
 
@@ -131,9 +127,3 @@ Aceptan cualquier atributo de `button`. Los children reemplazan los íconos de m
 | ------------ | -------- | -------------------------- | ---------------------- |
 | `aria-label` | `string` | `'Increase'`, `'Decrease'` | Nombre del botón       |
 | `className`  | `string` | -                          | Clases CSS adicionales |
-
-### NumberField.Group
-
-| Prop        | Tipo     | Por defecto | Descripción            |
-| ----------- | -------- | ----------- | ---------------------- |
-| `className` | `string` | -           | Clases CSS adicionales |

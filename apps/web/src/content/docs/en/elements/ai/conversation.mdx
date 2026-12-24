@@ -41,8 +41,6 @@ To tell screen reader users that a reply landed, pass a short `announcement` onc
 
 ## Composition
 
-Use the following composition to build a `Conversation`:
-
 ```tree
 Conversation
 ├── Conversation.Content
@@ -70,7 +68,9 @@ Set `stickToBottom={false}` to turn the pinning off and keep only the scroll con
 const { stuck, scrollToBottom } = useConversation();
 ```
 
-## API Reference
+## API reference
+
+`Conversation.Content` and `Conversation.Empty` take `className`.
 
 ### Conversation
 
@@ -82,12 +82,6 @@ const { stuck, scrollToBottom } = useConversation();
 | `announcement`  | `string`                   | `''`             | Text read once by screen readers, set it when a message finishes |
 | `className`     | `string`                   | -                | Additional CSS classes, give it a height                         |
 
-### Conversation.Content
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
-
 ### Conversation.ScrollButton
 
 | Prop        | Type        | Default              | Description                   |
@@ -95,9 +89,3 @@ const { stuck, scrollToBottom } = useConversation();
 | `label`     | `string`    | `'Scroll to bottom'` | Accessible name of the button |
 | `children`  | `ReactNode` | -                    | Replaces the chevron icon     |
 | `className` | `string`    | -                    | Additional CSS classes        |
-
-### Conversation.Empty
-
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |

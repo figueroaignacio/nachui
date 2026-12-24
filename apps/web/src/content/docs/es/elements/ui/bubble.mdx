@@ -33,8 +33,6 @@ Bubble se limita a la superficie del mensaje. El nombre del remitente, la hora, 
 
 ## Composición
 
-Usá la siguiente composición para construir un `Bubble`:
-
 ```tree
 Bubble.Group
 └── Bubble
@@ -42,13 +40,17 @@ Bubble.Group
     └── Bubble.Reactions
 ```
 
-## Variantes
+## Ejemplos
+
+### Variantes
 
 Siete variantes cubren ambos lados de una conversación y los estados alrededor: `default` para el usuario actual, `secondary` y `muted` para el otro lado, `tinted` para un lavado sutil del color primario, `outline` y `ghost` para contenido discreto, y `destructive` para errores.
 
 <ComponentPreview component="bubble" demo="variants" />
 
 ## Referencia de API
+
+`Bubble.Content` acepta `asChild` y `className`.
 
 ### Bubble
 
@@ -57,13 +59,6 @@ Siete variantes cubren ambos lados de una conversación y los estados alrededor:
 | `variant`   | `'default' \| 'secondary' \| 'muted' \| 'tinted' \| 'outline' \| 'ghost' \| 'destructive'` | `'default'` | Tratamiento visual de la superficie |
 | `align`     | `'start' \| 'end'`                                                                         | `'start'`   | Lado al que se pega la burbuja      |
 | `className` | `string`                                                                                   | -           | Clases CSS adicionales              |
-
-### Bubble.Content
-
-| Prop        | Type      | Default | Description                                           |
-| ----------- | --------- | ------- | ----------------------------------------------------- |
-| `asChild`   | `boolean` | `false` | Fusiona los estilos en el hijo, por ejemplo un enlace |
-| `className` | `string`  | -       | Clases CSS adicionales                                |
 
 ### Bubble.Reactions
 
