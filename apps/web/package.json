@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "pnpm checks && next build",
-    "checks": "node ../../packages/ui/scripts/generate-registry.mjs --check && node scripts/check-navigation.mjs && node scripts/check-locales.mjs && node scripts/check-copy.mjs && node scripts/check-demos.mjs && node scripts/check-imports.mjs",
+    "checks": "node ../../packages/ui/scripts/generate-registry.mjs --check && node scripts/check-navigation.mjs && node scripts/check-locales.mjs && node scripts/check-copy.mjs && node scripts/check-docs.mjs && node scripts/check-demos.mjs && node scripts/check-imports.mjs",
     "start": "next start",
     "lint": "eslint src --max-warnings 0",
     "check-types": "content-collections build && tsc --noEmit",
