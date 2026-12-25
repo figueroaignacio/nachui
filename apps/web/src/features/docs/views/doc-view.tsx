@@ -92,7 +92,7 @@ export function DocView({ doc }: DocViewProps) {
               {doc.body ? (
                 <MDXContent code={doc.body} />
               ) : (
-                <Callout variant="danger">
+                <Callout variant="destructive">
                   <Callout.Title>{t('renderError')}</Callout.Title>
                 </Callout>
               )}

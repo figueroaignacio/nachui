@@ -145,7 +145,7 @@ export function BrickPreview({
           {files && files.length > 0 ? (
             <BrickCodeViewer files={files} />
           ) : (
-            <Callout variant="danger">
+            <Callout variant="destructive">
               <Callout.Title className="font-mono">{t('missingSource', { name })}</Callout.Title>
             </Callout>
           )}

@@ -37,7 +37,7 @@ function StepList({ steps, thinking }: { steps: ChatStep[]; thinking: boolean })
           return (
             <ChainOfThought.Step
               key={step.id}
-              status="active"
+              status="running"
               label={
                 <span className="text-xs font-normal">
                   <Shimmer as="span">{`${t(`tools.${step.tool}`)}…`}</Shimmer>
@@ -76,7 +76,7 @@ function StepList({ steps, thinking }: { steps: ChatStep[]; thinking: boolean })
       })}
       {thinking && (
         <ChainOfThought.Step
-          status="active"
+          status="running"
           label={<Shimmer as="span" className="text-xs font-normal">{`${t('thinking')}…`}</Shimmer>}
         />
       )}

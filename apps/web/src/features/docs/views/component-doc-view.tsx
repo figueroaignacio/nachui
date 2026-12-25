@@ -82,7 +82,7 @@ export async function ComponentDocView({ doc, preview }: ComponentDocViewProps) 
             {doc.body ? (
               <MDXContent code={doc.body} />
             ) : (
-              <Callout variant="danger">
+              <Callout variant="destructive">
                 <Callout.Title>{t('renderError')}</Callout.Title>
               </Callout>
             )}

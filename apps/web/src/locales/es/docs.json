@@ -49,7 +49,9 @@
         {
           "title": "Attachments",
           "href": "/docs/elements/ai/attachments",
-          "description": "Archivos colgando de un mensaje o de un composer, como grilla, fila de chips o lista."
+          "badge": "updated",
+          "description": "Archivos colgando de un mensaje o de un composer, como filas, tarjetas o una línea de chips.",
+          "since": "2026-12-25"
         },
         {
           "title": "Chain of Thought",

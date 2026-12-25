@@ -17,7 +17,7 @@ export function ComponentSourceClient({
       {code ? (
         <CodeBlock code={code} language="tsx" collapsible />
       ) : (
-        <Callout variant="danger">
+        <Callout variant="destructive">
           <Callout.Title>Unable to read the file</Callout.Title>
           <Callout.Content>{filePath || 'No path provided'}</Callout.Content>
         </Callout>

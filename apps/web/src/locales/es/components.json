@@ -33,7 +33,8 @@
     "copy": "Copiar código",
     "copied": "Copiado",
     "copyCommand": "Copiar comando",
-    "copyHint": "Copiar al portapapeles"
+    "copyHint": "Copiar al portapapeles",
+    "copyFailed": "No se pudo copiar"
   },
   "chat": {
     "ask": "Preguntar a la IA",

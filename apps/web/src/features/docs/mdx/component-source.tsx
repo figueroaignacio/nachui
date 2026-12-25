@@ -13,7 +13,7 @@ export async function ComponentSource({ component, className }: ComponentSourceP
 
   if (error) {
     return (
-      <Callout variant="danger" className="my-4">
+      <Callout variant="destructive" className="my-4">
         <Callout.Title>Unable to load source</Callout.Title>
         <Callout.Content>{error ?? `Error: Component "${component}" not found.`}</Callout.Content>
       </Callout>

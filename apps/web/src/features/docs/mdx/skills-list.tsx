@@ -45,6 +45,7 @@ export function SkillsList() {
                 copy: tCode('copyCommand'),
                 copyHint: tCode('copyHint'),
                 copied: tCode('copied'),
+                failed: tCode('copyFailed'),
               }}
               className="text-muted-strong mt-3 px-3 py-2 text-xs"
             />

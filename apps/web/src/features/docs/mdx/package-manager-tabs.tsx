@@ -72,6 +72,7 @@ export function PackageManagerTabs({
               copy: tCode('copyCommand'),
               copyHint: tCode('copyHint'),
               copied: tCode('copied'),
+              failed: tCode('copyFailed'),
             }}
           />
         </Tabs.Content>

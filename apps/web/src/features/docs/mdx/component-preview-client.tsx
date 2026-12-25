@@ -48,7 +48,7 @@ export function ComponentPreviewClient({
           </Frame.Panel>
         ) : (
           <Frame.Panel className="p-0">
-            <Callout variant="danger" className="rounded-none border-0">
+            <Callout variant="destructive" className="rounded-none border-0">
               <Callout.Title>Unable to read the file</Callout.Title>
               <Callout.Content>{filePath || 'No path provided'}</Callout.Content>
             </Callout>

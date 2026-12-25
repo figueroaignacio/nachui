@@ -16,7 +16,7 @@ import { cn } from '@nachui/ui/lib/cn';
 import { useCopy } from './use-copy';
 
 interface ToastSnapshotProps {
-  variant?: 'default' | 'success' | 'error';
+  variant?: 'default' | 'success' | 'destructive';
   title: string;
   description?: string;
   action?: string;
@@ -25,7 +25,7 @@ interface ToastSnapshotProps {
 const SNAPSHOT_ICONS = {
   default: undefined,
   success: CheckCircleIcon,
-  error: AlertCircleIcon,
+  destructive: AlertCircleIcon,
 } as const;
 
 function ToastSnapshot({ variant = 'default', title, description, action }: ToastSnapshotProps) {
@@ -98,7 +98,7 @@ export function ToastFieldError() {
         </Field.Control>
       </Field>
       <Button className="self-start">{t.submit}</Button>
-      <ToastSnapshot variant="error" title={t.toast} />
+      <ToastSnapshot variant="destructive" title={t.toast} />
     </div>
   );
 }

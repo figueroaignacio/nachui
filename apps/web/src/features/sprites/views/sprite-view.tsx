@@ -122,6 +122,7 @@ export async function SpriteView({ id }: { id: string }) {
             copy: tCode('copyCommand'),
             copyHint: tCode('copyHint'),
             copied: tCode('copied'),
+            failed: tCode('copyFailed'),
           }}
           className="mt-3 text-[12px]"
         />

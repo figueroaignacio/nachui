@@ -1,19 +1,19 @@
 'use client';
 
 import { useCallback } from 'react';
+import { GitHubIcon } from '@/components/common/github-icon';
 import { Logo } from '@/components/common/logo';
+import { ThemeToggle } from '@/components/common/theme-toggle';
 import { useChatStore } from '@/features/chat/store/chat-store';
 import { MobileMenuPanel } from '@/features/navigation/components/mobile-menu';
 import { Searcher } from '@/features/search/components/searcher';
 import { useSearchStore } from '@/features/search/store/search-store';
 import { Link, usePathname } from '@/i18n/navigation';
-import { Button } from '@nachui/ui/components/button';
-import { MenuIcon } from '@nachui/ui/icons/menu';
-import { SearchIcon } from '@nachui/ui/icons/search';
 import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 
 import { useMenuStore } from '@/features/navigation/store/menu-store';
+import { GITHUB_REPO_URL } from '@/lib/domains';
 import { focusRing } from '@/lib/styles';
 
 type NavItem = { title: string; href: string };
@@ -36,11 +36,10 @@ const pill =
   'bg-popover text-popover-foreground pointer-events-auto flex h-12 items-center rounded-full shadow-md';
 
 const roundButton =
-  'text-muted-foreground hover:text-foreground hover:bg-hover inline-flex size-11 items-center justify-center rounded-full transition-colors';
+  'text-muted-foreground hover:text-foreground hover:bg-hover inline-flex size-11 items-center justify-center rounded-full transition-colors sm:size-9';
 
 export function SiteHeader() {
   const t = useTranslations('ui');
-  const tSearch = useTranslations('components.searcher');
   const pathname = usePathname();
   const openChat = useChatStore((state) => state.openChat);
   const ask = useCallback(
@@ -52,7 +51,6 @@ export function SiteHeader() {
   );
 
   const menuOpen = useMenuStore((state) => state.isOpen);
-  const toggleMenu = useMenuStore((state) => state.toggle);
   const setMenuOpen = useMenuStore((state) => state.setIsOpen);
   const closeMenu = useCallback(() => setMenuOpen(false), [setMenuOpen]);
   const searchOpen = useSearchStore((state) => state.isOpen);
@@ -67,19 +65,20 @@ export function SiteHeader() {
         <div className="page-frame-outer">
           <div className="page-frame">
             <div className="flex h-(--site-header-height) items-center justify-center">
-              <div className={cn(pill, 'w-full ps-3 pe-1 sm:max-w-md lg:w-auto lg:max-w-none')}>
+              <div className={cn(pill, 'ps-3 pe-1 sm:pe-1.5')}>
                 <Link
                   href="/"
                   aria-label={t('header.homeLink')}
                   className={cn(
-                    'me-auto inline-flex h-11 items-center rounded-full pe-2 lg:me-2',
+                    'me-1 inline-flex h-11 items-center rounded-full pe-2 sm:me-2',
                     focusRing,
                   )}
                 >
-                  <Logo withText size={20} />
+                  <Logo size={24} className="sm:hidden" />
+                  <Logo withText size={20} className="hidden sm:block" />
                 </Link>
 
-                <nav aria-label={t('header.sections')} className="hidden items-center lg:flex">
+                <nav aria-label={t('header.sections')} className="flex items-center">
                   {tabs.map((tab) => {
                     const active = tab.href === activeTab;
                     return (
@@ -88,7 +87,7 @@ export function SiteHeader() {
                         href={tab.href}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
-                          'flex h-9 items-center rounded-full px-3.5 text-sm whitespace-nowrap transition-colors',
+                          'flex h-11 items-center rounded-full px-2.5 text-sm whitespace-nowrap transition-colors sm:h-9 sm:px-3.5',
                           focusRing,
                           active
                             ? 'bg-selected text-accent-foreground font-medium'
@@ -101,29 +100,16 @@ export function SiteHeader() {
                   })}
                 </nav>
 
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={tSearch('label')}
-                  aria-haspopup="dialog"
-                  aria-keyshortcuts="Control+K Meta+K"
-                  onClick={() => setSearchOpen(true)}
-                  className={cn(roundButton, 'lg:ms-0.5 lg:size-9')}
+                <a
+                  href={GITHUB_REPO_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={t('header.github')}
+                  className={cn(roundButton, focusRing, 'sm:ms-0.5')}
                 >
-                  <SearchIcon size={17} aria-hidden="true" />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={t('header.menu')}
-                  aria-haspopup="dialog"
-                  aria-expanded={menuOpen}
-                  aria-controls="mobile-menu"
-                  onClick={toggleMenu}
-                  className={cn(roundButton, 'text-foreground lg:hidden')}
-                >
-                  <MenuIcon size={19} aria-hidden="true" />
-                </Button>
+                  <GitHubIcon size={16} />
+                </a>
+                <ThemeToggle className={roundButton} />
               </div>
             </div>
           </div>

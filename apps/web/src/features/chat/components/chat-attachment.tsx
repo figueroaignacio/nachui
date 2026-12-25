@@ -21,7 +21,7 @@ export function ChatAttachment({ text, onRemove, className }: ChatAttachmentProp
     collapsed.length > MAX_CHARS ? `${collapsed.slice(0, MAX_CHARS).trimEnd()}...` : collapsed;
 
   return (
-    <Attachments variant="inline" className={cn('w-auto', className)}>
+    <Attachments variant="chip" className={cn('w-auto', className)}>
       <Attachments.Item
         data={{ id: 'selection', filename: preview }}
         onRemove={onRemove}

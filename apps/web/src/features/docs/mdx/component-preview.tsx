@@ -26,7 +26,7 @@ export async function ComponentPreview({
 
   if (error) {
     return (
-      <Callout variant="danger" className="my-4">
+      <Callout variant="destructive" className="my-4">
         <Callout.Title>{t('loadError')}</Callout.Title>
         <Callout.Content>{error}</Callout.Content>
       </Callout>
@@ -38,7 +38,7 @@ export async function ComponentPreview({
 
   if (!DemoComponent) {
     return (
-      <Callout variant="danger" className="my-4">
+      <Callout variant="destructive" className="my-4">
         <Callout.Title>{t('missingTitle')}</Callout.Title>
         <Callout.Content>{t('missingDescription', { component, demo })}</Callout.Content>
       </Callout>

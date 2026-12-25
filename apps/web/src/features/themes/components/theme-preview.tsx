@@ -278,7 +278,7 @@ export function ThemePreview({ theme, label, mode, onModeChange }: ThemePreviewP
                 <Callout.Title>{tSample('callouts.warningTitle')}</Callout.Title>
                 <Callout.Content>{tSample('callouts.warning')}</Callout.Content>
               </Callout>
-              <Callout variant="danger">
+              <Callout variant="destructive">
                 <Callout.Title>{tSample('callouts.dangerTitle')}</Callout.Title>
                 <Callout.Content>{tSample('callouts.danger')}</Callout.Content>
               </Callout>

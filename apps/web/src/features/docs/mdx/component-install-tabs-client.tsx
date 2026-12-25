@@ -69,6 +69,7 @@ export function ComponentInstallTabsClient({
                   copy: tCode('copyCommand'),
                   copyHint: tCode('copyHint'),
                   copied: tCode('copied'),
+                  failed: tCode('copyFailed'),
                 }}
               />
             </Tabs.Content>

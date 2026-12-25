@@ -49,7 +49,9 @@
         {
           "title": "Attachments",
           "href": "/docs/elements/ai/attachments",
-          "description": "Files hanging off a message or a composer, as a grid, a row of chips or a list."
+          "badge": "updated",
+          "description": "Files hanging off a message or a composer, as rows, cards or a line of chips.",
+          "since": "2026-12-25"
         },
         {
           "title": "Chain of Thought",

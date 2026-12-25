@@ -7,6 +7,7 @@ import { useInView } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
+import { FocusLetters } from '@/components/common/focus-letters';
 import { Link } from '@/i18n/navigation';
 
 import { centeredProgress, splitRows } from '../lib/name-rows';
@@ -36,22 +37,6 @@ function PauseGlyph() {
       <rect x="6" y="5" width="4" height="14" rx="1.5" />
       <rect x="14" y="5" width="4" height="14" rx="1.5" />
     </svg>
-  );
-}
-
-function FocusLetters({ text }: { text: string }) {
-  return (
-    <span aria-hidden="true" className="text-foreground absolute inset-y-0 start-[0.34em]">
-      {[...text].map((letter, index) => (
-        <span
-          key={index}
-          style={{ animationDelay: `${index * 22}ms` }}
-          className="letter-focus inline-block whitespace-pre"
-        >
-          {letter}
-        </span>
-      ))}
-    </span>
   );
 }
 
@@ -204,7 +189,12 @@ export function NameRows({ names, families }: NameRowsProps) {
                       )}
                     >
                       {name.title}
-                      {lit === key && <FocusLetters text={name.title} />}
+                      {lit === key && (
+                        <FocusLetters
+                          text={name.title}
+                          className="text-foreground absolute inset-y-0 start-[0.34em]"
+                        />
+                      )}
                     </Link>
                   </li>
                 );

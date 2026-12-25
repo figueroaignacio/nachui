@@ -25,7 +25,7 @@ export function ChatError({ code, onRetry }: ChatErrorProps) {
   const canRetry = onRetry !== undefined && key !== 'auth' && key !== 'rate_limit';
 
   return (
-    <Callout variant="danger">
+    <Callout variant="destructive">
       <Callout.Title>{t(`${key}.title`)}</Callout.Title>
       <Callout.Content>
         <p>{t(`${key}.body`)}</p>

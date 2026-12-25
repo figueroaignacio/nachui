@@ -156,23 +156,18 @@ export function NumberFieldSeats() {
   });
 
   return (
-    <div className="flex w-44 flex-col gap-1.5">
-      <Label htmlFor={id} description={t.hint}>
-        {t.label}
-      </Label>
-      <NumberField
-        id={id}
-        aria-describedby={`${id}-label-description`}
-        defaultValue={12}
-        min={1}
-        max={500}
-      >
+    <div className="flex w-44 flex-col gap-2">
+      <Label htmlFor={id}>{t.label}</Label>
+      <NumberField id={id} aria-describedby={`${id}-hint`} defaultValue={12} min={1} max={500}>
         <NumberField.Group>
           <NumberField.Decrement />
           <NumberField.Input />
           <NumberField.Increment />
         </NumberField.Group>
       </NumberField>
+      <p id={`${id}-hint`} className="text-muted-foreground text-sm">
+        {t.hint}
+      </p>
     </div>
   );
 }
