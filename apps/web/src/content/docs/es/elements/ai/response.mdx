@@ -39,7 +39,7 @@ Response.Skeleton
 
 ## Streaming
 
-Mientras `isStreaming` es true, un cursor parpadea después del último nodo y la raíz lleva `aria-busy`. Antes del primer token no hay nada que mostrar, así que renderizá `Response.Skeleton` en su lugar: una línea con brillo, "Writing an answer…", que se lee como una respuesta en camino.
+Mientras `isStreaming` es true, un cursor parpadea después del último carácter, también dentro de una lista o un bloque de código, y la raíz lleva `aria-busy`. Antes del primer token no hay nada que mostrar, así que renderizá `Response.Skeleton` en su lugar: una línea con brillo, "Writing an answer…", que se lee como una respuesta en camino.
 
 <ComponentPreview component="response" demo="streaming" />
 

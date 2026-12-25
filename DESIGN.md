@@ -192,9 +192,32 @@ Nothing draws a box with a border. A card or any other in-flow container is `bg-
 Every surface anchored to a trigger shares one recipe: `bg-popover text-popover-foreground rounded-md shadow-md`, with no border: the edge light is part of the shadow.
 
 - Menu-like containers (dropdown, context menu, select content, navigation menu) use `p-1`.
-- Content-like containers (popover, hover card) use `p-4`.
+- Content-like containers (popover, hover card, context meter) use `p-4`.
 - Menu items share `rounded-sm px-2 py-1.5 gap-2 text-sm` with a `bg-hover` highlight on hover and focus. Select keeps extra right padding for its check mark. Group labels use the same `px-2` so text lines up.
 - Tooltips are the exception: an inverted `bg-foreground text-background` chip with `rounded-sm` and no shadow.
+
+### Modal Surfaces
+
+- **Close button**: 32px, 44px on touch, `rounded-full`, `text-muted-foreground` with `hover:bg-hover`
+- **Title**: `text-lg font-semibold`
+- **Backdrop**: `bg-overlay`, never a blur
+
+### Variants and Status Names
+
+One name means one thing across the catalog:
+
+| Name          | Meaning                                                                       |
+| ------------- | ----------------------------------------------------------------------------- |
+| `outline`     | Raised: `bg-card shadow-sm`                                                   |
+| `secondary`   | Gray fill: `bg-secondary shadow-xs`                                           |
+| `ghost`       | No fill and no shadow until hover                                             |
+| `destructive` | Anything severe. Never `danger` or `error` as a variant                       |
+| `status`      | `pending`, `running`, `complete`, `error`, plus what is unique to a component |
+
+### AI Elements
+
+- **Cards** (plan, tool, subagent, file tree, test results) open with one header band, `bg-well` at 60% over the card, with a loose 14px icon, never a tile
+- **Disclosures**: inside a card the chevron sits at the end of the header. A bare row, like reasoning or a task, keeps it next to the text
 
 ### Cards & Containers
 
@@ -210,6 +233,8 @@ Every surface anchored to a trigger shares one recipe: `bg-popover text-popover-
 - **Focus**: a 2px ring in `ring`, above 10:1 against the page in both modes; invalid fields use the destructive hue instead
 - **Invalid**: `aria-invalid` draws the 2px ring in destructive
 - **Placeholder**: `muted-foreground`
+- **Order**: label, control, help, error, 8px apart. Help and error are both `text-sm`, and the label turns `destructive-text` when the field is invalid
+- **Disabled**: the label, the control and the help each take `opacity-50` once, never on top of a parent that is already dimmed
 
 ### Scrollbars
 

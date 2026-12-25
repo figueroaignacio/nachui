@@ -21,7 +21,7 @@ import { Confirmation } from '@/ai/confirmation';
 ```
 
 ```tsx
-<Confirmation onStateChange={(state) => respond(state === 'approved')}>
+<Confirmation onStatusChange={(status) => respond(status === 'approved')}>
   <Confirmation.Title>Send the weekly report to the whole team?</Confirmation.Title>
   <Confirmation.Description>It goes to 14 people.</Confirmation.Description>
   <Confirmation.Actions>
@@ -64,14 +64,14 @@ Confirmation
 
 ### Confirmation
 
-| Prop            | Type                                  | Default      | Description                               |
-| --------------- | ------------------------------------- | ------------ | ----------------------------------------- |
-| `state`         | `'pending' \| 'approved' \| 'denied'` | -            | Controlled state                          |
-| `defaultState`  | `'pending' \| 'approved' \| 'denied'` | `'pending'`  | Initial state when uncontrolled           |
-| `onStateChange` | `(state: ConfirmationState) => void`  | -            | Called when the reader approves or denies |
-| `approvedLabel` | `string`                              | `'Approved'` | Result line after approving               |
-| `deniedLabel`   | `string`                              | `'Denied'`   | Result line after denying                 |
-| `className`     | `string`                              | -            | Additional CSS classes                    |
+| Prop             | Type                                   | Default      | Description                               |
+| ---------------- | -------------------------------------- | ------------ | ----------------------------------------- |
+| `status`         | `'pending' \| 'approved' \| 'denied'`  | -            | Controlled state                          |
+| `defaultStatus`  | `'pending' \| 'approved' \| 'denied'`  | `'pending'`  | Initial state when uncontrolled           |
+| `onStatusChange` | `(status: ConfirmationStatus) => void` | -            | Called when the reader approves or denies |
+| `approvedLabel`  | `string`                               | `'Approved'` | Result line after approving               |
+| `deniedLabel`    | `string`                               | `'Denied'`   | Result line after denying                 |
+| `className`      | `string`                               | -            | Additional CSS classes                    |
 
 ### Confirmation.Approve, Confirmation.Deny
 

@@ -29,7 +29,7 @@ import { ChainOfThought } from '@/ai/chain-of-thought';
         <ChainOfThought.SearchResult>docs/concepts/theming</ChainOfThought.SearchResult>
       </ChainOfThought.SearchResults>
     </ChainOfThought.Step>
-    <ChainOfThought.Step label="Escribiendo la respuesta" status="active" />
+    <ChainOfThought.Step label="Escribiendo la respuesta" status="running" />
   </ChainOfThought.Content>
 </ChainOfThought>
 ```
@@ -50,7 +50,7 @@ ChainOfThought
 
 ## Pasos
 
-Un paso toma un `label`, una `description` opcional y un `status` de `complete`, `active` o `pending`. El activo late, el riel los conecta, y el último paso corta el conector para que la lista termine limpia.
+Un paso toma un `label`, una `description` opcional y un `status` de `pending`, `running`, `complete` o `error`. El que está en curso late, el riel los conecta, y el último paso corta el conector para que la lista termine limpia.
 
 `icon` cambia el punto por cualquier componente de icono, y así un paso de búsqueda se distingue de uno de escritura.
 
@@ -73,14 +73,14 @@ Un paso toma un `label`, una `description` opcional y un `status` de `complete`,
 
 ### ChainOfThought.Step
 
-| Prop           | Type                                  | Default                      | Description                                                 |
-| -------------- | ------------------------------------- | ---------------------------- | ----------------------------------------------------------- |
-| `label`        | `ReactNode`                           | -                            | Título del paso                                             |
-| `description`  | `ReactNode`                           | -                            | Línea de apoyo bajo el título                               |
-| `status`       | `'complete' \| 'active' \| 'pending'` | `'complete'`                 | Define el tono y el latido                                  |
-| `icon`         | `ComponentType`                       | punto                        | Icono del indicador en el riel                              |
-| `statusLabels` | `Partial<Record<status, string>>`     | `Done`, `Running`, `Pending` | Estado que leen los lectores de pantalla después del título |
-| `className`    | `string`                              | -                            | Clases CSS adicionales                                      |
+| Prop           | Type                                              | Default                      | Description                                                 |
+| -------------- | ------------------------------------------------- | ---------------------------- | ----------------------------------------------------------- |
+| `label`        | `ReactNode`                                       | -                            | Título del paso                                             |
+| `description`  | `ReactNode`                                       | -                            | Línea de apoyo bajo el título                               |
+| `status`       | `'pending' \| 'running' \| 'complete' \| 'error'` | `'complete'`                 | Define el tono y el latido                                  |
+| `icon`         | `ComponentType`                                   | punto                        | Icono del indicador en el riel                              |
+| `statusLabels` | `Partial<Record<status, string>>`                 | `Done`, `Running`, `Pending` | Estado que leen los lectores de pantalla después del título |
+| `className`    | `string`                                          | -                            | Clases CSS adicionales                                      |
 
 ### ChainOfThought.Image
 

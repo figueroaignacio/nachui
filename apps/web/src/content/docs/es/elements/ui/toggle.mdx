@@ -34,7 +34,7 @@ import { Toggle } from '@/components/toggle';
 Toggle
 ```
 
-Un toggle presionado usa el fondo muted, nunca el color primario. Muestra un estado, no es la acción principal de la página.
+Un toggle presionado toma el velo de seleccionado, nunca el color primario. Muestra un estado, no es la acción principal de la página.
 
 ## Ejemplos
 
@@ -63,14 +63,14 @@ Sumá una etiqueta al lado del ícono cuando el estado necesita palabras. Con te
 
 Acepta también todos los atributos de `button`.
 
-| Prop              | Tipo                         | Por defecto | Descripción                                          |
-| ----------------- | ---------------------------- | ----------- | ---------------------------------------------------- |
-| `pressed`         | `boolean`                    | -           | Estado presionado controlado                         |
-| `defaultPressed`  | `boolean`                    | `false`     | Estado inicial cuando no es controlado               |
-| `onPressedChange` | `(pressed: boolean) => void` | -           | Se llama cuando cambia el estado presionado          |
-| `variant`         | `'default' \| 'outline'`     | `'default'` | Transparente, o con borde de input                   |
-| `size`            | `'sm' \| 'default' \| 'lg'`  | `'default'` | Alto de 32, 36 o 40px. Con solo ícono queda cuadrado |
-| `disabled`        | `boolean`                    | `false`     | Bloquea la interacción                               |
-| `className`       | `string`                     | -           | Clases CSS adicionales                               |
+| Prop              | Tipo                                    | Por defecto | Descripción                                          |
+| ----------------- | --------------------------------------- | ----------- | ---------------------------------------------------- |
+| `pressed`         | `boolean`                               | -           | Estado presionado controlado                         |
+| `defaultPressed`  | `boolean`                               | `false`     | Estado inicial cuando no es controlado               |
+| `onPressedChange` | `(pressed: boolean) => void`            | -           | Se llama cuando cambia el estado presionado          |
+| `variant`         | `'default' \| 'outline' \| 'secondary'` | `'default'` | Transparente, elevado, o con relleno gris            |
+| `size`            | `'sm' \| 'default' \| 'lg'`             | `'default'` | Alto de 32, 36 o 40px. Con solo ícono queda cuadrado |
+| `disabled`        | `boolean`                               | `false`     | Bloquea la interacción                               |
+| `className`       | `string`                                | -           | Clases CSS adicionales                               |
 
 El archivo también exporta `toggleVariants`, la receta de clases que Toggle Group reusa para sus items.

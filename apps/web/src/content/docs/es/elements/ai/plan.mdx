@@ -25,7 +25,7 @@ import { Plan } from '@/ai/plan';
   <Plan.Header title="Arreglar el test de checkout" completed={2} total={4} />
   <Plan.Content>
     <Plan.Step status="complete">Reproducir la falla</Plan.Step>
-    <Plan.Step status="active">Correr la suite de checkout</Plan.Step>
+    <Plan.Step status="running">Correr la suite de checkout</Plan.Step>
     <Plan.Step>Abrir el pull request</Plan.Step>
   </Plan.Content>
 </Plan>
@@ -46,7 +46,7 @@ Plan
 
 ## En vivo
 
-Pasá cada paso por `pending`, `active` y `complete` a medida que el agente avisa. Marcá un paso como `skipped` cuando el agente decide que no hace falta, y como `error` cuando falló.
+Pasá cada paso por `pending`, `running` y `complete` a medida que el agente avisa. Marcá un paso como `skipped` cuando el agente decide que no hace falta, y como `error` cuando falló.
 
 <ComponentPreview component="plan" demo="live" />
 
@@ -54,7 +54,7 @@ Pasá cada paso por `pending`, `active` y `complete` a medida que el agente avis
 
 ### Estados
 
-Un paso está en `pending`, `active`, `complete`, `skipped` o `error`. El encabezado cuenta solo los completados.
+Un paso está en `pending`, `running`, `complete`, `skipped` o `error`. El encabezado cuenta solo los completados.
 
 <ComponentPreview component="plan" demo="statuses" />
 
@@ -93,9 +93,9 @@ Un paso está en `pending`, `active`, `complete`, `skipped` o `error`. El encabe
 
 ### Plan.Step
 
-| Prop           | Tipo                                                          | Default     | Descripción                                |
-| -------------- | ------------------------------------------------------------- | ----------- | ------------------------------------------ |
-| `status`       | `'pending' \| 'active' \| 'complete' \| 'skipped' \| 'error'` | `'pending'` | En qué está el paso                        |
-| `description`  | `ReactNode`                                                   | -           | Una línea debajo del paso                  |
-| `statusLabels` | `Partial<Record<Status, string>>`                             | -           | Etiquetas de lector de pantalla por estado |
-| `className`    | `string`                                                      | -           | Clases CSS adicionales                     |
+| Prop           | Tipo                                                           | Default     | Descripción                                |
+| -------------- | -------------------------------------------------------------- | ----------- | ------------------------------------------ |
+| `status`       | `'pending' \| 'running' \| 'complete' \| 'skipped' \| 'error'` | `'pending'` | En qué está el paso                        |
+| `description`  | `ReactNode`                                                    | -           | Una línea debajo del paso                  |
+| `statusLabels` | `Partial<Record<Status, string>>`                              | -           | Etiquetas de lector de pantalla por estado |
+| `className`    | `string`                                                       | -           | Clases CSS adicionales                     |

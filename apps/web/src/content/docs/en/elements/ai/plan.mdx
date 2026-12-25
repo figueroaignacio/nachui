@@ -25,7 +25,7 @@ import { Plan } from '@/ai/plan';
   <Plan.Header title="Fix the failing checkout test" completed={2} total={4} />
   <Plan.Content>
     <Plan.Step status="complete">Reproduce the failure</Plan.Step>
-    <Plan.Step status="active">Run the checkout suite</Plan.Step>
+    <Plan.Step status="running">Run the checkout suite</Plan.Step>
     <Plan.Step>Open the pull request</Plan.Step>
   </Plan.Content>
 </Plan>
@@ -46,7 +46,7 @@ Plan
 
 ## Live
 
-Move each step through `pending`, `active` and `complete` as the agent reports back. Mark a step `skipped` when the agent decides it is not needed, and `error` when it failed.
+Move each step through `pending`, `running` and `complete` as the agent reports back. Mark a step `skipped` when the agent decides it is not needed, and `error` when it failed.
 
 <ComponentPreview component="plan" demo="live" />
 
@@ -54,7 +54,7 @@ Move each step through `pending`, `active` and `complete` as the agent reports b
 
 ### Statuses
 
-A step is `pending`, `active`, `complete`, `skipped` or `error`. The header counts only the completed ones.
+A step is `pending`, `running`, `complete`, `skipped` or `error`. The header counts only the completed ones.
 
 <ComponentPreview component="plan" demo="statuses" />
 
@@ -66,7 +66,7 @@ A step is `pending`, `active`, `complete`, `skipped` or `error`. The header coun
 
 ## Accessibility
 
-- The steps are an ordered list. The active one carries `aria-current="step"`.
+- The steps are an ordered list. The running one carries `aria-current="step"`.
 - Each step ends with its status for screen readers ("Run the checkout suite, Running"), and the header reads "2 of 4 done" instead of "2/4".
 - The header is a button with `aria-expanded` that controls the list.
 
@@ -93,9 +93,9 @@ A step is `pending`, `active`, `complete`, `skipped` or `error`. The header coun
 
 ### Plan.Step
 
-| Prop           | Type                                                          | Default     | Description                          |
-| -------------- | ------------------------------------------------------------- | ----------- | ------------------------------------ |
-| `status`       | `'pending' \| 'active' \| 'complete' \| 'skipped' \| 'error'` | `'pending'` | Where the step is                    |
-| `description`  | `ReactNode`                                                   | -           | One line under the step              |
-| `statusLabels` | `Partial<Record<Status, string>>`                             | -           | Screen reader labels for each status |
-| `className`    | `string`                                                      | -           | Additional CSS classes               |
+| Prop           | Type                                                           | Default     | Description                          |
+| -------------- | -------------------------------------------------------------- | ----------- | ------------------------------------ |
+| `status`       | `'pending' \| 'running' \| 'complete' \| 'skipped' \| 'error'` | `'pending'` | Where the step is                    |
+| `description`  | `ReactNode`                                                    | -           | One line under the step              |
+| `statusLabels` | `Partial<Record<Status, string>>`                              | -           | Screen reader labels for each status |
+| `className`    | `string`                                                       | -           | Additional CSS classes               |

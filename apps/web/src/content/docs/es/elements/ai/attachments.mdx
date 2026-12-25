@@ -1,6 +1,6 @@
 ---
 title: Attachments
-description: Archivos colgando de un mensaje o de un composer, como grilla, fila de chips o lista.
+description: Archivos colgando de un mensaje o de un composer, como filas, tarjetas o una línea de chips.
 published: true
 date: 2026-09-16
 locale: es
@@ -21,7 +21,7 @@ import { Attachments } from '@/ai/attachments';
 ```
 
 ```tsx
-<Attachments variant="grid">
+<Attachments variant="row">
   {archivos.map((archivo) => (
     <Attachments.Item key={archivo.id} data={archivo} onRemove={() => quitar(archivo.id)}>
       <Attachments.Preview />
@@ -51,7 +51,7 @@ Attachments
 
 ### Variantes
 
-`grid` acomoda tarjetas y esconde el botón de quitar hasta el hover, `inline` es una fila de píldoras que entra arriba del composer, y `list` es una fila de ancho completo por archivo con el botón de quitar al final.
+`row` es una fila de ancho completo por archivo, `card` acomoda tarjetas con una vista previa grande y muestra el botón de quitar al pasar el mouse, y `chip` es una línea de pastillas que entra arriba de un composer. Cada archivo se dibuja con [Attachment](/docs/elements/ui/attachment), así los dos se ven igual.
 
 <ComponentPreview component="attachments" demo="variants" />
 
@@ -77,10 +77,10 @@ interface AttachmentData {
 
 ### Attachments
 
-| Prop        | Type                           | Default  | Description              |
-| ----------- | ------------------------------ | -------- | ------------------------ |
-| `variant`   | `'grid' \| 'inline' \| 'list'` | `'grid'` | Disposición de los ítems |
-| `className` | `string`                       | -        | Clases CSS adicionales   |
+| Prop        | Type                        | Default | Description              |
+| ----------- | --------------------------- | ------- | ------------------------ |
+| `variant`   | `'row' \| 'card' \| 'chip'` | `'row'` | Disposición de los ítems |
+| `className` | `string`                    | -       | Clases CSS adicionales   |
 
 ### Attachments.Item
 

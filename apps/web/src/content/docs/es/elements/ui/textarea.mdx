@@ -30,7 +30,7 @@ El label, la descripción, el error y el contador quedan asociados al textarea m
 
 ### Con label
 
-`label` y `description` se renderizan arriba del campo.
+`label` se muestra arriba del campo y `description` debajo.
 
 <ComponentPreview component="textarea" demo="with-label" />
 
@@ -74,7 +74,7 @@ Las partes se exponen para layouts personalizados:
 | Prop          | Tipo                                 | Por defecto  | Descripción                                         |
 | ------------- | ------------------------------------ | ------------ | --------------------------------------------------- |
 | `label`       | `string`                             | -            | Label renderizado arriba del textarea               |
-| `description` | `string`                             | -            | Texto de ayuda entre el label y el campo            |
+| `description` | `string`                             | -            | Texto de ayuda debajo del campo                     |
 | `error`       | `string`                             | -            | Mensaje de error, también activa `aria-invalid`     |
 | `size`        | `"sm"` \| `"default"` \| `"lg"`      | `"default"`  | Padding y tamaño de fuente                          |
 | `resize`      | `"none"` \| `"vertical"` \| `"both"` | `"vertical"` | En qué direcciones puede arrastrar el usuario       |

@@ -42,7 +42,7 @@ function MiComponente() {
 
 ### Variantes
 
-Cinco variantes: `default`, `success`, `error`, `info` y `warning`.
+Cinco variantes: `default`, `success`, `destructive`, `info` y `warning`.
 
 <ComponentPreview component="toast" demo="variants" />
 
@@ -89,10 +89,10 @@ Devuelve un objeto con:
 
 ### ToastOptions
 
-| Prop          | Tipo                                                               | Por defecto | Descripción                                                                                                        |
-| ------------- | ------------------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `title`       | `string`                                                           | -           | Título del toast (requerido)                                                                                       |
-| `description` | `string`                                                           | -           | Descripción opcional                                                                                               |
-| `variant`     | `"default"` \| `"success"` \| `"error"` \| `"info"` \| `"warning"` | `"default"` | Variante visual                                                                                                    |
-| `duration`    | `number`                                                           | `5000`      | Delay de auto-cierre en ms. `10000` cuando hay `action`. Usá `0` o `Infinity` para que quede hasta que lo cierren. |
-| `action`      | `{ label: string; onClick: () => void }`                           | -           | Botón de acción opcional                                                                                           |
+| Prop          | Tipo                                                                     | Por defecto | Descripción                                                                                                        |
+| ------------- | ------------------------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `title`       | `string`                                                                 | -           | Título del toast (requerido)                                                                                       |
+| `description` | `string`                                                                 | -           | Descripción opcional                                                                                               |
+| `variant`     | `"default"` \| `"success"` \| `"destructive"` \| `"info"` \| `"warning"` | `"default"` | Variante visual                                                                                                    |
+| `duration`    | `number`                                                                 | `5000`      | Delay de auto-cierre en ms. `10000` cuando hay `action`. Usá `0` o `Infinity` para que quede hasta que lo cierren. |
+| `action`      | `{ label: string; onClick: () => void }`                                 | -           | Botón de acción opcional                                                                                           |

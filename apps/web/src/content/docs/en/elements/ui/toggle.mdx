@@ -34,7 +34,7 @@ import { Toggle } from '@/components/toggle';
 Toggle
 ```
 
-A pressed toggle uses the muted fill, never the primary color. It shows a state, it is not the main action on the page.
+A pressed toggle takes the selected veil, never the primary color. It shows a state, it is not the main action on the page.
 
 ## Examples
 
@@ -63,14 +63,14 @@ Add a label next to the icon when the state needs words. With text inside, you c
 
 Accepts every `button` attribute as well.
 
-| Prop              | Type                         | Default     | Description                                   |
-| ----------------- | ---------------------------- | ----------- | --------------------------------------------- |
-| `pressed`         | `boolean`                    | -           | Controlled pressed state                      |
-| `defaultPressed`  | `boolean`                    | `false`     | Initial pressed state when uncontrolled       |
-| `onPressedChange` | `(pressed: boolean) => void` | -           | Called when the pressed state changes         |
-| `variant`         | `'default' \| 'outline'`     | `'default'` | Transparent, or with an input border          |
-| `size`            | `'sm' \| 'default' \| 'lg'`  | `'default'` | Height of 32, 36 or 40px. Icon-only is square |
-| `disabled`        | `boolean`                    | `false`     | Blocks interaction                            |
-| `className`       | `string`                     | -           | Additional CSS classes                        |
+| Prop              | Type                                    | Default     | Description                                   |
+| ----------------- | --------------------------------------- | ----------- | --------------------------------------------- |
+| `pressed`         | `boolean`                               | -           | Controlled pressed state                      |
+| `defaultPressed`  | `boolean`                               | `false`     | Initial pressed state when uncontrolled       |
+| `onPressedChange` | `(pressed: boolean) => void`            | -           | Called when the pressed state changes         |
+| `variant`         | `'default' \| 'outline' \| 'secondary'` | `'default'` | Transparent, raised, or on a gray fill        |
+| `size`            | `'sm' \| 'default' \| 'lg'`             | `'default'` | Height of 32, 36 or 40px. Icon-only is square |
+| `disabled`        | `boolean`                               | `false`     | Blocks interaction                            |
+| `className`       | `string`                                | -           | Additional CSS classes                        |
 
 The file also exports `toggleVariants`, the class recipe that Toggle Group reuses for its items.

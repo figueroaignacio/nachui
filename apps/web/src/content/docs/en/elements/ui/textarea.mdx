@@ -30,7 +30,7 @@ The label, description, error and count are wired to the textarea through `aria-
 
 ### With label
 
-`label` and `description` render above the field.
+`label` renders above the field and `description` below it.
 
 <ComponentPreview component="textarea" demo="with-label" />
 
@@ -72,7 +72,7 @@ The parts are exposed for custom layouts:
 | Prop          | Type                                 | Default      | Description                                     |
 | ------------- | ------------------------------------ | ------------ | ----------------------------------------------- |
 | `label`       | `string`                             | -            | Label rendered above the textarea               |
-| `description` | `string`                             | -            | Helper text between the label and the field     |
+| `description` | `string`                             | -            | Helper text below the field                     |
 | `error`       | `string`                             | -            | Error message, also sets `aria-invalid`         |
 | `size`        | `"sm"` \| `"default"` \| `"lg"`      | `"default"`  | Padding and font size                           |
 | `resize`      | `"none"` \| `"vertical"` \| `"both"` | `"vertical"` | Which directions the user can drag              |

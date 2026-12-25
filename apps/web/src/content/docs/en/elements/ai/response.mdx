@@ -39,7 +39,7 @@ Response.Skeleton
 
 ## Streaming
 
-While `isStreaming` is true, a caret blinks after the last node and the root carries `aria-busy`. Before the first token there is nothing to show, so render `Response.Skeleton` instead: one shimmering line, "Writing an answer…", that reads as an answer on its way.
+While `isStreaming` is true, a caret blinks after the last character, also inside a list or a code block, and the root carries `aria-busy`. Before the first token there is nothing to show, so render `Response.Skeleton` instead: one shimmering line, "Writing an answer…", that reads as an answer on its way.
 
 <ComponentPreview component="response" demo="streaming" />
 

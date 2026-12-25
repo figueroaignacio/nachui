@@ -85,12 +85,12 @@ Attachment.List
 
 ### Attachment
 
-| Prop           | Tipo                                               | Por defecto                                                         | Descripción                                                                      |
-| -------------- | -------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `variant`      | `"row"` \| `"card"` \| `"chip"`                    | `"row"`                                                             | Layout de las partes                                                             |
-| `status`       | `"idle"` \| `"uploading"` \| `"done"` \| `"error"` | `"idle"`                                                            | Se expone como `data-status` y da estilo                                         |
-| `statusLabels` | `{ uploading?: string; error?: string }`           | `{ uploading: "Uploading…", error: "Couldn't upload. Try again." }` | Texto que escuchan los lectores de pantalla en los estados `uploading` y `error` |
-| `className`    | `string`                                           | -                                                                   | Clases CSS adicionales                                                           |
+| Prop           | Tipo                                                   | Por defecto                                                         | Descripción                                                                      |
+| -------------- | ------------------------------------------------------ | ------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `variant`      | `"row"` \| `"card"` \| `"chip"`                        | `"row"`                                                             | Layout de las partes                                                             |
+| `status`       | `"idle"` \| `"uploading"` \| `"complete"` \| `"error"` | `"idle"`                                                            | Se expone como `data-status` y da estilo                                         |
+| `statusLabels` | `{ uploading?: string; error?: string }`               | `{ uploading: "Uploading…", error: "Couldn't upload. Try again." }` | Texto que escuchan los lectores de pantalla en los estados `uploading` y `error` |
+| `className`    | `string`                                               | -                                                                   | Clases CSS adicionales                                                           |
 
 ### Attachment.Preview
 

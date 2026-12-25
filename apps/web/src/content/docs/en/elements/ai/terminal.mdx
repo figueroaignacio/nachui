@@ -58,23 +58,24 @@ Set `status="running"` and keep appending to `output`. A cursor blinks at the en
 
 ### Terminal
 
-| Prop        | Type                      | Default      | Description                  |
-| ----------- | ------------------------- | ------------ | ---------------------------- |
-| `command`   | `string`                  | -            | The command that ran         |
-| `output`    | `string`                  | `''`         | Everything it printed so far |
-| `status`    | `'running' \| 'complete'` | `'complete'` | Whether it is still running  |
-| `exitCode`  | `number`                  | -            | Shown once complete          |
-| `duration`  | `ReactNode`               | -            | How long it took             |
-| `className` | `string`                  | -            | Additional CSS classes       |
+| Prop        | Type                                 | Default      | Description                  |
+| ----------- | ------------------------------------ | ------------ | ---------------------------- |
+| `command`   | `string`                             | -            | The command that ran         |
+| `output`    | `string`                             | `''`         | Everything it printed so far |
+| `status`    | `'running' \| 'complete' \| 'error'` | `'complete'` | Whether it is still running  |
+| `exitCode`  | `number`                             | -            | Shown once complete          |
+| `duration`  | `ReactNode`                          | -            | How long it took             |
+| `className` | `string`                             | -            | Additional CSS classes       |
 
 ### Terminal.Header
 
-| Prop           | Type                       | Default     | Description                   |
-| -------------- | -------------------------- | ----------- | ----------------------------- |
-| `runningLabel` | `string`                   | `'Running'` | Text while the command runs   |
-| `exitLabel`    | `(code: number) => string` | `"exit 1"`  | Text for the exit code        |
-| `children`     | `ReactNode`                | -           | Actions at the end, like copy |
-| `className`    | `string`                   | -           | Additional CSS classes        |
+| Prop           | Type                       | Default     | Description                           |
+| -------------- | -------------------------- | ----------- | ------------------------------------- |
+| `runningLabel` | `string`                   | `'Running'` | Text while the command runs           |
+| `failedLabel`  | `string`                   | `'Failed'`  | Text for an `error` with no exit code |
+| `exitLabel`    | `(code: number) => string` | `"exit 1"`  | Text for the exit code                |
+| `children`     | `ReactNode`                | -           | Actions at the end, like copy         |
+| `className`    | `string`                   | -           | Additional CSS classes                |
 
 ### Terminal.Content
 

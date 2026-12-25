@@ -48,7 +48,7 @@ Task
 
 ### Estados
 
-`status` define el icono y su color: `pending` espera, `active` gira, `complete` tilda y `error` marca el problema. Apilá varias tareas y la corrida entera se lee de un vistazo.
+`status` define el icono y su color: `pending` espera, `running` gira, `complete` tilda y `error` marca el problema. Apilá varias tareas y la corrida entera se lee de un vistazo.
 
 <ComponentPreview component="task" demo="statuses" />
 
@@ -67,10 +67,10 @@ Task
 
 ### Task.Trigger
 
-| Prop           | Type                                             | Default                                | Description                                                 |
-| -------------- | ------------------------------------------------ | -------------------------------------- | ----------------------------------------------------------- |
-| `title`        | `string`                                         | -                                      | Etiqueta del paso                                           |
-| `status`       | `'pending' \| 'active' \| 'complete' \| 'error'` | `'complete'`                           | Icono y color del indicador                                 |
-| `statusLabels` | `Partial<Record<status, string>>`                | `Pending`, `Running`, `Done`, `Failed` | Estado que leen los lectores de pantalla después del título |
-| `children`     | `ReactNode`                                      | -                                      | Reemplaza el título si se pasa                              |
-| `className`    | `string`                                         | -                                      | Clases CSS adicionales                                      |
+| Prop           | Type                                              | Default                                | Description                                                 |
+| -------------- | ------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------- |
+| `title`        | `string`                                          | -                                      | Etiqueta del paso                                           |
+| `status`       | `'pending' \| 'running' \| 'complete' \| 'error'` | `'complete'`                           | Icono y color del indicador                                 |
+| `statusLabels` | `Partial<Record<status, string>>`                 | `Pending`, `Running`, `Done`, `Failed` | Estado que leen los lectores de pantalla después del título |
+| `children`     | `ReactNode`                                       | -                                      | Reemplaza el título si se pasa                              |
+| `className`    | `string`                                          | -                                      | Clases CSS adicionales                                      |

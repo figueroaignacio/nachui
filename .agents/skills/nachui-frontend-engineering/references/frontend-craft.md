@@ -17,6 +17,11 @@ Engineering rules on top of `AGENTS.md`. Accessibility basics live in `.agents/s
 | Anchored popup position, `--anchor-width` | `floating.ts` (`useFloating`, `FloatingPortal`) |
 | Focus trap, scroll lock, layer order | `overlay.ts` |
 | Arrow keys and typeahead in lists | `collection.ts` |
+| Menu items, focus and styles | `menu.ts` |
+| Select and Combobox lists | `listbox.ts` |
+| Collapsible body in an AI element | `collapse-panel.ts` (`CollapsePanel`) |
+| Copy to clipboard | `use-copy.ts` (`useCopy`) |
+| `asChild`, refs and handlers | `slot.ts` (`mergeSlotProps`, `useComposedRef`, `chain`) |
 | One tab stop for a group | `roving-focus.ts` |
 | RTL | `direction.ts` (`useDirection`, `resolveDirection`) |
 | Values in native forms, form reset | `form-control.ts` (`FormValue`, `useFormReset`) |

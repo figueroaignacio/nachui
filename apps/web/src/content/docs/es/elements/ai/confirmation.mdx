@@ -21,7 +21,7 @@ import { Confirmation } from '@/ai/confirmation';
 ```
 
 ```tsx
-<Confirmation onStateChange={(state) => respond(state === 'approved')}>
+<Confirmation onStatusChange={(status) => respond(status === 'approved')}>
   <Confirmation.Title>¿Mandar el reporte semanal a todo el equipo?</Confirmation.Title>
   <Confirmation.Description>Le llega a 14 personas.</Confirmation.Description>
   <Confirmation.Actions>
@@ -64,14 +64,14 @@ El `onClick` de `Confirmation.Approve` o `Confirmation.Deny` puede devolver una 
 
 ### Confirmation
 
-| Prop            | Tipo                                  | Default      | Descripción                                  |
-| --------------- | ------------------------------------- | ------------ | -------------------------------------------- |
-| `state`         | `'pending' \| 'approved' \| 'denied'` | -            | Estado controlado                            |
-| `defaultState`  | `'pending' \| 'approved' \| 'denied'` | `'pending'`  | Estado inicial sin control                   |
-| `onStateChange` | `(state: ConfirmationState) => void`  | -            | Se llama cuando el usuario aprueba o rechaza |
-| `approvedLabel` | `string`                              | `'Approved'` | Línea de resultado al aprobar                |
-| `deniedLabel`   | `string`                              | `'Denied'`   | Línea de resultado al rechazar               |
-| `className`     | `string`                              | -            | Clases CSS adicionales                       |
+| Prop             | Tipo                                   | Default      | Descripción                                  |
+| ---------------- | -------------------------------------- | ------------ | -------------------------------------------- |
+| `status`         | `'pending' \| 'approved' \| 'denied'`  | -            | Estado controlado                            |
+| `defaultStatus`  | `'pending' \| 'approved' \| 'denied'`  | `'pending'`  | Estado inicial sin control                   |
+| `onStatusChange` | `(status: ConfirmationStatus) => void` | -            | Se llama cuando el usuario aprueba o rechaza |
+| `approvedLabel`  | `string`                               | `'Approved'` | Línea de resultado al aprobar                |
+| `deniedLabel`    | `string`                               | `'Denied'`   | Línea de resultado al rechazar               |
+| `className`      | `string`                               | -            | Clases CSS adicionales                       |
 
 ### Confirmation.Approve, Confirmation.Deny
 

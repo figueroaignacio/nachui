@@ -42,7 +42,7 @@ function MyComponent() {
 
 ### Variants
 
-Five built-in variants: `default`, `success`, `error`, `info`, and `warning`.
+Five built-in variants: `default`, `success`, `destructive`, `info`, and `warning`.
 
 <ComponentPreview component="toast" demo="variants" />
 
@@ -89,10 +89,10 @@ Returns an object with:
 
 ### ToastOptions
 
-| Prop          | Type                                                               | Default     | Description                                                                                                    |
-| ------------- | ------------------------------------------------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------- |
-| `title`       | `string`                                                           | -           | Toast title (required)                                                                                         |
-| `description` | `string`                                                           | -           | Optional description text                                                                                      |
-| `variant`     | `"default"` \| `"success"` \| `"error"` \| `"info"` \| `"warning"` | `"default"` | Visual variant                                                                                                 |
-| `duration`    | `number`                                                           | `5000`      | Auto-dismiss delay in ms. `10000` when there is an `action`. Set `0` or `Infinity` to keep it until dismissed. |
-| `action`      | `{ label: string; onClick: () => void }`                           | -           | Optional action button                                                                                         |
+| Prop          | Type                                                                     | Default     | Description                                                                                                    |
+| ------------- | ------------------------------------------------------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------- |
+| `title`       | `string`                                                                 | -           | Toast title (required)                                                                                         |
+| `description` | `string`                                                                 | -           | Optional description text                                                                                      |
+| `variant`     | `"default"` \| `"success"` \| `"destructive"` \| `"info"` \| `"warning"` | `"default"` | Visual variant                                                                                                 |
+| `duration`    | `number`                                                                 | `5000`      | Auto-dismiss delay in ms. `10000` when there is an `action`. Set `0` or `Infinity` to keep it until dismissed. |
+| `action`      | `{ label: string; onClick: () => void }`                                 | -           | Optional action button                                                                                         |

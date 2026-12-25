@@ -29,7 +29,7 @@ import { ChainOfThought } from '@/ai/chain-of-thought';
         <ChainOfThought.SearchResult>docs/concepts/theming</ChainOfThought.SearchResult>
       </ChainOfThought.SearchResults>
     </ChainOfThought.Step>
-    <ChainOfThought.Step label="Writing the answer" status="active" />
+    <ChainOfThought.Step label="Writing the answer" status="running" />
   </ChainOfThought.Content>
 </ChainOfThought>
 ```
@@ -50,7 +50,7 @@ ChainOfThought
 
 ## Steps
 
-A step takes a `label`, an optional `description` and a `status` of `complete`, `active` or `pending`. The active one pulses, the rail connects them, and the last step drops the connector so the list ends cleanly.
+A step takes a `label`, an optional `description` and a `status` of `pending`, `running`, `complete` or `error`. The running one pulses, the rail connects them, and the last step drops the connector so the list ends cleanly.
 
 `icon` swaps the dot for any icon component, which is how you mark a search step differently from a write step.
 
@@ -73,14 +73,14 @@ A step takes a `label`, an optional `description` and a `status` of `complete`, 
 
 ### ChainOfThought.Step
 
-| Prop           | Type                                  | Default                      | Description                                   |
-| -------------- | ------------------------------------- | ---------------------------- | --------------------------------------------- |
-| `label`        | `ReactNode`                           | -                            | Title of the step                             |
-| `description`  | `ReactNode`                           | -                            | Supporting line under the title               |
-| `status`       | `'complete' \| 'active' \| 'pending'` | `'complete'`                 | Drives the tone and the pulse                 |
-| `icon`         | `ComponentType`                       | dot                          | Icon shown in the rail indicator              |
-| `statusLabels` | `Partial<Record<status, string>>`     | `Done`, `Running`, `Pending` | Status read by screen readers after the label |
-| `className`    | `string`                              | -                            | Additional CSS classes                        |
+| Prop           | Type                                              | Default                      | Description                                   |
+| -------------- | ------------------------------------------------- | ---------------------------- | --------------------------------------------- |
+| `label`        | `ReactNode`                                       | -                            | Title of the step                             |
+| `description`  | `ReactNode`                                       | -                            | Supporting line under the title               |
+| `status`       | `'pending' \| 'running' \| 'complete' \| 'error'` | `'complete'`                 | Drives the tone and the pulse                 |
+| `icon`         | `ComponentType`                                   | dot                          | Icon shown in the rail indicator              |
+| `statusLabels` | `Partial<Record<status, string>>`                 | `Done`, `Running`, `Pending` | Status read by screen readers after the label |
+| `className`    | `string`                                          | -                            | Additional CSS classes                        |
 
 ### ChainOfThought.Image
 
