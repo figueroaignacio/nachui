@@ -214,6 +214,15 @@ const InputOTPRoot = ({
     moveTo(target);
   };
 
+  const selectAfterRelease = (index: number) => {
+    moveTo(index);
+    setTimeout(() => {
+      const input = inputRef.current;
+      if (!input || input.ownerDocument.activeElement !== input) return;
+      if (input.selectionStart !== Math.min(index, input.value.length)) moveTo(index);
+    });
+  };
+
   const handleClick = (event: React.MouseEvent<HTMLInputElement>) => {
     const slots = rootRef.current?.querySelectorAll<HTMLElement>('[data-slot="input-otp-slot"]');
     if (!slots || slots.length === 0) return;
@@ -226,7 +235,7 @@ const InputOTPRoot = ({
       const index = Number(slot.dataset.index);
       if (!nearest || distance < nearest.distance) nearest = { index, distance };
     }
-    if (nearest) moveTo(nearest.index);
+    if (nearest) selectAfterRelease(nearest.index);
   };
 
   const chars = React.useMemo(
