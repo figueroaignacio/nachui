@@ -27,14 +27,14 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "drizzle-orm": "^0.45.2",
+    "drizzle-orm": "^0.45.4",
     "postgres": "^3.4.9"
   },
   "devDependencies": {
     "@nachui/eslint-config": "workspace:*",
     "@nachui/typescript-config": "workspace:*",
     "@types/node": "catalog:",
-    "drizzle-kit": "^0.31.10",
+    "drizzle-kit": "^0.31.11",
     "eslint": "catalog:",
     "tsup": "catalog:",
     "tsx": "catalog:",

@@ -56,7 +56,7 @@
     "ingest": "tsx --env-file-if-exists=../../packages/db/.env --env-file-if-exists=../../apps/web/.env --env-file-if-exists=.env src/scripts/ingest.ts"
   },
   "dependencies": {
-    "@ai-sdk/google": "^4.0.34",
+    "@ai-sdk/google": "^4.0.148",
     "@nachui/db": "workspace:*",
     "ai": "catalog:",
     "typescript": "catalog:",

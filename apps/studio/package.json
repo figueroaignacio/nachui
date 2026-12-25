@@ -15,7 +15,7 @@
     "@nachui/ai": "workspace:*",
     "ai": "catalog:",
     "class-variance-authority": "catalog:",
-    "es-module-lexer": "^3.0.4",
+    "es-module-lexer": "^3.0.6",
     "motion": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
