@@ -118,7 +118,7 @@ function collectFolders(nodes: FileTreeNode[]): string[] {
   return nodes.flatMap((node) => (node.file ? [] : [node.path, ...collectFolders(node.children)]));
 }
 
-interface FileTreeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+interface FileTreeProps extends Omit<React.ComponentProps<'div'>, 'title'> {
   files: FileChange[];
   title?: React.ReactNode;
   label?: string;
@@ -148,7 +148,7 @@ const FileTree = ({
     `${additions} ${additions === 1 ? 'addition' : 'additions'}, ${deletions} ${deletions === 1 ? 'deletion' : 'deletions'}`,
   ref,
   ...props
-}: FileTreeProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: FileTreeProps) => {
   const nodes = React.useMemo(() => buildTree(files), [files]);
   const allFolders = React.useMemo(() => collectFolders(nodes), [nodes]);
   const additions = files.reduce((sum, file) => sum + (file.additions ?? 0), 0);
@@ -262,8 +262,6 @@ const FileTree = ({
     </div>
   );
 };
-
-FileTree.displayName = 'FileTree';
 
 export { FileTree };
 export type { FileChange, FileChangeStatus, FileChangeStatusLabels, FileTreeProps };

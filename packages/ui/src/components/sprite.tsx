@@ -937,14 +937,13 @@ export function spriteToSvg({
   );
 }
 
-interface SpriteProps extends Omit<React.SVGAttributes<SVGSVGElement>, 'children'> {
+interface SpriteProps extends Omit<React.ComponentProps<'svg'>, 'children'> {
   seed?: string;
   parts?: Partial<SpriteParts>;
   state?: SpriteState;
   size?: number;
   withStyles?: boolean;
   label?: string;
-  ref?: React.Ref<SVGSVGElement>;
 }
 
 function Sprite({
@@ -971,6 +970,7 @@ function Sprite({
         </style>
       )}
       <svg
+        data-slot="sprite"
         ref={ref}
         viewBox={VIEW_BOX[safeState]}
         width={size}
@@ -987,7 +987,5 @@ function Sprite({
     </>
   );
 }
-
-Sprite.displayName = 'Sprite';
 
 export { Sprite };

@@ -53,20 +53,14 @@ const spinnerVariants = cva(
 );
 
 export interface SpinnerProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof spinnerVariants> {
+  extends React.ComponentProps<'div'>, VariantProps<typeof spinnerVariants> {
   label?: string;
 }
 
-function Spinner({
-  className,
-  size,
-  variant,
-  label = 'Loading…',
-  ref,
-  ...props
-}: SpinnerProps & { ref?: React.Ref<HTMLDivElement> }) {
+function Spinner({ className, size, variant, label = 'Loading…', ref, ...props }: SpinnerProps) {
   return (
     <div
+      data-slot="spinner"
       ref={ref}
       role="status"
       aria-label={label}
@@ -79,6 +73,4 @@ function Spinner({
     </div>
   );
 }
-Spinner.displayName = 'Spinner';
-
 export { Spinner, spinnerVariants };

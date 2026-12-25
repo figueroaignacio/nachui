@@ -10,14 +10,14 @@ const FILES: AttachmentData[] = [
 export function Variants() {
   return (
     <div className="flex w-full max-w-lg flex-col gap-6">
-      {(['grid', 'inline', 'list'] as const).map((variant) => (
+      {(['row', 'card', 'chip'] as const).map((variant) => (
         <div key={variant} className="flex flex-col gap-2">
           <span className="text-muted-foreground font-mono text-[11px]">{variant}</span>
           <Attachments variant={variant}>
             {FILES.map((file) => (
               <Attachments.Item key={file.id} data={file}>
                 <Attachments.Preview />
-                <Attachments.Info showMediaType={variant === 'list'} />
+                <Attachments.Info />
                 <Attachments.Remove />
               </Attachments.Item>
             ))}

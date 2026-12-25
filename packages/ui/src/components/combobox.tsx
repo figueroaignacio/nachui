@@ -1,14 +1,22 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
+import { type HTMLMotionProps, motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../lib/cn';
 import { getNavigationIndex } from '../lib/collection';
 import { FloatingPortal, useFloating } from '../lib/floating';
 import { FormValue, useFormReset } from '../lib/form-control';
-import { floatingOrigin, springs, still } from '../lib/motion';
+import {
+  LISTBOX_STYLE,
+  type ListboxName,
+  listboxNameFor,
+  listboxStill,
+  listboxVariants,
+} from '../lib/listbox';
+import { flip, floatingOrigin, springs } from '../lib/motion';
 import { useClickOutside, useLayer } from '../lib/overlay';
+import { chain, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -118,55 +126,36 @@ interface ComboboxMultipleProps {
 type ComboboxProps = ComboboxBaseProps & (ComboboxSingleProps | ComboboxMultipleProps);
 
 interface ComboboxInputProps extends Omit<
-  React.InputHTMLAttributes<HTMLInputElement>,
+  React.ComponentProps<'input'>,
   'value' | 'defaultValue' | 'children' | 'size' | 'type'
 > {
   children?: React.ReactNode;
   removeLabel?: (label: string) => string;
 }
 
-interface ComboboxContentProps {
-  children: React.ReactNode;
-  className?: string;
+interface ComboboxContentProps extends Omit<HTMLMotionProps<'div'>, 'children'> {
+  children?: React.ReactNode;
   sideOffset?: number;
 }
 
-interface ComboboxItemProps {
+interface ComboboxItemProps extends Omit<React.ComponentProps<'div'>, 'id'> {
   value: string;
-  children: React.ReactNode;
   textValue?: string;
   disabled?: boolean;
-  className?: string;
 }
 
-interface ComboboxGroupProps {
-  children: React.ReactNode;
-  className?: string;
-}
+type ComboboxGroupProps = React.ComponentProps<'div'>;
+type ComboboxLabelProps = Omit<React.ComponentProps<'div'>, 'id'>;
+type ComboboxSeparatorProps = React.ComponentProps<'div'>;
+type ComboboxEmptyProps = React.ComponentProps<'div'>;
 
-interface ComboboxLabelProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-interface ComboboxSeparatorProps {
-  className?: string;
-}
-
-interface ComboboxEmptyProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-interface ComboboxCreateProps {
+interface ComboboxCreateProps extends Omit<React.ComponentProps<'div'>, 'children' | 'id'> {
   onCreate: ComboboxCreateHandler;
   children?: React.ReactNode | ((query: string) => React.ReactNode);
-  className?: string;
 }
 
-interface ComboboxClearProps {
+interface ComboboxClearProps extends Omit<React.ComponentProps<'button'>, 'children'> {
   label?: string;
-  className?: string;
 }
 
 interface Registry {
@@ -225,39 +214,7 @@ const CREATE_KEY = '\u0000create';
 
 const EMPTY: string[] = [];
 
-const ICON_VARIANTS = {
-  open: { rotate: 180 },
-  closed: { rotate: 0 },
-} as const;
-
-const ICON_TRANSITION = springs.snappy;
 const ICON_STYLE = { willChange: 'transform' } as const;
-const CONTENT_STYLE = { willChange: 'opacity, transform' } as const;
-
-const CONTENT_OPEN = {
-  opacity: 1,
-  scale: 1,
-  y: 0,
-  visibility: 'visible' as const,
-  transition: { ...springs.smooth, opacity: { duration: 0.15 } },
-};
-
-const CONTENT_CLOSED = {
-  bottom: {
-    opacity: 0,
-    scale: 0.97,
-    y: -4,
-    transition: { duration: 0.15 },
-    transitionEnd: { visibility: 'hidden' as const },
-  },
-  top: {
-    opacity: 0,
-    scale: 0.97,
-    y: 4,
-    transition: { duration: 0.15 },
-    transitionEnd: { visibility: 'hidden' as const },
-  },
-} as const;
 
 const ITEM_CLASS =
   'relative flex cursor-pointer items-center gap-2 rounded-sm py-1.5 ps-2 text-sm outline-none select-none transition-colors duration-150 data-highlighted:bg-hover';
@@ -270,7 +227,7 @@ const ComboboxSlotContext = React.createContext<HTMLElement | null>(null);
 
 const useComboboxContext = (): ComboboxContextValue => {
   const context = React.use(ComboboxContext);
-  if (!context) throw new Error('Combobox components must be used within Combobox');
+  if (!context) throw new Error('Combobox parts must be used within Combobox');
   return context;
 };
 
@@ -347,7 +304,7 @@ function toList(value: string | string[]): string[] {
   return value ? [value] : EMPTY;
 }
 
-const ComboboxRoot = (props: ComboboxProps): React.JSX.Element => {
+const ComboboxRoot = (props: ComboboxProps) => {
   const {
     children,
     inputValue: controlledInputValue,
@@ -857,7 +814,7 @@ const ComboboxInput = ({
   onClick,
   ref,
   ...props
-}: ComboboxInputProps & { ref?: React.Ref<HTMLInputElement> }): React.JSX.Element => {
+}: ComboboxInputProps) => {
   const {
     multiple,
     disabled,
@@ -999,9 +956,9 @@ const ComboboxInput = ({
       <motion.span
         aria-hidden="true"
         data-slot="combobox-chevron"
-        variants={ICON_VARIANTS}
+        variants={flip}
         animate={expanded ? 'open' : 'closed'}
-        transition={ICON_TRANSITION}
+        transition={springs.snappy}
         style={ICON_STYLE}
         className="text-muted-foreground flex shrink-0 cursor-pointer"
       >
@@ -1014,7 +971,11 @@ const ComboboxInput = ({
 const ComboboxClear = ({
   label = 'Clear selection',
   className,
-}: ComboboxClearProps): React.JSX.Element | null => {
+  onMouseDown,
+  onClick,
+  disabled: disabledProp,
+  ...props
+}: ComboboxClearProps) => {
   const { canClear, clear, disabled, inputRef } = useComboboxContext();
   if (!canClear) return null;
   return (
@@ -1023,9 +984,11 @@ const ComboboxClear = ({
       tabIndex={-1}
       aria-label={label}
       data-slot="combobox-clear"
-      disabled={disabled}
-      onMouseDown={(event) => event.preventDefault()}
-      onClick={() => {
+      disabled={disabled || disabledProp}
+      onMouseDown={chain(onMouseDown, (event) => event.preventDefault())}
+      onClick={(event) => {
+        onClick?.(event);
+        if (event.defaultPrevented) return;
         clear();
         inputRef.current?.focus();
       }}
@@ -1033,28 +996,21 @@ const ComboboxClear = ({
         'text-muted-foreground hover:text-foreground hover:bg-hover focus-visible:ring-ring relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm transition-colors outline-none before:absolute before:-inset-1.5 focus-visible:ring-2',
         className,
       )}
+      {...props}
     >
       <XIcon size={14} className="size-3.5" />
     </button>
   );
 };
 
-type ListboxName = { 'aria-labelledby': string } | { 'aria-label': string };
-
-function listboxNameFor(input: HTMLInputElement | null, fallbackId: string): ListboxName {
-  if (!input) return { 'aria-labelledby': fallbackId };
-  const labelledBy = input.getAttribute('aria-labelledby');
-  if (labelledBy) return { 'aria-labelledby': labelledBy };
-  const label = input.getAttribute('aria-label') ?? input.labels?.[0]?.textContent?.trim();
-  if (label) return { 'aria-label': label };
-  return { 'aria-labelledby': input.id || fallbackId };
-}
-
 const ComboboxContent = ({
   children,
   className,
   sideOffset = 4,
-}: ComboboxContentProps): React.JSX.Element => {
+  style,
+  ref,
+  ...props
+}: ComboboxContentProps) => {
   const {
     expanded,
     closeList,
@@ -1071,6 +1027,7 @@ const ComboboxContent = ({
     activate,
   } = useComboboxContext();
   const shouldReduceMotion = useReducedMotion();
+  const setList = useComposedRef<HTMLDivElement>(listRef, ref);
   const [name, setName] = React.useState<ListboxName>({ 'aria-labelledby': inputId });
   const {
     style: floatingStyle,
@@ -1132,32 +1089,18 @@ const ComboboxContent = ({
     };
   }, [listRef, expanded, setActiveKey, activate]);
 
-  const closedState = shouldReduceMotion
-    ? { ...CONTENT_CLOSED[position], scale: 1, y: 0, transition: still }
-    : CONTENT_CLOSED[position];
-
-  const style = React.useMemo(
-    () => ({ ...floatingStyle, visibility: undefined, ...CONTENT_STYLE }),
-    [floatingStyle],
-  );
-
   return (
     <FloatingPortal>
       <motion.div
-        ref={listRef}
+        ref={setList}
         aria-hidden={!expanded}
         data-slot="combobox-content"
         data-state={expanded ? 'open' : 'closed'}
         data-side={position}
+        variants={shouldReduceMotion ? listboxStill : listboxVariants[position]}
         initial={false}
-        animate={
-          expanded
-            ? shouldReduceMotion
-              ? { ...CONTENT_OPEN, transition: still }
-              : CONTENT_OPEN
-            : closedState
-        }
-        style={style}
+        animate={expanded ? 'open' : 'closed'}
+        style={{ ...style, ...floatingStyle, visibility: undefined, ...LISTBOX_STYLE }}
         className={cn(
           'bg-popover text-popover-foreground z-500 max-h-[min(18rem,var(--available-height,18rem))] w-(--anchor-width) overflow-y-auto overscroll-contain rounded-md p-1 shadow-md outline-none',
           floatingOrigin[position],
@@ -1165,6 +1108,7 @@ const ComboboxContent = ({
           className,
         )}
         inert={!expanded}
+        {...props}
       >
         {loading && (
           <div
@@ -1200,12 +1144,15 @@ const ComboboxItem = ({
   textValue,
   disabled = false,
   className,
-}: ComboboxItemProps): React.JSX.Element => {
+  ref,
+  ...props
+}: ComboboxItemProps) => {
   const { selectedValues, registry, matches, query, highlightedKey, optionId, registerItem } =
     useComboboxContext();
   const group = React.use(ComboboxGroupContext);
   const registerGroupValue = group?.registerValue;
   const itemRef = React.useRef<HTMLDivElement>(null);
+  const setItem = useComposedRef<HTMLDivElement>(itemRef, ref);
   const isSelected = selectedValues.includes(value);
   const isHighlighted = highlightedKey === value;
 
@@ -1223,7 +1170,7 @@ const ComboboxItem = ({
 
   return (
     <div
-      ref={itemRef}
+      ref={setItem}
       id={optionId(value)}
       role="option"
       aria-selected={isSelected}
@@ -1241,6 +1188,7 @@ const ComboboxItem = ({
         !visible && 'hidden',
         className,
       )}
+      {...props}
     >
       <span className="flex-1 truncate">
         {typeof children === 'string' ? highlightMatch(children, query) : children}
@@ -1254,7 +1202,7 @@ const ComboboxItem = ({
   );
 };
 
-const ComboboxGroup = ({ children, className }: ComboboxGroupProps): React.JSX.Element => {
+const ComboboxGroup = ({ className, ...props }: ComboboxGroupProps) => {
   const { registry, matches } = useComboboxContext();
   const labelId = React.useId();
   const [labelCount, setLabelCount] = React.useState(0);
@@ -1300,14 +1248,13 @@ const ComboboxGroup = ({ children, className }: ComboboxGroupProps): React.JSX.E
         hidden={!visible}
         data-slot="combobox-group"
         className={cn('flex flex-col', !visible && 'hidden', className)}
-      >
-        {children}
-      </div>
+        {...props}
+      />
     </ComboboxGroupContext>
   );
 };
 
-const ComboboxLabel = ({ children, className }: ComboboxLabelProps): React.JSX.Element => {
+const ComboboxLabel = ({ className, ...props }: ComboboxLabelProps) => {
   const group = React.use(ComboboxGroupContext);
   const registerLabel = group?.registerLabel;
 
@@ -1319,13 +1266,12 @@ const ComboboxLabel = ({ children, className }: ComboboxLabelProps): React.JSX.E
       role="presentation"
       data-slot="combobox-label"
       className={cn('text-muted-foreground px-2 py-1.5 text-xs font-medium', className)}
-    >
-      {children}
-    </div>
+      {...props}
+    />
   );
 };
 
-const ComboboxSeparator = ({ className }: ComboboxSeparatorProps): React.JSX.Element | null => {
+const ComboboxSeparator = ({ className, ...props }: ComboboxSeparatorProps) => {
   const { query } = useComboboxContext();
   if (query) return null;
   return (
@@ -1334,11 +1280,12 @@ const ComboboxSeparator = ({ className }: ComboboxSeparatorProps): React.JSX.Ele
       aria-orientation="horizontal"
       data-slot="combobox-separator"
       className={cn('bg-border/50 my-1 h-px', className)}
+      {...props}
     />
   );
 };
 
-const ComboboxEmpty = ({ children, className }: ComboboxEmptyProps): React.JSX.Element | null => {
+const ComboboxEmpty = ({ className, ...props }: ComboboxEmptyProps) => {
   const { emptyVisible, registerEmpty } = useComboboxContext();
   const slot = React.use(ComboboxSlotContext);
 
@@ -1350,18 +1297,13 @@ const ComboboxEmpty = ({ children, className }: ComboboxEmptyProps): React.JSX.E
     <div
       data-slot="combobox-empty"
       className={cn('text-muted-foreground px-2 py-6 text-center text-sm', className)}
-    >
-      {children}
-    </div>,
+      {...props}
+    />,
     slot,
   );
 };
 
-const ComboboxCreate = ({
-  onCreate,
-  children,
-  className,
-}: ComboboxCreateProps): React.JSX.Element | null => {
+const ComboboxCreate = ({ onCreate, children, className, ...props }: ComboboxCreateProps) => {
   const { createVisible, query, highlightedKey, createId, registerCreate } = useComboboxContext();
   const onCreateRef = React.useRef(onCreate);
 
@@ -1389,12 +1331,15 @@ const ComboboxCreate = ({
       data-create=""
       data-highlighted={isHighlighted || undefined}
       className={cn(ITEM_CLASS, 'pe-2', className)}
+      {...props}
     >
       <PlusIcon size={16} className="text-muted-foreground size-4 shrink-0" />
       <span className="flex-1 truncate">{content}</span>
     </div>
   );
 };
+
+ComboboxRoot.displayName = 'Combobox';
 
 const Combobox = Object.assign(ComboboxRoot, {
   Input: ComboboxInput,

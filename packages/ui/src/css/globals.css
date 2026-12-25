@@ -438,6 +438,24 @@
   @apply mx-auto min-h-0 max-w-3xl;
 }
 
+@utility streaming-caret {
+  &
+    :is(p, h1, h2, h3, h4, h5, h6, li, blockquote, pre > code):not(
+      :has(> :is(p, ul, ol, pre, blockquote)),
+      :has(~ :not([data-response-caret])),
+      [data-streaming] :has(~ :not([data-response-caret])) *,
+      [data-streaming] > div:not([data-slot='response-content']) *
+    )::after {
+    content: '';
+    margin-inline-start: 0.125rem;
+    border-inline-end: 2px solid var(--foreground);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: var(--animate-pulse);
+    }
+  }
+}
+
 @utility scroll-shadow-x {
   --scroll-shadow: oklch(0% 0 0 / 0.14);
   display: flex;

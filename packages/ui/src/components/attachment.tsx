@@ -1,7 +1,10 @@
 'use client';
 
 import * as React from 'react';
+import { formatBytes } from '../lib/accept';
 import { cn } from '../lib/cn';
+import { joinIds } from '../lib/slot';
+import { type LegacyRunStatus, resolveStatus } from '../lib/status';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
@@ -182,7 +185,7 @@ function XIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
 }
 
 type AttachmentVariant = 'row' | 'card' | 'chip';
-type AttachmentStatus = 'idle' | 'uploading' | 'done' | 'error';
+type AttachmentStatus = 'idle' | 'uploading' | 'complete' | 'error';
 
 interface AttachmentContextValue {
   variant: AttachmentVariant;
@@ -197,19 +200,6 @@ function useAttachmentContext(): AttachmentContextValue {
   const context = React.use(AttachmentContext);
   if (!context) throw new Error('Attachment parts must be used within Attachment');
   return context;
-}
-
-const SIZE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB'] as const;
-
-function formatFileSize(bytes: number, decimals = 1): string {
-  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
-  const exponent = Math.min(
-    Math.max(0, Math.floor(Math.log(bytes) / Math.log(1024))),
-    SIZE_UNITS.length - 1,
-  );
-  const value = bytes / 1024 ** exponent;
-  const rounded = exponent === 0 ? value : Number(value.toFixed(decimals));
-  return `${rounded} ${SIZE_UNITS[exponent]}`;
 }
 
 const TYPE_ICONS = {
@@ -254,21 +244,22 @@ const DEFAULT_STATUS_LABELS: AttachmentStatusLabels = {
   error: "Couldn't upload. Try again.",
 };
 
-interface AttachmentProps extends React.HTMLAttributes<HTMLDivElement> {
+interface AttachmentProps extends React.ComponentProps<'div'> {
   variant?: AttachmentVariant;
-  status?: AttachmentStatus;
+  status?: AttachmentStatus | LegacyRunStatus;
   statusLabels?: Partial<AttachmentStatusLabels>;
 }
 
 const AttachmentRoot = ({
   variant = 'row',
-  status = 'idle',
+  status: statusProp = 'idle',
   statusLabels,
   className,
   children,
   ref,
   ...props
-}: AttachmentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: AttachmentProps) => {
+  const status = resolveStatus<AttachmentStatus>(statusProp);
   const [nameId, setNameId] = React.useState<string | undefined>(undefined);
 
   const registerName = React.useCallback((id: string) => {
@@ -314,7 +305,7 @@ const AttachmentRoot = ({
 };
 AttachmentRoot.displayName = 'Attachment';
 
-interface AttachmentPreviewProps extends React.HTMLAttributes<HTMLDivElement> {
+interface AttachmentPreviewProps extends React.ComponentProps<'div'> {
   src?: string;
   type?: string;
   name?: string;
@@ -330,7 +321,7 @@ const AttachmentPreview = ({
   children,
   ref,
   ...props
-}: AttachmentPreviewProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: AttachmentPreviewProps) => {
   const { variant } = useAttachmentContext();
   const isImage = Boolean(src);
 
@@ -357,13 +348,8 @@ const AttachmentPreview = ({
     </div>
   );
 };
-AttachmentPreview.displayName = 'AttachmentPreview';
 
-const AttachmentContent = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
+const AttachmentContent = ({ className, ref, ...props }: React.ComponentProps<'div'>) => {
   const { variant } = useAttachmentContext();
 
   return (
@@ -381,14 +367,8 @@ const AttachmentContent = ({
     />
   );
 };
-AttachmentContent.displayName = 'AttachmentContent';
 
-const AttachmentName = ({
-  className,
-  id,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLParagraphElement> & { ref?: React.Ref<HTMLParagraphElement> }) => {
+const AttachmentName = ({ className, id, ref, ...props }: React.ComponentProps<'p'>) => {
   const { variant, registerName } = useAttachmentContext();
   const generatedId = React.useId();
   const nameId = id ?? generatedId;
@@ -405,13 +385,8 @@ const AttachmentName = ({
     />
   );
 };
-AttachmentName.displayName = 'AttachmentName';
 
-const AttachmentMeta = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLParagraphElement> & { ref?: React.Ref<HTMLParagraphElement> }) => (
+const AttachmentMeta = ({ className, ref, ...props }: React.ComponentProps<'p'>) => (
   <p
     ref={ref}
     data-slot="attachment-meta"
@@ -419,36 +394,24 @@ const AttachmentMeta = ({
     {...props}
   />
 );
-AttachmentMeta.displayName = 'AttachmentMeta';
 
-interface AttachmentSizeProps extends React.HTMLAttributes<HTMLSpanElement> {
+interface AttachmentSizeProps extends React.ComponentProps<'span'> {
   bytes: number;
   decimals?: number;
 }
 
-const AttachmentSize = ({
-  bytes,
-  decimals,
-  className,
-  ref,
-  ...props
-}: AttachmentSizeProps & { ref?: React.Ref<HTMLSpanElement> }) => (
+const AttachmentSize = ({ bytes, decimals, className, ref, ...props }: AttachmentSizeProps) => (
   <span
     ref={ref}
     data-slot="attachment-size"
     className={cn('text-muted-foreground text-xs tabular-nums', className)}
     {...props}
   >
-    {formatFileSize(bytes, decimals)}
+    {formatBytes(bytes, decimals)}
   </span>
 );
-AttachmentSize.displayName = 'AttachmentSize';
 
-const AttachmentActions = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
+const AttachmentActions = ({ className, ref, ...props }: React.ComponentProps<'div'>) => {
   const { variant } = useAttachmentContext();
 
   return (
@@ -465,16 +428,11 @@ const AttachmentActions = ({
     />
   );
 };
-AttachmentActions.displayName = 'AttachmentActions';
-
-function joinIds(...ids: (string | undefined)[]) {
-  return ids.filter(Boolean).join(' ') || undefined;
-}
 
 const actionClassName =
   'text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 pointer-coarse:before:absolute';
 
-interface AttachmentRemoveProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface AttachmentRemoveProps extends React.ComponentProps<'button'> {
   label?: string;
 }
 
@@ -485,7 +443,7 @@ const AttachmentRemove = ({
   'aria-describedby': describedBy,
   ref,
   ...props
-}: AttachmentRemoveProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: AttachmentRemoveProps) => {
   const { variant, nameId } = useAttachmentContext();
 
   return (
@@ -509,9 +467,8 @@ const AttachmentRemove = ({
     </button>
   );
 };
-AttachmentRemove.displayName = 'AttachmentRemove';
 
-interface AttachmentDownloadProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+interface AttachmentDownloadProps extends React.ComponentProps<'a'> {
   label?: string;
 }
 
@@ -522,7 +479,7 @@ const AttachmentDownload = ({
   'aria-describedby': describedBy,
   ref,
   ...props
-}: AttachmentDownloadProps & { ref?: React.Ref<HTMLAnchorElement> }) => {
+}: AttachmentDownloadProps) => {
   const { variant, nameId } = useAttachmentContext();
 
   return (
@@ -546,9 +503,8 @@ const AttachmentDownload = ({
     </a>
   );
 };
-AttachmentDownload.displayName = 'AttachmentDownload';
 
-interface AttachmentProgressProps extends React.HTMLAttributes<HTMLDivElement> {
+interface AttachmentProgressProps extends React.ComponentProps<'div'> {
   value: number;
 }
 
@@ -559,7 +515,7 @@ const AttachmentProgress = ({
   'aria-labelledby': ariaLabelledBy,
   ref,
   ...props
-}: AttachmentProgressProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: AttachmentProgressProps) => {
   const nameId = React.use(AttachmentContext)?.nameId;
   const clamped = Math.min(Math.max(value, 0), 100);
   const labelledBy = ariaLabelledBy ?? (ariaLabel ? undefined : nameId);
@@ -584,18 +540,12 @@ const AttachmentProgress = ({
     </div>
   );
 };
-AttachmentProgress.displayName = 'AttachmentProgress';
 
-interface AttachmentListProps extends React.HTMLAttributes<HTMLUListElement> {
+interface AttachmentListProps extends React.ComponentProps<'ul'> {
   layout?: 'stack' | 'grid' | 'inline';
 }
 
-const AttachmentList = ({
-  layout = 'stack',
-  className,
-  ref,
-  ...props
-}: AttachmentListProps & { ref?: React.Ref<HTMLUListElement> }) => (
+const AttachmentList = ({ layout = 'stack', className, ref, ...props }: AttachmentListProps) => (
   <ul
     ref={ref}
     data-slot="attachment-list"
@@ -610,16 +560,10 @@ const AttachmentList = ({
     {...props}
   />
 );
-AttachmentList.displayName = 'AttachmentList';
 
-const AttachmentItem = ({
-  className,
-  ref,
-  ...props
-}: React.LiHTMLAttributes<HTMLLIElement> & { ref?: React.Ref<HTMLLIElement> }) => (
+const AttachmentItem = ({ className, ref, ...props }: React.ComponentProps<'li'>) => (
   <li ref={ref} data-slot="attachment-item" className={cn('min-w-0', className)} {...props} />
 );
-AttachmentItem.displayName = 'AttachmentItem';
 
 const Attachment = Object.assign(AttachmentRoot, {
   Preview: AttachmentPreview,
@@ -635,7 +579,7 @@ const Attachment = Object.assign(AttachmentRoot, {
   Item: AttachmentItem,
 });
 
-export { Attachment, formatFileSize, useAttachmentContext };
+export { Attachment, formatBytes as formatFileSize, useAttachmentContext };
 export type {
   AttachmentProps,
   AttachmentStatusLabels,

@@ -2,8 +2,9 @@
 
 import * as React from 'react';
 import { cn } from '../lib/cn';
+import { useComposedRef } from '../lib/slot';
 
-export interface RadioProps extends React.InputHTMLAttributes<HTMLInputElement> {
+export interface RadioProps extends React.ComponentProps<'input'> {
   onCheckedChange?: (checked: boolean) => void;
   inputClassName?: string;
 }
@@ -15,17 +16,10 @@ function Radio({
   onChange,
   ref,
   ...props
-}: RadioProps & { ref?: React.Ref<HTMLInputElement> }) {
+}: RadioProps) {
   const innerRef = React.useRef<HTMLInputElement>(null);
 
-  const mergedRef = React.useCallback(
-    (node: HTMLInputElement | null) => {
-      innerRef.current = node;
-      if (typeof ref === 'function') ref(node);
-      else if (ref) (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
-    },
-    [ref],
-  );
+  const mergedRef = useComposedRef<HTMLInputElement>(innerRef, ref);
 
   return (
     <div
@@ -41,6 +35,7 @@ function Radio({
       }}
     >
       <input
+        data-slot="radio"
         type="radio"
         ref={mergedRef}
         className={cn(
@@ -61,6 +56,4 @@ function Radio({
     </div>
   );
 }
-Radio.displayName = 'Radio';
-
 export { Radio };

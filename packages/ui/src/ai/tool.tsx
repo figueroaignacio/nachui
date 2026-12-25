@@ -1,22 +1,18 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { AlertCircleIcon } from '../icons/alert-circle';
 import { CheckIcon } from '../icons/check';
 import { ChevronDownIcon } from '../icons/chevron-down';
+import { DotIcon } from '../icons/dot';
 import { LoaderIcon } from '../icons/loader';
 import { cn } from '../lib/cn';
-import {
-  ARRIVE,
-  AUTO_HEIGHT,
-  Arrivals,
-  STATUS_IN,
-  useArrival,
-  useAutoHeight,
-  useChanged,
-} from '../lib/arrival';
-import { collapse, springs, still } from '../lib/motion';
+import { CollapsePanel } from '../lib/collapse-panel';
+import { ARRIVE, STATUS_IN, useArrival, useChanged } from '../lib/arrival';
+import { springs, still } from '../lib/motion';
+import { chain } from '../lib/slot';
+import { type RunStatus, RUN_LABELS, RUN_TONES } from '../lib/status';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -39,22 +35,6 @@ function WrenchIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
       {...props}
     >
       <path d="M9.6 11.9L5.3 16.3A1.8 1.8 0 0 0 7.7 18.7L12.1 14.4A5.5 5.5 0 0 0 19.5 7.3L17 9.9A2 2 0 0 1 14.1 7L16.7 4.5A5.5 5.5 0 0 0 9.6 11.9Z" />
-    </svg>
-  );
-}
-
-function DotIcon({ size = 24, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      {...props}
-    >
-      <circle cx="12" cy="12" r="4" />
     </svg>
   );
 }
@@ -102,21 +82,13 @@ function BanIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   );
 }
 
-const INSTANT_COLLAPSE: Variants = {
-  closed: { height: 0, opacity: 0, transition: still },
-  open: { height: 'auto', opacity: 1, transition: still },
-};
-
-type ToolStatus = 'pending' | 'awaiting-approval' | 'running' | 'complete' | 'error' | 'denied';
+type ToolStatus = RunStatus | 'awaiting-approval' | 'denied';
 
 type ToolStatusLabels = Record<ToolStatus, string>;
 
 const DEFAULT_STATUS_LABELS: ToolStatusLabels = {
-  pending: 'Pending',
+  ...RUN_LABELS,
   'awaiting-approval': 'Needs approval',
-  running: 'Running',
-  complete: 'Done',
-  error: 'Failed',
   denied: 'Denied',
 };
 
@@ -130,11 +102,8 @@ const STATUS_ICON: Record<ToolStatus, React.ComponentType<IconProps>> = {
 };
 
 const STATUS_TONE: Record<ToolStatus, string> = {
-  pending: 'text-muted-foreground',
+  ...RUN_TONES,
   'awaiting-approval': 'text-warning-text',
-  running: 'text-foreground',
-  complete: 'text-success-text',
-  error: 'text-destructive-text',
   denied: 'text-muted-foreground',
 };
 
@@ -150,27 +119,27 @@ const ToolContext = React.createContext<ToolContextValue | null>(null);
 const useToolContext = (): ToolContextValue => {
   const context = React.use(ToolContext);
   if (!context) {
-    throw new Error('Tool components must be used within Tool');
+    throw new Error('Tool parts must be used within Tool');
   }
   return context;
 };
 
-interface ToolProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ToolProps extends React.ComponentProps<'div'> {
   status?: ToolStatus;
   defaultOpen?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
 
-interface ToolHeaderProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ToolHeaderProps extends React.ComponentProps<'button'> {
   name: string;
   description?: string;
   statusLabels?: Partial<ToolStatusLabels>;
 }
 
-type ToolContentProps = React.HTMLAttributes<HTMLDivElement>;
+type ToolContentProps = React.ComponentProps<'div'>;
 
-interface ToolInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
+interface ToolInputProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   label?: string;
   value?: unknown;
   children?: React.ReactNode;
@@ -199,7 +168,7 @@ const ToolRoot = ({
   children,
   ref,
   ...props
-}: ToolProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ToolProps) => {
   const [open, setOpen] = useControllableState({
     value: controlledOpen,
     defaultValue: defaultOpen,
@@ -222,6 +191,7 @@ const ToolRoot = ({
   return (
     <ToolContext value={value}>
       <div
+        data-slot="tool"
         ref={ref}
         data-state={open ? 'open' : 'closed'}
         data-status={status}
@@ -248,7 +218,7 @@ const ToolHeader = ({
   onClick,
   ref,
   ...props
-}: ToolHeaderProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: ToolHeaderProps) => {
   const { open, setOpen, status, id } = useToolContext();
   const shouldReduceMotion = useReducedMotion();
   const StatusIcon = STATUS_ICON[status];
@@ -257,17 +227,15 @@ const ToolHeader = ({
 
   return (
     <button
+      data-slot="tool-header"
       ref={ref}
       type="button"
       id={`${id}-trigger`}
       aria-expanded={open}
       aria-controls={open ? `${id}-content` : undefined}
-      onClick={(event) => {
-        setOpen(!open);
-        onClick?.(event);
-      }}
+      onClick={chain(onClick, () => setOpen(!open))}
       className={cn(
-        'text-foreground hover:bg-hover focus-visible:ring-ring flex w-full items-center gap-3 px-3 py-2.5 text-start transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
+        'bg-well/60 text-foreground hover:bg-hover-layer focus-visible:ring-ring flex w-full items-center gap-3 px-3 py-2.5 text-start transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
         className,
       )}
       {...props}
@@ -304,8 +272,9 @@ const ToolHeader = ({
       <motion.span
         aria-hidden="true"
         className="text-muted-foreground flex shrink-0"
-        animate={shouldReduceMotion ? undefined : { rotate: open ? 180 : 0 }}
-        transition={springs.snappy}
+        initial={false}
+        animate={{ rotate: open ? 180 : 0 }}
+        transition={shouldReduceMotion ? still : springs.snappy}
       >
         <ChevronDownIcon size={14} />
       </motion.span>
@@ -313,55 +282,24 @@ const ToolHeader = ({
   );
 };
 
-ToolHeader.displayName = 'ToolHeader';
-
-const ToolContent = ({
-  className,
-  children,
-  ref,
-  ...props
-}: ToolContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const ToolContent = ({ className, children, ref, ...props }: ToolContentProps) => {
   const { open, id } = useToolContext();
-  const shouldReduceMotion = useReducedMotion();
-
-  const [growRef, growStyle] = useAutoHeight();
 
   return (
-    <AnimatePresence initial={false}>
-      {open && (
-        <motion.div
-          ref={ref}
-          id={`${id}-content`}
-          role="region"
-          aria-labelledby={`${id}-trigger`}
-          variants={shouldReduceMotion ? INSTANT_COLLAPSE : collapse}
-          initial="closed"
-          animate="open"
-          exit="closed"
-          className="overflow-hidden"
-        >
-          <div style={growStyle} className={AUTO_HEIGHT}>
-            <div ref={growRef} className="flow-root">
-              <Arrivals>
-                <div
-                  className={cn(
-                    'border-border flex flex-col gap-3 border-t px-3 py-3 [&_[data-slot=confirmation]]:rounded-md',
-                    className,
-                  )}
-                  {...props}
-                >
-                  {children}
-                </div>
-              </Arrivals>
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <CollapsePanel ref={ref} id={id} open={open}>
+      <div
+        data-slot="tool-content"
+        className={cn(
+          'border-border flex flex-col gap-3 border-t px-3 py-3 [&_[data-slot=confirmation]]:rounded-md',
+          className,
+        )}
+        {...props}
+      >
+        {children}
+      </div>
+    </CollapsePanel>
   );
 };
-
-ToolContent.displayName = 'ToolContent';
 
 const ToolBlock = ({
   className,
@@ -371,11 +309,12 @@ const ToolBlock = ({
   error = false,
   ref,
   ...props
-}: ToolOutputProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ToolOutputProps) => {
   const body = children ?? formatValue(value);
 
   return (
     <div
+      data-slot="tool-block"
       ref={ref}
       data-error={error ? '' : undefined}
       className={cn('flex flex-col gap-1.5', className)}
@@ -416,25 +355,13 @@ const ToolBlock = ({
   );
 };
 
-const ToolInput = ({
-  label = 'Input',
-  ref,
-  ...props
-}: ToolInputProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const ToolInput = ({ label = 'Input', ref, ...props }: ToolInputProps) => {
   return <ToolBlock ref={ref} label={label} {...props} />;
 };
 
-ToolInput.displayName = 'ToolInput';
-
-const ToolOutput = ({
-  label = 'Output',
-  ref,
-  ...props
-}: ToolOutputProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const ToolOutput = ({ label = 'Output', ref, ...props }: ToolOutputProps) => {
   return <ToolBlock ref={ref} label={label} {...props} />;
 };
-
-ToolOutput.displayName = 'ToolOutput';
 
 const Tool = Object.assign(ToolRoot, {
   Header: ToolHeader,

@@ -22,7 +22,7 @@ export function Live() {
   }, [current, done]);
 
   const statusOf = (index: number): PlanStepStatus =>
-    index < current ? 'complete' : index === current ? 'active' : 'pending';
+    index < current ? 'complete' : index === current ? 'running' : 'pending';
 
   return (
     <div className="flex w-full max-w-lg flex-col items-start gap-3">

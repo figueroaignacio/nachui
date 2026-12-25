@@ -72,7 +72,7 @@ interface DatePickerPreset<T> {
 interface DatePickerBaseProps
   extends
     Omit<
-      React.ButtonHTMLAttributes<HTMLButtonElement>,
+      React.ComponentProps<'button'>,
       'value' | 'defaultValue' | 'onChange' | 'children' | 'dir' | 'name' | 'form'
     >,
     VariantProps<typeof datePickerTriggerVariants> {
@@ -100,7 +100,6 @@ interface DatePickerBaseProps
   clearLabel?: string;
   dialogLabel?: string;
   calendarClassName?: string;
-  ref?: React.Ref<HTMLButtonElement>;
 }
 
 interface DatePickerSingleProps extends DatePickerBaseProps {
@@ -136,7 +135,7 @@ function startOf(value: PickerValue) {
   return typeof value === 'string' ? value : value.start;
 }
 
-const DatePicker = (props: DatePickerProps): React.JSX.Element => {
+const DatePicker = (props: DatePickerProps) => {
   const {
     mode = 'single',
     value: valueProp,

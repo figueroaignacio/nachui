@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Conversation } from '../../ai/conversation';
 import { Bubble } from '../../components/bubble';
+import { Button } from '../../components/button';
 import { Message } from '../../components/message';
 
 const LINES = [
@@ -33,20 +34,12 @@ export function Streaming() {
   return (
     <div className="flex w-full max-w-lg flex-col gap-4">
       <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setRunning((previous) => !previous)}
-          className="bg-card hover:bg-hover-layer w-fit rounded-full px-3 py-1.5 text-xs shadow-sm transition-colors"
-        >
+        <Button variant="outline" size="sm" onClick={() => setRunning((previous) => !previous)}>
           {running ? 'Stop stream' : 'Start stream'}
-        </button>
-        <button
-          type="button"
-          onClick={() => setMessages([])}
-          className="text-muted-foreground hover:text-foreground px-2 py-1.5 text-xs transition-colors"
-        >
+        </Button>
+        <Button variant="ghost" size="sm" onClick={() => setMessages([])}>
           Clear
-        </button>
+        </Button>
       </div>
       <div className="bg-card h-64 w-full overflow-hidden rounded-lg shadow-sm">
         <Conversation className="h-full">

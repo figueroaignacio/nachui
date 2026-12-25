@@ -27,6 +27,15 @@ export function getFocusable(container: HTMLElement) {
   );
 }
 
+export function nextFocusableAfter(anchor: HTMLElement, skip: HTMLElement) {
+  return getFocusable(document.body).find(
+    (element) =>
+      !skip.contains(element) &&
+      !anchor.contains(element) &&
+      Boolean(anchor.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING),
+  );
+}
+
 export function focusFirst(container: HTMLElement) {
   const autofocus = container.querySelector<HTMLElement>('[data-autofocus], [autofocus]');
   const target = autofocus && isReachable(autofocus) ? autofocus : getFocusable(container)[0];

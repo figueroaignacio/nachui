@@ -1,8 +1,8 @@
 import { Callout } from '../../components/callout';
 
-export function Danger() {
+export function Destructive() {
   return (
-    <Callout variant="danger" className="max-w-lg">
+    <Callout variant="destructive" className="max-w-lg">
       <Callout.Title>This cannot be undone</Callout.Title>
       <Callout.Content>
         Deleting a project removes its deploys, environment variables, and request logs. Custom

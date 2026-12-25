@@ -10,7 +10,7 @@ interface InlineCitationSource {
   description?: string;
 }
 
-interface InlineCitationProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'children'> {
+interface InlineCitationProps extends Omit<React.ComponentProps<'span'>, 'children'> {
   sources: InlineCitationSource[];
   children?: React.ReactNode;
   label?: string;
@@ -33,7 +33,7 @@ const InlineCitation = ({
   sourcesLabel = (count) => (count === 1 ? '1 source' : `${count} sources`),
   ref,
   ...props
-}: InlineCitationProps & { ref?: React.Ref<HTMLSpanElement> }) => {
+}: InlineCitationProps) => {
   const first = sources[0];
   if (!first) return children ? <>{children}</> : null;
 
@@ -90,8 +90,6 @@ const InlineCitation = ({
     </span>
   );
 };
-
-InlineCitation.displayName = 'InlineCitation';
 
 export { InlineCitation };
 export type { InlineCitationProps, InlineCitationSource };

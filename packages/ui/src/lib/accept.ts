@@ -55,7 +55,10 @@ export function describeAccept(accept: string): string | undefined {
 
 export function formatBytes(bytes: number, decimals = 1): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
-  const exponent = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), BYTE_UNITS.length - 1);
+  const exponent = Math.min(
+    Math.max(0, Math.floor(Math.log(bytes) / Math.log(1024))),
+    BYTE_UNITS.length - 1,
+  );
   const value = bytes / 1024 ** exponent;
   const rounded = exponent === 0 ? value : Number(value.toFixed(decimals));
   return `${rounded} ${BYTE_UNITS[exponent]}`;

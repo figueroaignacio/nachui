@@ -43,8 +43,8 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     'with-icon': () => import('@nachui/ui/demos/badge/with-icon').then((m) => m.WithIcon),
   },
   banner: {
-    danger: () => import('@nachui/ui/demos/banner/danger').then((m) => m.Danger),
     default: () => import('@nachui/ui/demos/banner/default').then((m) => m.Default),
+    destructive: () => import('@nachui/ui/demos/banner/destructive').then((m) => m.Destructive),
     dismissible: () => import('@nachui/ui/demos/banner/dismissible').then((m) => m.Dismissible),
     info: () => import('@nachui/ui/demos/banner/info').then((m) => m.Info),
     success: () => import('@nachui/ui/demos/banner/success').then((m) => m.Success),
@@ -76,8 +76,8 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     range: () => import('@nachui/ui/demos/calendar/range').then((m) => m.Range),
   },
   callout: {
-    danger: () => import('@nachui/ui/demos/callout/danger').then((m) => m.Danger),
     default: () => import('@nachui/ui/demos/callout/default').then((m) => m.Default),
+    destructive: () => import('@nachui/ui/demos/callout/destructive').then((m) => m.Destructive),
     info: () => import('@nachui/ui/demos/callout/info').then((m) => m.Info),
     success: () => import('@nachui/ui/demos/callout/success').then((m) => m.Success),
     variants: () => import('@nachui/ui/demos/callout/variants').then((m) => m.Variants),
@@ -87,7 +87,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     compact: () => import('@nachui/ui/demos/card/compact').then((m) => m.Compact),
     default: () => import('@nachui/ui/demos/card/default').then((m) => m.Default),
     ghost: () => import('@nachui/ui/demos/card/ghost').then((m) => m.Ghost),
-    outline: () => import('@nachui/ui/demos/card/outline').then((m) => m.Outline),
+    secondary: () => import('@nachui/ui/demos/card/secondary').then((m) => m.Secondary),
   },
   center: {
     axis: () => import('@nachui/ui/demos/center/axis').then((m) => m.Axis),
@@ -109,9 +109,9 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     default: () => import('@nachui/ui/demos/code-block/default').then((m) => m.Default),
   },
   collapsible: {
-    bordered: () => import('@nachui/ui/demos/collapsible/bordered').then((m) => m.Bordered),
     card: () => import('@nachui/ui/demos/collapsible/card').then((m) => m.Card),
     default: () => import('@nachui/ui/demos/collapsible/default').then((m) => m.Default),
+    secondary: () => import('@nachui/ui/demos/collapsible/secondary').then((m) => m.Secondary),
   },
   combobox: {
     async: () => import('@nachui/ui/demos/combobox/async').then((m) => m.Async),
@@ -144,7 +144,6 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     range: () => import('@nachui/ui/demos/date-picker/range').then((m) => m.Range),
   },
   dialog: {
-    alert: () => import('@nachui/ui/demos/dialog/alert').then((m) => m.Alert),
     default: () => import('@nachui/ui/demos/dialog/default').then((m) => m.Default),
   },
   dock: {

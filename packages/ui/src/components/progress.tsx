@@ -9,20 +9,13 @@ const INDETERMINATE_ANIMATE = { x: ['-100%', '300%'] };
 const INDETERMINATE_TRANSITION = { repeat: Infinity, duration: 1.5, ease: 'easeInOut' } as const;
 const DETERMINATE_INITIAL = { x: '-100%' } as const;
 
-export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface ProgressProps extends React.ComponentProps<'div'> {
   value?: number | null;
   max?: number;
   label?: string;
 }
 
-function Progress({
-  className,
-  value,
-  max = 100,
-  label,
-  ref,
-  ...props
-}: ProgressProps & { ref?: React.Ref<HTMLDivElement> }) {
+function Progress({ className, value, max = 100, label, ref, ...props }: ProgressProps) {
   const shouldReduceMotion = useReducedMotion();
   const safeMax = max > 0 ? max : 100;
   const clampedValue =
@@ -30,6 +23,7 @@ function Progress({
 
   return (
     <div
+      data-slot="progress"
       ref={ref}
       role="progressbar"
       aria-label={label}
@@ -62,6 +56,4 @@ function Progress({
     </div>
   );
 }
-Progress.displayName = 'Progress';
-
 export { Progress };

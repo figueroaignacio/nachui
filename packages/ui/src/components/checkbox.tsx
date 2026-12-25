@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '../lib/cn';
+import { useComposedRef } from '../lib/slot';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
@@ -47,7 +48,7 @@ function MinusIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   );
 }
 
-export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> {
+export interface CheckboxProps extends React.ComponentProps<'input'> {
   onCheckedChange?: (checked: boolean) => void;
   indeterminate?: boolean;
 }
@@ -59,17 +60,10 @@ function Checkbox({
   indeterminate = false,
   ref,
   ...props
-}: CheckboxProps & { ref?: React.Ref<HTMLInputElement> }) {
+}: CheckboxProps) {
   const innerRef = React.useRef<HTMLInputElement>(null);
 
-  const mergedRef = React.useCallback(
-    (node: HTMLInputElement | null) => {
-      innerRef.current = node;
-      if (typeof ref === 'function') ref(node);
-      else if (ref) (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
-    },
-    [ref],
-  );
+  const mergedRef = useComposedRef<HTMLInputElement>(innerRef, ref);
 
   React.useEffect(() => {
     if (innerRef.current) {
@@ -91,6 +85,7 @@ function Checkbox({
       }}
     >
       <input
+        data-slot="checkbox"
         type="checkbox"
         ref={mergedRef}
         className="peer focus-visible:ring-ring border-border-interactive checked:border-primary indeterminate:border-primary checked:bg-primary checked:text-primary-foreground text-primary-foreground bg-field indeterminate:bg-primary ring-offset-background inset-shadow-field relative size-4 shrink-0 cursor-pointer appearance-none rounded-[calc(var(--radius)*0.33)] border transition-colors checked:inset-shadow-xs indeterminate:inset-shadow-xs focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
@@ -113,6 +108,4 @@ function Checkbox({
     </div>
   );
 }
-Checkbox.displayName = 'Checkbox';
-
 export { Checkbox };

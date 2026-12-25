@@ -1,60 +1,32 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
+import { AlertCircleIcon } from '../icons/alert-circle';
 import { ChevronDownIcon } from '../icons/chevron-down';
+import { DotIcon } from '../icons/dot';
 import { RouteIcon } from '../icons/route';
 import { cn } from '../lib/cn';
+import { CollapsePanel } from '../lib/collapse-panel';
+import { ARRIVE, STATUS_IN, useArrival, useChanged } from '../lib/arrival';
+import { springs, still } from '../lib/motion';
+import { chain } from '../lib/slot';
 import {
-  ARRIVE,
-  AUTO_HEIGHT,
-  Arrivals,
-  STATUS_IN,
-  useArrival,
-  useAutoHeight,
-  useChanged,
-} from '../lib/arrival';
-import { collapse, springs, still } from '../lib/motion';
+  type LegacyRunStatus,
+  resolveStatus,
+  type RunStatus,
+  RUN_LABELS,
+  RUN_TONES,
+} from '../lib/status';
 import { useControllableState } from '../lib/use-controllable-state';
-
-const INSTANT_COLLAPSE: Variants = {
-  closed: { height: 0, opacity: 0, transition: still },
-  open: { height: 'auto', opacity: 1, transition: still },
-};
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
 };
 
-function DotIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  );
-}
-
-type ChainOfThoughtStatus = 'complete' | 'active' | 'pending';
+type ChainOfThoughtStatus = RunStatus;
 
 type ChainOfThoughtStatusLabels = Record<ChainOfThoughtStatus, string>;
-
-const DEFAULT_STATUS_LABELS: ChainOfThoughtStatusLabels = {
-  complete: 'Done',
-  active: 'Running',
-  pending: 'Pending',
-};
 
 interface ChainOfThoughtContextValue {
   open: boolean;
@@ -67,39 +39,38 @@ const ChainOfThoughtContext = React.createContext<ChainOfThoughtContextValue | n
 const useChainOfThoughtContext = (): ChainOfThoughtContextValue => {
   const context = React.use(ChainOfThoughtContext);
   if (!context) {
-    throw new Error('ChainOfThought components must be used within ChainOfThought');
+    throw new Error('ChainOfThought parts must be used within ChainOfThought');
   }
   return context;
 };
 
-interface ChainOfThoughtProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ChainOfThoughtProps extends React.ComponentProps<'div'> {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
 
-type ChainOfThoughtHeaderProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
-type ChainOfThoughtContentProps = React.HTMLAttributes<HTMLDivElement>;
+type ChainOfThoughtHeaderProps = React.ComponentProps<'button'>;
+type ChainOfThoughtContentProps = React.ComponentProps<'div'>;
 
-interface ChainOfThoughtStepProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ChainOfThoughtStepProps extends React.ComponentProps<'div'> {
   icon?: React.ComponentType<IconProps>;
   label: React.ReactNode;
   description?: React.ReactNode;
-  status?: ChainOfThoughtStatus;
-  statusLabels?: Partial<ChainOfThoughtStatusLabels>;
+  status?: ChainOfThoughtStatus | LegacyRunStatus;
+  statusLabels?: Partial<ChainOfThoughtStatusLabels & Record<LegacyRunStatus, string>>;
 }
 
-type ChainOfThoughtSearchResultsProps = React.HTMLAttributes<HTMLDivElement>;
-type ChainOfThoughtSearchResultProps = React.HTMLAttributes<HTMLSpanElement>;
+type ChainOfThoughtSearchResultsProps = React.ComponentProps<'div'>;
+type ChainOfThoughtSearchResultProps = React.ComponentProps<'span'>;
 
-interface ChainOfThoughtImageProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ChainOfThoughtImageProps extends React.ComponentProps<'div'> {
   caption?: React.ReactNode;
 }
 
 const STATUS_TONE: Record<ChainOfThoughtStatus, string> = {
+  ...RUN_TONES,
   complete: 'text-foreground',
-  active: 'text-foreground',
-  pending: 'text-muted-foreground',
 };
 
 const ChainOfThoughtRoot = ({
@@ -110,7 +81,7 @@ const ChainOfThoughtRoot = ({
   children,
   ref,
   ...props
-}: ChainOfThoughtProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ChainOfThoughtProps) => {
   const [open, setOpen] = useControllableState({
     value: controlledOpen,
     defaultValue: defaultOpen,
@@ -126,6 +97,7 @@ const ChainOfThoughtRoot = ({
   return (
     <ChainOfThoughtContext value={value}>
       <div
+        data-slot="chain-of-thought"
         ref={ref}
         data-state={open ? 'open' : 'closed'}
         className={cn('flex w-full flex-col gap-1', className)}
@@ -145,34 +117,33 @@ const ChainOfThoughtHeader = ({
   onClick,
   ref,
   ...props
-}: ChainOfThoughtHeaderProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: ChainOfThoughtHeaderProps) => {
   const { open, setOpen, id } = useChainOfThoughtContext();
   const shouldReduceMotion = useReducedMotion();
 
   return (
     <button
+      data-slot="chain-of-thought-header"
       ref={ref}
       type="button"
       id={`${id}-trigger`}
       aria-expanded={open}
       aria-controls={open ? `${id}-content` : undefined}
-      onClick={(event) => {
-        setOpen(!open);
-        onClick?.(event);
-      }}
+      onClick={chain(onClick, () => setOpen(!open))}
       className={cn(
-        'text-muted-foreground hover:text-foreground focus-visible:ring-ring -my-0.5 flex min-h-6 w-full items-center gap-2 rounded-md text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:-my-2 pointer-coarse:min-h-9',
+        'text-muted-foreground hover:text-foreground focus-visible:ring-ring -my-0.5 flex min-h-6 w-fit max-w-full items-center gap-2 rounded-md text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:-my-2 pointer-coarse:min-h-9',
         className,
       )}
       {...props}
     >
       <RouteIcon size={15} className="shrink-0" />
-      <span className="min-w-0 flex-1 truncate text-start">{children}</span>
+      <span className="min-w-0 truncate text-start">{children}</span>
       <motion.span
         aria-hidden="true"
         className="flex shrink-0"
-        animate={shouldReduceMotion ? undefined : { rotate: open ? 180 : 0 }}
-        transition={springs.snappy}
+        initial={false}
+        animate={{ rotate: open ? 180 : 0 }}
+        transition={shouldReduceMotion ? still : springs.snappy}
       >
         <ChevronDownIcon size={14} />
       </motion.span>
@@ -180,63 +151,43 @@ const ChainOfThoughtHeader = ({
   );
 };
 
-ChainOfThoughtHeader.displayName = 'ChainOfThoughtHeader';
-
 const ChainOfThoughtContent = ({
   className,
   children,
   ref,
   ...props
-}: ChainOfThoughtContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ChainOfThoughtContentProps) => {
   const { open, id } = useChainOfThoughtContext();
-  const shouldReduceMotion = useReducedMotion();
-
-  const [growRef, growStyle] = useAutoHeight();
 
   return (
-    <AnimatePresence initial={false}>
-      {open && (
-        <motion.div
-          ref={ref}
-          id={`${id}-content`}
-          role="region"
-          aria-labelledby={`${id}-trigger`}
-          variants={shouldReduceMotion ? INSTANT_COLLAPSE : collapse}
-          initial="closed"
-          animate="open"
-          exit="closed"
-          className="overflow-hidden"
-        >
-          <div style={growStyle} className={AUTO_HEIGHT}>
-            <div ref={growRef} className="flow-root">
-              <Arrivals>
-                <div role="list" className={cn('flex flex-col gap-3 pt-2', className)} {...props}>
-                  {children}
-                </div>
-              </Arrivals>
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <CollapsePanel ref={ref} id={id} open={open}>
+      <div
+        data-slot="chain-of-thought-content"
+        role="list"
+        className={cn('flex flex-col gap-3 pt-2', className)}
+        {...props}
+      >
+        {children}
+      </div>
+    </CollapsePanel>
   );
 };
 
-ChainOfThoughtContent.displayName = 'ChainOfThoughtContent';
-
 const ChainOfThoughtStep = ({
   className,
-  icon: Icon = DotIcon,
+  icon,
   label,
   description,
-  status = 'complete',
+  status: statusProp = 'complete',
   statusLabels,
   children,
   ref,
   ...props
-}: ChainOfThoughtStepProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  const statusLabel = statusLabels?.[status] ?? DEFAULT_STATUS_LABELS[status];
+}: ChainOfThoughtStepProps) => {
+  const status = resolveStatus<ChainOfThoughtStatus>(statusProp);
+  const statusLabel = statusLabels?.[status] ?? statusLabels?.[statusProp] ?? RUN_LABELS[status];
   const statusChanged = useChanged(status);
+  const Icon = icon ?? (status === 'error' ? AlertCircleIcon : DotIcon);
 
   const indicator = (
     <span
@@ -245,6 +196,7 @@ const ChainOfThoughtStep = ({
       className={cn(
         'bg-secondary text-muted-foreground relative z-10 flex size-5 shrink-0 items-center justify-center rounded-full',
         status === 'complete' && 'text-foreground',
+        status === 'error' && 'text-destructive-text',
         statusChanged && STATUS_IN,
       )}
     >
@@ -254,9 +206,10 @@ const ChainOfThoughtStep = ({
 
   return (
     <div
+      data-slot="chain-of-thought-step"
       ref={ref}
       role="listitem"
-      aria-current={status === 'active' ? 'step' : undefined}
+      aria-current={status === 'running' ? 'step' : undefined}
       data-status={status}
       className={cn(
         'group/step relative flex gap-3 text-sm',
@@ -269,7 +222,7 @@ const ChainOfThoughtStep = ({
       <span
         className={cn(
           'flex shrink-0 self-start',
-          status === 'active' && 'motion-safe:animate-pulse',
+          status === 'running' && 'motion-safe:animate-pulse',
         )}
       >
         {indicator}
@@ -288,17 +241,16 @@ const ChainOfThoughtStep = ({
   );
 };
 
-ChainOfThoughtStep.displayName = 'ChainOfThoughtStep';
-
 const ChainOfThoughtSearchResults = ({
   className,
   ref,
   ...props
-}: ChainOfThoughtSearchResultsProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ChainOfThoughtSearchResultsProps) => {
   const arrived = useArrival();
 
   return (
     <div
+      data-slot="chain-of-thought-search-results"
       ref={ref}
       className={cn('flex origin-left flex-wrap gap-1.5', arrived && ARRIVE, className)}
       {...props}
@@ -306,16 +258,15 @@ const ChainOfThoughtSearchResults = ({
   );
 };
 
-ChainOfThoughtSearchResults.displayName = 'ChainOfThoughtSearchResults';
-
 const ChainOfThoughtSearchResult = ({
   className,
   children,
   ref,
   ...props
-}: ChainOfThoughtSearchResultProps & { ref?: React.Ref<HTMLSpanElement> }) => {
+}: ChainOfThoughtSearchResultProps) => {
   return (
     <span
+      data-slot="chain-of-thought-search-result"
       ref={ref}
       className={cn(
         'bg-secondary text-secondary-foreground inline-flex max-w-full min-w-0 items-center gap-1 overflow-hidden rounded-sm px-1.5 py-0.5 text-[11px] shadow-xs [&>svg]:size-3 [&>svg]:shrink-0',
@@ -334,24 +285,25 @@ const ChainOfThoughtSearchResult = ({
   );
 };
 
-ChainOfThoughtSearchResult.displayName = 'ChainOfThoughtSearchResult';
-
 const ChainOfThoughtImage = ({
   className,
   caption,
   children,
   ref,
   ...props
-}: ChainOfThoughtImageProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ChainOfThoughtImageProps) => {
   return (
-    <div ref={ref} className={cn('flex flex-col gap-1.5', className)} {...props}>
+    <div
+      data-slot="chain-of-thought-image"
+      ref={ref}
+      className={cn('flex flex-col gap-1.5', className)}
+      {...props}
+    >
       <div className="bg-muted/40 overflow-hidden rounded-md p-2">{children}</div>
       {caption && <span className="text-muted-foreground text-xs">{caption}</span>}
     </div>
   );
 };
-
-ChainOfThoughtImage.displayName = 'ChainOfThoughtImage';
 
 const ChainOfThought = Object.assign(ChainOfThoughtRoot, {
   Header: ChainOfThoughtHeader,

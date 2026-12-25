@@ -6,6 +6,7 @@ import * as React from 'react';
 import { cn } from '../lib/cn';
 import { scrollFadeStyle, useScrollEdges } from '../lib/scroll-hint';
 import { springs, still } from '../lib/motion';
+import { useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 const tabsListVariants = cva(
@@ -78,7 +79,7 @@ const TabsListContext = React.createContext<TabsListContextValue>({
 
 function useTabsContext() {
   const context = React.use(TabsContext);
-  if (!context) throw new Error('Tabs components must be used within Tabs');
+  if (!context) throw new Error('Tabs parts must be used within Tabs');
   return context;
 }
 
@@ -95,7 +96,7 @@ function getTriggers(list: Element) {
   );
 }
 
-interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
+interface TabsProps extends React.ComponentProps<'div'> {
   defaultValue?: string;
   value?: string;
   onValueChange?: (value: string) => void;
@@ -113,7 +114,7 @@ const TabsRoot = ({
   children,
   ref,
   ...props
-}: TabsProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: TabsProps) => {
   const [activeTab, setActiveTab] = useControllableState({
     value: controlledValue,
     defaultValue: defaultValue || '',
@@ -141,7 +142,7 @@ const TabsRoot = ({
 
   return (
     <TabsContext value={contextValue}>
-      <div ref={ref} className={cn('w-full', className)} {...props}>
+      <div data-slot="tabs" ref={ref} className={cn('w-full', className)} {...props}>
         {children}
       </div>
     </TabsContext>
@@ -151,10 +152,7 @@ TabsRoot.displayName = 'Tabs';
 
 interface TabsListProps
   extends
-    Omit<
-      React.HTMLAttributes<HTMLDivElement>,
-      'onAnimationStart' | 'onDrag' | 'onDragEnd' | 'onDragStart'
-    >,
+    Omit<React.ComponentProps<'div'>, 'onAnimationStart' | 'onDrag' | 'onDragEnd' | 'onDragStart'>,
     VariantProps<typeof tabsListVariants> {
   orientation?: TabsOrientation;
 }
@@ -167,7 +165,7 @@ const TabsList = ({
   children,
   ref,
   ...props
-}: TabsListProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: TabsListProps) => {
   const { activeTab, variant: contextVariant, size: contextSize } = useTabsContext();
   const finalVariant = variant || contextVariant;
   const listRef = React.useRef<HTMLDivElement | null>(null);
@@ -184,15 +182,8 @@ const TabsList = ({
   const fadeAxis = orientation === 'vertical' ? 'y' : 'x';
   const scrollEdges = useScrollEdges<HTMLDivElement>(fadeAxis);
   const trackEdges = scrollEdges.track;
-  const mergedRef = React.useCallback(
-    (node: HTMLDivElement | null) => {
-      listRef.current = node;
-      trackEdges(node);
-      if (typeof ref === 'function') ref(node);
-      else if (ref) ref.current = node;
-    },
-    [ref, trackEdges],
-  );
+  const setList = useComposedRef<HTMLDivElement>(listRef, trackEdges);
+  const mergedRef = useComposedRef<HTMLDivElement>(setList, ref);
 
   const listContext = React.useMemo(
     () => ({ orientation, fallbackTab }),
@@ -202,12 +193,14 @@ const TabsList = ({
   return (
     <TabsListContext value={listContext}>
       <motion.div
+        data-slot="tabs-list"
         ref={mergedRef}
         role="tablist"
         aria-orientation={orientation}
         layoutScroll
         className={cn(
           tabsListVariants({ variant: finalVariant, size: size || contextSize }),
+          orientation === 'vertical' && 'h-auto flex-col self-start',
           className,
         )}
         {...props}
@@ -221,10 +214,9 @@ const TabsList = ({
     </TabsListContext>
   );
 };
-TabsList.displayName = 'TabsList';
 
 interface TabsTriggerProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof tabsTriggerVariants> {
+  extends React.ComponentProps<'button'>, VariantProps<typeof tabsTriggerVariants> {
   value: string;
   children: React.ReactNode;
 }
@@ -239,7 +231,7 @@ const TabsTrigger = ({
   onKeyDown,
   ref,
   ...props
-}: TabsTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: TabsTriggerProps) => {
   const {
     activeTab,
     setActiveTab,
@@ -299,6 +291,7 @@ const TabsTrigger = ({
 
   return (
     <button
+      data-slot="tabs-trigger"
       ref={ref}
       type="button"
       role="tab"
@@ -330,9 +323,8 @@ const TabsTrigger = ({
     </button>
   );
 };
-TabsTrigger.displayName = 'TabsTrigger';
 
-interface TabsContentProps extends React.HTMLAttributes<HTMLDivElement> {
+interface TabsContentProps extends React.ComponentProps<'div'> {
   value: string;
   forceMount?: boolean;
 }
@@ -344,7 +336,7 @@ const TabsContent = ({
   children,
   ref,
   ...props
-}: TabsContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: TabsContentProps) => {
   const { activeTab, layoutId, registerPanel } = useTabsContext();
   const isActive = activeTab === value;
   const domValue = toDomId(value);
@@ -360,6 +352,7 @@ const TabsContent = ({
 
   return (
     <div
+      data-slot="tabs-content"
       ref={ref}
       role="tabpanel"
       id={`${layoutId}-content-${domValue}`}
@@ -377,7 +370,6 @@ const TabsContent = ({
     </div>
   );
 };
-TabsContent.displayName = 'TabsContent';
 
 const Tabs = Object.assign(TabsRoot, {
   List: TabsList,
@@ -386,3 +378,4 @@ const Tabs = Object.assign(TabsRoot, {
 });
 
 export { Tabs };
+export type { TabsContentProps, TabsListProps, TabsProps, TabsTriggerProps };

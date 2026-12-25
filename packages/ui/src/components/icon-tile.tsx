@@ -14,7 +14,7 @@ const iconTileVariants = cva(
         frame: 'bg-card text-(--tile-color) ring-muted ring-4 shadow-sm',
       },
       size: {
-        xs: 'size-6 text-[10px] [&_svg]:size-3.5',
+        xs: 'size-6 text-[11px] [&_svg]:size-3.5',
         sm: 'size-8 text-xs [&_svg]:size-4',
         default: 'size-10 text-sm [&_svg]:size-[18px]',
         lg: 'size-12 text-base [&_svg]:size-[22px]',
@@ -50,17 +50,9 @@ const iconTileVariants = cva(
 );
 
 interface IconTileProps
-  extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof iconTileVariants> {}
+  extends React.ComponentProps<'span'>, VariantProps<typeof iconTileVariants> {}
 
-const IconTile = ({
-  className,
-  variant,
-  size,
-  radius,
-  tone,
-  ref,
-  ...props
-}: IconTileProps & { ref?: React.Ref<HTMLSpanElement> }) => {
+const IconTile = ({ className, variant, size, radius, tone, ref, ...props }: IconTileProps) => {
   return (
     <span
       ref={ref}
@@ -70,8 +62,6 @@ const IconTile = ({
     />
   );
 };
-
-IconTile.displayName = 'IconTile';
 
 export { IconTile, iconTileVariants };
 export type { IconTileProps };

@@ -18,14 +18,17 @@ const toggleGroupVariants = cva('inline-flex w-fit', {
   variants: {
     variant: {
       default: 'gap-0.5 rounded-md bg-well p-0.5 inset-shadow-sm',
-      outline: 'bg-secondary rounded-md shadow-xs',
+      outline: 'bg-card rounded-md shadow-sm',
+      secondary: 'bg-secondary rounded-md shadow-xs',
     },
     orientation: {
       horizontal: 'flex-row items-center',
       vertical: 'flex-col items-stretch',
     },
   },
-  compoundVariants: [{ variant: 'outline', orientation: 'horizontal', className: 'items-stretch' }],
+  compoundVariants: [
+    { variant: ['outline', 'secondary'], orientation: 'horizontal', className: 'items-stretch' },
+  ],
   defaultVariants: {
     variant: 'default',
     orientation: 'horizontal',
@@ -38,6 +41,7 @@ const toggleGroupItemVariants = cva('', {
       default:
         'rounded-[calc(var(--radius-md)-3px)] data-[state=on]:bg-background data-[state=on]:shadow-sm dark:data-[state=on]:bg-input',
       outline: 'bg-transparent rounded-none shadow-none focus-visible:z-10',
+      secondary: 'bg-transparent rounded-none shadow-none focus-visible:z-10',
     },
     orientation: {
       horizontal: '',
@@ -51,12 +55,12 @@ const toggleGroupItemVariants = cva('', {
   },
   compoundVariants: [
     {
-      variant: 'outline',
+      variant: ['outline', 'secondary'],
       orientation: 'horizontal',
       className: 'border-s first:rounded-s-md first:border-s-0 last:rounded-e-md',
     },
     {
-      variant: 'outline',
+      variant: ['outline', 'secondary'],
       orientation: 'vertical',
       className: 'border-t first:rounded-t-md first:border-t-0 last:rounded-b-md',
     },
@@ -66,7 +70,7 @@ const toggleGroupItemVariants = cva('', {
   ],
 });
 
-type ToggleGroupVariant = 'default' | 'outline';
+type ToggleGroupVariant = 'default' | 'outline' | 'secondary';
 type ToggleGroupSize = 'sm' | 'default' | 'lg';
 
 interface ToggleGroupContextValue {
@@ -89,17 +93,13 @@ function useToggleGroupContext() {
 
 const isPressedElement = (element: HTMLElement) => element.getAttribute('aria-pressed') === 'true';
 
-interface ToggleGroupSharedProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  'defaultValue' | 'dir'
-> {
+interface ToggleGroupSharedProps extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'dir'> {
   variant?: ToggleGroupVariant;
   size?: ToggleGroupSize;
   orientation?: RovingOrientation;
   dir?: Direction;
   loop?: boolean;
   disabled?: boolean;
-  ref?: React.Ref<HTMLDivElement>;
 }
 
 interface ToggleGroupSingleProps extends ToggleGroupSharedProps {
@@ -212,12 +212,8 @@ const ToggleGroupRoot = ({
 };
 ToggleGroupRoot.displayName = 'ToggleGroup';
 
-interface ToggleGroupItemProps extends Omit<
-  React.ButtonHTMLAttributes<HTMLButtonElement>,
-  'value'
-> {
+interface ToggleGroupItemProps extends Omit<React.ComponentProps<'button'>, 'value'> {
   value: string;
-  ref?: React.Ref<HTMLButtonElement>;
 }
 
 const ToggleGroupItem = ({
@@ -268,7 +264,6 @@ const ToggleGroupItem = ({
     />
   );
 };
-ToggleGroupItem.displayName = 'ToggleGroupItem';
 
 const ToggleGroup = Object.assign(ToggleGroupRoot, {
   Item: ToggleGroupItem,

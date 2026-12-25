@@ -178,6 +178,7 @@ const BASE_CATALOG: IconEntry[] = [
   { name: 'monitor', category: 'interface', tags: ['desktop', 'screen', 'device', 'viewport'] },
   { name: 'tablet', category: 'interface', tags: ['ipad', 'device', 'viewport', 'screen'] },
   { name: 'smartphone', category: 'interface', tags: ['phone', 'mobile', 'device', 'viewport'] },
+  { name: 'dot', category: 'interface', tags: ['bullet', 'point', 'pending', 'status'] },
   { name: 'play', category: 'actions', tags: ['start', 'run', 'media', 'demo'] },
 ];
 

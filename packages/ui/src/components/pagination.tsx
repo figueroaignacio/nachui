@@ -92,14 +92,10 @@ interface PaginationEllipsisProps extends React.ComponentProps<'span'> {
   label?: string;
 }
 
-const PaginationRoot = ({
-  className,
-  label = 'Pagination',
-  ref,
-  ...props
-}: PaginationProps & { ref?: React.Ref<HTMLElement> }) => {
+const PaginationRoot = ({ className, label = 'Pagination', ref, ...props }: PaginationProps) => {
   return (
     <nav
+      data-slot="pagination"
       ref={ref}
       aria-label={label}
       className={cn('mx-auto flex w-full justify-center', className)}
@@ -110,13 +106,10 @@ const PaginationRoot = ({
 
 PaginationRoot.displayName = 'Pagination';
 
-const PaginationContent = ({
-  className,
-  ref,
-  ...props
-}: PaginationContentProps & { ref?: React.Ref<HTMLUListElement> }) => {
+const PaginationContent = ({ className, ref, ...props }: PaginationContentProps) => {
   return (
     <ul
+      data-slot="pagination-content"
       ref={ref}
       className={cn('flex flex-row flex-wrap items-center justify-center gap-1', className)}
       {...props}
@@ -124,17 +117,9 @@ const PaginationContent = ({
   );
 };
 
-PaginationContent.displayName = 'PaginationContent';
-
-const PaginationItem = ({
-  className,
-  ref,
-  ...props
-}: PaginationItemProps & { ref?: React.Ref<HTMLLIElement> }) => {
-  return <li ref={ref} className={cn(className)} {...props} />;
+const PaginationItem = ({ className, ref, ...props }: PaginationItemProps) => {
+  return <li data-slot="pagination-item" ref={ref} className={cn(className)} {...props} />;
 };
-
-PaginationItem.displayName = 'PaginationItem';
 
 const linkClassName = (isActive: boolean, disabled: boolean, size: 'default' | 'icon') =>
   cn(
@@ -154,12 +139,13 @@ const PaginationLink = ({
   children,
   ref,
   ...props
-}: PaginationLinkProps & { ref?: React.Ref<HTMLAnchorElement> }) => {
+}: PaginationLinkProps) => {
   const sharedClassName = cn(linkClassName(isActive, disabled, size), className);
 
   if (href === undefined) {
     return (
       <button
+        data-slot="pagination-link"
         ref={ref as React.Ref<HTMLButtonElement>}
         type="button"
         aria-current={isActive ? 'page' : undefined}
@@ -174,6 +160,7 @@ const PaginationLink = ({
 
   return (
     <a
+      data-slot="pagination-link"
       ref={ref}
       href={href}
       aria-current={isActive ? 'page' : undefined}
@@ -186,8 +173,6 @@ const PaginationLink = ({
     </a>
   );
 };
-
-PaginationLink.displayName = 'PaginationLink';
 
 const PaginationPrevious = ({
   className,
@@ -207,8 +192,6 @@ const PaginationPrevious = ({
   );
 };
 
-PaginationPrevious.displayName = 'PaginationPrevious';
-
 const PaginationNext = ({
   className,
   iconOnly = false,
@@ -227,23 +210,24 @@ const PaginationNext = ({
   );
 };
 
-PaginationNext.displayName = 'PaginationNext';
-
 const PaginationEllipsis = ({
   className,
   label = 'More pages',
   ref,
   ...props
-}: PaginationEllipsisProps & { ref?: React.Ref<HTMLSpanElement> }) => {
+}: PaginationEllipsisProps) => {
   return (
-    <span ref={ref} className={cn('flex size-9 items-center justify-center', className)} {...props}>
+    <span
+      data-slot="pagination-ellipsis"
+      ref={ref}
+      className={cn('flex size-9 items-center justify-center', className)}
+      {...props}
+    >
       <MoreHorizontalIcon size={16} aria-hidden="true" />
       <span className="sr-only">{label}</span>
     </span>
   );
 };
-
-PaginationEllipsis.displayName = 'PaginationEllipsis';
 
 const Pagination = Object.assign(PaginationRoot, {
   Content: PaginationContent,

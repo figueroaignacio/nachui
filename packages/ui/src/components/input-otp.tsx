@@ -4,7 +4,7 @@ import * as React from 'react';
 import { cn } from '../lib/cn';
 import { resolveDirection } from '../lib/direction';
 import { useFormReset } from '../lib/form-control';
-import { assignRef } from '../lib/overlay';
+import { useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type InputOTPPattern = 'digits' | 'alphanumeric' | RegExp;
@@ -46,7 +46,7 @@ const useInputOTPContext = () => {
 };
 
 interface InputOTPProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
+  React.ComponentProps<'div'>,
   'onChange' | 'defaultValue' | 'children' | 'id' | 'autoFocus'
 > {
   length?: number;
@@ -63,7 +63,6 @@ interface InputOTPProps extends Omit<
   id?: string;
   inputClassName?: string;
   children?: React.ReactNode;
-  ref?: React.Ref<HTMLInputElement>;
 }
 
 const InputOTPRoot = ({
@@ -102,13 +101,7 @@ const InputOTPRoot = ({
   const pendingCaret = React.useRef<number | null>(null);
   const invalid = ariaInvalid === true || ariaInvalid === 'true';
 
-  const setInputRef = React.useCallback(
-    (node: HTMLInputElement | null) => {
-      inputRef.current = node;
-      assignRef(ref, node);
-    },
-    [ref],
-  );
+  const setInputRef = useComposedRef<HTMLInputElement>(inputRef, ref);
 
   useFormReset(inputRef, () => setValue(defaultValue), form);
 
@@ -307,9 +300,7 @@ const InputOTPRoot = ({
 };
 InputOTPRoot.displayName = 'InputOTP';
 
-type InputOTPGroupProps = React.HTMLAttributes<HTMLDivElement> & {
-  ref?: React.Ref<HTMLDivElement>;
-};
+type InputOTPGroupProps = React.ComponentProps<'div'> & {};
 
 const InputOTPGroup = ({ className, ...props }: InputOTPGroupProps) => (
   <div
@@ -318,11 +309,9 @@ const InputOTPGroup = ({ className, ...props }: InputOTPGroupProps) => (
     {...props}
   />
 );
-InputOTPGroup.displayName = 'InputOTPGroup';
 
-type InputOTPSlotProps = React.HTMLAttributes<HTMLDivElement> & {
+type InputOTPSlotProps = React.ComponentProps<'div'> & {
   index: number;
-  ref?: React.Ref<HTMLDivElement>;
 };
 
 const InputOTPSlot = ({ index, className, ...props }: InputOTPSlotProps) => {
@@ -357,11 +346,8 @@ const InputOTPSlot = ({ index, className, ...props }: InputOTPSlotProps) => {
     </div>
   );
 };
-InputOTPSlot.displayName = 'InputOTPSlot';
 
-type InputOTPSeparatorProps = React.HTMLAttributes<HTMLDivElement> & {
-  ref?: React.Ref<HTMLDivElement>;
-};
+type InputOTPSeparatorProps = React.ComponentProps<'div'> & {};
 
 const InputOTPSeparator = ({ className, ...props }: InputOTPSeparatorProps) => (
   <div
@@ -371,7 +357,6 @@ const InputOTPSeparator = ({ className, ...props }: InputOTPSeparatorProps) => (
     {...props}
   />
 );
-InputOTPSeparator.displayName = 'InputOTPSeparator';
 
 const InputOTP = Object.assign(InputOTPRoot, {
   Group: InputOTPGroup,

@@ -8,6 +8,7 @@ import { PaperclipIcon } from '../icons/paperclip';
 import { XIcon } from '../icons/x';
 import { describeAccept, formatBytes, matchesAccept } from '../lib/accept';
 import { cn } from '../lib/cn';
+import { chain, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -77,7 +78,7 @@ const PromptInputContext = React.createContext<PromptInputContextValue | null>(n
 const usePromptInput = (): PromptInputContextValue => {
   const context = React.use(PromptInputContext);
   if (!context) {
-    throw new Error('PromptInput components must be used within PromptInput');
+    throw new Error('PromptInput parts must be used within PromptInput');
   }
   return context;
 };
@@ -88,7 +89,7 @@ const usePromptInputAttachments = () => {
 };
 
 interface PromptInputProps extends Omit<
-  React.FormHTMLAttributes<HTMLFormElement>,
+  React.ComponentProps<'form'>,
   'onSubmit' | 'onError' | 'value' | 'defaultValue'
 > {
   onSubmit?: (
@@ -109,14 +110,14 @@ interface PromptInputProps extends Omit<
   disabled?: boolean;
 }
 
-type PromptInputHeaderProps = React.HTMLAttributes<HTMLDivElement>;
-type PromptInputBodyProps = React.HTMLAttributes<HTMLDivElement>;
-type PromptInputFooterProps = React.HTMLAttributes<HTMLDivElement>;
-type PromptInputToolsProps = React.HTMLAttributes<HTMLDivElement>;
-type PromptInputAttachmentsProps = React.HTMLAttributes<HTMLDivElement>;
+type PromptInputHeaderProps = React.ComponentProps<'div'>;
+type PromptInputBodyProps = React.ComponentProps<'div'>;
+type PromptInputFooterProps = React.ComponentProps<'div'>;
+type PromptInputToolsProps = React.ComponentProps<'div'>;
+type PromptInputAttachmentsProps = React.ComponentProps<'div'>;
 
 interface PromptInputTextareaProps extends Omit<
-  React.TextareaHTMLAttributes<HTMLTextAreaElement>,
+  React.ComponentProps<'textarea'>,
   'value' | 'onChange'
 > {
   minRows?: number;
@@ -125,16 +126,16 @@ interface PromptInputTextareaProps extends Omit<
   submitOnEnter?: boolean;
 }
 
-interface PromptInputButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface PromptInputButtonProps extends React.ComponentProps<'button'> {
   label?: string;
   variant?: 'ghost' | 'outline';
 }
 
-interface PromptInputAddAttachmentsProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface PromptInputAddAttachmentsProps extends React.ComponentProps<'button'> {
   label?: string;
 }
 
-interface PromptInputSubmitProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface PromptInputSubmitProps extends React.ComponentProps<'button'> {
   status?: PromptInputStatus;
   label?: string;
   stopLabel?: string;
@@ -159,7 +160,7 @@ const PromptInputRoot = ({
   children,
   ref,
   ...props
-}: PromptInputProps & { ref?: React.Ref<HTMLFormElement> }) => {
+}: PromptInputProps) => {
   const [text, setText] = useControllableState({
     value: controlledText,
     defaultValue,
@@ -344,6 +345,7 @@ const PromptInputRoot = ({
   return (
     <PromptInputContext value={value}>
       <form
+        data-slot="prompt-input"
         ref={ref}
         onSubmit={handleSubmit}
         data-dragging={dragging ? '' : undefined}
@@ -387,33 +389,32 @@ const PromptInputRoot = ({
 
 PromptInputRoot.displayName = 'PromptInput';
 
-const PromptInputHeader = ({
-  className,
-  ref,
-  ...props
-}: PromptInputHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  return <div ref={ref} className={cn('flex flex-col gap-2 px-3 pt-3', className)} {...props} />;
-};
-
-PromptInputHeader.displayName = 'PromptInputHeader';
-
-const PromptInputBody = ({
-  className,
-  ref,
-  ...props
-}: PromptInputBodyProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  return <div ref={ref} className={cn('flex w-full min-w-0 flex-col', className)} {...props} />;
-};
-
-PromptInputBody.displayName = 'PromptInputBody';
-
-const PromptInputFooter = ({
-  className,
-  ref,
-  ...props
-}: PromptInputFooterProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const PromptInputHeader = ({ className, ref, ...props }: PromptInputHeaderProps) => {
   return (
     <div
+      data-slot="prompt-input-header"
+      ref={ref}
+      className={cn('flex flex-col gap-2 px-3 pt-3', className)}
+      {...props}
+    />
+  );
+};
+
+const PromptInputBody = ({ className, ref, ...props }: PromptInputBodyProps) => {
+  return (
+    <div
+      data-slot="prompt-input-body"
+      ref={ref}
+      className={cn('flex w-full min-w-0 flex-col', className)}
+      {...props}
+    />
+  );
+};
+
+const PromptInputFooter = ({ className, ref, ...props }: PromptInputFooterProps) => {
+  return (
+    <div
+      data-slot="prompt-input-footer"
       ref={ref}
       className={cn('flex items-center justify-between gap-2 px-2 pt-1 pb-2', className)}
       {...props}
@@ -421,35 +422,27 @@ const PromptInputFooter = ({
   );
 };
 
-PromptInputFooter.displayName = 'PromptInputFooter';
-
-const PromptInputTools = ({
-  className,
-  ref,
-  ...props
-}: PromptInputToolsProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  return <div ref={ref} className={cn('flex items-center gap-1', className)} {...props} />;
+const PromptInputTools = ({ className, ref, ...props }: PromptInputToolsProps) => {
+  return (
+    <div
+      data-slot="prompt-input-tools"
+      ref={ref}
+      className={cn('flex items-center gap-1', className)}
+      {...props}
+    />
+  );
 };
-
-PromptInputTools.displayName = 'PromptInputTools';
 
 const PromptInputAttachments = ({
   className,
   children,
   ref,
   ...props
-}: PromptInputAttachmentsProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: PromptInputAttachmentsProps) => {
   const { files, remove, id } = usePromptInput();
   const listRef = React.useRef<HTMLDivElement | null>(null);
 
-  const setRefs = React.useCallback(
-    (node: HTMLDivElement | null) => {
-      listRef.current = node;
-      if (typeof ref === 'function') ref(node);
-      else if (ref) ref.current = node;
-    },
-    [ref],
-  );
+  const setRefs = useComposedRef<HTMLDivElement>(listRef, ref);
 
   const removeAndRefocus = (fileId: string, index: number) => {
     const buttons = Array.from(
@@ -464,7 +457,12 @@ const PromptInputAttachments = ({
   if (files.length === 0) return null;
 
   return (
-    <div ref={setRefs} className={cn('flex flex-wrap items-center gap-2', className)} {...props}>
+    <div
+      data-slot="prompt-input-attachments"
+      ref={setRefs}
+      className={cn('flex flex-wrap items-center gap-2', className)}
+      {...props}
+    >
       {children ??
         files.map((file, index) => (
           <span
@@ -487,8 +485,6 @@ const PromptInputAttachments = ({
   );
 };
 
-PromptInputAttachments.displayName = 'PromptInputAttachments';
-
 const PromptInputTextarea = ({
   className,
   minRows = 1,
@@ -499,7 +495,7 @@ const PromptInputTextarea = ({
   onKeyDown,
   ref,
   ...props
-}: PromptInputTextareaProps & { ref?: React.Ref<HTMLTextAreaElement> }) => {
+}: PromptInputTextareaProps) => {
   const { text, setText, id, disabled: rootDisabled } = usePromptInput();
   const innerRef = React.useRef<HTMLTextAreaElement>(null);
 
@@ -545,6 +541,7 @@ const PromptInputTextarea = ({
 
   return (
     <textarea
+      data-slot="prompt-input-textarea"
       ref={innerRef}
       id={`${id}-textarea`}
       rows={minRows}
@@ -571,8 +568,6 @@ const PromptInputTextarea = ({
   );
 };
 
-PromptInputTextarea.displayName = 'PromptInputTextarea';
-
 const PromptInputButton = ({
   className,
   label,
@@ -580,9 +575,10 @@ const PromptInputButton = ({
   children,
   ref,
   ...props
-}: PromptInputButtonProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: PromptInputButtonProps) => {
   return (
     <button
+      data-slot="prompt-input-button"
       ref={ref}
       type="button"
       aria-label={label}
@@ -600,8 +596,6 @@ const PromptInputButton = ({
   );
 };
 
-PromptInputButton.displayName = 'PromptInputButton';
-
 const PromptInputAddAttachments = ({
   className,
   label = 'Add files',
@@ -609,7 +603,7 @@ const PromptInputAddAttachments = ({
   onClick,
   ref,
   ...props
-}: PromptInputAddAttachmentsProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: PromptInputAddAttachmentsProps) => {
   const { openFileDialog } = usePromptInput();
 
   return (
@@ -617,18 +611,13 @@ const PromptInputAddAttachments = ({
       ref={ref}
       label={label}
       className={className}
-      onClick={(event) => {
-        openFileDialog();
-        onClick?.(event);
-      }}
+      onClick={chain(onClick, openFileDialog)}
       {...props}
     >
       {children ?? <PaperclipIcon />}
     </PromptInputButton>
   );
 };
-
-PromptInputAddAttachments.displayName = 'PromptInputAddAttachments';
 
 const PromptInputSubmit = ({
   className,
@@ -641,7 +630,7 @@ const PromptInputSubmit = ({
   onClick,
   ref,
   ...props
-}: PromptInputSubmitProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: PromptInputSubmitProps) => {
   const {
     text,
     files,
@@ -672,6 +661,7 @@ const PromptInputSubmit = ({
 
   return (
     <button
+      data-slot="prompt-input-submit"
       ref={ref}
       type={busy ? 'button' : 'submit'}
       aria-label={name}
@@ -693,8 +683,6 @@ const PromptInputSubmit = ({
     </button>
   );
 };
-
-PromptInputSubmit.displayName = 'PromptInputSubmit';
 
 const PromptInput = Object.assign(PromptInputRoot, {
   Header: PromptInputHeader,

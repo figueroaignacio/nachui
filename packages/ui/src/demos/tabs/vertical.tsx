@@ -26,7 +26,7 @@ const alerts = [
 export function Vertical() {
   return (
     <Tabs defaultValue="account" className="flex w-full flex-col gap-4 sm:flex-row">
-      <Tabs.List className="flex h-auto w-full flex-col justify-start sm:w-44">
+      <Tabs.List orientation="vertical" className="w-full sm:w-44">
         <Tabs.Trigger value="account" className="w-full justify-start">
           Account
         </Tabs.Trigger>

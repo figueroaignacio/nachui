@@ -1,13 +1,27 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
-import { getNavigationIndex, isTypeaheadKey, useTypeahead } from '../lib/collection';
+import { getNavigationIndex, useTypeahead } from '../lib/collection';
 import { type Direction, resolveDirection, useDirection } from '../lib/direction';
 import { type FloatingAlign, FloatingPortal, useFloating } from '../lib/floating';
+import {
+  focusMenuEdge,
+  MENU_CONTENT,
+  MENU_LABEL,
+  MENU_SEPARATOR,
+  MENU_SHORTCUT,
+  MENU_STYLE,
+  type MenuEdge,
+  menuItemClass,
+  menuItemHandlers,
+  menuOrigin,
+  moveMenuFocus,
+} from '../lib/menu';
 import { type FloatingSide, floatingVariants, reveal } from '../lib/motion';
-import { assignRef, useClickOutside, useLayer } from '../lib/overlay';
+import { useClickOutside, useLayer } from '../lib/overlay';
+import { chain, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -34,18 +48,23 @@ function CheckIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   );
 }
 
-function DotIcon({ size = 24, ...props }: IconProps) {
+function DotIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="currentColor"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       {...props}
     >
-      <circle cx="12" cy="12" r="4" />
+      <circle cx="12" cy="12" r="3" />
+      <circle cx="12" cy="12" r="1" />
     </svg>
   );
 }
@@ -70,8 +89,6 @@ function ChevronRightIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   );
 }
 
-type FocusTarget = 'first' | 'last' | 'none';
-
 type MenubarItemRole = 'menuitem' | 'menuitemcheckbox' | 'menuitemradio';
 
 interface MenubarContextValue {
@@ -79,10 +96,10 @@ interface MenubarContextValue {
   dir: Direction;
   tabStop: string;
   setTabStop: (value: string) => void;
-  openMenu: (value: string, focus?: FocusTarget) => void;
+  openMenu: (value: string, focus?: MenuEdge) => void;
   closeMenu: (options?: { restoreFocus?: boolean }) => void;
   moveMenu: (from: string, key: string, open: boolean) => boolean;
-  focusTargetRef: React.RefObject<FocusTarget>;
+  focusEdgeRef: React.RefObject<MenuEdge>;
   rootRef: React.RefObject<HTMLDivElement | null>;
 }
 
@@ -103,9 +120,9 @@ interface MenubarLevelContextValue {
 
 interface MenubarSubContextValue {
   open: boolean;
-  openSub: (focus: FocusTarget) => void;
+  openSub: (focus: MenuEdge) => void;
   closeSub: (options?: { restoreFocus?: boolean }) => void;
-  focusTargetRef: React.RefObject<FocusTarget>;
+  focusEdgeRef: React.RefObject<MenuEdge>;
   triggerRef: React.RefObject<HTMLDivElement | null>;
   contentRef: React.RefObject<HTMLDivElement | null>;
   triggerId: string;
@@ -117,13 +134,12 @@ interface MenubarRadioGroupContextValue {
   setValue: (value: string) => void;
 }
 
-interface MenubarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'dir'> {
+interface MenubarProps extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'dir'> {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   dir?: Direction;
   loop?: boolean;
-  ref?: React.Ref<HTMLDivElement>;
 }
 
 interface MenubarMenuProps {
@@ -131,40 +147,35 @@ interface MenubarMenuProps {
   value?: string;
 }
 
-interface MenubarTriggerProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
-  children: React.ReactNode;
-  ref?: React.Ref<HTMLButtonElement>;
-}
+type MenubarTriggerProps = Omit<React.ComponentProps<'button'>, 'type' | 'id'>;
 
-interface MenubarContentProps {
-  children: React.ReactNode;
-  className?: string;
-  align?: 'start' | 'center' | 'end';
+interface MenubarPanelProps extends Omit<HTMLMotionProps<'div'>, 'children' | 'id' | 'dir'> {
+  children?: React.ReactNode;
   sideOffset?: number;
 }
 
-interface MenubarItemProps {
-  children: React.ReactNode;
-  onClick?: (event: React.MouseEvent<HTMLDivElement>) => void;
+interface MenubarContentProps extends MenubarPanelProps {
+  align?: 'start' | 'center' | 'end';
+}
+
+interface MenubarItemProps extends Omit<React.ComponentProps<'div'>, 'onSelect' | 'role'> {
   onSelect?: () => void;
-  className?: string;
   disabled?: boolean;
   variant?: 'default' | 'destructive';
   shortcut?: React.ReactNode;
   closeOnSelect?: boolean;
 }
 
-interface MenubarCheckboxItemProps extends MenubarItemProps {
+interface MenubarCheckboxItemProps extends Omit<MenubarItemProps, 'defaultChecked'> {
   checked?: boolean;
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
 }
 
 interface MenubarRadioGroupProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
+  React.ComponentProps<'div'>,
   'defaultValue' | 'onChange'
 > {
-  children: React.ReactNode;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -178,25 +189,17 @@ interface MenubarSubProps {
   children: React.ReactNode;
 }
 
-interface MenubarSubTriggerProps {
-  children: React.ReactNode;
-  className?: string;
+interface MenubarSubTriggerProps extends Omit<React.ComponentProps<'div'>, 'id' | 'role'> {
   disabled?: boolean;
 }
 
-interface MenubarSubContentProps {
-  children: React.ReactNode;
-  className?: string;
-  sideOffset?: number;
-}
+type MenubarSubContentProps = MenubarPanelProps;
+type MenubarGroupProps = React.ComponentProps<'div'>;
+type MenubarLabelProps = React.ComponentProps<'div'>;
+type MenubarSeparatorProps = React.ComponentProps<'div'>;
+type MenubarShortcutProps = React.ComponentProps<'span'>;
 
-interface MenubarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode;
-}
-
-interface MenubarSurfaceProps {
-  children: React.ReactNode;
-  className?: string;
+interface MenubarSurfaceProps extends MenubarPanelProps {
   open: boolean;
   id: string;
   labelledBy: string;
@@ -204,30 +207,16 @@ interface MenubarSurfaceProps {
   dir: Direction;
   side: FloatingSide;
   align: FloatingAlign;
-  sideOffset: number;
   alignOffset: number;
   anchorRef: React.RefObject<HTMLElement | null>;
   contentRef: React.RefObject<HTMLDivElement | null>;
-  focusTargetRef: React.RefObject<FocusTarget>;
+  focusEdgeRef: React.RefObject<MenuEdge>;
   outsideRef?: React.RefObject<HTMLElement | null>;
   onOutside?: () => void;
   onEscape: () => void;
   onTab: () => void;
   onHorizontal: (key: string, forward: boolean) => void;
 }
-
-const MENUBAR_CONTENT_STYLE = { willChange: 'opacity, transform, filter' } as const;
-
-const ORIGIN_CLASSES: Record<FloatingSide, Record<FloatingAlign, string>> = {
-  bottom: { start: 'origin-top-left', center: 'origin-top', end: 'origin-top-right' },
-  top: { start: 'origin-bottom-left', center: 'origin-bottom', end: 'origin-bottom-right' },
-  right: { start: 'origin-top-left', center: 'origin-left', end: 'origin-bottom-left' },
-  left: { start: 'origin-top-right', center: 'origin-right', end: 'origin-bottom-right' },
-};
-
-const ITEM_SELECTOR = ['menuitem', 'menuitemcheckbox', 'menuitemradio']
-  .map((role) => `[role="${role}"]:not([aria-disabled="true"])`)
-  .join(', ');
 
 const MenubarContext = React.createContext<MenubarContextValue | null>(null);
 const MenubarMenuContext = React.createContext<MenubarMenuContextValue | null>(null);
@@ -238,7 +227,7 @@ const MenubarRadioGroupContext = React.createContext<MenubarRadioGroupContextVal
 
 const useMenubarContext = (): MenubarContextValue => {
   const context = React.use(MenubarContext);
-  if (!context) throw new Error('Menubar components must be used within Menubar');
+  if (!context) throw new Error('Menubar parts must be used within Menubar');
   return context;
 };
 
@@ -263,17 +252,6 @@ function getTriggers(root: HTMLElement | null): HTMLButtonElement[] {
   );
 }
 
-function getMenuItems(container: HTMLElement | null): HTMLElement[] {
-  if (!container) return [];
-  return Array.from(container.querySelectorAll<HTMLElement>(ITEM_SELECTOR));
-}
-
-function focusEdge(container: HTMLElement | null, edge: FocusTarget) {
-  if (edge === 'none') return;
-  const items = getMenuItems(container);
-  (edge === 'last' ? items[items.length - 1] : items[0])?.focus();
-}
-
 const MenubarRoot = ({
   value: valueProp,
   defaultValue = '',
@@ -284,7 +262,7 @@ const MenubarRoot = ({
   children,
   ref,
   ...props
-}: MenubarProps): React.JSX.Element => {
+}: MenubarProps) => {
   const [value, setValue] = useControllableState({
     value: valueProp,
     defaultValue,
@@ -292,7 +270,7 @@ const MenubarRoot = ({
   });
   const explicitDir = useDirection(dirProp);
   const rootRef = React.useRef<HTMLDivElement | null>(null);
-  const focusTargetRef = React.useRef<FocusTarget>('first');
+  const focusEdgeRef = React.useRef<MenuEdge>('first');
   const [tabStop, setTabStop] = React.useState('');
   const [dir, setDir] = React.useState<Direction>(explicitDir ?? 'ltr');
 
@@ -306,17 +284,11 @@ const MenubarRoot = ({
     setTabStop(triggers[0]?.dataset.value ?? '');
   }, [children, tabStop]);
 
-  const setRootRef = React.useCallback(
-    (node: HTMLDivElement | null) => {
-      rootRef.current = node;
-      assignRef(ref, node);
-    },
-    [ref],
-  );
+  const setRootRef = useComposedRef<HTMLDivElement>(rootRef, ref);
 
   const openMenu = React.useCallback(
-    (next: string, focus: FocusTarget = 'first') => {
-      focusTargetRef.current = focus;
+    (next: string, focus: MenuEdge = 'first') => {
+      focusEdgeRef.current = focus;
       setTabStop(next);
       setValue(next);
     },
@@ -367,7 +339,7 @@ const MenubarRoot = ({
       openMenu,
       closeMenu,
       moveMenu,
-      focusTargetRef,
+      focusEdgeRef,
       rootRef,
     }),
     [value, dir, tabStop, openMenu, closeMenu, moveMenu],
@@ -389,7 +361,7 @@ const MenubarRoot = ({
   );
 };
 
-const MenubarMenu = ({ children, value: valueProp }: MenubarMenuProps): React.JSX.Element => {
+const MenubarMenu = ({ children, value: valueProp }: MenubarMenuProps) => {
   const root = useMenubarContext();
   const id = React.useId();
   const value = valueProp ?? `menubar-menu-${id}`;
@@ -417,18 +389,12 @@ const MenubarTrigger = ({
   onFocus,
   ref,
   ...props
-}: MenubarTriggerProps): React.JSX.Element => {
+}: MenubarTriggerProps) => {
   const root = useMenubarContext();
   const menu = useMenubarMenuContext();
   const { triggerRef } = menu;
 
-  const setTriggerRef = React.useCallback(
-    (node: HTMLButtonElement | null) => {
-      triggerRef.current = node;
-      assignRef(ref, node);
-    },
-    [triggerRef, ref],
-  );
+  const setTriggerRef = useComposedRef<HTMLButtonElement>(triggerRef, ref);
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     onClick?.(e);
@@ -437,7 +403,7 @@ const MenubarTrigger = ({
       root.openMenu(menu.value, 'first');
       return;
     }
-    if (e.detail === 0) focusEdge(menu.contentRef.current, 'first');
+    if (e.detail === 0) focusMenuEdge(menu.contentRef.current, 'first');
     else root.closeMenu();
   };
 
@@ -449,7 +415,7 @@ const MenubarTrigger = ({
       case 'ArrowUp': {
         e.preventDefault();
         const edge = e.key === 'ArrowUp' ? 'last' : 'first';
-        if (menu.open) focusEdge(menu.contentRef.current, edge);
+        if (menu.open) focusMenuEdge(menu.contentRef.current, edge);
         else root.openMenu(menu.value, edge);
         return;
       }
@@ -539,13 +505,18 @@ const MenubarSurface = ({
   alignOffset,
   anchorRef,
   contentRef,
-  focusTargetRef,
+  focusEdgeRef,
   outsideRef,
   onOutside,
   onEscape,
   onTab,
   onHorizontal,
-}: MenubarSurfaceProps): React.JSX.Element => {
+  style,
+  onKeyDownCapture,
+  ref,
+  ...props
+}: MenubarSurfaceProps) => {
+  const setContent = useComposedRef<HTMLDivElement>(contentRef, ref);
   const layer = useLayer(open, false, contentRef);
   const typeahead = useTypeahead();
   const shouldReduceMotion = useReducedMotion();
@@ -564,12 +535,14 @@ const MenubarSurface = ({
   React.useEffect(() => {
     if (!open) return;
     const frame = requestAnimationFrame(() => {
-      focusEdge(contentRef.current, focusTargetRef.current);
+      focusMenuEdge(contentRef.current, focusEdgeRef.current);
     });
     return () => cancelAnimationFrame(frame);
-  }, [open, contentRef, focusTargetRef]);
+  }, [open, contentRef, focusEdgeRef]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDownCapture?.(e);
+    if (e.defaultPrevented) return;
     const container = contentRef.current;
     if (!container || !container.contains(e.target as Node)) return;
 
@@ -598,42 +571,8 @@ const MenubarSurface = ({
       return;
     }
 
-    const items = getMenuItems(container);
-    if (items.length === 0) return;
-
-    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
-
-    let nextIndex: number | null = null;
-    if (e.key === 'ArrowDown') {
-      nextIndex = currentIndex < 0 ? 0 : (currentIndex + 1) % items.length;
-    } else if (e.key === 'ArrowUp') {
-      nextIndex =
-        currentIndex < 0 ? items.length - 1 : (currentIndex - 1 + items.length) % items.length;
-    } else if (e.key === 'Home') {
-      nextIndex = 0;
-    } else if (e.key === 'End') {
-      nextIndex = items.length - 1;
-    } else if (isTypeaheadKey(e, typeahead.isTyping())) {
-      e.preventDefault();
-      e.stopPropagation();
-      typeahead.search(e.key, items, currentIndex)?.focus();
-      return;
-    }
-
-    if (nextIndex !== null) {
-      e.preventDefault();
-      items[nextIndex]?.focus();
-    }
+    moveMenuFocus(e, container, typeahead);
   };
-
-  const style = React.useMemo(
-    () => ({
-      ...floatingStyle,
-      ...(open ? null : { visibility: undefined }),
-      ...MENUBAR_CONTENT_STYLE,
-    }),
-    [floatingStyle, open],
-  );
 
   return (
     <MenubarSurfaceContext value={open}>
@@ -641,7 +580,7 @@ const MenubarSurface = ({
         <AnimatePresence>
           {open && (
             <motion.div
-              ref={contentRef}
+              ref={setContent}
               id={id}
               role="menu"
               tabIndex={-1}
@@ -655,12 +594,14 @@ const MenubarSurface = ({
               initial="hidden"
               animate="visible"
               exit="exit"
-              style={style}
-              className={cn(
-                'bg-popover text-popover-foreground z-500 max-h-(--available-height) min-w-48 overflow-y-auto overscroll-contain rounded-md shadow-md outline-none',
-                ORIGIN_CLASSES[resolvedSide][align],
-                className,
-              )}
+              style={{
+                ...style,
+                ...floatingStyle,
+                ...(open ? null : { visibility: undefined }),
+                ...MENU_STYLE,
+              }}
+              className={cn(MENU_CONTENT, menuOrigin[resolvedSide][align], className)}
+              {...props}
             >
               <MenubarLevel>
                 <div className="flex flex-col gap-0.5 p-1">{children}</div>
@@ -673,12 +614,7 @@ const MenubarSurface = ({
   );
 };
 
-const MenubarContent = ({
-  children,
-  className,
-  align = 'start',
-  sideOffset = 6,
-}: MenubarContentProps): React.JSX.Element => {
+const MenubarContent = ({ align = 'start', sideOffset = 6, ...props }: MenubarContentProps) => {
   const root = useMenubarContext();
   const menu = useMenubarMenuContext();
   const rtl = root.dir === 'rtl';
@@ -701,41 +637,19 @@ const MenubarContent = ({
       alignOffset={0}
       anchorRef={menu.triggerRef}
       contentRef={menu.contentRef}
-      focusTargetRef={root.focusTargetRef}
+      focusEdgeRef={root.focusEdgeRef}
       outsideRef={root.rootRef}
       onOutside={dismiss}
       onEscape={() => root.closeMenu()}
       onTab={() => root.closeMenu()}
       onHorizontal={(key) => root.moveMenu(menu.value, key, true)}
-      className={className}
-    >
-      {children}
-    </MenubarSurface>
+      {...props}
+    />
   );
 };
 
-const itemClassName = (disabled: boolean, variant: 'default' | 'destructive') =>
-  cn(
-    'relative flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none',
-    'transition-colors duration-150',
-    'focus:bg-hover pointer-coarse:py-2.5',
-    disabled && 'pointer-events-none opacity-50',
-    variant === 'destructive' && 'text-destructive-text focus:text-destructive-text',
-  );
-
-const MenubarShortcut = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => (
-  <span
-    data-slot="menubar-shortcut"
-    className={cn('text-muted-foreground ms-auto ps-6 text-xs tracking-widest', className)}
-  >
-    {children}
-  </span>
+const MenubarShortcut = ({ className, ...props }: MenubarShortcutProps) => (
+  <span data-slot="menubar-shortcut" className={cn(MENU_SHORTCUT, className)} {...props} />
 );
 
 interface MenubarItemBaseProps extends MenubarItemProps {
@@ -748,6 +662,9 @@ interface MenubarItemBaseProps extends MenubarItemProps {
 const MenubarItemBase = ({
   children,
   onClick,
+  onKeyDown,
+  onPointerMove,
+  onPointerLeave,
   onSelect,
   className,
   disabled = false,
@@ -758,41 +675,24 @@ const MenubarItemBase = ({
   checked,
   indicator,
   closeOnSelect = role === 'menuitem',
-}: MenubarItemBaseProps): React.JSX.Element => {
+  ...props
+}: MenubarItemBaseProps) => {
   const { closeMenu } = useMenubarContext();
   const level = React.use(MenubarLevelContext);
   const checkable = role !== 'menuitem';
 
-  const select = (e: React.MouseEvent<HTMLDivElement>) => {
-    onClick?.(e);
+  const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (disabled) return;
+    event.stopPropagation();
+    onClick?.(event);
     onSelect?.();
     if (closeOnSelect) closeMenu();
   };
 
-  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (disabled) return;
-    e.stopPropagation();
-    select(e);
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (disabled) return;
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    e.preventDefault();
-    e.stopPropagation();
-    select(e as unknown as React.MouseEvent<HTMLDivElement>);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (disabled || e.pointerType === 'touch') return;
-    level?.setActiveSub(null);
-    if (document.activeElement !== e.currentTarget) e.currentTarget.focus();
-  };
-
-  const handlePointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (document.activeElement !== e.currentTarget) return;
-    e.currentTarget.closest<HTMLElement>('[role="menu"]')?.focus();
-  };
+  const handlers = menuItemHandlers(
+    { onKeyDown, onPointerMove, onPointerLeave },
+    { disabled, onHover: () => level?.setActiveSub(null) },
+  );
 
   return (
     <div
@@ -804,11 +704,12 @@ const MenubarItemBase = ({
       data-state={checkable ? (checked ? 'checked' : 'unchecked') : undefined}
       data-disabled={disabled || undefined}
       data-variant={variant}
+      className={cn(menuItemClass(disabled, variant), checkable && 'ps-8', className)}
+      {...props}
       onClick={handleClick}
-      onKeyDown={handleKeyDown}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className={cn(itemClassName(disabled, variant), checkable && 'ps-8', className)}
+      onKeyDown={handlers.onKeyDown}
+      onPointerMove={handlers.onPointerMove}
+      onPointerLeave={handlers.onPointerLeave}
     >
       {indicator}
       {children}
@@ -817,7 +718,7 @@ const MenubarItemBase = ({
   );
 };
 
-const MenubarItem = (props: MenubarItemProps): React.JSX.Element => (
+const MenubarItem = (props: MenubarItemProps) => (
   <MenubarItemBase {...props} role="menuitem" slot="menubar-item" />
 );
 
@@ -827,7 +728,7 @@ const MenubarCheckboxItem = ({
   onCheckedChange,
   onSelect,
   ...props
-}: MenubarCheckboxItemProps): React.JSX.Element => {
+}: MenubarCheckboxItemProps) => {
   const [checked, setChecked] = useControllableState({
     value: checkedProp,
     defaultValue: defaultChecked,
@@ -860,7 +761,7 @@ const MenubarRadioGroup = ({
   onValueChange,
   className,
   ...props
-}: MenubarRadioGroupProps): React.JSX.Element => {
+}: MenubarRadioGroupProps) => {
   const [value, setValue] = useControllableState({
     value: valueProp,
     defaultValue,
@@ -888,7 +789,7 @@ const MenubarRadioItem = ({
   onSelect,
   closeOnSelect = true,
   ...props
-}: MenubarRadioItemProps): React.JSX.Element => {
+}: MenubarRadioItemProps) => {
   const group = React.use(MenubarRadioGroupContext);
   if (!group) throw new Error('Menubar.RadioItem must be used within Menubar.RadioGroup');
   const checked = group.value === value;
@@ -913,20 +814,20 @@ const MenubarRadioItem = ({
   );
 };
 
-const MenubarSub = ({ children }: MenubarSubProps): React.JSX.Element => {
+const MenubarSub = ({ children }: MenubarSubProps) => {
   const level = React.use(MenubarLevelContext);
   if (!level) throw new Error('Menubar.Sub must be used within Menubar.Content');
   const id = React.useId();
   const open = level.open && level.activeSub === id;
   const triggerRef = React.useRef<HTMLDivElement>(null);
   const contentRef = React.useRef<HTMLDivElement>(null);
-  const focusTargetRef = React.useRef<FocusTarget>('none');
+  const focusEdgeRef = React.useRef<MenuEdge>('none');
   const { setActiveSub } = level;
 
   const openSub = React.useCallback(
-    (focus: FocusTarget) => {
-      focusTargetRef.current = focus;
-      if (open) focusEdge(contentRef.current, focus);
+    (focus: MenuEdge) => {
+      focusEdgeRef.current = focus;
+      if (open) focusMenuEdge(contentRef.current, focus);
       else setActiveSub(id);
     },
     [open, setActiveSub, id],
@@ -945,7 +846,7 @@ const MenubarSub = ({ children }: MenubarSubProps): React.JSX.Element => {
       open,
       openSub,
       closeSub,
-      focusTargetRef,
+      focusEdgeRef,
       triggerRef,
       contentRef,
       triggerId: `menubar-sub-trigger-${id}`,
@@ -961,39 +862,39 @@ const MenubarSubTrigger = ({
   children,
   className,
   disabled = false,
-}: MenubarSubTriggerProps): React.JSX.Element => {
+  onClick,
+  onKeyDown,
+  onPointerMove,
+  onPointerLeave,
+  ref,
+  ...props
+}: MenubarSubTriggerProps) => {
   const root = useMenubarContext();
   const { open, openSub, triggerRef, triggerId, contentId } = useMenubarSubContext();
+  const setTrigger = useComposedRef<HTMLDivElement>(triggerRef, ref);
   const forwardKey = root.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
 
-  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (disabled) return;
-    e.stopPropagation();
-    openSub(e.detail === 0 ? 'first' : 'none');
+    event.stopPropagation();
+    openSub(event.detail === 0 ? 'first' : 'none');
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (disabled) return;
-    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== forwardKey) return;
-    e.preventDefault();
-    e.stopPropagation();
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (disabled || event.key !== forwardKey) return;
+    event.preventDefault();
+    event.stopPropagation();
     openSub('first');
   };
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (disabled || e.pointerType === 'touch') return;
-    if (document.activeElement !== e.currentTarget) e.currentTarget.focus();
-    if (!open) openSub('none');
-  };
-
-  const handlePointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (document.activeElement !== e.currentTarget) return;
-    e.currentTarget.closest<HTMLElement>('[role="menu"]')?.focus();
-  };
+  const handlers = menuItemHandlers(
+    { onKeyDown: chain(onKeyDown, handleKeyDown), onPointerMove, onPointerLeave },
+    { disabled, onHover: () => !open && openSub('none') },
+  );
 
   return (
     <div
-      ref={triggerRef}
+      ref={setTrigger}
       id={triggerId}
       role="menuitem"
       tabIndex={-1}
@@ -1004,11 +905,12 @@ const MenubarSubTrigger = ({
       data-slot="menubar-sub-trigger"
       data-state={open ? 'open' : 'closed'}
       data-disabled={disabled || undefined}
-      onClick={handleClick}
-      onKeyDown={handleKeyDown}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className={cn(itemClassName(disabled, 'default'), 'data-[state=open]:bg-hover', className)}
+      className={cn(menuItemClass(disabled, 'default'), 'data-[state=open]:bg-hover', className)}
+      {...props}
+      onClick={chain(onClick, handleClick)}
+      onKeyDown={handlers.onKeyDown}
+      onPointerMove={handlers.onPointerMove}
+      onPointerLeave={handlers.onPointerLeave}
     >
       {children}
       <ChevronRightIcon
@@ -1019,11 +921,7 @@ const MenubarSubTrigger = ({
   );
 };
 
-const MenubarSubContent = ({
-  children,
-  className,
-  sideOffset = 6,
-}: MenubarSubContentProps): React.JSX.Element => {
+const MenubarSubContent = ({ sideOffset = 6, ...props }: MenubarSubContentProps) => {
   const root = useMenubarContext();
   const menu = useMenubarMenuContext();
   const sub = useMenubarSubContext();
@@ -1041,55 +939,47 @@ const MenubarSubContent = ({
       alignOffset={-5}
       anchorRef={sub.triggerRef}
       contentRef={sub.contentRef}
-      focusTargetRef={sub.focusTargetRef}
+      focusEdgeRef={sub.focusEdgeRef}
       onEscape={() => sub.closeSub()}
       onTab={() => root.closeMenu()}
       onHorizontal={(key, forward) => {
         if (forward) root.moveMenu(menu.value, key, true);
         else sub.closeSub();
       }}
-      className={className}
-    >
-      {children}
-    </MenubarSurface>
+      {...props}
+    />
   );
 };
 
-const MenubarGroup = ({ children, className, ...props }: MenubarGroupProps): React.JSX.Element => (
+const MenubarGroup = ({ className, ...props }: MenubarGroupProps) => (
   <div
     role="group"
     data-slot="menubar-group"
     className={cn('flex flex-col gap-0.5', className)}
     {...props}
-  >
-    {children}
-  </div>
+  />
 );
 
-const MenubarLabel = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}): React.JSX.Element => (
+const MenubarLabel = ({ className, ...props }: MenubarLabelProps) => (
   <div
     role="presentation"
     data-slot="menubar-label"
-    className={cn('text-muted-foreground px-2 py-2 text-xs font-medium', className)}
-  >
-    {children}
-  </div>
+    className={cn(MENU_LABEL, className)}
+    {...props}
+  />
 );
 
-const MenubarSeparator = ({ className }: { className?: string }): React.JSX.Element => (
+const MenubarSeparator = ({ className, ...props }: MenubarSeparatorProps) => (
   <div
     role="separator"
     aria-orientation="horizontal"
     data-slot="menubar-separator"
-    className={cn('bg-border/50 my-1 h-px', className)}
+    className={cn(MENU_SEPARATOR, className)}
+    {...props}
   />
 );
+
+MenubarRoot.displayName = 'Menubar';
 
 const Menubar = Object.assign(MenubarRoot, {
   Menu: MenubarMenu,
@@ -1114,10 +1004,13 @@ export type {
   MenubarContentProps,
   MenubarGroupProps,
   MenubarItemProps,
+  MenubarLabelProps,
   MenubarMenuProps,
   MenubarProps,
   MenubarRadioGroupProps,
   MenubarRadioItemProps,
+  MenubarSeparatorProps,
+  MenubarShortcutProps,
   MenubarSubContentProps,
   MenubarSubProps,
   MenubarSubTriggerProps,

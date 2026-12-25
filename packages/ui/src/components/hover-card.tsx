@@ -5,19 +5,11 @@ import * as React from 'react';
 import { cn } from '../lib/cn';
 import { FloatingPortal, useFloating } from '../lib/floating';
 import { floatingOrigin, floatingVariants, reveal } from '../lib/motion';
-import { assignRef, getFocusable, useLayer } from '../lib/overlay';
+import { getFocusable, nextFocusableAfter, useLayer } from '../lib/overlay';
+import { mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 const HOVER_CARD_STYLE = { willChange: 'opacity, transform, filter' } as const;
-
-function nextFocusableAfter(anchor: HTMLElement, skip: HTMLElement) {
-  return getFocusable(document.body).find(
-    (element) =>
-      !skip.contains(element) &&
-      !anchor.contains(element) &&
-      Boolean(anchor.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING),
-  );
-}
 
 type HoverCardSide = 'top' | 'bottom' | 'left' | 'right';
 type HoverCardAlign = 'start' | 'center' | 'end';
@@ -29,7 +21,10 @@ interface HoverCardContextValue {
   scheduleClose: () => void;
   openNow: () => void;
   closeNow: () => void;
-  toggle: () => void;
+  trackPointer: (type: string) => void;
+  openOnFocus: () => void;
+  toggleOnTap: () => void;
+  focusContent: () => boolean;
   isInside: (node: Node | null) => boolean;
   rootRef: React.RefObject<HTMLElement | null>;
   triggerRef: React.RefObject<HTMLElement | null>;
@@ -71,6 +66,7 @@ const HoverCardRoot = ({
   const rootRef = React.useRef<HTMLSpanElement>(null);
   const triggerRef = React.useRef<HTMLElement>(null);
   const contentRef = React.useRef<HTMLDivElement>(null);
+  const pointerTypeRef = React.useRef<string | null>(null);
   const layer = useLayer(open, false, contentRef);
 
   const clearTimer = React.useCallback(() => {
@@ -98,10 +94,27 @@ const HoverCardRoot = ({
     setOpen(false);
   }, [clearTimer, setOpen]);
 
-  const toggle = React.useCallback(() => {
+  const trackPointer = React.useCallback((type: string) => {
+    pointerTypeRef.current = type;
+  }, []);
+
+  const openOnFocus = React.useCallback(() => {
+    if (pointerTypeRef.current !== 'touch') openNow();
+  }, [openNow]);
+
+  const toggleOnTap = React.useCallback(() => {
+    const touched = pointerTypeRef.current === 'touch';
+    pointerTypeRef.current = null;
+    if (!touched) return;
     clearTimer();
     setOpen((current) => !current);
   }, [clearTimer, setOpen]);
+
+  const focusContent = React.useCallback(() => {
+    const first = contentRef.current ? getFocusable(contentRef.current)[0] : undefined;
+    first?.focus();
+    return Boolean(first);
+  }, []);
 
   const isInside = React.useCallback(
     (node: Node | null) =>
@@ -139,13 +152,28 @@ const HoverCardRoot = ({
       scheduleClose,
       openNow,
       closeNow,
-      toggle,
+      trackPointer,
+      openOnFocus,
+      toggleOnTap,
+      focusContent,
       isInside,
       rootRef,
       triggerRef,
       contentRef,
     }),
-    [open, id, scheduleOpen, scheduleClose, openNow, closeNow, toggle, isInside],
+    [
+      open,
+      id,
+      scheduleOpen,
+      scheduleClose,
+      openNow,
+      closeNow,
+      trackPointer,
+      openOnFocus,
+      toggleOnTap,
+      focusContent,
+      isInside,
+    ],
   );
 
   return (
@@ -160,20 +188,8 @@ HoverCardRoot.displayName = 'HoverCard';
 
 interface HoverCardTriggerProps extends React.HTMLAttributes<HTMLElement> {
   asChild?: boolean;
-}
-
-type TriggerChildProps = {
-  onPointerEnter?: (event: React.PointerEvent<HTMLElement>) => void;
-  onPointerLeave?: (event: React.PointerEvent<HTMLElement>) => void;
-  onPointerDown?: (event: React.PointerEvent<HTMLElement>) => void;
-  onClick?: (event: React.MouseEvent<HTMLElement>) => void;
-  onFocus?: (event: React.FocusEvent<HTMLElement>) => void;
-  onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
-  onKeyDown?: (event: React.KeyboardEvent<HTMLElement>) => void;
-  className?: string;
-  tabIndex?: number;
   ref?: React.Ref<HTMLElement>;
-};
+}
 
 const HoverCardTrigger = ({
   asChild = false,
@@ -188,31 +204,22 @@ const HoverCardTrigger = ({
   onKeyDown,
   ref,
   ...props
-}: HoverCardTriggerProps & { ref?: React.Ref<HTMLElement> }) => {
+}: HoverCardTriggerProps) => {
   const {
     open,
     id,
     scheduleOpen,
     scheduleClose,
-    openNow,
-    toggle,
+    trackPointer,
+    openOnFocus,
+    toggleOnTap,
+    focusContent,
     isInside,
     triggerRef,
-    contentRef,
   } = useHoverCardContext();
-  const lastPointerType = React.useRef<string | null>(null);
-  const childRef = React.isValidElement(children)
-    ? (children.props as TriggerChildProps).ref
-    : undefined;
-
-  const mergedRef = React.useCallback(
-    (node: HTMLElement | null) => {
-      triggerRef.current = node;
-      assignRef(ref, node);
-      assignRef(childRef, node);
-    },
-    [ref, childRef, triggerRef],
-  );
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
+  const setTrigger = useComposedRef<HTMLElement>(triggerRef, ref);
+  const setSlot = useComposedRef<HTMLElement>(setTrigger, slot?.props.ref);
 
   const handlers = {
     onPointerEnter: (event: React.PointerEvent<HTMLElement>) => {
@@ -225,16 +232,15 @@ const HoverCardTrigger = ({
     },
     onPointerDown: (event: React.PointerEvent<HTMLElement>) => {
       onPointerDown?.(event);
-      lastPointerType.current = event.pointerType;
+      trackPointer(event.pointerType);
     },
     onClick: (event: React.MouseEvent<HTMLElement>) => {
       onClick?.(event);
-      if (lastPointerType.current === 'touch') toggle();
-      lastPointerType.current = null;
+      toggleOnTap();
     },
     onFocus: (event: React.FocusEvent<HTMLElement>) => {
       onFocus?.(event);
-      if (lastPointerType.current !== 'touch') openNow();
+      openOnFocus();
     },
     onBlur: (event: React.FocusEvent<HTMLElement>) => {
       onBlur?.(event);
@@ -244,10 +250,7 @@ const HoverCardTrigger = ({
     onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => {
       onKeyDown?.(event);
       if (event.defaultPrevented || event.key !== 'Tab' || event.shiftKey || !open) return;
-      const first = contentRef.current ? getFocusable(contentRef.current)[0] : undefined;
-      if (!first) return;
-      event.preventDefault();
-      first.focus();
+      if (focusContent()) event.preventDefault();
     },
   };
 
@@ -257,50 +260,17 @@ const HoverCardTrigger = ({
     'aria-describedby': open ? id : undefined,
   };
 
-  if (asChild && React.isValidElement(children)) {
-    const child = children as React.ReactElement<Record<string, unknown>>;
-    const childProps = child.props as TriggerChildProps;
-
-    return React.cloneElement(child, {
-      ...props,
+  if (slot) {
+    return React.cloneElement(slot, {
+      ...mergeSlotProps({ tabIndex: 0, ...props, ...handlers, className }, slot.props),
       ...shared,
-      ref: mergedRef,
-      tabIndex: childProps.tabIndex ?? props.tabIndex ?? 0,
-      className: cn(className, childProps.className),
-      onPointerEnter: (event: React.PointerEvent<HTMLElement>) => {
-        childProps.onPointerEnter?.(event);
-        handlers.onPointerEnter(event);
-      },
-      onPointerLeave: (event: React.PointerEvent<HTMLElement>) => {
-        childProps.onPointerLeave?.(event);
-        handlers.onPointerLeave(event);
-      },
-      onPointerDown: (event: React.PointerEvent<HTMLElement>) => {
-        childProps.onPointerDown?.(event);
-        handlers.onPointerDown(event);
-      },
-      onClick: (event: React.MouseEvent<HTMLElement>) => {
-        childProps.onClick?.(event);
-        handlers.onClick(event);
-      },
-      onFocus: (event: React.FocusEvent<HTMLElement>) => {
-        childProps.onFocus?.(event);
-        handlers.onFocus(event);
-      },
-      onBlur: (event: React.FocusEvent<HTMLElement>) => {
-        childProps.onBlur?.(event);
-        handlers.onBlur(event);
-      },
-      onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => {
-        childProps.onKeyDown?.(event);
-        handlers.onKeyDown(event);
-      },
+      ref: setSlot,
     });
   }
 
   return (
     <span
-      ref={mergedRef as React.Ref<HTMLSpanElement>}
+      ref={setTrigger as React.Ref<HTMLSpanElement>}
       tabIndex={0}
       className={cn('inline-flex cursor-default', className)}
       {...shared}
@@ -311,7 +281,6 @@ const HoverCardTrigger = ({
     </span>
   );
 };
-HoverCardTrigger.displayName = 'HoverCardTrigger';
 
 interface HoverCardContentProps extends HTMLMotionProps<'div'> {
   side?: HoverCardSide;
@@ -332,9 +301,11 @@ const HoverCardPanel = ({
   onFocus,
   onBlur,
   onKeyDown,
+  ref,
   ...props
 }: HoverCardContentProps) => {
   const { id, openNow, scheduleClose, isInside, triggerRef, contentRef } = useHoverCardContext();
+  const setContent = useComposedRef<HTMLDivElement>(contentRef, ref);
   const shouldReduceMotion = useReducedMotion();
   const floating = useFloating({
     open: true,
@@ -373,7 +344,7 @@ const HoverCardPanel = ({
 
   return (
     <motion.div
-      ref={contentRef}
+      ref={setContent}
       id={id}
       data-slot="hover-card-content"
       data-side={side}
@@ -422,7 +393,6 @@ const HoverCardContent = (props: HoverCardContentProps) => {
     </FloatingPortal>
   );
 };
-HoverCardContent.displayName = 'HoverCardContent';
 
 const HoverCard = Object.assign(HoverCardRoot, {
   Trigger: HoverCardTrigger,

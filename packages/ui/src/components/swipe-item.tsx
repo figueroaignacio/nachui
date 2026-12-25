@@ -26,7 +26,7 @@ const SwipeItemContext = React.createContext<SwipeItemContextValue | null>(null)
 
 function useSwipeItem(part: string) {
   const context = React.use(SwipeItemContext);
-  if (!context) throw new Error(`${part} must be used within <SwipeItem>`);
+  if (!context) throw new Error(`${part} must be used within SwipeItem`);
   return context;
 }
 
@@ -37,10 +37,9 @@ function sideOf(sign: SwipeSign, dir: Direction): SwipeItemSide {
 const SHARE = 0.5;
 const SETTLE_FALLBACK_MS = 400;
 
-interface SwipeItemProps extends React.HTMLAttributes<HTMLDivElement> {
+interface SwipeItemProps extends React.ComponentProps<'div'> {
   disabled?: boolean;
   dir?: Direction;
-  ref?: React.Ref<HTMLDivElement>;
 }
 
 function SwipeItemRoot({
@@ -156,7 +155,7 @@ const swipeItemActionVariants = cva(
 
 interface SwipeItemActionProps
   extends
-    Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>,
+    Omit<React.ComponentProps<'div'>, 'children'>,
     VariantProps<typeof swipeItemActionVariants> {
   side: SwipeItemSide;
   label: React.ReactNode;
@@ -211,9 +210,7 @@ function SwipeItemAction({
   );
 }
 
-interface SwipeItemContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  ref?: React.Ref<HTMLDivElement>;
-}
+type SwipeItemContentProps = React.ComponentProps<'div'>;
 
 function SwipeItemContent({
   className,
@@ -267,6 +264,8 @@ function SwipeItemContent({
     />
   );
 }
+
+SwipeItemRoot.displayName = 'SwipeItem';
 
 const SwipeItem = Object.assign(SwipeItemRoot, {
   Action: SwipeItemAction,

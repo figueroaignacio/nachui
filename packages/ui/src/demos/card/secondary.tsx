@@ -2,9 +2,9 @@ import { Badge } from '../../components/badge';
 import { Button } from '../../components/button';
 import { Card } from '../../components/card';
 
-export function Outline() {
+export function Secondary() {
   return (
-    <Card variant="outline" className="w-full max-w-sm">
+    <Card variant="secondary" className="w-full max-w-sm">
       <Card.Header>
         <div className="flex items-center justify-between gap-3">
           <Card.Title>ci-deploy-key</Card.Title>

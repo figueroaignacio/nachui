@@ -25,7 +25,7 @@ function FlagIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   );
 }
 
-interface CheckpointProps extends React.HTMLAttributes<HTMLDivElement> {
+interface CheckpointProps extends React.ComponentProps<'div'> {
   label?: React.ReactNode;
   restoreLabel?: string;
   onRestore?: () => void;
@@ -41,7 +41,7 @@ const Checkpoint = ({
   children,
   ref,
   ...props
-}: CheckpointProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: CheckpointProps) => {
   return (
     <div
       ref={ref}
@@ -73,8 +73,6 @@ const Checkpoint = ({
     </div>
   );
 };
-
-Checkpoint.displayName = 'Checkpoint';
 
 export { Checkpoint };
 export type { CheckpointProps };

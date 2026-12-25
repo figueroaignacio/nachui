@@ -24,7 +24,7 @@ const variants = [
     description: 'The key ending in 8f21 stops working on Mar 28.',
   },
   {
-    variant: 'danger' as const,
+    variant: 'destructive' as const,
     title: 'We could not charge your card',
     description: 'Invoice INV-2043 was declined. Update your billing details before Mar 20.',
   },

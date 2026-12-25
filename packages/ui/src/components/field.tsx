@@ -53,7 +53,7 @@ function useField(): FieldControlProps {
   };
 }
 
-interface FieldProps extends React.HTMLAttributes<HTMLDivElement> {
+interface FieldProps extends React.ComponentProps<'div'> {
   orientation?: FieldOrientation;
   invalid?: boolean;
   disabled?: boolean;
@@ -69,7 +69,7 @@ const FieldRoot = ({
   className,
   ref,
   ...props
-}: FieldProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: FieldProps) => {
   const generatedId = React.useId();
   const fieldId = id ?? generatedId;
   const [hasDescription, setHasDescription] = React.useState(false);
@@ -105,7 +105,7 @@ const FieldRoot = ({
         data-invalid={invalid ? '' : undefined}
         data-disabled={disabled ? '' : undefined}
         className={cn(
-          'group/field data-[invalid]:text-destructive-text flex w-full gap-2 data-[disabled]:opacity-60',
+          'group/field data-[invalid]:text-destructive-text flex w-full gap-2',
           orientation === 'vertical' && 'flex-col [&>*]:w-full',
           orientation === 'horizontal' &&
             'flex-row items-center [&>[data-slot=field-content]]:flex-1 [&>[data-slot=field-label]]:flex-auto',
@@ -148,7 +148,6 @@ const FieldControl = ({ children }: FieldControlSlotProps) => {
 
   return React.cloneElement(children, injected);
 };
-FieldControl.displayName = 'FieldControl';
 
 type FieldLabelProps = React.ComponentProps<typeof Label>;
 
@@ -159,19 +158,16 @@ const FieldLabel = ({ className, htmlFor, ...props }: FieldLabelProps) => {
     <Label
       data-slot="field-label"
       htmlFor={htmlFor ?? field?.controlId}
-      className={cn('group-data-[invalid]/field:text-destructive-text', className)}
+      className={cn(
+        'group-data-[invalid]/field:text-destructive-text group-data-[disabled]/field:opacity-50',
+        className,
+      )}
       {...props}
     />
   );
 };
-FieldLabel.displayName = 'FieldLabel';
 
-const FieldDescription = ({
-  className,
-  id,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLParagraphElement> & { ref?: React.Ref<HTMLParagraphElement> }) => {
+const FieldDescription = ({ className, id, ref, ...props }: React.ComponentProps<'p'>) => {
   const field = useFieldContext();
   const setHasDescription = field?.setHasDescription;
 
@@ -186,18 +182,17 @@ const FieldDescription = ({
       id={id ?? field?.descriptionId}
       data-slot="field-description"
       className={cn(
-        'text-muted-foreground [&>a:hover]:text-foreground text-sm leading-normal font-normal [&>a]:underline [&>a]:underline-offset-4',
+        'text-muted-foreground [&>a:hover]:text-foreground text-sm leading-normal font-normal group-data-[disabled]/field:opacity-50 [&>a]:underline [&>a]:underline-offset-4',
         className,
       )}
       {...props}
     />
   );
 };
-FieldDescription.displayName = 'FieldDescription';
 
 type FieldErrorMessage = string | { message?: string } | undefined | null;
 
-interface FieldErrorProps extends React.HTMLAttributes<HTMLDivElement> {
+interface FieldErrorProps extends React.ComponentProps<'div'> {
   errors?: FieldErrorMessage[];
 }
 
@@ -209,14 +204,7 @@ function errorMessages(errors: FieldErrorMessage[] | undefined): string[] {
   return [...new Set(messages)];
 }
 
-const FieldError = ({
-  errors,
-  children,
-  className,
-  id,
-  ref,
-  ...props
-}: FieldErrorProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const FieldError = ({ errors, children, className, id, ref, ...props }: FieldErrorProps) => {
   const field = useFieldContext();
   const messages = errorMessages(errors);
   const hasContent = Boolean(children) || messages.length > 0;
@@ -254,13 +242,8 @@ const FieldError = ({
     </div>
   );
 };
-FieldError.displayName = 'FieldError';
 
-const FieldContent = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
+const FieldContent = ({ className, ref, ...props }: React.ComponentProps<'div'>) => (
   <div
     ref={ref}
     data-slot="field-content"
@@ -268,13 +251,8 @@ const FieldContent = ({
     {...props}
   />
 );
-FieldContent.displayName = 'FieldContent';
 
-const FieldTitle = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
+const FieldTitle = ({ className, ref, ...props }: React.ComponentProps<'div'>) => (
   <div
     ref={ref}
     data-slot="field-title"
@@ -282,15 +260,8 @@ const FieldTitle = ({
     {...props}
   />
 );
-FieldTitle.displayName = 'FieldTitle';
 
-const FieldSet = ({
-  className,
-  ref,
-  ...props
-}: React.FieldsetHTMLAttributes<HTMLFieldSetElement> & {
-  ref?: React.Ref<HTMLFieldSetElement>;
-}) => (
+const FieldSet = ({ className, ref, ...props }: React.ComponentProps<'fieldset'> & {}) => (
   <fieldset
     ref={ref}
     data-slot="field-set"
@@ -301,18 +272,12 @@ const FieldSet = ({
     {...props}
   />
 );
-FieldSet.displayName = 'FieldSet';
 
-interface FieldLegendProps extends React.HTMLAttributes<HTMLLegendElement> {
+interface FieldLegendProps extends React.ComponentProps<'legend'> {
   variant?: 'legend' | 'label';
 }
 
-const FieldLegend = ({
-  variant = 'legend',
-  className,
-  ref,
-  ...props
-}: FieldLegendProps & { ref?: React.Ref<HTMLLegendElement> }) => (
+const FieldLegend = ({ variant = 'legend', className, ref, ...props }: FieldLegendProps) => (
   <legend
     ref={ref}
     data-slot="field-legend"
@@ -321,13 +286,8 @@ const FieldLegend = ({
     {...props}
   />
 );
-FieldLegend.displayName = 'FieldLegend';
 
-const FieldGroup = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
+const FieldGroup = ({ className, ref, ...props }: React.ComponentProps<'div'>) => (
   <div
     ref={ref}
     data-slot="field-group"
@@ -338,14 +298,8 @@ const FieldGroup = ({
     {...props}
   />
 );
-FieldGroup.displayName = 'FieldGroup';
 
-const FieldSeparator = ({
-  children,
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
+const FieldSeparator = ({ children, className, ref, ...props }: React.ComponentProps<'div'>) => (
   <div
     ref={ref}
     data-slot="field-separator"
@@ -361,7 +315,6 @@ const FieldSeparator = ({
     )}
   </div>
 );
-FieldSeparator.displayName = 'FieldSeparator';
 
 const Field = Object.assign(FieldRoot, {
   Control: FieldControl,

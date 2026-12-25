@@ -1,6 +1,10 @@
 @import '@nachui/ui/globals.css';
 @source '../src';
 
+#storybook-root {
+  width: 100%;
+}
+
 :root {
   --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Bricolage Grotesque', var(--font-sans);

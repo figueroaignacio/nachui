@@ -14,7 +14,9 @@ const toggleVariants = cva(
       variant: {
         default: 'bg-transparent',
         outline:
-          'bg-secondary shadow-xs data-[state=off]:hover:bg-hover-layer data-[state=on]:bg-well data-[state=on]:shadow-none data-[state=on]:inset-shadow-sm',
+          'bg-card shadow-sm data-[state=off]:hover:bg-hover-layer data-[state=on]:bg-card data-[state=on]:bg-[linear-gradient(var(--selected),var(--selected))]',
+        secondary:
+          'bg-secondary shadow-xs data-[state=off]:hover:bg-hover-layer data-[state=on]:bg-secondary data-[state=on]:bg-[linear-gradient(var(--selected),var(--selected))]',
       },
       size: {
         sm: 'h-8 min-w-8 px-2',
@@ -23,9 +25,9 @@ const toggleVariants = cva(
       },
     },
     compoundVariants: [
-      { variant: 'outline', size: 'sm', className: 'px-1.5' },
-      { variant: 'outline', size: 'default', className: 'px-2' },
-      { variant: 'outline', size: 'lg', className: 'px-2.5' },
+      { variant: ['outline', 'secondary'], size: 'sm', className: 'px-1.5' },
+      { variant: ['outline', 'secondary'], size: 'default', className: 'px-2' },
+      { variant: ['outline', 'secondary'], size: 'lg', className: 'px-2.5' },
     ],
     defaultVariants: {
       variant: 'default',
@@ -37,14 +39,13 @@ const toggleVariants = cva(
 interface ToggleProps
   extends
     Omit<
-      React.ButtonHTMLAttributes<HTMLButtonElement>,
+      React.ComponentProps<'button'>,
       'onAnimationStart' | 'onDrag' | 'onDragEnd' | 'onDragStart'
     >,
     VariantProps<typeof toggleVariants> {
   pressed?: boolean;
   defaultPressed?: boolean;
   onPressedChange?: (pressed: boolean) => void;
-  ref?: React.Ref<HTMLButtonElement>;
 }
 
 const Toggle = ({
@@ -87,7 +88,5 @@ const Toggle = ({
     />
   );
 };
-Toggle.displayName = 'Toggle';
-
 export { Toggle, toggleVariants };
 export type { ToggleProps };

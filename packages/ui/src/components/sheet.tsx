@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom';
 import { cn } from '../lib/cn';
 import { focusFirst, lockPageScroll, trapFocus, useIsClient, useLayer } from '../lib/overlay';
 import { backdrop, reveal, slideVariants, springs, tap } from '../lib/motion';
-import { mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
+import { chain, mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -94,7 +94,7 @@ const SheetContext = React.createContext<SheetContextValue | null>(null);
 const useSheetContext = (): SheetContextValue => {
   const context = React.use(SheetContext);
   if (!context) {
-    throw new Error('Sheet components must be used within Sheet');
+    throw new Error('Sheet parts must be used within Sheet');
   }
   return context;
 };
@@ -106,7 +106,7 @@ interface SheetProps {
   onOpenChange?: (open: boolean) => void;
 }
 
-interface SheetTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface SheetTriggerProps extends React.ComponentProps<'button'> {
   asChild?: boolean;
 }
 
@@ -118,10 +118,10 @@ interface SheetContentProps extends Omit<HTMLMotionProps<'div'>, 'children'> {
   closeLabel?: string;
 }
 
-type SheetSectionProps = React.HTMLAttributes<HTMLDivElement>;
-type SheetTitleProps = React.HTMLAttributes<HTMLHeadingElement>;
-type SheetDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>;
-interface SheetCloseProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+type SheetSectionProps = React.ComponentProps<'div'>;
+type SheetTitleProps = React.ComponentProps<'h2'>;
+type SheetDescriptionProps = React.ComponentProps<'p'>;
+interface SheetCloseProps extends React.ComponentProps<'button'> {
   asChild?: boolean;
 }
 
@@ -155,13 +155,7 @@ const SheetRoot = ({
 
 SheetRoot.displayName = 'Sheet';
 
-const SheetTrigger = ({
-  asChild = false,
-  children,
-  onClick,
-  ref,
-  ...props
-}: SheetTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+const SheetTrigger = ({ asChild = false, children, onClick, ref, ...props }: SheetTriggerProps) => {
   const { open, setOpen, id } = useSheetContext();
   const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const composedRef = useComposedRef<HTMLButtonElement>(ref, slot?.props.ref);
@@ -172,10 +166,7 @@ const SheetTrigger = ({
     'aria-controls': `${id}-content`,
   };
 
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    onClick?.(event);
-    setOpen(true);
-  };
+  const handleClick = chain(onClick, () => setOpen(true));
 
   if (slot) {
     return React.cloneElement(slot, {
@@ -186,13 +177,18 @@ const SheetTrigger = ({
   }
 
   return (
-    <button ref={ref} type="button" onClick={handleClick} {...a11y} {...props}>
+    <button
+      data-slot="sheet-trigger"
+      ref={ref}
+      type="button"
+      onClick={handleClick}
+      {...a11y}
+      {...props}
+    >
       {children}
     </button>
   );
 };
-
-SheetTrigger.displayName = 'SheetTrigger';
 
 const SheetOverlay = ({ className }: { className?: string }) => {
   const { setOpen } = useSheetContext();
@@ -200,12 +196,13 @@ const SheetOverlay = ({ className }: { className?: string }) => {
 
   return (
     <motion.div
+      data-slot="sheet-overlay"
       variants={shouldReduceMotion ? reveal : backdrop}
       initial="hidden"
       animate="visible"
       exit="exit"
       style={OVERLAY_STYLE}
-      className={cn('bg-overlay fixed inset-0 z-500 backdrop-blur-xs', className)}
+      className={cn('bg-overlay fixed inset-0 z-500', className)}
       onClick={() => setOpen(false)}
     />
   );
@@ -220,7 +217,7 @@ const SheetContent = ({
   closeLabel = 'Close',
   ref,
   ...props
-}: SheetContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: SheetContentProps) => {
   const { open, setOpen, id, hasTitle, hasDescription } = useSheetContext();
   const mounted = useIsClient();
   const contentRef = React.useRef<HTMLDivElement>(null);
@@ -272,6 +269,7 @@ const SheetContent = ({
         <>
           <SheetOverlay />
           <motion.div
+            data-slot="sheet-content"
             ref={composedRef}
             id={`${id}-content`}
             role="dialog"
@@ -296,13 +294,14 @@ const SheetContent = ({
           >
             {showClose && (
               <motion.button
+                data-slot="sheet-close"
                 type="button"
                 aria-label={closeLabel}
                 onClick={() => setOpen(false)}
                 whileTap={shouldReduceMotion ? undefined : tap}
                 transition={springs.snappy}
                 className={cn(
-                  'text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring absolute z-10 rounded-full p-2 transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                  'text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring absolute z-10 inline-flex size-8 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:size-11',
                   CLOSE_TOP[side],
                   CLOSE_RIGHT[side],
                 )}
@@ -320,35 +319,32 @@ const SheetContent = ({
   return createPortal(sheet, document.body);
 };
 
-SheetContent.displayName = 'SheetContent';
-
-const SheetHeader = ({
-  className,
-  ref,
-  ...props
-}: SheetSectionProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  return <div ref={ref} className={cn('flex flex-col gap-1 p-6 pr-14', className)} {...props} />;
-};
-
-SheetHeader.displayName = 'SheetHeader';
-
-const SheetBody = ({
-  className,
-  ref,
-  ...props
-}: SheetSectionProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  return <div ref={ref} className={cn('flex-1 overflow-y-auto px-6 pb-6', className)} {...props} />;
-};
-
-SheetBody.displayName = 'SheetBody';
-
-const SheetFooter = ({
-  className,
-  ref,
-  ...props
-}: SheetSectionProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const SheetHeader = ({ className, ref, ...props }: SheetSectionProps) => {
   return (
     <div
+      data-slot="sheet-header"
+      ref={ref}
+      className={cn('flex flex-col gap-1 p-6 pr-14', className)}
+      {...props}
+    />
+  );
+};
+
+const SheetBody = ({ className, ref, ...props }: SheetSectionProps) => {
+  return (
+    <div
+      data-slot="sheet-body"
+      ref={ref}
+      className={cn('flex-1 overflow-y-auto px-6 pb-6', className)}
+      {...props}
+    />
+  );
+};
+
+const SheetFooter = ({ className, ref, ...props }: SheetSectionProps) => {
+  return (
+    <div
+      data-slot="sheet-footer"
       ref={ref}
       className={cn(
         'border-border mt-auto flex items-center justify-end gap-2 border-t px-6 py-4',
@@ -359,14 +355,7 @@ const SheetFooter = ({
   );
 };
 
-SheetFooter.displayName = 'SheetFooter';
-
-const SheetTitle = ({
-  className,
-  children,
-  ref,
-  ...props
-}: SheetTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => {
+const SheetTitle = ({ className, children, ref, ...props }: SheetTitleProps) => {
   const { id, setHasTitle } = useSheetContext();
 
   React.useEffect(() => {
@@ -376,6 +365,7 @@ const SheetTitle = ({
 
   return (
     <h2
+      data-slot="sheet-title"
       ref={ref}
       id={`${id}-title`}
       className={cn('text-lg leading-tight font-semibold tracking-tight', className)}
@@ -386,13 +376,7 @@ const SheetTitle = ({
   );
 };
 
-SheetTitle.displayName = 'SheetTitle';
-
-const SheetDescription = ({
-  className,
-  ref,
-  ...props
-}: SheetDescriptionProps & { ref?: React.Ref<HTMLParagraphElement> }) => {
+const SheetDescription = ({ className, ref, ...props }: SheetDescriptionProps) => {
   const { id, setHasDescription } = useSheetContext();
 
   React.useEffect(() => {
@@ -402,6 +386,7 @@ const SheetDescription = ({
 
   return (
     <p
+      data-slot="sheet-description"
       ref={ref}
       id={`${id}-description`}
       className={cn('text-muted-foreground text-sm', className)}
@@ -410,23 +395,12 @@ const SheetDescription = ({
   );
 };
 
-SheetDescription.displayName = 'SheetDescription';
-
-const SheetClose = ({
-  asChild = false,
-  children,
-  onClick,
-  ref,
-  ...props
-}: SheetCloseProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+const SheetClose = ({ asChild = false, children, onClick, ref, ...props }: SheetCloseProps) => {
   const { setOpen } = useSheetContext();
   const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const composedRef = useComposedRef<HTMLButtonElement>(ref, slot?.props.ref);
 
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    onClick?.(event);
-    setOpen(false);
-  };
+  const handleClick = chain(onClick, () => setOpen(false));
 
   if (slot) {
     return React.cloneElement(slot, {
@@ -436,13 +410,11 @@ const SheetClose = ({
   }
 
   return (
-    <button ref={ref} type="button" onClick={handleClick} {...props}>
+    <button data-slot="sheet-close" ref={ref} type="button" onClick={handleClick} {...props}>
       {children}
     </button>
   );
 };
-
-SheetClose.displayName = 'SheetClose';
 
 const Sheet = Object.assign(SheetRoot, {
   Trigger: SheetTrigger,

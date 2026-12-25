@@ -3,6 +3,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { cn } from '../lib/cn';
+import { useComposedRef } from '../lib/slot';
+import { useIsomorphicLayoutEffect } from '../lib/use-isomorphic-layout-effect';
 import { Label } from './label';
 
 const textareaVariants = cva(
@@ -41,53 +43,42 @@ interface TextareaProps extends Omit<React.ComponentProps<'textarea'>, 'size'> {
   showCount?: boolean;
 }
 
-const TextareaWrapper = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
-  <div ref={ref} className={cn('flex flex-col gap-1.5', className)} {...props} />
-);
-TextareaWrapper.displayName = 'TextareaWrapper';
-
-const TextareaDescription = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLSpanElement> & { ref?: React.Ref<HTMLSpanElement> }) => (
-  <span ref={ref} className={cn('text-muted-foreground text-xs', className)} {...props} />
-);
-TextareaDescription.displayName = 'TextareaDescription';
-
-const TextareaError = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLSpanElement> & { ref?: React.Ref<HTMLSpanElement> }) => (
-  <span
+const TextareaWrapper = ({ className, ref, ...props }: React.ComponentProps<'div'>) => (
+  <div
+    data-slot="textarea-wrapper"
     ref={ref}
-    aria-live="polite"
-    className={cn('text-destructive-text text-xs', !props.children && 'sr-only', className)}
+    className={cn('flex flex-col gap-2', className)}
     {...props}
   />
 );
-TextareaError.displayName = 'TextareaError';
 
-const TextareaCount = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLSpanElement> & { ref?: React.Ref<HTMLSpanElement> }) => (
+const TextareaDescription = ({ className, ref, ...props }: React.ComponentProps<'span'>) => (
   <span
+    data-slot="textarea-description"
+    ref={ref}
+    className={cn('text-muted-foreground text-sm leading-normal', className)}
+    {...props}
+  />
+);
+
+const TextareaError = ({ className, ref, ...props }: React.ComponentProps<'span'>) => (
+  <span
+    data-slot="textarea-error"
+    ref={ref}
+    aria-live="polite"
+    className={cn('text-destructive-text text-sm', !props.children && 'sr-only', className)}
+    {...props}
+  />
+);
+
+const TextareaCount = ({ className, ref, ...props }: React.ComponentProps<'span'>) => (
+  <span
+    data-slot="textarea-count"
     ref={ref}
     className={cn('text-muted-foreground ms-auto text-xs tabular-nums', className)}
     {...props}
   />
 );
-TextareaCount.displayName = 'TextareaCount';
-
-const useIsomorphicLayoutEffect =
-  typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
 
 function valueLength(value: unknown): number {
   if (typeof value === 'string') return value.length;
@@ -114,7 +105,7 @@ const TextareaRoot = ({
   onChange,
   'aria-describedby': ariaDescribedBy,
   ...props
-}: TextareaProps & { ref?: React.Ref<HTMLTextAreaElement> }) => {
+}: TextareaProps) => {
   const generatedId = React.useId();
   const textareaId = id ?? generatedId;
   const errorId = `${textareaId}-error`;
@@ -127,14 +118,7 @@ const TextareaRoot = ({
   );
   const length = value !== undefined ? valueLength(value) : uncontrolledLength;
 
-  const mergedRef = React.useCallback(
-    (node: HTMLTextAreaElement | null) => {
-      innerRef.current = node;
-      if (typeof ref === 'function') ref(node);
-      else if (ref) (ref as React.MutableRefObject<HTMLTextAreaElement | null>).current = node;
-    },
-    [ref],
-  );
+  const mergedRef = useComposedRef<HTMLTextAreaElement>(innerRef, ref);
 
   const fitToContent = React.useCallback(() => {
     const node = innerRef.current;
@@ -185,8 +169,11 @@ const TextareaRoot = ({
 
   return (
     <TextareaWrapper>
-      {label && <Label htmlFor={textareaId}>{label}</Label>}
-      {description && <TextareaDescription id={descriptionId}>{description}</TextareaDescription>}
+      {label && (
+        <Label htmlFor={textareaId} className={cn(error && 'text-destructive-text')}>
+          {label}
+        </Label>
+      )}
       <textarea
         ref={mergedRef}
         id={textareaId}
@@ -209,6 +196,7 @@ const TextareaRoot = ({
         }}
         {...props}
       />
+      {description && <TextareaDescription id={descriptionId}>{description}</TextareaDescription>}
       <div className={cn('flex items-start gap-3', !error && !showCount && 'sr-only')}>
         <TextareaError id={errorId}>{error}</TextareaError>
         {showCount && (

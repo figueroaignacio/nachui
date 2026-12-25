@@ -51,7 +51,5 @@ const Center = <E extends React.ElementType = 'div'>({
   );
 };
 
-Center.displayName = 'Center';
-
 export { Center, centerVariants };
 export type { CenterProps };

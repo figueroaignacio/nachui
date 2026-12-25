@@ -89,26 +89,26 @@ const TestResultsContext = React.createContext<TestResultsContextValue | null>(n
 const useTestResultsContext = (): TestResultsContextValue => {
   const context = React.use(TestResultsContext);
   if (!context) {
-    throw new Error('TestResults components must be used within TestResults');
+    throw new Error('TestResults parts must be used within TestResults');
   }
   return context;
 };
 
-interface TestResultsProps extends React.HTMLAttributes<HTMLDivElement> {
+interface TestResultsProps extends React.ComponentProps<'div'> {
   summary?: TestResultsSummaryValue;
 }
 
-interface TestResultsHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
+interface TestResultsHeaderProps extends React.ComponentProps<'div'> {
   duration?: React.ReactNode;
 }
 
-interface TestResultsSummaryProps extends React.HTMLAttributes<HTMLDListElement> {
+interface TestResultsSummaryProps extends React.ComponentProps<'dl'> {
   passedLabel?: string;
   failedLabel?: string;
   skippedLabel?: string;
 }
 
-interface TestResultsSuiteProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+interface TestResultsSuiteProps extends Omit<React.ComponentProps<'div'>, 'title'> {
   name: React.ReactNode;
   status?: TestStatus;
   defaultOpen?: boolean;
@@ -117,22 +117,16 @@ interface TestResultsSuiteProps extends Omit<React.HTMLAttributes<HTMLDivElement
   statusLabels?: Partial<TestStatusLabels>;
 }
 
-interface TestResultsTestProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>, 'title'> {
+interface TestResultsTestProps extends Omit<React.ComponentProps<'li'>, 'title'> {
   name: React.ReactNode;
   status?: TestStatus;
   duration?: React.ReactNode;
   statusLabels?: Partial<TestStatusLabels>;
 }
 
-type TestResultsErrorProps = React.HTMLAttributes<HTMLPreElement>;
+type TestResultsErrorProps = React.ComponentProps<'pre'>;
 
-const TestResultsRoot = ({
-  className,
-  summary,
-  children,
-  ref,
-  ...props
-}: TestResultsProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const TestResultsRoot = ({ className, summary, children, ref, ...props }: TestResultsProps) => {
   const value = React.useMemo<TestResultsContextValue>(() => ({ summary }), [summary]);
   const failed = (summary?.failed ?? 0) > 0;
 
@@ -162,7 +156,7 @@ const TestResultsHeader = ({
   children,
   ref,
   ...props
-}: TestResultsHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: TestResultsHeaderProps) => {
   return (
     <div
       ref={ref}
@@ -181,8 +175,6 @@ const TestResultsHeader = ({
   );
 };
 
-TestResultsHeader.displayName = 'TestResultsHeader';
-
 const TestResultsSummary = ({
   className,
   passedLabel = 'Passed',
@@ -190,7 +182,7 @@ const TestResultsSummary = ({
   skippedLabel = 'Skipped',
   ref,
   ...props
-}: TestResultsSummaryProps & { ref?: React.Ref<HTMLDListElement> }) => {
+}: TestResultsSummaryProps) => {
   const { summary } = useTestResultsContext();
   if (!summary) return null;
 
@@ -209,7 +201,12 @@ const TestResultsSummary = ({
 
   return (
     <div data-slot="test-results-summary" className="flex flex-col gap-2 px-3 pt-3">
-      <dl ref={ref} className={cn('grid grid-cols-3 gap-2', className)} {...props}>
+      <dl
+        data-slot="test-results-summary"
+        ref={ref}
+        className={cn('grid grid-cols-3 gap-2', className)}
+        {...props}
+      >
         {stats.map((stat) => (
           <div
             key={stat.key}
@@ -242,14 +239,7 @@ const TestResultsSummary = ({
   );
 };
 
-TestResultsSummary.displayName = 'TestResultsSummary';
-
-const TestResultsSuites = ({
-  className,
-  children,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
+const TestResultsSuites = ({ className, children, ref, ...props }: React.ComponentProps<'div'>) => {
   return (
     <div
       ref={ref}
@@ -262,8 +252,6 @@ const TestResultsSuites = ({
   );
 };
 
-TestResultsSuites.displayName = 'TestResultsSuites';
-
 const TestResultsSuite = ({
   className,
   name,
@@ -275,7 +263,7 @@ const TestResultsSuite = ({
   children,
   ref,
   ...props
-}: TestResultsSuiteProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: TestResultsSuiteProps) => {
   const [open, setOpen] = useControllableState({
     value: controlledOpen,
     defaultValue: defaultOpen ?? status === 'failed',
@@ -357,8 +345,6 @@ const TestResultsSuite = ({
   );
 };
 
-TestResultsSuite.displayName = 'TestResultsSuite';
-
 const TestResultsTest = ({
   className,
   name,
@@ -368,7 +354,7 @@ const TestResultsTest = ({
   children,
   ref,
   ...props
-}: TestResultsTestProps & { ref?: React.Ref<HTMLLIElement> }) => {
+}: TestResultsTestProps) => {
   const StatusIcon = STATUS_ICON[status];
   const statusChanged = useChanged(status);
   const statusLabel = statusLabels?.[status] ?? DEFAULT_STATUS_LABELS[status];
@@ -411,14 +397,7 @@ const TestResultsTest = ({
   );
 };
 
-TestResultsTest.displayName = 'TestResultsTest';
-
-const TestResultsError = ({
-  className,
-  children,
-  ref,
-  ...props
-}: TestResultsErrorProps & { ref?: React.Ref<HTMLPreElement> }) => {
+const TestResultsError = ({ className, children, ref, ...props }: TestResultsErrorProps) => {
   return (
     <pre
       ref={ref}
@@ -433,8 +412,6 @@ const TestResultsError = ({
     </pre>
   );
 };
-
-TestResultsError.displayName = 'TestResultsError';
 
 const TestResults = Object.assign(TestResultsRoot, {
   Header: TestResultsHeader,

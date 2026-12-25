@@ -26,7 +26,7 @@ describe('Banner', () => {
 
   it('does not use the alert role for static banners, even urgent ones', () => {
     render(
-      <Banner variant="danger" label="Billing problem">
+      <Banner variant="destructive" label="Billing problem">
         <Banner.Content>
           <Banner.Title>Error</Banner.Title>
         </Banner.Content>

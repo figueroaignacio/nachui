@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { cn } from '../lib/cn';
 
-type LabelProps = React.LabelHTMLAttributes<HTMLLabelElement> & {
+type LabelProps = React.ComponentProps<'label'> & {
   ref?: React.Ref<HTMLLabelElement>;
   required?: boolean;
   optional?: boolean;
@@ -53,8 +53,6 @@ function Label({
     </div>
   );
 }
-
-Label.displayName = 'Label';
 
 export { Label };
 export type { LabelProps };

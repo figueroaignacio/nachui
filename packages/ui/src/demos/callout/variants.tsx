@@ -22,7 +22,7 @@ const variants = [
     content: 'Button no longer forwards asChild. Wrap the child in Slot before you upgrade.',
   },
   {
-    variant: 'danger' as const,
+    variant: 'destructive' as const,
     title: 'This cannot be undone',
     content: 'Deleting a project removes its deploys, environment variables, and request logs.',
   },

@@ -1,18 +1,13 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
-import { springs } from '../lib/motion';
+import { FloatingPortal, useFloating } from '../lib/floating';
+import { floatingOrigin, floatingVariants, reveal } from '../lib/motion';
 import { useLayer } from '../lib/overlay';
+import { useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
-
-const PANEL_INITIAL = { opacity: 0, y: 6, scale: 0.98 } as const;
-const PANEL_ANIMATE = { opacity: 1, y: 0, scale: 1 } as const;
-const PANEL_EXIT = { opacity: 0, y: 4, scale: 0.98 } as const;
-const REDUCED_INITIAL = { opacity: 0 } as const;
-const REDUCED_ANIMATE = { opacity: 1 } as const;
-const REDUCED_TRANSITION = { duration: 0.1 } as const;
 
 const RADIUS = 7;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
@@ -31,6 +26,7 @@ interface ContextContextValue {
   setOpen: (open: boolean) => void;
   toggle: () => void;
   id: string;
+  rootRef: React.RefObject<HTMLDivElement | null>;
   contentRef: React.RefObject<HTMLDivElement | null>;
 }
 
@@ -39,40 +35,32 @@ const ContextContext = React.createContext<ContextContextValue | null>(null);
 const useContextMeter = (): ContextContextValue => {
   const context = React.use(ContextContext);
   if (!context) {
-    throw new Error('Context components must be used within Context');
+    throw new Error('Context parts must be used within Context');
   }
   return context;
 };
 
-interface ContextProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ContextProps extends React.ComponentProps<'div'> {
   maxTokens: number;
   usedTokens: number;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
 
-type ContextTriggerProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
+type ContextTriggerProps = React.ComponentProps<'button'>;
 
-type MotionSafeProps<T> = Omit<
-  React.HTMLAttributes<T>,
-  | 'onDrag'
-  | 'onDragStart'
-  | 'onDragEnd'
-  | 'onAnimationStart'
-  | 'onAnimationEnd'
-  | 'onAnimationIteration'
->;
-
-interface ContextContentProps extends MotionSafeProps<HTMLDivElement> {
+interface ContextContentProps extends HTMLMotionProps<'div'> {
   side?: 'top' | 'bottom';
   align?: 'start' | 'center' | 'end';
+  sideOffset?: number;
+  children?: React.ReactNode;
 }
 
-type ContextHeaderProps = React.HTMLAttributes<HTMLDivElement>;
-type ContextBodyProps = React.HTMLAttributes<HTMLDivElement>;
-type ContextFooterProps = React.HTMLAttributes<HTMLDivElement>;
+type ContextHeaderProps = React.ComponentProps<'div'>;
+type ContextBodyProps = React.ComponentProps<'div'>;
+type ContextFooterProps = React.ComponentProps<'div'>;
 
-interface ContextUsageProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ContextUsageProps extends React.ComponentProps<'div'> {
   label: React.ReactNode;
   tokens?: number;
   tone?: 'default' | 'muted' | 'success' | 'info' | 'warning';
@@ -99,13 +87,14 @@ const ContextRoot = ({
   children,
   ref,
   ...props
-}: ContextProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ContextProps) => {
   const [open, setOpen] = useControllableState({
     value: controlledOpen,
     defaultValue: false,
     onChange: onOpenChange,
   });
   const id = React.useId();
+  const rootRef = React.useRef<HTMLDivElement | null>(null);
   const contentRef = React.useRef<HTMLDivElement | null>(null);
   const layer = useLayer(open, false, contentRef);
 
@@ -140,18 +129,21 @@ const ContextRoot = ({
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open, setOpen, layer]);
 
+  const setRootRef = useComposedRef<HTMLDivElement>(rootRef, ref);
+
   const safeMax = maxTokens > 0 ? maxTokens : 1;
   const percent = Math.min(Math.max(usedTokens / safeMax, 0), 1);
 
   const value = React.useMemo<ContextContextValue>(
-    () => ({ maxTokens, usedTokens, percent, open, setOpen, toggle, id, contentRef }),
+    () => ({ maxTokens, usedTokens, percent, open, setOpen, toggle, id, rootRef, contentRef }),
     [maxTokens, usedTokens, percent, open, setOpen, toggle, id],
   );
 
   return (
     <ContextContext value={value}>
       <div
-        ref={ref}
+        data-slot="context"
+        ref={setRootRef}
         data-state={open ? 'open' : 'closed'}
         onPointerEnter={(event) => {
           onPointerEnter?.(event);
@@ -167,7 +159,9 @@ const ContextRoot = ({
         }}
         onBlur={(event) => {
           onBlur?.(event);
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) dismiss();
+          const next = event.relatedTarget as Node | null;
+          if (event.currentTarget.contains(next) || contentRef.current?.contains(next)) return;
+          dismiss();
         }}
         className={cn('relative inline-flex', className)}
         {...props}
@@ -180,18 +174,13 @@ const ContextRoot = ({
 
 ContextRoot.displayName = 'Context';
 
-const ContextTrigger = ({
-  className,
-  children,
-  onClick,
-  ref,
-  ...props
-}: ContextTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+const ContextTrigger = ({ className, children, onClick, ref, ...props }: ContextTriggerProps) => {
   const { percent, open, toggle, id, usedTokens, maxTokens } = useContextMeter();
   const rounded = Math.round(percent * 100);
 
   return (
     <button
+      data-slot="context-trigger"
       ref={ref}
       type="button"
       id={`${id}-trigger`}
@@ -233,70 +222,76 @@ const ContextTrigger = ({
   );
 };
 
-ContextTrigger.displayName = 'ContextTrigger';
-
-const ContextContent = ({
+const ContextPanel = ({
   className,
-  side = 'bottom',
+  side: preferredSide = 'bottom',
   align = 'start',
+  sideOffset = 8,
+  style,
   children,
   ref,
   ...props
-}: ContextContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  const { open, id, contentRef } = useContextMeter();
+}: ContextContentProps) => {
+  const { id, rootRef, contentRef } = useContextMeter();
   const shouldReduceMotion = useReducedMotion();
+  const floating = useFloating({
+    open: true,
+    anchorRef: rootRef,
+    floatingRef: contentRef,
+    side: preferredSide,
+    align,
+    sideOffset,
+  });
+  const side = floating.side;
 
-  const setRefs = React.useCallback(
-    (node: HTMLDivElement | null) => {
-      contentRef.current = node;
-      if (typeof ref === 'function') ref(node);
-      else if (ref) ref.current = node;
-    },
-    [contentRef, ref],
-  );
+  const setRefs = useComposedRef<HTMLDivElement>(contentRef, ref);
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          ref={setRefs}
-          id={`${id}-content`}
-          initial={shouldReduceMotion ? REDUCED_INITIAL : PANEL_INITIAL}
-          animate={shouldReduceMotion ? REDUCED_ANIMATE : PANEL_ANIMATE}
-          exit={shouldReduceMotion ? REDUCED_INITIAL : PANEL_EXIT}
-          transition={shouldReduceMotion ? REDUCED_TRANSITION : springs.smooth}
-          className={cn(
-            'bg-popover text-popover-foreground absolute z-50 w-64 rounded-md p-3 shadow-md',
-            'before:absolute before:inset-x-0 before:h-2 before:content-[""]',
-            side === 'bottom'
-              ? 'top-full mt-2 before:bottom-full'
-              : 'bottom-full mb-2 before:top-full',
-            align === 'start' && 'start-0',
-            align === 'center' && 'left-1/2 -translate-x-1/2',
-            align === 'end' && 'end-0',
-            className,
-          )}
-          {...props}
-        >
-          {children}
-        </motion.div>
+    <motion.div
+      ref={setRefs}
+      id={`${id}-content`}
+      data-slot="context-content"
+      data-side={side}
+      data-align={align}
+      variants={shouldReduceMotion ? reveal : floatingVariants[side]}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      style={{ ...style, ...floating.style }}
+      className={cn(
+        'bg-popover text-popover-foreground z-500 w-64 max-w-[calc(100vw-2rem)] rounded-md p-4 shadow-md',
+        'before:absolute before:inset-x-0 before:h-2 before:content-[""]',
+        side === 'top' ? 'before:top-full' : 'before:bottom-full',
+        floatingOrigin[side],
+        className,
       )}
-    </AnimatePresence>
+      {...props}
+    >
+      {children}
+    </motion.div>
   );
 };
 
-ContextContent.displayName = 'ContextContent';
+const ContextContent = (props: ContextContentProps) => {
+  const { open } = useContextMeter();
 
-const ContextHeader = ({
-  className,
-  children,
-  ref,
-  ...props
-}: ContextHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
+  return (
+    <FloatingPortal>
+      <AnimatePresence>{open && <ContextPanel {...props} />}</AnimatePresence>
+    </FloatingPortal>
+  );
+};
+
+const ContextHeader = ({ className, children, ref, ...props }: ContextHeaderProps) => {
   const { usedTokens, maxTokens, percent } = useContextMeter();
 
   return (
-    <div ref={ref} className={cn('flex flex-col gap-2', className)} {...props}>
+    <div
+      data-slot="context-header"
+      ref={ref}
+      className={cn('flex flex-col gap-2', className)}
+      {...props}
+    >
       {children ?? (
         <>
           <div className="flex items-baseline justify-between gap-2">
@@ -319,25 +314,21 @@ const ContextHeader = ({
   );
 };
 
-ContextHeader.displayName = 'ContextHeader';
-
-const ContextBody = ({
-  className,
-  ref,
-  ...props
-}: ContextBodyProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  return <div ref={ref} className={cn('mt-3 flex flex-col gap-1.5', className)} {...props} />;
-};
-
-ContextBody.displayName = 'ContextBody';
-
-const ContextFooter = ({
-  className,
-  ref,
-  ...props
-}: ContextFooterProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const ContextBody = ({ className, ref, ...props }: ContextBodyProps) => {
   return (
     <div
+      data-slot="context-body"
+      ref={ref}
+      className={cn('mt-3 flex flex-col gap-1.5', className)}
+      {...props}
+    />
+  );
+};
+
+const ContextFooter = ({ className, ref, ...props }: ContextFooterProps) => {
+  return (
+    <div
+      data-slot="context-footer"
       ref={ref}
       className={cn(
         'border-border text-muted-foreground mt-3 border-t pt-2 text-[11px]',
@@ -348,8 +339,6 @@ const ContextFooter = ({
   );
 };
 
-ContextFooter.displayName = 'ContextFooter';
-
 const ContextUsage = ({
   className,
   label,
@@ -358,9 +347,10 @@ const ContextUsage = ({
   children,
   ref,
   ...props
-}: ContextUsageProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ContextUsageProps) => {
   return (
     <div
+      data-slot="context-usage"
       ref={ref}
       className={cn('flex items-center justify-between gap-2 text-xs', className)}
       {...props}
@@ -382,8 +372,6 @@ const ContextUsage = ({
     </div>
   );
 };
-
-ContextUsage.displayName = 'ContextUsage';
 
 const Context = Object.assign(ContextRoot, {
   Trigger: ContextTrigger,

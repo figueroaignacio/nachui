@@ -129,14 +129,21 @@ const ButtonRoot = ({
       {...props}
     >
       <motion.span
-        className="flex items-center gap-2"
+        className="flex w-full min-w-0 items-center [justify-content:inherit] gap-[inherit]"
         variants={shouldReduceMotion ? REDUCED_SWAP_VARIANTS : CONTENT_VARIANTS}
         initial={false}
         animate={loading ? 'exit' : 'animate'}
         transition={SWAP_TRANSITION}
       >
         {leftIcon ? <span className="shrink-0">{leftIcon}</span> : null}
-        <span>{children}</span>
+        <span
+          className={cn(
+            'flex min-w-0 items-center [justify-content:inherit] gap-[inherit]',
+            !leftIcon && !rightIcon && 'w-full',
+          )}
+        >
+          {children}
+        </span>
         {rightIcon ? <span className="shrink-0">{rightIcon}</span> : null}
       </motion.span>
       <AnimatePresence initial={false}>
@@ -163,11 +170,10 @@ const ButtonRoot = ({
 
 ButtonRoot.displayName = 'Button';
 
-interface ButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ButtonGroupProps extends React.ComponentProps<'div'> {
   children: React.ReactNode;
   orientation?: 'horizontal' | 'vertical';
   attached?: boolean;
-  ref?: React.Ref<HTMLDivElement>;
 }
 
 const ButtonGroup = ({
@@ -180,6 +186,7 @@ const ButtonGroup = ({
 }: ButtonGroupProps) => {
   return (
     <div
+      data-slot="button-group"
       ref={ref}
       role="group"
       className={cn(
@@ -198,8 +205,6 @@ const ButtonGroup = ({
     </div>
   );
 };
-
-ButtonGroup.displayName = 'ButtonGroup';
 
 const Button = Object.assign(ButtonRoot, {
   Group: ButtonGroup,

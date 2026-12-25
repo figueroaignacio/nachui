@@ -3,13 +3,14 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { cn } from '../lib/cn';
+import { useComposedRef } from '../lib/slot';
 
 const avatarVariants = cva('relative flex shrink-0 overflow-hidden rounded-full', {
   variants: {
     size: {
-      sm: 'h-8 w-8',
-      md: 'h-10 w-10',
-      lg: 'h-12 w-12',
+      sm: 'size-8 text-[11px]',
+      md: 'size-10 text-sm',
+      lg: 'size-12 text-base',
     },
   },
   defaultVariants: {
@@ -26,12 +27,12 @@ const AvatarContext = React.createContext<AvatarContextValue | null>(null);
 
 function useAvatarContext() {
   const context = React.use(AvatarContext);
-  if (!context) throw new Error('Avatar components must be used within Avatar');
+  if (!context) throw new Error('Avatar parts must be used within Avatar');
   return context;
 }
 
 export interface AvatarProps
-  extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof avatarVariants> {}
+  extends React.ComponentProps<'span'>, VariantProps<typeof avatarVariants> {}
 
 const AvatarRoot = ({ className, size, ...props }: AvatarProps) => {
   const [status, setStatus] = React.useState<'loading' | 'loaded' | 'error'>('loading');
@@ -39,13 +40,13 @@ const AvatarRoot = ({ className, size, ...props }: AvatarProps) => {
 
   return (
     <AvatarContext value={contextValue}>
-      <span className={cn(avatarVariants({ size }), className)} {...props} />
+      <span data-slot="avatar" className={cn(avatarVariants({ size }), className)} {...props} />
     </AvatarContext>
   );
 };
 AvatarRoot.displayName = 'Avatar';
 
-export interface AvatarImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
+export interface AvatarImageProps extends React.ComponentProps<'img'> {
   onLoadingStatusChange?: (status: 'loaded' | 'error') => void;
 }
 
@@ -55,10 +56,12 @@ const AvatarImage = ({
   onLoad,
   onError,
   onLoadingStatusChange,
+  ref,
   ...props
 }: AvatarImageProps) => {
   const { status, setStatus } = useAvatarContext();
   const imgRef = React.useRef<HTMLImageElement>(null);
+  const setImage = useComposedRef<HTMLImageElement>(imgRef, ref);
   const onLoadingStatusChangeRef = React.useRef(onLoadingStatusChange);
 
   React.useEffect(() => {
@@ -84,7 +87,8 @@ const AvatarImage = ({
 
   return (
     <img
-      ref={imgRef}
+      data-slot="avatar-image"
+      ref={setImage}
       src={src}
       alt=""
       data-status={status}
@@ -103,30 +107,29 @@ const AvatarImage = ({
     />
   );
 };
-AvatarImage.displayName = 'AvatarImage';
 
-const AvatarFallback = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => {
+const AvatarFallback = ({ className, ...props }: React.ComponentProps<'span'>) => {
   const { status } = useAvatarContext();
   if (status === 'loaded') return null;
   return (
     <span
+      data-slot="avatar-fallback"
       className={cn(
-        'bg-muted flex h-full w-full items-center justify-center rounded-full text-sm font-medium shadow-xs',
+        'bg-muted flex h-full w-full items-center justify-center rounded-full font-medium shadow-xs',
         className,
       )}
       {...props}
     />
   );
 };
-AvatarFallback.displayName = 'AvatarFallback';
 
-const AvatarGroup = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
+const AvatarGroup = ({ className, ...props }: React.ComponentProps<'div'>) => (
   <div
-    className={cn('*:ring-background flex items-center -space-x-2 *:ring-2', className)}
+    data-slot="avatar-group"
+    className={cn('*:ring-background flex items-center -space-x-1.5 *:ring-2', className)}
     {...props}
   />
 );
-AvatarGroup.displayName = 'AvatarGroup';
 
 const Avatar = Object.assign(AvatarRoot, {
   Image: AvatarImage,

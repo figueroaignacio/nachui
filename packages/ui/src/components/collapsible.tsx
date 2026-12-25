@@ -4,8 +4,8 @@ import { cva } from 'class-variance-authority';
 import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
-import { collapse, collapseInner, springs, still, tap } from '../lib/motion';
-import { assignRef } from '../lib/overlay';
+import { collapse, collapseInner, collapseStill, springs, still, tap } from '../lib/motion';
+import { chain, mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -34,15 +34,11 @@ function ChevronDownIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
 
 const COLLAPSIBLE_CONTENT_STYLE = { willChange: 'height, opacity' } as const;
 
-const REDUCED_COLLAPSE = {
-  closed: { height: 0, opacity: 0, transition: still },
-  open: { height: 'auto', opacity: 1, transition: still },
-} as const;
-
 const collapsibleVariants = cva('', {
   variants: {
     variant: {
       default: 'rounded-lg',
+      secondary: 'bg-secondary rounded-lg shadow-xs',
       bordered: 'bg-secondary rounded-lg shadow-xs',
       card: 'rounded-lg bg-card shadow-sm',
     },
@@ -63,6 +59,7 @@ const collapsibleTriggerVariants = cva(
     variants: {
       variant: {
         default: 'hover:opacity-80',
+        secondary: 'p-4 hover:bg-hover',
         bordered: 'p-4 hover:bg-hover',
         card: 'p-4 hover:bg-hover',
       },
@@ -77,6 +74,7 @@ const collapsibleContentVariants = cva('overflow-hidden', {
   variants: {
     variant: {
       default: '',
+      secondary: 'px-4 pb-4',
       bordered: 'px-4 pb-4',
       card: 'px-4 pb-4',
     },
@@ -90,16 +88,16 @@ interface CollapsibleContextValue {
   isOpen: boolean;
   setIsOpen: (open: boolean) => void;
   disabled?: boolean;
-  variant?: 'default' | 'bordered' | 'card';
+  variant?: 'default' | 'secondary' | 'card' | 'bordered';
   id: string;
 }
 
-interface CollapsibleProps extends React.HTMLAttributes<HTMLDivElement> {
+interface CollapsibleProps extends React.ComponentProps<'div'> {
   defaultOpen?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   disabled?: boolean;
-  variant?: 'default' | 'bordered' | 'card';
+  variant?: 'default' | 'secondary' | 'card' | 'bordered';
 }
 
 interface CollapsibleTriggerProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
@@ -120,7 +118,7 @@ const CollapsibleContext = React.createContext<CollapsibleContextValue | null>(n
 const useCollapsibleContext = (): CollapsibleContextValue => {
   const context = React.use(CollapsibleContext);
   if (!context) {
-    throw new Error('Collapsible components must be used within Collapsible');
+    throw new Error('Collapsible parts must be used within Collapsible');
   }
   return context;
 };
@@ -135,7 +133,7 @@ const CollapsibleRoot = ({
   children,
   ref,
   ...props
-}: CollapsibleProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: CollapsibleProps) => {
   const [isOpen, setOpen] = useControllableState({
     value: controlledOpen,
     defaultValue: defaultOpen,
@@ -159,6 +157,7 @@ const CollapsibleRoot = ({
   return (
     <CollapsibleContext value={contextValue}>
       <div
+        data-slot="collapsible"
         ref={ref}
         data-state={isOpen ? 'open' : 'closed'}
         data-disabled={disabled ? '' : undefined}
@@ -183,52 +182,38 @@ const CollapsibleTrigger = ({
   onClick,
   ref,
   ...props
-}: CollapsibleTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: CollapsibleTriggerProps) => {
   const { isOpen, setIsOpen, disabled, variant, id } = useCollapsibleContext();
   const shouldReduceMotion = useReducedMotion();
 
-  const handleClick = React.useCallback(
-    (e: React.MouseEvent<HTMLButtonElement>) => {
-      if (!disabled) {
-        setIsOpen(!isOpen);
-        onClick?.(e);
-      }
-    },
-    [disabled, isOpen, setIsOpen, onClick],
-  );
-
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
+  const setSlot = useComposedRef<HTMLButtonElement>(ref, slot?.props.ref);
+  const handleClick = chain(onClick, () => setIsOpen(!isOpen));
   const chevron = chevronIcon ?? <ChevronDownIcon className="h-4 w-4 shrink-0" size={16} />;
 
-  if (asChild && React.isValidElement<React.ButtonHTMLAttributes<HTMLElement>>(children)) {
-    const childProps = children.props as React.ButtonHTMLAttributes<HTMLElement> & {
-      ref?: React.Ref<HTMLElement>;
-    };
-    const childOnClick = childProps.onClick;
-    const childRef = childProps.ref;
-    return React.cloneElement(children, {
-      ref:
-        ref || childRef
-          ? (node: HTMLButtonElement | null) => {
-              assignRef(ref, node);
-              assignRef(childRef, node);
-            }
-          : undefined,
-      type: childProps.type ?? (children.type === 'button' ? 'button' : undefined),
-      id: childProps.id ?? `${id}-trigger`,
-      onClick: (e: React.MouseEvent<HTMLElement>) => {
-        childOnClick?.(e);
-        if (e.defaultPrevented) return;
-        handleClick(e as React.MouseEvent<HTMLButtonElement>);
-      },
+  if (slot) {
+    return React.cloneElement(slot, {
+      ...mergeSlotProps(
+        {
+          id: `${id}-trigger`,
+          type: slot.type === 'button' ? 'button' : undefined,
+          ...props,
+          className,
+          onClick: handleClick,
+        },
+        slot.props,
+      ),
       'data-state': isOpen ? 'open' : 'closed',
       'aria-expanded': isOpen,
       'aria-controls': `${id}-content`,
       disabled,
-    } as React.ButtonHTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLButtonElement> });
+      ref: setSlot,
+    });
   }
 
   return (
     <motion.button
+      data-slot="collapsible-trigger"
       ref={ref}
       type="button"
       id={`${id}-trigger`}
@@ -267,8 +252,6 @@ const CollapsibleTrigger = ({
   );
 };
 
-CollapsibleTrigger.displayName = 'CollapsibleTrigger';
-
 const CollapsibleContent = ({
   className,
   forceMount = false,
@@ -276,7 +259,7 @@ const CollapsibleContent = ({
   onAnimationComplete,
   ref,
   ...props
-}: CollapsibleContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: CollapsibleContentProps) => {
   const { isOpen, variant, id } = useCollapsibleContext();
   const shouldReduceMotion = useReducedMotion();
   const [closeSettled, setCloseSettled] = React.useState(!isOpen);
@@ -288,6 +271,7 @@ const CollapsibleContent = ({
     <AnimatePresence initial={false} mode="sync">
       {(isOpen || forceMount) && (
         <motion.div
+          data-slot="collapsible-content"
           ref={ref}
           id={`${id}-content`}
           role="region"
@@ -295,7 +279,7 @@ const CollapsibleContent = ({
           data-state={state}
           hidden={forceMount && !isOpen && closeSettled ? true : undefined}
           inert={!isOpen || undefined}
-          variants={shouldReduceMotion ? REDUCED_COLLAPSE : collapse}
+          variants={shouldReduceMotion ? collapseStill : collapse}
           initial="closed"
           animate={state}
           exit="closed"
@@ -320,8 +304,6 @@ const CollapsibleContent = ({
     </AnimatePresence>
   );
 };
-
-CollapsibleContent.displayName = 'CollapsibleContent';
 
 const Collapsible = Object.assign(CollapsibleRoot, {
   Trigger: CollapsibleTrigger,

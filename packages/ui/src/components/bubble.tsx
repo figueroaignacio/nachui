@@ -61,27 +61,27 @@ const bubbleGroupVariants = cva('flex w-full flex-col gap-1', {
   },
 });
 
-interface BubbleProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof bubbleVariants> {}
+type BubbleProps = React.ComponentProps<'div'> & VariantProps<typeof bubbleVariants>;
 
-interface BubbleContentProps extends React.HTMLAttributes<HTMLDivElement> {
+interface BubbleContentProps extends React.ComponentProps<'div'> {
   asChild?: boolean;
 }
 
 interface BubbleReactionsProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof bubbleReactionsVariants> {}
+  extends React.ComponentProps<'div'>, VariantProps<typeof bubbleReactionsVariants> {}
 
 interface BubbleGroupProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof bubbleGroupVariants> {}
+  extends React.ComponentProps<'div'>, VariantProps<typeof bubbleGroupVariants> {}
 
-const BubbleRoot = ({
-  className,
-  variant,
-  align,
-  ref,
-  ...props
-}: BubbleProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  return <div ref={ref} className={cn(bubbleVariants({ variant, align }), className)} {...props} />;
+const BubbleRoot = ({ className, variant, align, ref, ...props }: BubbleProps) => {
+  return (
+    <div
+      data-slot="bubble"
+      ref={ref}
+      className={cn(bubbleVariants({ variant, align }), className)}
+      {...props}
+    />
+  );
 };
 
 BubbleRoot.displayName = 'Bubble';
@@ -92,7 +92,7 @@ const BubbleContent = ({
   children,
   ref,
   ...props
-}: BubbleContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: BubbleContentProps) => {
   const contentClassName = cn(
     'px-3.5 py-2 leading-relaxed break-words whitespace-pre-wrap',
     className,
@@ -114,38 +114,33 @@ const BubbleContent = ({
   }
 
   return (
-    <div ref={ref} className={contentClassName} {...props}>
+    <div data-slot="bubble-content" ref={ref} className={contentClassName} {...props}>
       {children}
     </div>
   );
 };
 
-BubbleContent.displayName = 'BubbleContent';
-
-const BubbleReactions = ({
-  className,
-  side,
-  align,
-  ref,
-  ...props
-}: BubbleReactionsProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const BubbleReactions = ({ className, side, align, ref, ...props }: BubbleReactionsProps) => {
   return (
-    <div ref={ref} className={cn(bubbleReactionsVariants({ side, align }), className)} {...props} />
+    <div
+      data-slot="bubble-reactions"
+      ref={ref}
+      className={cn(bubbleReactionsVariants({ side, align }), className)}
+      {...props}
+    />
   );
 };
 
-BubbleReactions.displayName = 'BubbleReactions';
-
-const BubbleGroup = ({
-  className,
-  align,
-  ref,
-  ...props
-}: BubbleGroupProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  return <div ref={ref} className={cn(bubbleGroupVariants({ align }), className)} {...props} />;
+const BubbleGroup = ({ className, align, ref, ...props }: BubbleGroupProps) => {
+  return (
+    <div
+      data-slot="bubble-group"
+      ref={ref}
+      className={cn(bubbleGroupVariants({ align }), className)}
+      {...props}
+    />
+  );
 };
-
-BubbleGroup.displayName = 'BubbleGroup';
 
 const Bubble = Object.assign(BubbleRoot, {
   Content: BubbleContent,

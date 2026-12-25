@@ -433,7 +433,7 @@ const FileUploadItemContext = React.createContext<FileWithPreview | null>(null);
 
 function useFileUploadContext(): UseFileUploadReturn {
   const context = React.use(FileUploadContext);
-  if (!context) throw new Error('FileUpload components must be used within FileUpload');
+  if (!context) throw new Error('FileUpload parts must be used within FileUpload');
   return context;
 }
 
@@ -444,7 +444,7 @@ function useFileUploadItemContext(): FileWithPreview {
 }
 
 interface FileUploadProps
-  extends UseFileUploadOptions, Omit<React.HTMLAttributes<HTMLDivElement>, 'onError'> {
+  extends UseFileUploadOptions, Omit<React.ComponentProps<'div'>, 'onError'> {
   name?: string;
   getStatusLabel?: (count: number) => string;
 }
@@ -465,7 +465,7 @@ const FileUploadRoot = ({
   children,
   ref,
   ...props
-}: FileUploadProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: FileUploadProps) => {
   const upload = useFileUpload({
     accept,
     multiple,
@@ -510,7 +510,7 @@ const FileUploadRoot = ({
 
 FileUploadRoot.displayName = 'FileUpload';
 
-type FileUploadDropzoneProps = React.HTMLAttributes<HTMLDivElement>;
+type FileUploadDropzoneProps = React.ComponentProps<'div'>;
 
 const FileUploadDropzone = ({
   className,
@@ -518,7 +518,7 @@ const FileUploadDropzone = ({
   onKeyDown,
   ref,
   ...props
-}: FileUploadDropzoneProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: FileUploadDropzoneProps) => {
   const { disabled, isDragging, openFileDialog, getDropzoneProps } = useFileUploadContext();
 
   return (
@@ -555,9 +555,7 @@ const FileUploadDropzone = ({
   );
 };
 
-FileUploadDropzone.displayName = 'FileUploadDropzone';
-
-type FileUploadTriggerProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
+type FileUploadTriggerProps = React.ComponentProps<'button'>;
 
 const FileUploadTrigger = ({
   className,
@@ -565,7 +563,7 @@ const FileUploadTrigger = ({
   disabled: disabledProp,
   ref,
   ...props
-}: FileUploadTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: FileUploadTriggerProps) => {
   const { disabled, openFileDialog } = useFileUploadContext();
 
   return (
@@ -587,18 +585,11 @@ const FileUploadTrigger = ({
   );
 };
 
-FileUploadTrigger.displayName = 'FileUploadTrigger';
-
-interface FileUploadListProps extends Omit<React.HTMLAttributes<HTMLUListElement>, 'children'> {
+interface FileUploadListProps extends Omit<React.ComponentProps<'ul'>, 'children'> {
   children?: React.ReactNode | ((file: FileWithPreview) => React.ReactNode);
 }
 
-const FileUploadList = ({
-  className,
-  children,
-  ref,
-  ...props
-}: FileUploadListProps & { ref?: React.Ref<HTMLUListElement> }) => {
+const FileUploadList = ({ className, children, ref, ...props }: FileUploadListProps) => {
   const { files } = useFileUploadContext();
 
   if (files.length === 0) return null;
@@ -624,19 +615,11 @@ const FileUploadList = ({
   );
 };
 
-FileUploadList.displayName = 'FileUploadList';
-
-interface FileUploadItemProps extends React.LiHTMLAttributes<HTMLLIElement> {
+interface FileUploadItemProps extends React.ComponentProps<'li'> {
   file: FileWithPreview;
 }
 
-const FileUploadItem = ({
-  file,
-  className,
-  children,
-  ref,
-  ...props
-}: FileUploadItemProps & { ref?: React.Ref<HTMLLIElement> }) => {
+const FileUploadItem = ({ file, className, children, ref, ...props }: FileUploadItemProps) => {
   return (
     <FileUploadItemContext value={file}>
       <li
@@ -657,16 +640,14 @@ const FileUploadItem = ({
   );
 };
 
-FileUploadItem.displayName = 'FileUploadItem';
-
-type FileUploadItemPreviewProps = React.HTMLAttributes<HTMLDivElement>;
+type FileUploadItemPreviewProps = React.ComponentProps<'div'>;
 
 const FileUploadItemPreview = ({
   className,
   children,
   ref,
   ...props
-}: FileUploadItemPreviewProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: FileUploadItemPreviewProps) => {
   const { preview } = useFileUploadItemContext();
 
   return (
@@ -689,16 +670,9 @@ const FileUploadItemPreview = ({
   );
 };
 
-FileUploadItemPreview.displayName = 'FileUploadItemPreview';
+type FileUploadItemInfoProps = React.ComponentProps<'div'>;
 
-type FileUploadItemInfoProps = React.HTMLAttributes<HTMLDivElement>;
-
-const FileUploadItemInfo = ({
-  className,
-  children,
-  ref,
-  ...props
-}: FileUploadItemInfoProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const FileUploadItemInfo = ({ className, children, ref, ...props }: FileUploadItemInfoProps) => {
   const { file } = useFileUploadItemContext();
 
   return (
@@ -715,9 +689,7 @@ const FileUploadItemInfo = ({
   );
 };
 
-FileUploadItemInfo.displayName = 'FileUploadItemInfo';
-
-interface FileUploadItemRemoveProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface FileUploadItemRemoveProps extends React.ComponentProps<'button'> {
   label?: string;
 }
 
@@ -728,7 +700,7 @@ const FileUploadItemRemove = ({
   children,
   ref,
   ...props
-}: FileUploadItemRemoveProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: FileUploadItemRemoveProps) => {
   const { removeFile, disabled } = useFileUploadContext();
   const { id, file } = useFileUploadItemContext();
 
@@ -756,15 +728,9 @@ const FileUploadItemRemove = ({
   );
 };
 
-FileUploadItemRemove.displayName = 'FileUploadItemRemove';
+type FileUploadErrorsProps = React.ComponentProps<'ul'>;
 
-type FileUploadErrorsProps = React.HTMLAttributes<HTMLUListElement>;
-
-const FileUploadErrors = ({
-  className,
-  ref,
-  ...props
-}: FileUploadErrorsProps & { ref?: React.Ref<HTMLUListElement> }) => {
+const FileUploadErrors = ({ className, ref, ...props }: FileUploadErrorsProps) => {
   const { errors } = useFileUploadContext();
 
   if (errors.length === 0) return null;
@@ -787,16 +753,9 @@ const FileUploadErrors = ({
   );
 };
 
-FileUploadErrors.displayName = 'FileUploadErrors';
+type FileUploadClearProps = React.ComponentProps<'button'>;
 
-type FileUploadClearProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
-
-const FileUploadClear = ({
-  className,
-  onClick,
-  ref,
-  ...props
-}: FileUploadClearProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+const FileUploadClear = ({ className, onClick, ref, ...props }: FileUploadClearProps) => {
   const { files, clearFiles, disabled } = useFileUploadContext();
 
   if (files.length === 0) return null;
@@ -821,8 +780,6 @@ const FileUploadClear = ({
     />
   );
 };
-
-FileUploadClear.displayName = 'FileUploadClear';
 
 const FileUpload = Object.assign(FileUploadRoot, {
   Dropzone: FileUploadDropzone,

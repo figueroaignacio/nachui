@@ -3,8 +3,7 @@ import { cn } from '../lib/cn';
 
 type SeparatorOrientation = 'horizontal' | 'vertical';
 
-interface SeparatorProps extends React.HTMLAttributes<HTMLDivElement> {
-  ref?: React.Ref<HTMLDivElement>;
+interface SeparatorProps extends React.ComponentProps<'div'> {
   orientation?: SeparatorOrientation;
   decorative?: boolean;
   label?: string;
@@ -25,6 +24,7 @@ function Separator({
   if (label) {
     return (
       <div
+        data-slot="separator"
         ref={ref}
         aria-label={decorative ? undefined : label}
         className={cn(
@@ -54,6 +54,7 @@ function Separator({
 
   return (
     <div
+      data-slot="separator"
       ref={ref}
       className={cn(
         'bg-border shrink-0',
@@ -65,8 +66,6 @@ function Separator({
     />
   );
 }
-
-Separator.displayName = 'Separator';
 
 export { Separator };
 export type { SeparatorProps };

@@ -7,7 +7,7 @@ const kbdVariants = cva(
   {
     variants: {
       size: {
-        sm: 'h-5 px-1.5 text-[10px] min-w-[20px] rounded-sm',
+        sm: 'h-5 px-1.5 text-[11px] min-w-[20px] rounded-sm',
         default: 'h-6 px-2 text-[11px] min-w-[24px] rounded-sm',
         lg: 'h-8 px-2.5 text-[13px] min-w-[32px] rounded-sm',
       },
@@ -23,15 +23,14 @@ const kbdVariants = cva(
   },
 );
 
-export interface KbdProps
-  extends React.HTMLAttributes<HTMLElement>, VariantProps<typeof kbdVariants> {
+export interface KbdProps extends React.ComponentProps<'kbd'>, VariantProps<typeof kbdVariants> {
   abbrTitle?: string;
-  ref?: React.Ref<HTMLElement>;
 }
 
 const Kbd = ({ className, size, variant, abbrTitle, ref, ...props }: KbdProps) => {
   return (
     <kbd
+      data-slot="kbd"
       ref={ref}
       title={abbrTitle}
       className={cn(kbdVariants({ size, variant }), className)}
@@ -39,17 +38,19 @@ const Kbd = ({ className, size, variant, abbrTitle, ref, ...props }: KbdProps) =
     />
   );
 };
-Kbd.displayName = 'Kbd';
 
 const kbdGroupVariants = cva('inline-flex items-center gap-1');
 
-export type KbdGroupProps = React.HTMLAttributes<HTMLSpanElement> & {
-  ref?: React.Ref<HTMLSpanElement>;
-};
+export type KbdGroupProps = React.ComponentProps<'span'> & {};
 
 const KbdGroup = ({ className, ref, ...props }: KbdGroupProps) => {
-  return <span ref={ref} className={cn(kbdGroupVariants(), className)} {...props} />;
+  return (
+    <span
+      data-slot="kbd-group"
+      ref={ref}
+      className={cn(kbdGroupVariants(), className)}
+      {...props}
+    />
+  );
 };
-KbdGroup.displayName = 'KbdGroup';
-
 export { Kbd, KbdGroup, kbdVariants };

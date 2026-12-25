@@ -71,7 +71,5 @@ const Spacer = <E extends React.ElementType = 'div'>({
   );
 };
 
-Spacer.displayName = 'Spacer';
-
 export { Spacer };
 export type { SpacerProps, SpacerSize, SpacerAxis };

@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
+import { useCopy } from '../lib/use-copy';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
@@ -68,15 +69,17 @@ export interface CommandLabels {
   copy: string;
   copyHint: string;
   copied: string;
+  failed: string;
 }
 
 const DEFAULT_LABELS: CommandLabels = {
   copy: 'Copy command',
   copyHint: 'Copy to clipboard',
   copied: 'Copied',
+  failed: "Couldn't copy",
 };
 
-export interface CommandProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface CommandProps extends React.ComponentProps<'div'> {
   command: string;
   prefix?: string;
   resetDelay?: number;
@@ -93,56 +96,19 @@ export const Command = ({
   className,
   ref,
   ...props
-}: CommandProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: CommandProps) => {
   const labels = { ...DEFAULT_LABELS, ...labelOverrides };
-  const [copied, setCopied] = React.useState(false);
+  const { state, copy } = useCopy({ onCopied: () => onCopied?.(), resetAfter: resetDelay });
+  const copied = state === 'copied';
   const shouldReduceMotion = useReducedMotion();
-  const resetTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  React.useEffect(() => {
-    return () => {
-      if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
-    };
-  }, []);
-
-  const markCopied = React.useCallback(() => {
-    setCopied(true);
-    onCopied?.();
-    if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
-    resetTimeoutRef.current = setTimeout(() => setCopied(false), resetDelay);
-  }, [onCopied, resetDelay]);
-
-  const handleCopy = React.useCallback(async () => {
-    if (copied) return;
-    try {
-      await navigator.clipboard.writeText(command);
-      markCopied();
-    } catch {
-      const previousFocus =
-        document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      const textarea = document.createElement('textarea');
-      textarea.value = command;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
-      let succeeded: boolean;
-      try {
-        succeeded = document.execCommand('copy');
-      } catch {
-        succeeded = false;
-      } finally {
-        document.body.removeChild(textarea);
-        previousFocus?.focus();
-      }
-      if (succeeded) markCopied();
-    }
-  }, [command, copied, markCopied]);
+  const handleCopy = () => {
+    if (!copied) void copy(command);
+  };
 
   return (
     <div
+      data-slot="command"
       ref={ref}
       className={cn(
         'text-foreground bg-muted/30 flex w-full items-center gap-3 rounded-md px-4 py-2.5 font-mono text-sm',
@@ -198,7 +164,7 @@ export const Command = ({
         </AnimatePresence>
       </button>
       <span role="status" aria-live="polite" className="sr-only">
-        {copied ? labels.copied : ''}
+        {copied ? labels.copied : state === 'failed' ? labels.failed : ''}
       </span>
     </div>
   );

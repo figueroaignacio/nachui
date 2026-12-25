@@ -10,19 +10,19 @@ interface ResponseContextValue {
 
 const ResponseContext = React.createContext<ResponseContextValue>({ isStreaming: false });
 
-interface ResponseProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ResponseProps extends React.ComponentProps<'div'> {
   isStreaming?: boolean;
 }
 
-type ResponseContentProps = React.HTMLAttributes<HTMLDivElement>;
-type ResponseCaretProps = React.HTMLAttributes<HTMLSpanElement>;
+type ResponseContentProps = React.ComponentProps<'div'>;
+type ResponseCaretProps = React.ComponentProps<'span'>;
 
-interface ResponseSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ResponseSkeletonProps extends React.ComponentProps<'div'> {
   lines?: string[];
 }
 
 const PROSE_CHILDREN =
-  '[&>p]:mb-3 [&>p:last-child]:mb-0 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0';
+  '[&>p]:mb-3 [&>p:last-child]:mb-0 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&>:has(+[data-response-caret])]:mb-0';
 
 const PROSE =
   'text-foreground text-sm leading-relaxed ' +
@@ -38,22 +38,33 @@ const PROSE =
   '[&_blockquote]:border-border [&_blockquote]:text-muted-foreground [&_blockquote]:mb-3 [&_blockquote]:border-s-2 [&_blockquote]:ps-3 ' +
   '[&_:not(pre)>code]:bg-secondary [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.85em]';
 
+const STREAMING_FALLBACK =
+  '[&>:is(p,h1,h2,h3,h4,h5,h6,ul,ol,pre,blockquote)+[data-response-caret]]:hidden ' +
+  '[&>[data-slot=response-content]:has(>:is(p,h1,h2,h3,h4,h5,h6,ul,ol,pre,blockquote):last-child)+[data-response-caret]]:hidden';
+
 const ResponseRoot = ({
   className,
   isStreaming = false,
   children,
   ref,
   ...props
-}: ResponseProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ResponseProps) => {
   const value = React.useMemo<ResponseContextValue>(() => ({ isStreaming }), [isStreaming]);
 
   return (
     <ResponseContext value={value}>
       <div
+        data-slot="response"
         ref={ref}
         data-streaming={isStreaming ? '' : undefined}
         aria-busy={isStreaming || undefined}
-        className={cn('w-full min-w-0', PROSE, className)}
+        className={cn(
+          'w-full min-w-0',
+          PROSE,
+          isStreaming && 'streaming-caret',
+          isStreaming && STREAMING_FALLBACK,
+          className,
+        )}
         {...props}
       >
         {children}
@@ -65,23 +76,21 @@ const ResponseRoot = ({
 
 ResponseRoot.displayName = 'Response';
 
-const ResponseContent = ({
-  className,
-  ref,
-  ...props
-}: ResponseContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  return <div ref={ref} className={cn('contents', PROSE_CHILDREN, className)} {...props} />;
+const ResponseContent = ({ className, ref, ...props }: ResponseContentProps) => {
+  return (
+    <div
+      data-slot="response-content"
+      ref={ref}
+      className={cn('contents', PROSE_CHILDREN, className)}
+      {...props}
+    />
+  );
 };
 
-ResponseContent.displayName = 'ResponseContent';
-
-const ResponseCaret = ({
-  className,
-  ref,
-  ...props
-}: ResponseCaretProps & { ref?: React.Ref<HTMLSpanElement> }) => {
+const ResponseCaret = ({ className, ref, ...props }: ResponseCaretProps) => {
   return (
     <span
+      data-slot="response-caret"
       ref={ref}
       aria-hidden="true"
       data-response-caret
@@ -94,8 +103,6 @@ const ResponseCaret = ({
   );
 };
 
-ResponseCaret.displayName = 'ResponseCaret';
-
 const SKELETON_LINES = ['Writing an answer…'];
 
 const ResponseSkeleton = ({
@@ -103,9 +110,10 @@ const ResponseSkeleton = ({
   lines = SKELETON_LINES,
   ref,
   ...props
-}: ResponseSkeletonProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ResponseSkeletonProps) => {
   return (
     <div
+      data-slot="response-skeleton"
       ref={ref}
       role="status"
       data-response-skeleton
@@ -120,8 +128,6 @@ const ResponseSkeleton = ({
     </div>
   );
 };
-
-ResponseSkeleton.displayName = 'ResponseSkeleton';
 
 const Response = Object.assign(ResponseRoot, {
   Content: ResponseContent,

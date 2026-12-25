@@ -1,18 +1,15 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { CheckIcon } from '../icons/check';
 import { ChevronDownIcon } from '../icons/chevron-down';
 import { cn } from '../lib/cn';
-import { ARRIVE, AUTO_HEIGHT, Arrivals, Roll, useArrival, useAutoHeight } from '../lib/arrival';
-import { collapse, springs, still } from '../lib/motion';
+import { CollapsePanel } from '../lib/collapse-panel';
+import { ARRIVE, Roll, useArrival } from '../lib/arrival';
+import { springs, still } from '../lib/motion';
+import { chain } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
-
-const INSTANT_COLLAPSE: Variants = {
-  closed: { height: 0, opacity: 0, transition: still },
-  open: { height: 'auto', opacity: 1, transition: still },
-};
 
 interface QueueSectionContextValue {
   open: boolean;
@@ -30,37 +27,32 @@ const useQueueSectionContext = (): QueueSectionContextValue => {
   return context;
 };
 
-type QueueProps = React.HTMLAttributes<HTMLDivElement>;
+type QueueProps = React.ComponentProps<'div'>;
 
-interface QueueSectionProps extends React.HTMLAttributes<HTMLDivElement> {
+interface QueueSectionProps extends React.ComponentProps<'div'> {
   defaultOpen?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
 
-interface QueueSectionTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface QueueSectionTriggerProps extends React.ComponentProps<'button'> {
   count?: number;
 }
 
-type QueueListProps = React.HTMLAttributes<HTMLUListElement>;
+type QueueListProps = React.ComponentProps<'ul'>;
 
-interface QueueItemProps extends React.LiHTMLAttributes<HTMLLIElement> {
+interface QueueItemProps extends React.ComponentProps<'li'> {
   done?: boolean;
   description?: React.ReactNode;
   doneLabel?: string;
   actions?: React.ReactNode;
 }
 
-interface QueueItemActionProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface QueueItemActionProps extends React.ComponentProps<'button'> {
   label: string;
 }
 
-const QueueRoot = ({
-  className,
-  children,
-  ref,
-  ...props
-}: QueueProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const QueueRoot = ({ className, children, ref, ...props }: QueueProps) => {
   return (
     <div
       ref={ref}
@@ -86,7 +78,7 @@ const QueueSection = ({
   children,
   ref,
   ...props
-}: QueueSectionProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: QueueSectionProps) => {
   const [open, setOpen] = useControllableState({
     value: controlledOpen,
     defaultValue: defaultOpen,
@@ -114,8 +106,6 @@ const QueueSection = ({
   );
 };
 
-QueueSection.displayName = 'QueueSection';
-
 const QueueSectionTrigger = ({
   className,
   count,
@@ -123,7 +113,7 @@ const QueueSectionTrigger = ({
   onClick,
   ref,
   ...props
-}: QueueSectionTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: QueueSectionTriggerProps) => {
   const { open, setOpen, id } = useQueueSectionContext();
   const shouldReduceMotion = useReducedMotion();
 
@@ -135,10 +125,7 @@ const QueueSectionTrigger = ({
       data-slot="queue-section-trigger"
       aria-expanded={open}
       aria-controls={open ? `${id}-content` : undefined}
-      onClick={(event) => {
-        setOpen(!open);
-        onClick?.(event);
-      }}
+      onClick={chain(onClick, () => setOpen(!open))}
       className={cn(
         'text-muted-foreground hover:text-foreground focus-visible:ring-ring flex w-full items-center gap-2 px-3 py-2 text-start font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
         className,
@@ -149,8 +136,8 @@ const QueueSectionTrigger = ({
         aria-hidden="true"
         className="flex shrink-0"
         initial={false}
-        animate={shouldReduceMotion ? undefined : { rotate: open ? 0 : -90 }}
-        transition={springs.snappy}
+        animate={{ rotate: open ? 0 : -90 }}
+        transition={shouldReduceMotion ? still : springs.snappy}
       >
         <ChevronDownIcon size={14} />
       </motion.span>
@@ -164,53 +151,22 @@ const QueueSectionTrigger = ({
   );
 };
 
-QueueSectionTrigger.displayName = 'QueueSectionTrigger';
-
-const QueueList = ({
-  className,
-  children,
-  ref,
-  ...props
-}: QueueListProps & { ref?: React.Ref<HTMLUListElement> }) => {
+const QueueList = ({ className, children, ref, ...props }: QueueListProps) => {
   const { open, id } = useQueueSectionContext();
-  const shouldReduceMotion = useReducedMotion();
-
-  const [growRef, growStyle] = useAutoHeight();
 
   return (
-    <AnimatePresence initial={false}>
-      {open && (
-        <motion.div
-          id={`${id}-content`}
-          role="region"
-          aria-labelledby={`${id}-trigger`}
-          variants={shouldReduceMotion ? INSTANT_COLLAPSE : collapse}
-          initial="closed"
-          animate="open"
-          exit="closed"
-          className="overflow-hidden"
-        >
-          <div style={growStyle} className={AUTO_HEIGHT}>
-            <div ref={growRef} className="flow-root">
-              <Arrivals>
-                <ul
-                  ref={ref}
-                  data-slot="queue-list"
-                  className={cn('flex flex-col px-1.5 pb-1.5', className)}
-                  {...props}
-                >
-                  {children}
-                </ul>
-              </Arrivals>
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <CollapsePanel id={id} open={open}>
+      <ul
+        ref={ref}
+        data-slot="queue-list"
+        className={cn('flex flex-col px-1.5 pb-1.5', className)}
+        {...props}
+      >
+        {children}
+      </ul>
+    </CollapsePanel>
   );
 };
-
-QueueList.displayName = 'QueueList';
 
 const QueueItem = ({
   className,
@@ -221,7 +177,7 @@ const QueueItem = ({
   children,
   ref,
   ...props
-}: QueueItemProps & { ref?: React.Ref<HTMLLIElement> }) => {
+}: QueueItemProps) => {
   const arrived = useArrival();
   return (
     <li
@@ -272,15 +228,7 @@ const QueueItem = ({
   );
 };
 
-QueueItem.displayName = 'QueueItem';
-
-const QueueItemAction = ({
-  className,
-  label,
-  children,
-  ref,
-  ...props
-}: QueueItemActionProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+const QueueItemAction = ({ className, label, children, ref, ...props }: QueueItemActionProps) => {
   return (
     <button
       ref={ref}
@@ -298,8 +246,6 @@ const QueueItemAction = ({
     </button>
   );
 };
-
-QueueItemAction.displayName = 'QueueItemAction';
 
 const Queue = Object.assign(QueueRoot, {
   Section: QueueSection,

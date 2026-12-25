@@ -2,7 +2,7 @@
 
 import type { DateRange } from '../../components/calendar';
 import { DatePicker, type DatePickerPreset } from '../../components/date-picker';
-import { Label } from '../../components/label';
+import { Field } from '../../components/field';
 import { addDays, endOfWeek, startOfWeek, today, weekStartFor } from '../../lib/date';
 
 function weekFrom(offset: number): DateRange {
@@ -18,18 +18,19 @@ const presets: DatePickerPreset<DateRange>[] = [
 
 export function Range() {
   return (
-    <div className="flex w-full max-w-sm flex-col gap-1.5">
-      <Label htmlFor="time-off" description="Your team sees this on the shared calendar.">
-        Time off
-      </Label>
-      <DatePicker
-        id="time-off"
-        mode="range"
-        name="timeOff"
-        placeholder="Select your dates"
-        presets={presets}
-        showFooter
-      />
-    </div>
+    <Field className="max-w-sm">
+      <Field.Label>Time off</Field.Label>
+      <Field.Control>
+        <DatePicker
+          id="time-off"
+          mode="range"
+          name="timeOff"
+          placeholder="Select your dates"
+          presets={presets}
+          showFooter
+        />
+      </Field.Control>
+      <Field.Description>Your team sees this on the shared calendar.</Field.Description>
+    </Field>
   );
 }

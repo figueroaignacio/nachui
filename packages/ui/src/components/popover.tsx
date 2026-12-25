@@ -5,7 +5,8 @@ import * as React from 'react';
 import { cn } from '../lib/cn';
 import { FloatingPortal, useFloating } from '../lib/floating';
 import { floatingOrigin, floatingVariants, reveal } from '../lib/motion';
-import { assignRef, getFocusable, useLayer } from '../lib/overlay';
+import { getFocusable, nextFocusableAfter, useLayer } from '../lib/overlay';
+import { chain, mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -37,19 +38,11 @@ const POPOVER_STYLE = { willChange: 'opacity, transform, filter' } as const;
 
 type PopoverSide = 'top' | 'bottom' | 'left' | 'right';
 
-function nextFocusableAfter(anchor: HTMLElement, skip: HTMLElement) {
-  return getFocusable(document.body).find(
-    (element) =>
-      !skip.contains(element) &&
-      !anchor.contains(element) &&
-      Boolean(anchor.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING),
-  );
-}
-
-interface PopoverContextType {
+interface PopoverContextValue {
   open: boolean;
   setOpen: (open: boolean) => void;
   close: () => void;
+  focusContent: () => boolean;
   id: string;
   triggerId: string | undefined;
   registerTrigger: (node: HTMLButtonElement | null) => void;
@@ -57,12 +50,12 @@ interface PopoverContextType {
   contentRef: React.RefObject<HTMLDivElement | null>;
 }
 
-const PopoverContext = React.createContext<PopoverContextType | undefined>(undefined);
+const PopoverContext = React.createContext<PopoverContextValue | null>(null);
 
 const usePopoverContext = () => {
   const context = React.use(PopoverContext);
   if (!context) {
-    throw new Error('usePopoverContext must be used within a Popover');
+    throw new Error('Popover parts must be used within Popover');
   }
   return context;
 };
@@ -102,6 +95,13 @@ const PopoverRoot = ({
     triggerRef.current?.focus();
   }, [setOpen]);
 
+  const focusContent = React.useCallback(() => {
+    const content = contentRef.current;
+    if (!content) return false;
+    (getFocusable(content)[0] ?? content).focus();
+    return true;
+  }, []);
+
   React.useEffect(() => {
     if (!open) return;
 
@@ -129,8 +129,18 @@ const PopoverRoot = ({
   }, [open, setOpen, close, layer]);
 
   const context = React.useMemo(
-    () => ({ open, setOpen, close, id, triggerId, registerTrigger, triggerRef, contentRef }),
-    [open, setOpen, close, id, triggerId, registerTrigger],
+    () => ({
+      open,
+      setOpen,
+      close,
+      focusContent,
+      id,
+      triggerId,
+      registerTrigger,
+      triggerRef,
+      contentRef,
+    }),
+    [open, setOpen, close, focusContent, id, triggerId, registerTrigger],
   );
 
   return (
@@ -142,15 +152,9 @@ const PopoverRoot = ({
   );
 };
 
-interface PopoverTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface PopoverTriggerProps extends React.ComponentProps<'button'> {
   asChild?: boolean;
 }
-
-type SlotChildProps = React.HTMLAttributes<HTMLElement> & {
-  ref?: React.Ref<HTMLElement>;
-  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
-  onKeyDown?: (event: React.KeyboardEvent<HTMLButtonElement>) => void;
-};
 
 const PopoverTrigger = ({
   asChild,
@@ -161,36 +165,16 @@ const PopoverTrigger = ({
   style,
   ref,
   ...props
-}: PopoverTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
-  const { open, setOpen, close, id, registerTrigger, contentRef } = usePopoverContext();
-  const childRef = React.isValidElement(children)
-    ? (children.props as SlotChildProps).ref
-    : undefined;
+}: PopoverTriggerProps) => {
+  const { open, setOpen, close, focusContent, id, registerTrigger } = usePopoverContext();
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
+  const setTrigger = useComposedRef<HTMLButtonElement>(registerTrigger, ref);
+  const setSlot = useComposedRef<HTMLButtonElement>(setTrigger, slot?.props.ref);
+  const handleClick = chain(onClick, () => (open ? close() : setOpen(true)));
 
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    onClick?.(event);
-    if (event.defaultPrevented) return;
-    if (open) close();
-    else setOpen(true);
-  };
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
-    onKeyDown?.(event);
-    if (event.defaultPrevented || event.key !== 'Tab' || event.shiftKey || !open) return;
-    const content = contentRef.current;
-    if (!content) return;
-    event.preventDefault();
-    (getFocusable(content)[0] ?? content).focus();
-  };
-
-  const mergedRef = React.useCallback(
-    (node: HTMLButtonElement | null) => {
-      registerTrigger(node);
-      assignRef(ref, node);
-      assignRef(childRef as React.Ref<HTMLButtonElement | null> | undefined, node);
-    },
-    [ref, childRef, registerTrigger],
-  );
+  const handleKeyDown = chain(onKeyDown, (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === 'Tab' && !event.shiftKey && open && focusContent()) event.preventDefault();
+  });
 
   const shared = {
     id: props.id ?? `${id}-trigger`,
@@ -200,37 +184,27 @@ const PopoverTrigger = ({
     'data-state': open ? 'open' : 'closed',
   };
 
-  if (asChild && React.isValidElement(children)) {
-    const child = children as React.ReactElement<SlotChildProps>;
-    const childProps = child.props;
-
-    return React.cloneElement(child, {
-      ...props,
-      ...childProps,
+  if (slot) {
+    return React.cloneElement(slot, {
+      ...mergeSlotProps(
+        { ...props, className, style, onClick: handleClick, onKeyDown: handleKeyDown },
+        slot.props,
+      ),
       ...shared,
-      id: childProps.id ?? shared.id,
-      ref: mergedRef,
-      className: cn(className, childProps.className),
-      style: style || childProps.style ? { ...style, ...childProps.style } : undefined,
-      onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
-        childProps.onClick?.(event);
-        handleClick(event);
-      },
-      onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => {
-        childProps.onKeyDown?.(event);
-        handleKeyDown(event);
-      },
-    } as SlotChildProps);
+      id: (slot.props.id as string | undefined) ?? shared.id,
+      ref: setSlot,
+    });
   }
 
   return (
     <button
+      data-slot="popover-trigger"
       type="button"
       className={className}
       style={style}
       {...props}
       {...shared}
-      ref={mergedRef}
+      ref={setTrigger}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
     >
@@ -238,7 +212,6 @@ const PopoverTrigger = ({
     </button>
   );
 };
-PopoverTrigger.displayName = 'PopoverTrigger';
 
 const PopoverClose = ({
   asChild,
@@ -248,40 +221,25 @@ const PopoverClose = ({
   style,
   ref,
   ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & {
+}: React.ComponentProps<'button'> & {
   asChild?: boolean;
-  ref?: React.Ref<HTMLButtonElement>;
 }) => {
   const { close } = usePopoverContext();
 
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    onClick?.(event);
-    if (!event.defaultPrevented) close();
-  };
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
+  const setSlot = useComposedRef<HTMLButtonElement>(ref, slot?.props.ref);
+  const handleClick = chain(onClick, close);
 
-  if (asChild && React.isValidElement(children)) {
-    const child = children as React.ReactElement<SlotChildProps>;
-    const childProps = child.props;
-    const childRef = childProps.ref;
-
-    return React.cloneElement(child, {
-      ...props,
-      ...childProps,
-      ref: (node: HTMLButtonElement | null) => {
-        assignRef(ref, node);
-        assignRef(childRef as React.Ref<HTMLButtonElement | null> | undefined, node);
-      },
-      className: cn(className, childProps.className),
-      style: style || childProps.style ? { ...style, ...childProps.style } : undefined,
-      onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
-        childProps.onClick?.(event);
-        handleClick(event);
-      },
-    } as SlotChildProps);
+  if (slot) {
+    return React.cloneElement(slot, {
+      ...mergeSlotProps({ ...props, className, style, onClick: handleClick }, slot.props),
+      ref: setSlot,
+    });
   }
 
   return (
     <button
+      data-slot="popover-close"
       type="button"
       className={className}
       style={style}
@@ -293,7 +251,6 @@ const PopoverClose = ({
     </button>
   );
 };
-PopoverClose.displayName = 'PopoverClose';
 
 interface PopoverContentProps extends HTMLMotionProps<'div'> {
   side?: PopoverSide;
@@ -316,8 +273,9 @@ const PopoverPanel = ({
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledBy,
   ...props
-}: PopoverContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: PopoverContentProps) => {
   const { id, close, setOpen, triggerId, triggerRef, contentRef } = usePopoverContext();
+  const setContent = useComposedRef<HTMLDivElement>(contentRef, ref);
   const shouldReduceMotion = useReducedMotion();
   const floating = useFloating({
     open: true,
@@ -364,10 +322,8 @@ const PopoverPanel = ({
 
   return (
     <motion.div
-      ref={(node: HTMLDivElement | null) => {
-        contentRef.current = node;
-        assignRef(ref, node);
-      }}
+      data-slot="popover-content"
+      ref={setContent}
       id={id}
       role="dialog"
       aria-label={ariaLabel}
@@ -402,7 +358,7 @@ const PopoverPanel = ({
   );
 };
 
-const PopoverContent = (props: PopoverContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const PopoverContent = (props: PopoverContentProps) => {
   const { open } = usePopoverContext();
 
   return (
@@ -411,7 +367,7 @@ const PopoverContent = (props: PopoverContentProps & { ref?: React.Ref<HTMLDivEl
     </FloatingPortal>
   );
 };
-PopoverContent.displayName = 'PopoverContent';
+PopoverRoot.displayName = 'Popover';
 
 const Popover = Object.assign(PopoverRoot, {
   Trigger: PopoverTrigger,

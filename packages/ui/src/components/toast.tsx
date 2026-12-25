@@ -8,6 +8,7 @@ import { cn } from '../lib/cn';
 import { buzz, GESTURE_EDGE, isFinger, shouldCommit } from '../lib/gesture';
 import { springs } from '../lib/motion';
 import { useIsClient } from '../lib/overlay';
+import { useComposedRef } from '../lib/slot';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
@@ -166,6 +167,7 @@ const toastVariants = cva(
       variant: {
         default: 'text-foreground',
         success: 'text-success-text',
+        destructive: 'text-destructive-text',
         error: 'text-destructive-text',
         info: 'text-info-text',
         warning: 'text-warning-text',
@@ -182,6 +184,7 @@ type ToastVariant = VariantProps<typeof toastVariants>['variant'];
 const VARIANT_ICONS: Record<string, React.ComponentType<IconProps> | undefined> = {
   default: undefined,
   success: CheckCircleIcon,
+  destructive: AlertCircleIcon,
   error: AlertCircleIcon,
   info: InfoIcon,
   warning: AlertTriangleIcon,
@@ -201,23 +204,25 @@ interface ToastData {
 
 type ToastOptions = Omit<ToastData, 'id'>;
 
-interface ToastContextType {
+interface ToastContextValue {
   toast: (options: ToastOptions) => string;
   dismiss: (id: string) => void;
 }
 
-const ToastContext = React.createContext<ToastContextType | undefined>(undefined);
+const ToastContext = React.createContext<ToastContextValue | null>(null);
 
 const useToast = () => {
   const context = React.use(ToastContext);
   if (!context) {
-    throw new Error('useToast must be used within a Toast.Provider');
+    throw new Error('useToast must be used within Toast.Provider');
   }
   return context;
 };
 
 function isUrgent(toast: ToastData) {
-  return toast.variant === 'error' || toast.variant === 'warning';
+  return (
+    toast.variant === 'destructive' || toast.variant === 'error' || toast.variant === 'warning'
+  );
 }
 
 interface ToastItemProps {
@@ -264,6 +269,7 @@ function ToastItem({ toast: t, onDismiss, position, dismissLabel, regionPaused }
 
   return (
     <motion.div
+      data-slot="toast"
       layout
       initial={shouldReduceMotion ? REDUCED_MOTION_PROPS.initial : TOAST_ENTER.initial}
       animate={shouldReduceMotion ? REDUCED_MOTION_PROPS.animate : TOAST_ENTER.animate}
@@ -318,10 +324,11 @@ function ToastItem({ toast: t, onDismiss, position, dismissLabel, regionPaused }
     >
       <div className="flex w-full items-center gap-2">
         {VariantIcon && <VariantIcon className="shrink-0" size={18} />}
-        <p id={titleId} className="flex-1 text-sm font-semibold">
+        <p data-slot="toast-title" id={titleId} className="flex-1 text-sm font-semibold">
           {t.title}
         </p>
         <button
+          data-slot="toast-close"
           type="button"
           aria-label={dismissLabel}
           onClick={() => onDismiss(t.id)}
@@ -332,10 +339,11 @@ function ToastItem({ toast: t, onDismiss, position, dismissLabel, regionPaused }
       </div>
       {(t.description || t.action) && (
         <>
-          <div className="text-muted-foreground w-full">
+          <div data-slot="toast-description" className="text-muted-foreground w-full">
             {t.description && <p className="text-sm">{t.description}</p>}
             {t.action && (
               <button
+                data-slot="toast-action"
                 type="button"
                 onClick={() => {
                   t.action?.onClick();
@@ -411,6 +419,7 @@ interface ToastProviderProps {
   position?: ToastPosition;
   labels?: Partial<ToastLabels>;
   hotkey?: string[];
+  ref?: React.Ref<HTMLDivElement>;
 }
 
 function ToastProvider({
@@ -420,7 +429,7 @@ function ToastProvider({
   labels: labelOverrides,
   hotkey = DEFAULT_HOTKEY,
   ref,
-}: ToastProviderProps & { ref?: React.Ref<HTMLDivElement> }) {
+}: ToastProviderProps) {
   const [toasts, setToasts] = React.useState<ToastData[]>([]);
   const [regionFocused, setRegionFocused] = React.useState(false);
   const mounted = useIsClient();
@@ -508,14 +517,7 @@ function ToastProvider({
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [hotkeyId, findToastElement]);
 
-  const setRegionRef = React.useCallback(
-    (node: HTMLDivElement | null) => {
-      regionRef.current = node;
-      if (typeof ref === 'function') ref(node);
-      else if (ref) ref.current = node;
-    },
-    [ref],
-  );
+  const setRegionRef = useComposedRef<HTMLDivElement>(regionRef, ref);
 
   const contextValue = React.useMemo(() => ({ toast, dismiss }), [toast, dismiss]);
 
@@ -527,6 +529,7 @@ function ToastProvider({
       {mounted &&
         createPortal(
           <div
+            data-slot="toast-viewport"
             role="region"
             ref={setRegionRef}
             aria-label={labels.region}
@@ -566,8 +569,6 @@ function ToastProvider({
     </ToastContext>
   );
 }
-
-ToastProvider.displayName = 'ToastProvider';
 
 const Toast = {
   Provider: ToastProvider,

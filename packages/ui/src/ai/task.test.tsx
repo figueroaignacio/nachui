@@ -75,7 +75,7 @@ describe('Task', () => {
   it('names the status in the trigger, not only with color', async () => {
     const { container, rerender } = render(
       <Task>
-        <Task.Trigger title="Run the tests" status="active" />
+        <Task.Trigger title="Run the tests" status="running" />
         <Task.Content>
           <Task.Item>Running</Task.Item>
         </Task.Content>

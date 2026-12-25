@@ -19,11 +19,10 @@ interface ToolbarContextValue {
 
 const ToolbarContext = React.createContext<ToolbarContextValue>({ orientation: 'horizontal' });
 
-interface ToolbarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'dir'> {
+interface ToolbarProps extends Omit<React.ComponentProps<'div'>, 'dir'> {
   orientation?: ToolbarOrientation;
   dir?: Direction;
   loop?: boolean;
-  ref?: React.Ref<HTMLDivElement>;
 }
 
 const ToolbarRoot = ({
@@ -64,9 +63,7 @@ const ToolbarRoot = ({
 };
 ToolbarRoot.displayName = 'Toolbar';
 
-interface ToolbarButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  ref?: React.Ref<HTMLButtonElement>;
-}
+type ToolbarButtonProps = React.ComponentProps<'button'>;
 
 const ToolbarButton = ({
   className,
@@ -94,11 +91,8 @@ const ToolbarButton = ({
     />
   );
 };
-ToolbarButton.displayName = 'ToolbarButton';
 
-interface ToolbarLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
-  ref?: React.Ref<HTMLAnchorElement>;
-}
+type ToolbarLinkProps = React.ComponentProps<'a'>;
 
 const ToolbarLink = ({
   className,
@@ -131,7 +125,6 @@ const ToolbarLink = ({
     </a>
   );
 };
-ToolbarLink.displayName = 'ToolbarLink';
 
 const ToolbarToggle = ({
   disabled,
@@ -161,11 +154,9 @@ const ToolbarToggle = ({
     />
   );
 };
-ToolbarToggle.displayName = 'ToolbarToggle';
 
-interface ToolbarItemProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ToolbarItemProps extends React.ComponentProps<'button'> {
   asChild?: boolean;
-  ref?: React.Ref<HTMLButtonElement>;
 }
 
 const ToolbarItem = ({
@@ -216,11 +207,8 @@ const ToolbarItem = ({
     </button>
   );
 };
-ToolbarItem.displayName = 'ToolbarItem';
 
-interface ToolbarSeparatorProps extends React.HTMLAttributes<HTMLDivElement> {
-  ref?: React.Ref<HTMLDivElement>;
-}
+type ToolbarSeparatorProps = React.ComponentProps<'div'>;
 
 const ToolbarSeparator = ({ className, ref, ...props }: ToolbarSeparatorProps) => {
   const { orientation } = React.use(ToolbarContext);
@@ -242,7 +230,6 @@ const ToolbarSeparator = ({ className, ref, ...props }: ToolbarSeparatorProps) =
     />
   );
 };
-ToolbarSeparator.displayName = 'ToolbarSeparator';
 
 const Toolbar = Object.assign(ToolbarRoot, {
   Button: ToolbarButton,

@@ -3,17 +3,11 @@
 import * as React from 'react';
 import { cn } from '../lib/cn';
 
-export interface SwitchProps extends React.InputHTMLAttributes<HTMLInputElement> {
+export interface SwitchProps extends React.ComponentProps<'input'> {
   onCheckedChange?: (checked: boolean) => void;
 }
 
-function Switch({
-  className,
-  onCheckedChange,
-  onChange,
-  ref,
-  ...props
-}: SwitchProps & { ref?: React.Ref<HTMLInputElement> }) {
+function Switch({ className, onCheckedChange, onChange, ref, ...props }: SwitchProps) {
   return (
     <label
       className={cn(
@@ -23,6 +17,7 @@ function Switch({
       )}
     >
       <input
+        data-slot="switch"
         type="checkbox"
         role="switch"
         ref={ref}
@@ -44,6 +39,4 @@ function Switch({
     </label>
   );
 }
-Switch.displayName = 'Switch';
-
 export { Switch };

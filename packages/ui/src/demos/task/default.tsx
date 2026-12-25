@@ -11,7 +11,7 @@ export function Default() {
       <Task defaultOpen>
         <Task.Trigger
           title={playing ? 'Scanning the component registry' : 'Scanned the component registry'}
-          status={playing ? 'active' : 'complete'}
+          status={playing ? 'running' : 'complete'}
         />
         <Task.Content>
           {step >= 1 ? <Task.Item>Read 58 components across two families</Task.Item> : null}

@@ -12,7 +12,7 @@ export function Statuses() {
         </Task.Content>
       </Task>
       <Task defaultOpen>
-        <Task.Trigger title="Generating the component" status="active" />
+        <Task.Trigger title="Generating the component" status="running" />
         <Task.Content>
           <Task.Item>
             Writing

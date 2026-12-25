@@ -55,7 +55,7 @@ describe('Avatar', () => {
       </Avatar.Group>,
     );
     const group = screen.getByTestId('group');
-    expect(group).toHaveClass('flex', '-space-x-2');
+    expect(group).toHaveClass('flex', '-space-x-1.5');
   });
 
   it('layers the loading image over the fallback so initials stay centered', () => {

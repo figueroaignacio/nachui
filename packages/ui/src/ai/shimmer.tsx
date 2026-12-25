@@ -3,6 +3,7 @@
 import { animate, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
+import { useComposedRef } from '../lib/slot';
 
 const SHIMMER_KEYFRAMES = { backgroundPosition: ['100% center', '0% center'] };
 const SHIMMER_STYLE = {
@@ -14,11 +15,7 @@ interface ShimmerProps extends React.HTMLAttributes<HTMLElement> {
   as?: React.ElementType;
   duration?: number;
   spread?: number;
-}
-
-function assignRef<T>(ref: React.Ref<T> | undefined, node: T) {
-  if (typeof ref === 'function') ref(node);
-  else if (ref) ref.current = node;
+  ref?: React.Ref<HTMLElement>;
 }
 
 const Shimmer = ({
@@ -30,17 +27,11 @@ const Shimmer = ({
   style,
   ref,
   ...props
-}: ShimmerProps & { ref?: React.Ref<HTMLElement> }) => {
+}: ShimmerProps) => {
   const shouldReduceMotion = useReducedMotion();
   const nodeRef = React.useRef<HTMLElement | null>(null);
 
-  const mergedRef = React.useCallback(
-    (node: HTMLElement | null) => {
-      nodeRef.current = node;
-      assignRef(ref, node);
-    },
-    [ref],
-  );
+  const mergedRef = useComposedRef<HTMLElement>(nodeRef, ref);
 
   React.useEffect(() => {
     const node = nodeRef.current;
@@ -58,6 +49,7 @@ const Shimmer = ({
 
   return (
     <Tag
+      data-slot="shimmer"
       ref={mergedRef}
       className={cn(
         'motion-reduce:text-muted-foreground motion-safe:bg-[image:var(--shimmer-gradient)] motion-safe:bg-clip-text motion-safe:text-transparent',
@@ -74,8 +66,6 @@ const Shimmer = ({
     </Tag>
   );
 };
-
-Shimmer.displayName = 'Shimmer';
 
 export { Shimmer };
 export type { ShimmerProps };

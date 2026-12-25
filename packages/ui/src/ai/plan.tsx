@@ -1,14 +1,23 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { AlertCircleIcon } from '../icons/alert-circle';
 import { CheckIcon } from '../icons/check';
 import { ChevronDownIcon } from '../icons/chevron-down';
 import { LoaderIcon } from '../icons/loader';
 import { cn } from '../lib/cn';
-import { AUTO_HEIGHT, Roll, STATUS_IN, useAutoHeight, useChanged } from '../lib/arrival';
-import { collapse, springs, still } from '../lib/motion';
+import { CollapsePanel } from '../lib/collapse-panel';
+import { Roll, STATUS_IN, useChanged } from '../lib/arrival';
+import { springs, still } from '../lib/motion';
+import { chain } from '../lib/slot';
+import {
+  type LegacyRunStatus,
+  resolveStatus,
+  type RunStatus,
+  RUN_LABELS,
+  RUN_TONES,
+} from '../lib/status';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -52,37 +61,24 @@ function SkipIcon(props: IconProps) {
   );
 }
 
-const INSTANT_COLLAPSE: Variants = {
-  closed: { height: 0, opacity: 0, transition: still },
-  open: { height: 'auto', opacity: 1, transition: still },
-};
-
-type PlanStepStatus = 'pending' | 'active' | 'complete' | 'skipped' | 'error';
+type PlanStepStatus = RunStatus | 'skipped';
 
 type PlanStepStatusLabels = Record<PlanStepStatus, string>;
 
-const DEFAULT_STATUS_LABELS: PlanStepStatusLabels = {
-  pending: 'Pending',
-  active: 'Running',
-  complete: 'Done',
-  skipped: 'Skipped',
-  error: 'Failed',
-};
+const DEFAULT_STATUS_LABELS: PlanStepStatusLabels = { ...RUN_LABELS, skipped: 'Skipped' };
 
 const STATUS_ICON: Record<PlanStepStatus, React.ComponentType<IconProps>> = {
   pending: CircleIcon,
-  active: LoaderIcon,
+  running: LoaderIcon,
   complete: CheckIcon,
   skipped: SkipIcon,
   error: AlertCircleIcon,
 };
 
 const STATUS_TONE: Record<PlanStepStatus, string> = {
+  ...RUN_TONES,
   pending: 'text-border-interactive',
-  active: 'text-foreground',
-  complete: 'text-success-text',
   skipped: 'text-muted-foreground',
-  error: 'text-destructive-text',
 };
 
 interface PlanContextValue {
@@ -96,30 +92,30 @@ const PlanContext = React.createContext<PlanContextValue | null>(null);
 const usePlanContext = (): PlanContextValue => {
   const context = React.use(PlanContext);
   if (!context) {
-    throw new Error('Plan components must be used within Plan');
+    throw new Error('Plan parts must be used within Plan');
   }
   return context;
 };
 
-interface PlanProps extends React.HTMLAttributes<HTMLDivElement> {
+interface PlanProps extends React.ComponentProps<'div'> {
   defaultOpen?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
 
-interface PlanHeaderProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'title'> {
+interface PlanHeaderProps extends Omit<React.ComponentProps<'button'>, 'title'> {
   title: React.ReactNode;
   completed?: number;
   total?: number;
   progressLabel?: (completed: number, total: number) => string;
 }
 
-type PlanContentProps = React.HTMLAttributes<HTMLOListElement>;
+type PlanContentProps = React.ComponentProps<'ol'>;
 
-interface PlanStepProps extends React.LiHTMLAttributes<HTMLLIElement> {
-  status?: PlanStepStatus;
+interface PlanStepProps extends React.ComponentProps<'li'> {
+  status?: PlanStepStatus | LegacyRunStatus;
   description?: React.ReactNode;
-  statusLabels?: Partial<PlanStepStatusLabels>;
+  statusLabels?: Partial<PlanStepStatusLabels & Record<LegacyRunStatus, string>>;
 }
 
 const PlanRoot = ({
@@ -130,7 +126,7 @@ const PlanRoot = ({
   children,
   ref,
   ...props
-}: PlanProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: PlanProps) => {
   const [open, setOpen] = useControllableState({
     value: controlledOpen,
     defaultValue: defaultOpen,
@@ -170,7 +166,7 @@ const PlanHeader = ({
   onClick,
   ref,
   ...props
-}: PlanHeaderProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: PlanHeaderProps) => {
   const { open, setOpen, id } = usePlanContext();
   const shouldReduceMotion = useReducedMotion();
   const hasProgress = typeof completed === 'number' && typeof total === 'number' && total > 0;
@@ -184,10 +180,7 @@ const PlanHeader = ({
       data-slot="plan-header"
       aria-expanded={open}
       aria-controls={open ? `${id}-content` : undefined}
-      onClick={(event) => {
-        setOpen(!open);
-        onClick?.(event);
-      }}
+      onClick={chain(onClick, () => setOpen(!open))}
       className={cn(
         'bg-well/60 hover:bg-hover-layer focus-visible:ring-ring relative flex w-full items-center gap-3 px-3 py-2.5 text-start transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
         open && 'border-border border-b',
@@ -208,8 +201,9 @@ const PlanHeader = ({
       <motion.span
         aria-hidden="true"
         className="text-muted-foreground flex shrink-0"
-        animate={shouldReduceMotion ? undefined : { rotate: open ? 180 : 0 }}
-        transition={springs.snappy}
+        initial={false}
+        animate={{ rotate: open ? 180 : 0 }}
+        transition={shouldReduceMotion ? still : springs.snappy}
       >
         <ChevronDownIcon size={14} />
       </motion.span>
@@ -226,71 +220,44 @@ const PlanHeader = ({
   );
 };
 
-PlanHeader.displayName = 'PlanHeader';
-
-const PlanContent = ({
-  className,
-  children,
-  ref,
-  ...props
-}: PlanContentProps & { ref?: React.Ref<HTMLOListElement> }) => {
+const PlanContent = ({ className, children, ref, ...props }: PlanContentProps) => {
   const { open, id } = usePlanContext();
-  const shouldReduceMotion = useReducedMotion();
-
-  const [growRef, growStyle] = useAutoHeight();
 
   return (
-    <AnimatePresence initial={false}>
-      {open && (
-        <motion.div
-          id={`${id}-content`}
-          role="region"
-          aria-labelledby={`${id}-trigger`}
-          variants={shouldReduceMotion ? INSTANT_COLLAPSE : collapse}
-          initial="closed"
-          animate="open"
-          exit="closed"
-          className="overflow-hidden"
-        >
-          <div style={growStyle} className={AUTO_HEIGHT}>
-            <div ref={growRef} className="flow-root">
-              <ol
-                ref={ref}
-                data-slot="plan-content"
-                className={cn('flex flex-col gap-2.5 px-3 py-3', className)}
-                {...props}
-              >
-                {children}
-              </ol>
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <CollapsePanel id={id} open={open} arrivals={false}>
+      <ol
+        ref={ref}
+        data-slot="plan-content"
+        className={cn('flex flex-col gap-2.5 px-3 py-3', className)}
+        {...props}
+      >
+        {children}
+      </ol>
+    </CollapsePanel>
   );
 };
 
-PlanContent.displayName = 'PlanContent';
-
 const PlanStep = ({
   className,
-  status = 'pending',
+  status: statusProp = 'pending',
   description,
   statusLabels,
   children,
   ref,
   ...props
-}: PlanStepProps & { ref?: React.Ref<HTMLLIElement> }) => {
+}: PlanStepProps) => {
+  const status = resolveStatus<PlanStepStatus>(statusProp);
   const StatusIcon = STATUS_ICON[status];
   const statusChanged = useChanged(status);
-  const statusLabel = statusLabels?.[status] ?? DEFAULT_STATUS_LABELS[status];
+  const statusLabel =
+    statusLabels?.[status] ?? statusLabels?.[statusProp] ?? DEFAULT_STATUS_LABELS[status];
 
   return (
     <li
       ref={ref}
       data-slot="plan-step"
       data-status={status}
-      aria-current={status === 'active' ? 'step' : undefined}
+      aria-current={status === 'running' ? 'step' : undefined}
       className={cn('flex gap-2.5 text-sm', className)}
       {...props}
     >
@@ -300,7 +267,7 @@ const PlanStep = ({
         className={cn(
           'mt-0.5 flex size-4 shrink-0 items-center justify-center',
           STATUS_TONE[status],
-          status === 'active' ? 'motion-safe:animate-spin' : statusChanged && STATUS_IN,
+          status === 'running' ? 'motion-safe:animate-spin' : statusChanged && STATUS_IN,
         )}
       >
         <StatusIcon size={14} />
@@ -308,7 +275,7 @@ const PlanStep = ({
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span
           className={cn(
-            status === 'active' ? 'text-foreground font-medium' : 'text-muted-foreground',
+            status === 'running' ? 'text-foreground font-medium' : 'text-muted-foreground',
             status === 'skipped' && 'line-through',
           )}
         >
@@ -322,8 +289,6 @@ const PlanStep = ({
     </li>
   );
 };
-
-PlanStep.displayName = 'PlanStep';
 
 const Plan = Object.assign(PlanRoot, {
   Header: PlanHeader,

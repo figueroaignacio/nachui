@@ -30,39 +30,37 @@ const emptyMediaVariants = cva('mb-1 flex items-center justify-center', {
   },
 });
 
-interface EmptyProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof emptyVariants> {}
+type EmptyProps = React.ComponentProps<'div'> & VariantProps<typeof emptyVariants>;
 
-type EmptyHeaderProps = React.HTMLAttributes<HTMLDivElement>;
+type EmptyHeaderProps = React.ComponentProps<'div'>;
 
 interface EmptyMediaProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof emptyMediaVariants> {}
+  extends React.ComponentProps<'div'>, VariantProps<typeof emptyMediaVariants> {}
 
-interface EmptyTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
+interface EmptyTitleProps extends React.ComponentProps<'h2'> {
   as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 }
 
-type EmptyDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>;
-type EmptyContentProps = React.HTMLAttributes<HTMLDivElement>;
+type EmptyDescriptionProps = React.ComponentProps<'p'>;
+type EmptyContentProps = React.ComponentProps<'div'>;
 
-const EmptyRoot = ({
-  className,
-  variant,
-  ref,
-  ...props
-}: EmptyProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  return <div ref={ref} className={cn(emptyVariants({ variant }), className)} {...props} />;
+const EmptyRoot = ({ className, variant, ref, ...props }: EmptyProps) => {
+  return (
+    <div
+      data-slot="empty"
+      ref={ref}
+      className={cn(emptyVariants({ variant }), className)}
+      {...props}
+    />
+  );
 };
 
 EmptyRoot.displayName = 'Empty';
 
-const EmptyHeader = ({
-  className,
-  ref,
-  ...props
-}: EmptyHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const EmptyHeader = ({ className, ref, ...props }: EmptyHeaderProps) => {
   return (
     <div
+      data-slot="empty-header"
       ref={ref}
       className={cn('flex max-w-sm flex-col items-center gap-2', className)}
       {...props}
@@ -70,16 +68,10 @@ const EmptyHeader = ({
   );
 };
 
-EmptyHeader.displayName = 'EmptyHeader';
-
-const EmptyMedia = ({
-  className,
-  variant,
-  ref,
-  ...props
-}: EmptyMediaProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const EmptyMedia = ({ className, variant, ref, ...props }: EmptyMediaProps) => {
   return (
     <div
+      data-slot="empty-media"
       ref={ref}
       aria-hidden="true"
       className={cn(emptyMediaVariants({ variant }), className)}
@@ -88,16 +80,10 @@ const EmptyMedia = ({
   );
 };
 
-EmptyMedia.displayName = 'EmptyMedia';
-
-const EmptyTitle = ({
-  className,
-  as: Component = 'h3',
-  ref,
-  ...props
-}: EmptyTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => {
+const EmptyTitle = ({ className, as: Component = 'h3', ref, ...props }: EmptyTitleProps) => {
   return (
     <Component
+      data-slot="empty-title"
       ref={ref}
       className={cn('text-base font-medium tracking-tight', className)}
       {...props}
@@ -105,15 +91,10 @@ const EmptyTitle = ({
   );
 };
 
-EmptyTitle.displayName = 'EmptyTitle';
-
-const EmptyDescription = ({
-  className,
-  ref,
-  ...props
-}: EmptyDescriptionProps & { ref?: React.Ref<HTMLParagraphElement> }) => {
+const EmptyDescription = ({ className, ref, ...props }: EmptyDescriptionProps) => {
   return (
     <p
+      data-slot="empty-description"
       ref={ref}
       className={cn(
         'text-muted-foreground text-sm leading-relaxed',
@@ -125,23 +106,16 @@ const EmptyDescription = ({
   );
 };
 
-EmptyDescription.displayName = 'EmptyDescription';
-
-const EmptyContent = ({
-  className,
-  ref,
-  ...props
-}: EmptyContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const EmptyContent = ({ className, ref, ...props }: EmptyContentProps) => {
   return (
     <div
+      data-slot="empty-content"
       ref={ref}
       className={cn('flex flex-wrap items-center justify-center gap-2', className)}
       {...props}
     />
   );
 };
-
-EmptyContent.displayName = 'EmptyContent';
 
 const Empty = Object.assign(EmptyRoot, {
   Header: EmptyHeader,

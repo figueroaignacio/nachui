@@ -8,6 +8,7 @@ import { Terminal } from '@nachui/ui/ai/terminal';
 import { Tool, type ToolStatus } from '@nachui/ui/ai/tool';
 import { Bubble } from '@nachui/ui/components/bubble';
 import { Message } from '@nachui/ui/components/message';
+import { resolveStatus } from '@nachui/ui/lib/status';
 import type { UIMessage } from 'ai';
 import * as React from 'react';
 import { COPY, count, toolLabel } from '@/lib/copy';
@@ -68,7 +69,7 @@ function Paragraphs({ text }: { text: string }) {
 
 const PLAN_STATUSES = new Set<PlanStepStatus>([
   'pending',
-  'active',
+  'running',
   'complete',
   'skipped',
   'error',
@@ -77,8 +78,8 @@ const PLAN_STATUSES = new Set<PlanStepStatus>([
 function PlanView({ input, streaming }: { input: PlanInput; streaming: boolean }) {
   const steps = (input.steps ?? []).filter((step) => step.title);
   const statusOf = (value: string | undefined): PlanStepStatus => {
-    const status = (value ?? 'pending') as PlanStepStatus;
-    if (!streaming && status === 'active') return 'complete';
+    const status = resolveStatus<PlanStepStatus>((value ?? 'pending') as PlanStepStatus);
+    if (!streaming && status === 'running') return 'complete';
     return PLAN_STATUSES.has(status) ? status : 'pending';
   };
   const completed = steps.filter((step) => statusOf(step.status) === 'complete').length;

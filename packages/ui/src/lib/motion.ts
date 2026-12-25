@@ -23,6 +23,11 @@ export const reveal: Variants = {
   exit: { opacity: 0, transition: { duration: 0.08 } },
 };
 
+export const flip: Variants = {
+  closed: { rotate: 0 },
+  open: { rotate: 180 },
+};
+
 export type FloatingSide = 'top' | 'bottom' | 'left' | 'right';
 
 const ENTER_OFFSET = 10;
@@ -133,6 +138,11 @@ export const collapse: Variants = {
     opacity: 1,
     transition: { height: springs.smooth, opacity: { duration: 0.2, delay: 0.04 } },
   },
+};
+
+export const collapseStill: Variants = {
+  closed: { height: 0, opacity: 0, transition: still },
+  open: { height: 'auto', opacity: 1, transition: still },
 };
 
 export const collapseInner: Variants = {

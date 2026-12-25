@@ -29,10 +29,8 @@ export function Disabled() {
             className="mt-0.5"
             disabled
           />
-          <div className="flex flex-col gap-1">
-            <Label htmlFor={region.id} className="opacity-40">
-              {region.label}
-            </Label>
+          <div className="flex flex-col gap-1 opacity-50">
+            <Label htmlFor={region.id}>{region.label}</Label>
             <span className="text-muted-foreground text-xs">{region.hint}</span>
           </div>
         </div>

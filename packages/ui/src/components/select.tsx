@@ -1,13 +1,21 @@
 'use client';
 
 import { cva, type VariantProps } from 'class-variance-authority';
-import { motion, useReducedMotion } from 'motion/react';
+import { type HTMLMotionProps, motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
-import { useTypeahead } from '../lib/collection';
+import { getNavigationIndex, isTypeaheadKey, useTypeahead } from '../lib/collection';
 import { FloatingPortal, useFloating } from '../lib/floating';
-import { floatingOrigin, springs, still } from '../lib/motion';
+import {
+  LISTBOX_STYLE,
+  type ListboxName,
+  listboxNameFor,
+  listboxStill,
+  listboxVariants,
+} from '../lib/listbox';
+import { flip, floatingOrigin, springs } from '../lib/motion';
 import { useClickOutside, useLayer } from '../lib/overlay';
+import { chain, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -76,8 +84,7 @@ interface SelectGroupContextValue {
   registerLabel: () => () => void;
 }
 
-interface SelectProps {
-  children: React.ReactNode;
+interface SelectProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -87,44 +94,27 @@ interface SelectProps {
   disabled?: boolean;
   name?: string;
   required?: boolean;
-  className?: string;
 }
 
 interface SelectTriggerProps
-  extends
-    Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'>,
-    VariantProps<typeof selectTriggerVariants> {
+  extends React.ComponentProps<'button'>, VariantProps<typeof selectTriggerVariants> {
   placeholder?: string;
-  children?: React.ReactNode;
 }
 
-interface SelectContentProps {
-  children: React.ReactNode;
-  className?: string;
+interface SelectContentProps extends Omit<HTMLMotionProps<'div'>, 'children' | 'id'> {
+  children?: React.ReactNode;
   sideOffset?: number;
 }
 
-interface SelectItemProps {
+interface SelectItemProps extends React.ComponentProps<'div'> {
   value: string;
-  children: React.ReactNode;
   textValue?: string;
   disabled?: boolean;
-  className?: string;
 }
 
-interface SelectGroupProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-interface SelectLabelProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-interface SelectSeparatorProps {
-  className?: string;
-}
+type SelectGroupProps = React.ComponentProps<'div'>;
+type SelectLabelProps = Omit<React.ComponentProps<'div'>, 'id'>;
+type SelectSeparatorProps = React.ComponentProps<'div'>;
 
 const selectTriggerVariants = cva(
   [
@@ -149,39 +139,7 @@ const selectTriggerVariants = cva(
   },
 );
 
-const ICON_VARIANTS = {
-  open: { rotate: 180 },
-  closed: { rotate: 0 },
-} as const;
-
-const ICON_TRANSITION = springs.snappy;
 const ICON_STYLE = { willChange: 'transform' } as const;
-const CONTENT_STYLE = { willChange: 'opacity, transform' } as const;
-
-const CONTENT_OPEN = {
-  opacity: 1,
-  scale: 1,
-  y: 0,
-  visibility: 'visible' as const,
-  transition: { ...springs.smooth, opacity: { duration: 0.15 } },
-};
-
-const CONTENT_CLOSED = {
-  bottom: {
-    opacity: 0,
-    scale: 0.97,
-    y: -4,
-    transition: { duration: 0.15 },
-    transitionEnd: { visibility: 'hidden' as const },
-  },
-  top: {
-    opacity: 0,
-    scale: 0.97,
-    y: 4,
-    transition: { duration: 0.15 },
-    transitionEnd: { visibility: 'hidden' as const },
-  },
-} as const;
 
 const SelectContext = React.createContext<SelectContextValue | null>(null);
 
@@ -189,7 +147,7 @@ const SelectGroupContext = React.createContext<SelectGroupContextValue | null>(n
 
 const useSelectContext = (): SelectContextValue => {
   const context = React.use(SelectContext);
-  if (!context) throw new Error('Select components must be used within Select');
+  if (!context) throw new Error('Select parts must be used within Select');
   return context;
 };
 
@@ -234,7 +192,8 @@ const SelectRoot = ({
   name,
   required,
   className,
-}: SelectProps): React.JSX.Element => {
+  ...props
+}: SelectProps) => {
   const [value, setValue] = useControllableState({
     value: controlledValue,
     defaultValue,
@@ -331,7 +290,7 @@ const SelectRoot = ({
 
   return (
     <SelectContext value={contextValue}>
-      <div className={cn('relative w-full', className)}>
+      <div data-slot="select" className={cn('relative w-full', className)} {...props}>
         {children}
         {(name || required) && (
           <input
@@ -361,7 +320,7 @@ const SelectTrigger = ({
   disabled: disabledProp,
   ref,
   ...props
-}: SelectTriggerProps & { ref?: React.Ref<HTMLButtonElement> }): React.JSX.Element => {
+}: SelectTriggerProps) => {
   const {
     value,
     labels,
@@ -418,6 +377,7 @@ const SelectTrigger = ({
 
   return (
     <button
+      data-slot="select-trigger"
       ref={triggerRef}
       type="button"
       role="combobox"
@@ -436,9 +396,9 @@ const SelectTrigger = ({
       <span className="truncate">{children ?? label ?? placeholder ?? ' '}</span>
       <motion.span
         aria-hidden="true"
-        variants={ICON_VARIANTS}
+        variants={flip}
         animate={isOpen ? 'open' : 'closed'}
-        transition={ICON_TRANSITION}
+        transition={springs.snappy}
         style={ICON_STYLE}
         className="text-muted-foreground flex shrink-0"
       >
@@ -448,22 +408,16 @@ const SelectTrigger = ({
   );
 };
 
-type ListboxName = { 'aria-labelledby': string } | { 'aria-label': string };
-
-function listboxNameFor(trigger: HTMLButtonElement | null, fallbackId: string): ListboxName {
-  if (!trigger) return { 'aria-labelledby': fallbackId };
-  const labelledBy = trigger.getAttribute('aria-labelledby');
-  if (labelledBy) return { 'aria-labelledby': labelledBy };
-  const label = trigger.getAttribute('aria-label') ?? trigger.labels?.[0]?.textContent?.trim();
-  if (label) return { 'aria-label': label };
-  return { 'aria-labelledby': trigger.id || fallbackId };
-}
-
 const SelectContent = ({
   children,
   className,
   sideOffset = 4,
-}: SelectContentProps): React.JSX.Element => {
+  style,
+  onKeyDown,
+  onClick,
+  ref,
+  ...props
+}: SelectContentProps) => {
   const {
     isOpen,
     closeMenu,
@@ -476,6 +430,7 @@ const SelectContent = ({
     layer,
   } = useSelectContext();
   const shouldReduceMotion = useReducedMotion();
+  const setList = useComposedRef<HTMLDivElement>(listRef, ref);
   const typeahead = useTypeahead();
   const [triggerWidth, setTriggerWidth] = React.useState<number>();
   const [name, setName] = React.useState<ListboxName>({ 'aria-labelledby': triggerId });
@@ -507,105 +462,77 @@ const SelectContent = ({
     return () => observer?.disconnect();
   }, [isOpen, triggerRef, triggerId]);
 
-  const handleKeyDown = React.useCallback(
-    (e: React.KeyboardEvent<HTMLDivElement>) => {
-      const options = getOptions(listRef.current);
-      const currentIndex = options.findIndex((option) => option === document.activeElement);
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(event);
+    if (event.defaultPrevented) return;
+    const options = getOptions(listRef.current);
+    const currentIndex = options.findIndex((option) => option === document.activeElement);
 
-      if (
-        e.key.length === 1 &&
-        !e.altKey &&
-        !e.ctrlKey &&
-        !e.metaKey &&
-        (e.key !== ' ' || typeahead.isTyping())
-      ) {
-        e.preventDefault();
-        typeahead
-          .search(
-            e.key,
-            options,
-            currentIndex,
-            (option) => labels.get(option.dataset.value ?? '') ?? option.textContent?.trim() ?? '',
-          )
-          ?.focus();
+    if (isTypeaheadKey(event, typeahead.isTyping())) {
+      event.preventDefault();
+      typeahead
+        .search(
+          event.key,
+          options,
+          currentIndex,
+          (option) => labels.get(option.dataset.value ?? '') ?? option.textContent?.trim() ?? '',
+        )
+        ?.focus();
+      return;
+    }
+
+    switch (event.key) {
+      case 'Escape':
+        if (!layer.isTopmost()) return;
+        event.preventDefault();
+        closeMenu();
+        return;
+      case 'Tab':
+        closeMenu();
+        return;
+      case 'Enter':
+      case ' ': {
+        event.preventDefault();
+        const active = options[currentIndex];
+        if (active?.dataset.value !== undefined) selectValue(active.dataset.value);
         return;
       }
+    }
 
-      switch (e.key) {
-        case 'Escape':
-          if (!layer.isTopmost()) return;
-          e.preventDefault();
-          closeMenu();
-          return;
-        case 'Tab':
-          closeMenu();
-          return;
-        case 'ArrowDown':
-          e.preventDefault();
-          options[currentIndex < options.length - 1 ? currentIndex + 1 : 0]?.focus();
-          return;
-        case 'ArrowUp':
-          e.preventDefault();
-          options[currentIndex > 0 ? currentIndex - 1 : options.length - 1]?.focus();
-          return;
-        case 'Home':
-          e.preventDefault();
-          options[0]?.focus();
-          return;
-        case 'End':
-          e.preventDefault();
-          options[options.length - 1]?.focus();
-          return;
-        case 'Enter':
-        case ' ': {
-          e.preventDefault();
-          const active = options[currentIndex];
-          if (active?.dataset.value !== undefined) selectValue(active.dataset.value);
-          return;
-        }
-      }
-    },
-    [listRef, closeMenu, selectValue, labels, layer, typeahead],
-  );
+    const nextIndex = getNavigationIndex(event.key, currentIndex, options.length);
+    if (nextIndex === null) return;
+    event.preventDefault();
+    options[nextIndex]?.focus();
+  };
 
-  const handleClick = React.useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      const option = (e.target as Element).closest<HTMLElement>('[role="option"]');
-      if (!option || option.getAttribute('aria-disabled') === 'true') return;
-      if (option.dataset.value !== undefined) selectValue(option.dataset.value);
-    },
-    [selectValue],
-  );
-
-  const closedState = shouldReduceMotion
-    ? { ...CONTENT_CLOSED[position], scale: 1, y: 0, transition: still }
-    : CONTENT_CLOSED[position];
-
-  const style = React.useMemo(
-    () => ({ ...floatingStyle, visibility: undefined, width: triggerWidth, ...CONTENT_STYLE }),
-    [floatingStyle, triggerWidth],
-  );
+  const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    const option = (event.target as Element).closest<HTMLElement>('[role="option"]');
+    if (!option || option.getAttribute('aria-disabled') === 'true') return;
+    if (option.dataset.value !== undefined) selectValue(option.dataset.value);
+  };
 
   return (
     <FloatingPortal>
       <motion.div
-        ref={listRef}
+        data-slot="select-content"
+        ref={setList}
         id={contentId}
         role="listbox"
         {...name}
         aria-hidden={!isOpen}
         tabIndex={-1}
         onKeyDown={handleKeyDown}
-        onClick={handleClick}
+        onClick={chain(onClick, handleClick)}
+        variants={shouldReduceMotion ? listboxStill : listboxVariants[position]}
         initial={false}
-        animate={
-          isOpen
-            ? shouldReduceMotion
-              ? { ...CONTENT_OPEN, transition: still }
-              : CONTENT_OPEN
-            : closedState
-        }
-        style={style}
+        animate={isOpen ? 'open' : 'closed'}
+        style={{
+          ...style,
+          ...floatingStyle,
+          visibility: undefined,
+          width: triggerWidth,
+          ...LISTBOX_STYLE,
+        }}
         className={cn(
           'bg-popover text-popover-foreground z-500 max-h-[min(18rem,var(--available-height,18rem))] overflow-y-auto overscroll-contain rounded-md p-1 shadow-md outline-none',
           floatingOrigin[position],
@@ -613,6 +540,7 @@ const SelectContent = ({
           className,
         )}
         inert={!isOpen}
+        {...props}
       >
         {children}
       </motion.div>
@@ -626,9 +554,12 @@ const SelectItem = ({
   textValue,
   disabled = false,
   className,
-}: SelectItemProps): React.JSX.Element => {
+  ref,
+  ...props
+}: SelectItemProps) => {
   const { value: selectedValue, registerItem } = useSelectContext();
   const itemRef = React.useRef<HTMLDivElement>(null);
+  const setItem = useComposedRef<HTMLDivElement>(itemRef, ref);
   const isSelected = selectedValue === value;
 
   const staticLabel = textValue ?? (typeof children === 'string' ? children : undefined);
@@ -640,7 +571,8 @@ const SelectItem = ({
 
   return (
     <div
-      ref={itemRef}
+      data-slot="select-item"
+      ref={setItem}
       role="option"
       aria-selected={isSelected}
       aria-disabled={disabled || undefined}
@@ -654,6 +586,7 @@ const SelectItem = ({
         disabled && 'pointer-events-none opacity-50',
         className,
       )}
+      {...props}
     >
       <span className="flex-1 truncate">{children}</span>
       {isSelected && (
@@ -665,7 +598,7 @@ const SelectItem = ({
   );
 };
 
-const SelectGroup = ({ children, className }: SelectGroupProps): React.JSX.Element => {
+const SelectGroup = ({ className, ...props }: SelectGroupProps) => {
   const labelId = React.useId();
   const [labelCount, setLabelCount] = React.useState(0);
 
@@ -679,17 +612,17 @@ const SelectGroup = ({ children, className }: SelectGroupProps): React.JSX.Eleme
   return (
     <SelectGroupContext value={contextValue}>
       <div
+        data-slot="select-group"
         role="group"
         aria-labelledby={labelCount > 0 ? labelId : undefined}
         className={cn('flex flex-col', className)}
-      >
-        {children}
-      </div>
+        {...props}
+      />
     </SelectGroupContext>
   );
 };
 
-const SelectLabel = ({ children, className }: SelectLabelProps): React.JSX.Element => {
+const SelectLabel = ({ className, ...props }: SelectLabelProps) => {
   const group = React.use(SelectGroupContext);
   const registerLabel = group?.registerLabel;
 
@@ -697,22 +630,26 @@ const SelectLabel = ({ children, className }: SelectLabelProps): React.JSX.Eleme
 
   return (
     <div
+      data-slot="select-label"
       id={group?.labelId}
       role="presentation"
       className={cn('text-muted-foreground px-2 py-1.5 text-xs font-medium', className)}
-    >
-      {children}
-    </div>
+      {...props}
+    />
   );
 };
 
-const SelectSeparator = ({ className }: SelectSeparatorProps): React.JSX.Element => (
+const SelectSeparator = ({ className, ...props }: SelectSeparatorProps) => (
   <div
+    data-slot="select-separator"
     role="separator"
     aria-orientation="horizontal"
     className={cn('bg-border/50 my-1 h-px', className)}
+    {...props}
   />
 );
+
+SelectRoot.displayName = 'Select';
 
 const Select = Object.assign(SelectRoot, {
   Trigger: SelectTrigger,

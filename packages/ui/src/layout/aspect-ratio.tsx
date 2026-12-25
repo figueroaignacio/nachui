@@ -32,7 +32,5 @@ const AspectRatio = <E extends React.ElementType = 'div'>({
   );
 };
 
-AspectRatio.displayName = 'AspectRatio';
-
 export { AspectRatio };
 export type { AspectRatioProps };

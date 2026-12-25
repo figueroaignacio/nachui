@@ -8,7 +8,7 @@ import type { ToastOptions } from './toast';
 function TestComponent({
   variant,
 }: {
-  variant?: 'default' | 'success' | 'error' | 'info' | 'warning';
+  variant?: 'default' | 'success' | 'destructive' | 'error' | 'info' | 'warning';
 }) {
   const { toast } = useToast();
   return (
@@ -53,7 +53,7 @@ describe('Toast', () => {
   it('throws when useToast is used outside provider', () => {
     expect(() => {
       render(<TestComponent />);
-    }).toThrow('useToast must be used within a Toast.Provider');
+    }).toThrow('useToast must be used within Toast.Provider');
   });
 
   it('uses the labels passed to the provider and forwards its ref', async () => {
@@ -106,7 +106,7 @@ describe('Toast announcements', () => {
   it('announces errors and warnings assertively', async () => {
     render(
       <Toast.Provider>
-        <TestComponent variant="error" />
+        <TestComponent variant="destructive" />
       </Toast.Provider>,
     );
     await userEvent.click(screen.getByText('Show Toast'));

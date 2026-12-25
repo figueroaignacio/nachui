@@ -4,7 +4,8 @@ import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 
 import * as React from 'react';
 import { cn } from '../lib/cn';
 import { floatingOrigin, floatingVariants, reveal } from '../lib/motion';
-import { assignRef, useLayer } from '../lib/overlay';
+import { useLayer } from '../lib/overlay';
+import { chain, mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
@@ -63,43 +64,42 @@ function useViewportShift(ref: React.RefObject<HTMLElement | null>, open: boolea
   return shift;
 }
 
-interface NavigationMenuItemContextType {
+interface NavigationMenuItemContextValue {
   open: boolean;
   setOpen: (open: boolean) => void;
   id: string;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
 }
 
-interface NavigationMenuRootContextType {
+interface NavigationMenuRootContextValue {
   openItem: string | null;
   setOpenItem: React.Dispatch<React.SetStateAction<string | null>>;
 }
 
-const NavigationMenuRootContext = React.createContext<NavigationMenuRootContextType | null>(null);
+const NavigationMenuRootContext = React.createContext<NavigationMenuRootContextValue | null>(null);
 
-const NavigationMenuItemContext = React.createContext<NavigationMenuItemContextType | undefined>(
-  undefined,
-);
+const NavigationMenuItemContext = React.createContext<NavigationMenuItemContextValue | null>(null);
 
 const useNavigationMenuItem = () => {
   const context = React.use(NavigationMenuItemContext);
   if (!context) {
-    throw new Error('NavigationMenu parts must be used within a NavigationMenu.Item');
+    throw new Error('NavigationMenu parts must be used within NavigationMenu.Item');
   }
   return context;
 };
 
-const NavigationMenuRoot = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement> }) => {
+const NavigationMenuRoot = ({ className, ref, ...props }: React.ComponentProps<'nav'>) => {
   const [openItem, setOpenItem] = React.useState<string | null>(null);
   const contextValue = React.useMemo(() => ({ openItem, setOpenItem }), [openItem]);
 
   return (
     <NavigationMenuRootContext value={contextValue}>
-      <nav ref={ref} className={cn('flex items-center gap-6', className)} {...props} />
+      <nav
+        data-slot="navigation-menu"
+        ref={ref}
+        className={cn('flex items-center gap-6', className)}
+        {...props}
+      />
     </NavigationMenuRootContext>
   );
 };
@@ -111,7 +111,7 @@ const NavigationMenuItem = ({
   onBlur,
   ref,
   ...props
-}: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => {
+}: React.ComponentProps<'div'>) => {
   const root = React.use(NavigationMenuRootContext);
   const [localOpen, setLocalOpen] = React.useState(false);
   const id = React.useId();
@@ -176,23 +176,22 @@ const NavigationMenuItem = ({
     [open, setOpen, id],
   );
 
-  const mergedRef = React.useCallback(
-    (node: HTMLDivElement | null) => {
-      containerRef.current = node;
-      assignRef(ref, node);
-    },
-    [ref],
-  );
+  const mergedRef = useComposedRef<HTMLDivElement>(containerRef, ref);
 
   return (
     <NavigationMenuItemContext value={contextValue}>
-      <div ref={mergedRef} onBlur={handleBlur} className={cn('relative', className)} {...props}>
+      <div
+        data-slot="navigation-menu-item"
+        ref={mergedRef}
+        onBlur={handleBlur}
+        className={cn('relative', className)}
+        {...props}
+      >
         {children}
       </div>
     </NavigationMenuItemContext>
   );
 };
-NavigationMenuItem.displayName = 'NavigationMenuItem';
 
 const NavigationMenuTrigger = ({
   className,
@@ -200,28 +199,19 @@ const NavigationMenuTrigger = ({
   onClick,
   ref,
   ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: React.ComponentProps<'button'>) => {
   const { open, setOpen, id, triggerRef } = useNavigationMenuItem();
 
-  const mergedRef = React.useCallback(
-    (node: HTMLButtonElement | null) => {
-      triggerRef.current = node;
-      if (typeof ref === 'function') ref(node);
-      else if (ref) (ref as React.MutableRefObject<HTMLButtonElement | null>).current = node;
-    },
-    [ref, triggerRef],
-  );
+  const mergedRef = useComposedRef<HTMLButtonElement>(triggerRef, ref);
 
   return (
     <button
+      data-slot="navigation-menu-trigger"
       type="button"
       ref={mergedRef}
       aria-expanded={open}
       aria-controls={open ? id : undefined}
-      onClick={(e) => {
-        setOpen(!open);
-        onClick?.(e);
-      }}
+      onClick={chain(onClick, () => setOpen(!open))}
       className={cn(
         'text-muted-foreground hover:text-foreground focus-visible:ring-ring ring-offset-background flex min-h-9 cursor-pointer items-center gap-1 rounded-md px-2 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
         open && 'text-foreground',
@@ -238,12 +228,12 @@ const NavigationMenuTrigger = ({
     </button>
   );
 };
-NavigationMenuTrigger.displayName = 'NavigationMenuTrigger';
 
-const NavigationMenuContent = ({ className, children, ...props }: HTMLMotionProps<'div'>) => {
+const NavigationMenuContent = ({ className, children, ref, ...props }: HTMLMotionProps<'div'>) => {
   const { open, id } = useNavigationMenuItem();
   const shouldReduceMotion = useReducedMotion();
   const contentRef = React.useRef<HTMLDivElement>(null);
+  const setContent = useComposedRef<HTMLDivElement>(contentRef, ref);
   const shift = useViewportShift(contentRef, open);
   const style = React.useMemo(
     () => ({ ...MENU_STYLE, translate: shift ? `${shift}px` : undefined }),
@@ -254,7 +244,8 @@ const NavigationMenuContent = ({ className, children, ...props }: HTMLMotionProp
     <AnimatePresence>
       {open && (
         <motion.div
-          ref={contentRef}
+          data-slot="navigation-menu-content"
+          ref={setContent}
           id={id}
           variants={shouldReduceMotion ? reveal : floatingVariants.bottom}
           initial="hidden"
@@ -262,7 +253,7 @@ const NavigationMenuContent = ({ className, children, ...props }: HTMLMotionProp
           exit="exit"
           style={style}
           className={cn(
-            'bg-popover text-popover-foreground absolute start-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-md p-1 shadow-md',
+            'bg-popover text-popover-foreground absolute start-0 top-full z-500 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-md p-1 shadow-md',
             floatingOrigin.bottom,
             className,
           )}
@@ -278,9 +269,8 @@ const NavigationMenuContent = ({ className, children, ...props }: HTMLMotionProp
     </AnimatePresence>
   );
 };
-NavigationMenuContent.displayName = 'NavigationMenuContent';
 
-interface NavigationMenuLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+interface NavigationMenuLinkProps extends React.ComponentProps<'a'> {
   asChild?: boolean;
   icon?: React.ReactNode;
   title: string;
@@ -298,9 +288,17 @@ const NavigationMenuLink = ({
   children,
   href,
   onClick,
+  ref,
   ...props
 }: NavigationMenuLinkProps) => {
   const { setOpen } = useNavigationMenuItem();
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
+  const setSlot = useComposedRef<HTMLAnchorElement>(ref, slot?.props.ref);
+
+  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(event);
+    setOpen(false);
+  };
 
   const rowClassName = cn(
     'group/navlink hover:bg-hover focus-visible:ring-ring flex items-start gap-3 rounded-md px-2.5 py-2.5 transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
@@ -326,18 +324,12 @@ const NavigationMenuLink = ({
     </>
   );
 
-  if (asChild && React.isValidElement(children)) {
-    const child = children as React.ReactElement<Record<string, unknown>>;
-    const childOnClick = child.props.onClick as ((e: React.MouseEvent) => void) | undefined;
-
+  if (slot) {
     return React.cloneElement(
-      child,
+      slot,
       {
-        className: cn(rowClassName, child.props.className as string | undefined),
-        onClick: (e: React.MouseEvent) => {
-          childOnClick?.(e);
-          setOpen(false);
-        },
+        ...mergeSlotProps({ ...props, className: rowClassName, onClick: handleClick }, slot.props),
+        ref: setSlot,
       },
       content,
     );
@@ -345,19 +337,17 @@ const NavigationMenuLink = ({
 
   return (
     <a
+      data-slot="navigation-menu-link"
+      ref={ref}
       href={href}
       className={rowClassName}
-      onClick={(e) => {
-        onClick?.(e as React.MouseEvent<HTMLAnchorElement>);
-        setOpen(false);
-      }}
+      onClick={handleClick}
       {...props}
     >
       {content}
     </a>
   );
 };
-NavigationMenuLink.displayName = 'NavigationMenuLink';
 
 const NavigationMenu = Object.assign(NavigationMenuRoot, {
   Item: NavigationMenuItem,

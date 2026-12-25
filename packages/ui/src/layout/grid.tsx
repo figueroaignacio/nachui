@@ -212,6 +212,7 @@ const Grid = <E extends React.ElementType = 'div'>({
 
   return (
     <Component
+      data-slot="grid"
       style={
         minChildWidth
           ? {
@@ -233,8 +234,6 @@ const Grid = <E extends React.ElementType = 'div'>({
     />
   );
 };
-
-Grid.displayName = 'Grid';
 
 export { Grid, gridVariants };
 export type { GridBreakpoint, GridColumns, GridProps, GridResponsiveColumns };

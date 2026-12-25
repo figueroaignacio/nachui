@@ -128,9 +128,10 @@ describe('Field', () => {
     expect(label).toHaveClass('group-data-[invalid]/field:text-destructive-text');
     expect(screen.getByRole('alert')).toHaveClass('text-destructive-text');
     expect(container.querySelector('[data-slot="field"]')).toHaveClass(
-      'data-[disabled]:opacity-60',
       'data-[invalid]:text-destructive-text',
     );
+    expect(container.querySelector('[data-slot="field"]')?.className).not.toMatch(/opacity/);
+    expect(label).toHaveClass('group-data-[disabled]/field:opacity-50');
     await expectNoAxeViolations(container);
   });
 });

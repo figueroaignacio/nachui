@@ -7,6 +7,8 @@ import { ChevronRightIcon } from '../icons/chevron-right';
 import { CopyIcon } from '../icons/copy';
 import { PencilIcon } from '../icons/pencil';
 import { cn } from '../lib/cn';
+import { chain } from '../lib/slot';
+import { useCopy } from '../lib/use-copy';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -82,11 +84,11 @@ const ActionsIcons = {
   edit: PencilIcon,
 };
 
-interface ActionsProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ActionsProps extends React.ComponentProps<'div'> {
   align?: 'start' | 'end';
 }
 
-interface ActionsButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ActionsButtonProps extends React.ComponentProps<'button'> {
   label: string;
   active?: boolean;
 }
@@ -101,7 +103,7 @@ interface ActionsCopyProps extends Omit<ActionsButtonProps, 'label' | 'children'
 
 type ActionsFeedbackValue = 'up' | 'down' | null;
 
-interface ActionsFeedbackProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue'> {
+interface ActionsFeedbackProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
   value?: ActionsFeedbackValue;
   defaultValue?: ActionsFeedbackValue;
   onValueChange?: (value: ActionsFeedbackValue) => void;
@@ -109,7 +111,7 @@ interface ActionsFeedbackProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   downLabel?: string;
 }
 
-interface ActionsBranchProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue'> {
+interface ActionsBranchProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
   count: number;
   value?: number;
   defaultValue?: number;
@@ -119,14 +121,10 @@ interface ActionsBranchProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   formatLabel?: (current: number, count: number) => string;
 }
 
-const ActionsRoot = ({
-  className,
-  align = 'start',
-  ref,
-  ...props
-}: ActionsProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const ActionsRoot = ({ className, align = 'start', ref, ...props }: ActionsProps) => {
   return (
     <div
+      data-slot="actions"
       ref={ref}
       data-align={align}
       className={cn('flex items-center gap-1', align === 'end' && 'justify-end', className)}
@@ -144,9 +142,10 @@ const ActionsButton = ({
   type = 'button',
   ref,
   ...props
-}: ActionsButtonProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: ActionsButtonProps) => {
   return (
     <button
+      data-slot="actions-button"
       ref={ref}
       type={type}
       aria-label={label}
@@ -163,8 +162,6 @@ const ActionsButton = ({
   );
 };
 
-ActionsButton.displayName = 'ActionsButton';
-
 const ActionsCopy = ({
   text,
   label = 'Copy message',
@@ -174,15 +171,9 @@ const ActionsCopy = ({
   onClick,
   ref,
   ...props
-}: ActionsCopyProps & { ref?: React.Ref<HTMLButtonElement> }) => {
-  const [state, setState] = React.useState<'idle' | 'copied' | 'failed'>('idle');
+}: ActionsCopyProps) => {
+  const { state, copy } = useCopy({ resetAfter: timeout });
   const copied = state === 'copied';
-
-  React.useEffect(() => {
-    if (state === 'idle') return;
-    const timer = window.setTimeout(() => setState('idle'), timeout);
-    return () => window.clearTimeout(timer);
-  }, [state, timeout]);
 
   return (
     <>
@@ -190,18 +181,7 @@ const ActionsCopy = ({
         ref={ref}
         label={copied ? copiedLabel : label}
         data-active={copied ? 'true' : undefined}
-        onClick={(event) => {
-          onClick?.(event);
-          if (event.defaultPrevented) return;
-          if (!navigator.clipboard?.writeText) {
-            setState('failed');
-            return;
-          }
-          navigator.clipboard.writeText(text).then(
-            () => setState('copied'),
-            () => setState('failed'),
-          );
-        }}
+        onClick={chain(onClick, () => copy(text))}
         {...props}
       >
         {copied ? <CheckIcon /> : <CopyIcon />}
@@ -213,8 +193,6 @@ const ActionsCopy = ({
   );
 };
 
-ActionsCopy.displayName = 'ActionsCopy';
-
 const ActionsFeedback = ({
   className,
   value: controlledValue,
@@ -224,7 +202,7 @@ const ActionsFeedback = ({
   downLabel = 'Bad answer',
   ref,
   ...props
-}: ActionsFeedbackProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ActionsFeedbackProps) => {
   const [value, setValue] = useControllableState<ActionsFeedbackValue>({
     value: controlledValue,
     defaultValue,
@@ -256,8 +234,6 @@ const ActionsFeedback = ({
   );
 };
 
-ActionsFeedback.displayName = 'ActionsFeedback';
-
 const ActionsBranch = ({
   className,
   count,
@@ -269,7 +245,7 @@ const ActionsBranch = ({
   formatLabel = (current, total) => `${current} / ${total}`,
   ref,
   ...props
-}: ActionsBranchProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ActionsBranchProps) => {
   const last = Math.max(count - 1, 0);
   const [value, setValue] = useControllableState({
     value: controlledValue,
@@ -309,8 +285,6 @@ const ActionsBranch = ({
     </div>
   );
 };
-
-ActionsBranch.displayName = 'ActionsBranch';
 
 const Actions = Object.assign(ActionsRoot, {
   Button: ActionsButton,

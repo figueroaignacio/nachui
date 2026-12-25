@@ -5,7 +5,8 @@ import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 
 import * as React from 'react';
 import { cn } from '../lib/cn';
 import { springs } from '../lib/motion';
-import { assignRef, getFocusable } from '../lib/overlay';
+import { getFocusable } from '../lib/overlay';
+import { useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -128,6 +129,7 @@ const bannerVariants = cva(
         default: 'bg-inverse text-inverse-foreground',
         info: 'bg-info text-info-foreground',
         warning: 'bg-warning text-warning-foreground',
+        destructive: 'bg-destructive text-destructive-foreground',
         danger: 'bg-destructive text-destructive-foreground',
         success: 'bg-success text-success-foreground',
       },
@@ -159,7 +161,7 @@ type BannerProps = Omit<HTMLMotionProps<'div'>, 'children' | 'role' | 'ref'> &
     children?: React.ReactNode;
   };
 
-type DivWithRefProps = React.HTMLAttributes<HTMLDivElement> & {
+type DivWithRefProps = React.ComponentProps<'div'> & {
   ref?: React.Ref<HTMLDivElement>;
 };
 
@@ -167,6 +169,7 @@ const VARIANT_ICONS: Record<BannerVariant, React.ComponentType<IconProps> | unde
   default: undefined,
   info: InfoIcon,
   warning: AlertTriangleIcon,
+  destructive: AlertCircleIcon,
   danger: AlertCircleIcon,
   success: CheckCircleIcon,
 };
@@ -193,30 +196,39 @@ const REDUCED_MOTION_PROPS = {
 } as const;
 
 const BannerContent = ({ className, ref, ...props }: DivWithRefProps) => (
-  <div ref={ref} className={cn('flex-1 space-y-2', className)} {...props} />
+  <div
+    data-slot="banner-content"
+    ref={ref}
+    className={cn('flex-1 space-y-2', className)}
+    {...props}
+  />
 );
-BannerContent.displayName = 'BannerContent';
 
 const BannerTitle = ({ className, ref, ...props }: DivWithRefProps) => (
   <div
+    data-slot="banner-title"
     ref={ref}
     className={cn('leading-none font-semibold tracking-tight', className)}
     {...props}
   />
 );
-BannerTitle.displayName = 'BannerTitle';
 
 const BannerDescription = ({ className, ref, ...props }: DivWithRefProps) => (
-  <div ref={ref} className={cn('text-sm [&_p]:leading-relaxed', className)} {...props} />
+  <div
+    data-slot="banner-description"
+    ref={ref}
+    className={cn('text-sm [&_p]:leading-relaxed', className)}
+    {...props}
+  />
 );
-BannerDescription.displayName = 'BannerDescription';
 
-type BannerActionProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+type BannerActionProps = React.ComponentProps<'a'> & {
   ref?: React.Ref<HTMLAnchorElement>;
 };
 
 const BannerAction = ({ className, children, ref, ...props }: BannerActionProps) => (
   <a
+    data-slot="banner-action"
     ref={ref}
     className={cn(
       'shrink-0 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors hover:bg-current/10 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none',
@@ -227,7 +239,6 @@ const BannerAction = ({ className, children, ref, ...props }: BannerActionProps)
     {children}
   </a>
 );
-BannerAction.displayName = 'BannerAction';
 
 function findFocusAfter(node: HTMLElement) {
   const candidates = getFocusable(document.body).filter((element) => !node.contains(element));
@@ -267,13 +278,7 @@ const BannerRoot = ({
   const ariaLabel =
     props['aria-label'] ?? (role === 'region' && !props['aria-labelledby'] ? label : undefined);
 
-  const setRefs = React.useCallback(
-    (node: HTMLDivElement | null) => {
-      nodeRef.current = node;
-      assignRef(ref, node);
-    },
-    [ref],
-  );
+  const setRefs = useComposedRef<HTMLDivElement>(nodeRef, ref);
 
   const handleClose = React.useCallback(() => {
     const node = nodeRef.current;
@@ -297,6 +302,7 @@ const BannerRoot = ({
     <AnimatePresence>
       {open && (
         <motion.div
+          data-slot="banner"
           {...props}
           ref={setRefs}
           role={role}

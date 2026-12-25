@@ -4,6 +4,7 @@ import * as React from 'react';
 import { flushSync } from 'react-dom';
 import { cn } from '../lib/cn';
 import { FormValue, useFormReset } from '../lib/form-control';
+import { decimalsOf } from '../lib/number';
 import { assignRef } from '../lib/overlay';
 import { useControllableState } from '../lib/use-controllable-state';
 
@@ -53,7 +54,7 @@ function MinusIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
 }
 
 interface NumberFieldProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
+  React.ComponentProps<'div'>,
   'defaultValue' | 'onChange' | 'id'
 > {
   value?: number | null;
@@ -72,23 +73,16 @@ interface NumberFieldProps extends Omit<
   readOnly?: boolean;
   allowWheel?: boolean;
   id?: string;
-  ref?: React.Ref<HTMLDivElement>;
 }
 
-interface NumberFieldGroupProps extends React.HTMLAttributes<HTMLDivElement> {
-  ref?: React.Ref<HTMLDivElement>;
-}
+type NumberFieldGroupProps = React.ComponentProps<'div'>;
 
-interface NumberFieldInputProps extends Omit<
-  React.InputHTMLAttributes<HTMLInputElement>,
+type NumberFieldInputProps = Omit<
+  React.ComponentProps<'input'>,
   'value' | 'defaultValue' | 'type' | 'min' | 'max' | 'step'
-> {
-  ref?: React.Ref<HTMLInputElement>;
-}
+>;
 
-interface NumberFieldButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  ref?: React.Ref<HTMLButtonElement>;
-}
+type NumberFieldButtonProps = React.ComponentProps<'button'>;
 
 interface ForwardedAria {
   'aria-label'?: string;
@@ -126,14 +120,8 @@ const NumberFieldContext = React.createContext<NumberFieldContextValue | null>(n
 
 function useNumberFieldContext(): NumberFieldContextValue {
   const context = React.use(NumberFieldContext);
-  if (!context) throw new Error('NumberField components must be used within NumberField');
+  if (!context) throw new Error('NumberField parts must be used within NumberField');
   return context;
-}
-
-function decimalsOf(value: number) {
-  if (!Number.isFinite(value)) return 0;
-  const [, fraction = ''] = String(value).split('.');
-  return fraction.length;
 }
 
 function createParser(locale: string | string[], format: Intl.NumberFormatOptions | undefined) {
@@ -420,7 +408,6 @@ function NumberFieldGroup({ className, ref, ...props }: NumberFieldGroupProps) {
     />
   );
 }
-NumberFieldGroup.displayName = 'NumberFieldGroup';
 
 function NumberFieldInput({
   className,
@@ -478,7 +465,6 @@ function NumberFieldInput({
     />
   );
 }
-NumberFieldInput.displayName = 'NumberFieldInput';
 
 function useRepeatPress(action: () => boolean) {
   const actionRef = React.useRef(action);
@@ -580,12 +566,10 @@ function NumberFieldStepper({
 function NumberFieldIncrement(props: NumberFieldButtonProps) {
   return <NumberFieldStepper direction={1} {...props} />;
 }
-NumberFieldIncrement.displayName = 'NumberFieldIncrement';
 
 function NumberFieldDecrement(props: NumberFieldButtonProps) {
   return <NumberFieldStepper direction={-1} {...props} />;
 }
-NumberFieldDecrement.displayName = 'NumberFieldDecrement';
 
 const NumberField = Object.assign(NumberFieldRoot, {
   Group: NumberFieldGroup,

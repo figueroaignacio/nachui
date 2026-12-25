@@ -32,37 +32,33 @@ interface InputProps extends Omit<React.ComponentProps<'input'>, 'size'> {
   rightIcon?: React.ReactNode;
 }
 
-const InputWrapper = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
-  <div ref={ref} className={cn('flex flex-col gap-1.5', className)} {...props} />
-);
-InputWrapper.displayName = 'InputWrapper';
-
-const InputDescription = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLSpanElement> & { ref?: React.Ref<HTMLSpanElement> }) => (
-  <span ref={ref} className={cn('text-muted-foreground text-xs', className)} {...props} />
-);
-InputDescription.displayName = 'InputDescription';
-
-const InputError = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLSpanElement> & { ref?: React.Ref<HTMLSpanElement> }) => (
-  <span
+const InputWrapper = ({ className, ref, ...props }: React.ComponentProps<'div'>) => (
+  <div
+    data-slot="input-wrapper"
     ref={ref}
-    aria-live="polite"
-    className={cn('text-destructive-text text-xs', !props.children && 'sr-only', className)}
+    className={cn('flex flex-col gap-2', className)}
     {...props}
   />
 );
-InputError.displayName = 'InputError';
+
+const InputDescription = ({ className, ref, ...props }: React.ComponentProps<'span'>) => (
+  <span
+    data-slot="input-description"
+    ref={ref}
+    className={cn('text-muted-foreground text-sm leading-normal', className)}
+    {...props}
+  />
+);
+
+const InputError = ({ className, ref, ...props }: React.ComponentProps<'span'>) => (
+  <span
+    data-slot="input-error"
+    ref={ref}
+    aria-live="polite"
+    className={cn('text-destructive-text text-sm', !props.children && 'sr-only', className)}
+    {...props}
+  />
+);
 
 const InputRoot = ({
   className,
@@ -77,7 +73,7 @@ const InputRoot = ({
   ref,
   'aria-describedby': ariaDescribedBy,
   ...props
-}: InputProps & { ref?: React.Ref<HTMLInputElement> }) => {
+}: InputProps) => {
   const generatedId = React.useId();
   const inputId = id ?? generatedId;
   const errorId = `${inputId}-input-error`;
@@ -90,8 +86,11 @@ const InputRoot = ({
 
   return (
     <InputWrapper>
-      {label && <Label htmlFor={inputId}>{label}</Label>}
-      {description && <InputDescription id={descriptionId}>{description}</InputDescription>}
+      {label && (
+        <Label htmlFor={inputId} className={cn(error && 'text-destructive-text')}>
+          {label}
+        </Label>
+      )}
       <div className="relative">
         {leftIcon && (
           <span className="text-muted-foreground pointer-events-none absolute start-3 top-1/2 -translate-y-1/2">
@@ -120,6 +119,7 @@ const InputRoot = ({
           </span>
         )}
       </div>
+      {description && <InputDescription id={descriptionId}>{description}</InputDescription>}
       <InputError id={errorId}>{error}</InputError>
     </InputWrapper>
   );

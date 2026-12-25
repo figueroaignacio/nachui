@@ -2,15 +2,16 @@
 
 import * as React from 'react';
 import { Button } from '../components/button';
+import { isThenable } from '../lib/async';
 import { cn } from '../lib/cn';
 import { useControllableState } from '../lib/use-controllable-state';
 
-type ConfirmationState = 'pending' | 'approved' | 'denied';
+type ConfirmationStatus = 'pending' | 'approved' | 'denied';
 
 type ButtonProps = React.ComponentProps<typeof Button>;
 
 interface ConfirmationContextValue {
-  state: ConfirmationState;
+  state: ConfirmationStatus;
   busy: 'approve' | 'deny' | null;
   titleId: string;
   descriptionId: string;
@@ -24,37 +25,43 @@ const ConfirmationContext = React.createContext<ConfirmationContextValue | null>
 const useConfirmationContext = (): ConfirmationContextValue => {
   const context = React.use(ConfirmationContext);
   if (!context) {
-    throw new Error('Confirmation components must be used within Confirmation');
+    throw new Error('Confirmation parts must be used within Confirmation');
   }
   return context;
 };
 
-const isThenable = (value: unknown): value is PromiseLike<unknown> =>
-  typeof (value as PromiseLike<unknown> | undefined)?.then === 'function';
-
-interface ConfirmationProps extends React.HTMLAttributes<HTMLDivElement> {
-  state?: ConfirmationState;
-  defaultState?: ConfirmationState;
-  onStateChange?: (state: ConfirmationState) => void;
+interface ConfirmationProps extends React.ComponentProps<'div'> {
+  status?: ConfirmationStatus;
+  defaultStatus?: ConfirmationStatus;
+  onStatusChange?: (status: ConfirmationStatus) => void;
+  state?: ConfirmationStatus;
+  defaultState?: ConfirmationStatus;
+  onStateChange?: (status: ConfirmationStatus) => void;
   approvedLabel?: string;
   deniedLabel?: string;
 }
 
 const ConfirmationRoot = ({
   className,
-  state: controlledState,
-  defaultState = 'pending',
+  status: statusProp,
+  defaultStatus,
+  onStatusChange,
+  state: legacyState,
+  defaultState,
   onStateChange,
   approvedLabel = 'Approved',
   deniedLabel = 'Denied',
   children,
   ref,
   ...props
-}: ConfirmationProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ConfirmationProps) => {
   const [state, setState] = useControllableState({
-    value: controlledState,
-    defaultValue: defaultState,
-    onChange: onStateChange,
+    value: statusProp ?? legacyState,
+    defaultValue: defaultStatus ?? defaultState ?? 'pending',
+    onChange: (next) => {
+      onStatusChange?.(next);
+      onStateChange?.(next);
+    },
   });
   const [busy, setBusy] = React.useState<'approve' | 'deny' | null>(null);
   const [hasDescription, setHasDescription] = React.useState(false);
@@ -114,6 +121,7 @@ const ConfirmationRoot = ({
         aria-busy={busy ? true : undefined}
         data-slot="confirmation"
         data-state={state}
+        data-status={state}
         className={cn(
           'bg-card text-card-foreground data-[state=pending]:ring-warning-border flex flex-col gap-3 rounded-lg p-3 shadow-sm data-[state=pending]:ring-2',
           className,
@@ -131,13 +139,9 @@ const ConfirmationRoot = ({
 
 ConfirmationRoot.displayName = 'Confirmation';
 
-type ConfirmationTitleProps = React.HTMLAttributes<HTMLParagraphElement>;
+type ConfirmationTitleProps = React.ComponentProps<'p'>;
 
-const ConfirmationTitle = ({
-  className,
-  ref,
-  ...props
-}: ConfirmationTitleProps & { ref?: React.Ref<HTMLParagraphElement> }) => {
+const ConfirmationTitle = ({ className, ref, ...props }: ConfirmationTitleProps) => {
   const { titleId } = useConfirmationContext();
   return (
     <p
@@ -150,15 +154,9 @@ const ConfirmationTitle = ({
   );
 };
 
-ConfirmationTitle.displayName = 'ConfirmationTitle';
+type ConfirmationDescriptionProps = React.ComponentProps<'p'>;
 
-type ConfirmationDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>;
-
-const ConfirmationDescription = ({
-  className,
-  ref,
-  ...props
-}: ConfirmationDescriptionProps & { ref?: React.Ref<HTMLParagraphElement> }) => {
+const ConfirmationDescription = ({ className, ref, ...props }: ConfirmationDescriptionProps) => {
   const { descriptionId, setHasDescription } = useConfirmationContext();
 
   React.useEffect(() => {
@@ -177,15 +175,9 @@ const ConfirmationDescription = ({
   );
 };
 
-ConfirmationDescription.displayName = 'ConfirmationDescription';
+type ConfirmationActionsProps = React.ComponentProps<'div'>;
 
-type ConfirmationActionsProps = React.HTMLAttributes<HTMLDivElement>;
-
-const ConfirmationActions = ({
-  className,
-  ref,
-  ...props
-}: ConfirmationActionsProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const ConfirmationActions = ({ className, ref, ...props }: ConfirmationActionsProps) => {
   const { state } = useConfirmationContext();
   if (state !== 'pending') return null;
   return (
@@ -197,8 +189,6 @@ const ConfirmationActions = ({
     />
   );
 };
-
-ConfirmationActions.displayName = 'ConfirmationActions';
 
 type ConfirmationButtonProps = Omit<ButtonProps, 'onClick'> & {
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void | PromiseLike<unknown>;
@@ -229,8 +219,6 @@ const ConfirmationApprove = ({
   );
 };
 
-ConfirmationApprove.displayName = 'ConfirmationApprove';
-
 const ConfirmationDeny = ({
   children = 'Deny',
   onClick,
@@ -256,8 +244,6 @@ const ConfirmationDeny = ({
   );
 };
 
-ConfirmationDeny.displayName = 'ConfirmationDeny';
-
 const Confirmation = Object.assign(ConfirmationRoot, {
   Title: ConfirmationTitle,
   Description: ConfirmationDescription,
@@ -272,6 +258,7 @@ export type {
   ConfirmationButtonProps,
   ConfirmationDescriptionProps,
   ConfirmationProps,
-  ConfirmationState,
+  ConfirmationStatus,
+  ConfirmationStatus as ConfirmationState,
   ConfirmationTitleProps,
 };

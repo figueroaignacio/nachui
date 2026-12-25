@@ -9,7 +9,7 @@ export function Statuses() {
         <Plan.Header title="Fix the failing checkout test" completed={1} total={5} />
         <Plan.Content>
           <Plan.Step status="complete">Reproduce the failure</Plan.Step>
-          <Plan.Step status="active" description="pnpm test src/checkout">
+          <Plan.Step status="running" description="pnpm test src/checkout">
             Run the checkout suite
           </Plan.Step>
           <Plan.Step status="error" description="2 errors in src/checkout/total.ts">

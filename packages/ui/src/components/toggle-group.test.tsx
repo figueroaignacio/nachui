@@ -248,8 +248,10 @@ describe('ToggleGroup keyboard', () => {
 
 describe('ToggleGroup styling and a11y', () => {
   it('joins outline items into a segmented control', () => {
-    render(<Alignment variant="outline" defaultValue="left" />);
-    expect(screen.getByRole('group')).toHaveClass('bg-secondary');
+    const { rerender } = render(<Alignment variant="outline" defaultValue="left" />);
+    expect(screen.getByRole('group')).toHaveClass('bg-card', 'shadow-sm');
+    rerender(<Alignment variant="secondary" defaultValue="left" />);
+    expect(screen.getByRole('group')).toHaveClass('bg-secondary', 'shadow-xs');
     expect(button('Center')).toHaveClass('border-s', 'first:rounded-s-md', 'last:rounded-e-md');
   });
 

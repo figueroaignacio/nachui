@@ -49,21 +49,22 @@ function MoreHorizontalIcon({ size = 24, strokeWidth = 2, ...props }: IconProps)
   );
 }
 
-const BreadcrumbRoot = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement> }) => {
-  return <nav ref={ref} aria-label="Breadcrumb" className={className} {...props} />;
+const BreadcrumbRoot = ({ className, ref, ...props }: React.ComponentProps<'nav'>) => {
+  return (
+    <nav
+      data-slot="breadcrumb"
+      ref={ref}
+      aria-label="Breadcrumb"
+      className={className}
+      {...props}
+    />
+  );
 };
 
-const BreadcrumbList = ({
-  className,
-  ref,
-  ...props
-}: React.OlHTMLAttributes<HTMLOListElement> & { ref?: React.Ref<HTMLOListElement> }) => {
+const BreadcrumbList = ({ className, ref, ...props }: React.ComponentProps<'ol'>) => {
   return (
     <ol
+      data-slot="breadcrumb-list"
       ref={ref}
       className={cn(
         'text-muted-foreground flex flex-wrap items-center gap-1.5 text-sm wrap-break-word sm:gap-2.5',
@@ -74,24 +75,22 @@ const BreadcrumbList = ({
   );
 };
 
-const BreadcrumbItem = ({
-  className,
-  ref,
-  ...props
-}: React.LiHTMLAttributes<HTMLLIElement> & { ref?: React.Ref<HTMLLIElement> }) => {
-  return <li ref={ref} className={cn('inline-flex items-center gap-1.5', className)} {...props} />;
+const BreadcrumbItem = ({ className, ref, ...props }: React.ComponentProps<'li'>) => {
+  return (
+    <li
+      data-slot="breadcrumb-item"
+      ref={ref}
+      className={cn('inline-flex items-center gap-1.5', className)}
+      {...props}
+    />
+  );
 };
 
-type BreadcrumbLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+type BreadcrumbLinkProps = React.ComponentProps<'a'> & {
   children: React.ReactNode;
 };
 
-const BreadcrumbLink = ({
-  className,
-  children,
-  ref,
-  ...props
-}: BreadcrumbLinkProps & { ref?: React.Ref<HTMLAnchorElement> }) => {
+const BreadcrumbLink = ({ className, children, ref, ...props }: BreadcrumbLinkProps) => {
   const isLinkComponent =
     React.isValidElement(children) &&
     (typeof children.type === 'function' || typeof children.type === 'object');
@@ -122,6 +121,7 @@ const BreadcrumbLink = ({
 
   return (
     <a
+      data-slot="breadcrumb-link"
       ref={ref}
       className={cn(
         'hover:text-foreground focus-visible:ring-ring rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none',
@@ -134,13 +134,10 @@ const BreadcrumbLink = ({
   );
 };
 
-const BreadcrumbPage = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLSpanElement> & { ref?: React.Ref<HTMLSpanElement> }) => {
+const BreadcrumbPage = ({ className, ref, ...props }: React.ComponentProps<'span'>) => {
   return (
     <span
+      data-slot="breadcrumb-page"
       ref={ref}
       aria-current="page"
       className={cn('text-foreground font-normal', className)}
@@ -154,9 +151,10 @@ const BreadcrumbSeparator = ({
   className,
   ref,
   ...props
-}: React.LiHTMLAttributes<HTMLLIElement> & { ref?: React.Ref<HTMLLIElement> }) => {
+}: React.ComponentProps<'li'>) => {
   return (
     <li
+      data-slot="breadcrumb-separator"
       ref={ref}
       role="presentation"
       aria-hidden="true"
@@ -168,7 +166,7 @@ const BreadcrumbSeparator = ({
   );
 };
 
-type BreadcrumbEllipsisProps = React.HTMLAttributes<HTMLSpanElement> & {
+type BreadcrumbEllipsisProps = React.ComponentProps<'span'> & {
   label?: string;
 };
 
@@ -177,14 +175,21 @@ const BreadcrumbEllipsis = ({
   label = 'Show hidden pages',
   ref,
   ...props
-}: BreadcrumbEllipsisProps & { ref?: React.Ref<HTMLSpanElement> }) => {
+}: BreadcrumbEllipsisProps) => {
   return (
-    <span ref={ref} className={cn('flex size-9 items-center justify-center', className)} {...props}>
+    <span
+      data-slot="breadcrumb-ellipsis"
+      ref={ref}
+      className={cn('flex size-9 items-center justify-center', className)}
+      {...props}
+    >
       <MoreHorizontalIcon className="size-4" size={16} />
       <span className="sr-only">{label}</span>
     </span>
   );
 };
+
+BreadcrumbRoot.displayName = 'Breadcrumb';
 
 const Breadcrumb = Object.assign(BreadcrumbRoot, {
   List: BreadcrumbList,

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { PromptInput, type PromptInputStatus } from '../../ai/prompt-input';
+import { ToggleGroup } from '../../components/toggle-group';
 
 const STATUSES: PromptInputStatus[] = ['ready', 'submitted', 'streaming', 'error'];
 
@@ -10,19 +11,20 @@ export function Statuses() {
 
   return (
     <div className="flex w-full max-w-lg flex-col gap-3">
-      <div className="flex flex-wrap gap-2">
+      <ToggleGroup
+        type="single"
+        size="sm"
+        required
+        value={status}
+        onValueChange={(value) => setStatus(value as PromptInputStatus)}
+        aria-label="Prompt status"
+      >
         {STATUSES.map((value) => (
-          <button
-            key={value}
-            type="button"
-            onClick={() => setStatus(value)}
-            data-active={status === value ? '' : undefined}
-            className="bg-card hover:bg-hover-layer data-active:bg-hover-layer rounded-full px-3 py-1 text-xs shadow-sm transition-colors"
-          >
+          <ToggleGroup.Item key={value} value={value} className="text-xs">
             {value}
-          </button>
+          </ToggleGroup.Item>
         ))}
-      </div>
+      </ToggleGroup>
       <PromptInput>
         <PromptInput.Body>
           <PromptInput.Textarea placeholder="The submit button reflects the status…" />

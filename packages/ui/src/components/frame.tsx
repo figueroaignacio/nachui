@@ -36,30 +36,22 @@ const frameVariants = cva('flex w-full flex-col rounded-xl', {
   },
 });
 
-interface FrameProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof frameVariants> {}
+type FrameProps = React.ComponentProps<'div'> & VariantProps<typeof frameVariants>;
 
-type FrameHeaderProps = React.HTMLAttributes<HTMLDivElement>;
+type FrameHeaderProps = React.ComponentProps<'div'>;
 
-interface FrameTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
+interface FrameTitleProps extends React.ComponentProps<'h2'> {
   as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 }
 
-type FrameDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>;
-type FramePanelProps = React.HTMLAttributes<HTMLDivElement>;
-type FrameFooterProps = React.HTMLAttributes<HTMLDivElement>;
+type FrameDescriptionProps = React.ComponentProps<'p'>;
+type FramePanelProps = React.ComponentProps<'div'>;
+type FrameFooterProps = React.ComponentProps<'div'>;
 
-const FrameRoot = ({
-  className,
-  variant,
-  spacing,
-  stacked,
-  dense,
-  ref,
-  ...props
-}: FrameProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const FrameRoot = ({ className, variant, spacing, stacked, dense, ref, ...props }: FrameProps) => {
   return (
     <div
+      data-slot="frame"
       ref={ref}
       className={cn(frameVariants({ variant, spacing, stacked, dense }), className)}
       {...props}
@@ -69,24 +61,21 @@ const FrameRoot = ({
 
 FrameRoot.displayName = 'Frame';
 
-const FrameHeader = ({
-  className,
-  ref,
-  ...props
-}: FrameHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  return <div ref={ref} className={cn('flex flex-col gap-1 px-3 py-2.5', className)} {...props} />;
+const FrameHeader = ({ className, ref, ...props }: FrameHeaderProps) => {
+  return (
+    <div
+      data-slot="frame-header"
+      ref={ref}
+      className={cn('flex flex-col gap-1 px-3 py-2.5', className)}
+      {...props}
+    />
+  );
 };
 
-FrameHeader.displayName = 'FrameHeader';
-
-const FrameTitle = ({
-  className,
-  as: Component = 'h3',
-  ref,
-  ...props
-}: FrameTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => {
+const FrameTitle = ({ className, as: Component = 'h3', ref, ...props }: FrameTitleProps) => {
   return (
     <Component
+      data-slot="frame-title"
       ref={ref}
       className={cn('text-sm leading-none font-medium tracking-tight', className)}
       {...props}
@@ -94,15 +83,10 @@ const FrameTitle = ({
   );
 };
 
-FrameTitle.displayName = 'FrameTitle';
-
-const FrameDescription = ({
-  className,
-  ref,
-  ...props
-}: FrameDescriptionProps & { ref?: React.Ref<HTMLParagraphElement> }) => {
+const FrameDescription = ({ className, ref, ...props }: FrameDescriptionProps) => {
   return (
     <p
+      data-slot="frame-description"
       ref={ref}
       className={cn('text-muted-foreground text-xs leading-relaxed', className)}
       {...props}
@@ -110,13 +94,7 @@ const FrameDescription = ({
   );
 };
 
-FrameDescription.displayName = 'FrameDescription';
-
-const FramePanel = ({
-  className,
-  ref,
-  ...props
-}: FramePanelProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const FramePanel = ({ className, ref, ...props }: FramePanelProps) => {
   return (
     <div
       ref={ref}
@@ -130,19 +108,16 @@ const FramePanel = ({
   );
 };
 
-FramePanel.displayName = 'FramePanel';
-
-const FrameFooter = ({
-  className,
-  ref,
-  ...props
-}: FrameFooterProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const FrameFooter = ({ className, ref, ...props }: FrameFooterProps) => {
   return (
-    <div ref={ref} className={cn('flex items-center gap-2 px-3 py-2.5', className)} {...props} />
+    <div
+      data-slot="frame-footer"
+      ref={ref}
+      className={cn('flex items-center gap-2 px-3 py-2.5', className)}
+      {...props}
+    />
   );
 };
-
-FrameFooter.displayName = 'FrameFooter';
 
 const Frame = Object.assign(FrameRoot, {
   Header: FrameHeader,

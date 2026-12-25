@@ -2,9 +2,9 @@
 
 import { Banner } from '../../components/banner';
 
-export function Danger() {
+export function Destructive() {
   return (
-    <Banner variant="danger" className="max-w-lg">
+    <Banner variant="destructive" className="max-w-lg">
       <Banner.Content>
         <Banner.Title>We could not charge your card</Banner.Title>
         <Banner.Description>

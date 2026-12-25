@@ -29,7 +29,16 @@ describe('Card', () => {
     );
     const card = screen.getByTestId('card-root');
     expect(card).toBeInTheDocument();
-    expect(card).toHaveClass('bg-secondary');
+    expect(card).toHaveClass('bg-card', 'shadow-sm');
+  });
+
+  it('puts the secondary variant on a gray fill', () => {
+    render(
+      <Card variant="secondary" data-testid="card-root">
+        Content
+      </Card>,
+    );
+    expect(screen.getByTestId('card-root')).toHaveClass('bg-secondary', 'shadow-xs');
   });
 
   it('renders correctly with ghost variant', () => {

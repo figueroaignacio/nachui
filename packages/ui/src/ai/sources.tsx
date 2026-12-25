@@ -1,18 +1,15 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { BookIcon } from '../icons/book';
 import { ChevronDownIcon } from '../icons/chevron-down';
 import { cn } from '../lib/cn';
-import { ARRIVE, AUTO_HEIGHT, Arrivals, useArrival, useAutoHeight } from '../lib/arrival';
-import { collapse, springs, still } from '../lib/motion';
+import { CollapsePanel } from '../lib/collapse-panel';
+import { ARRIVE, useArrival } from '../lib/arrival';
+import { springs, still } from '../lib/motion';
+import { chain } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
-
-const INSTANT_COLLAPSE: Variants = {
-  closed: { height: 0, opacity: 0, transition: still },
-  open: { height: 'auto', opacity: 1, transition: still },
-};
 
 function sourceHost(href: string): string {
   try {
@@ -53,12 +50,12 @@ const SourcesContext = React.createContext<SourcesContextValue | null>(null);
 const useSourcesContext = (): SourcesContextValue => {
   const context = React.use(SourcesContext);
   if (!context) {
-    throw new Error('Sources components must be used within Sources');
+    throw new Error('Sources parts must be used within Sources');
   }
   return context;
 };
 
-interface SourcesProps extends React.HTMLAttributes<HTMLDivElement> {
+interface SourcesProps extends React.ComponentProps<'div'> {
   defaultOpen?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -66,13 +63,13 @@ interface SourcesProps extends React.HTMLAttributes<HTMLDivElement> {
   getFavicon?: (host: string) => string | null | undefined;
 }
 
-interface SourcesTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface SourcesTriggerProps extends React.ComponentProps<'button'> {
   label?: (count: number) => string;
 }
 
-type SourcesContentProps = React.HTMLAttributes<HTMLDivElement>;
+type SourcesContentProps = React.ComponentProps<'div'>;
 
-interface SourcesItemProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'title'> {
+interface SourcesItemProps extends Omit<React.ComponentProps<'a'>, 'title'> {
   href: string;
   title: string;
   favicon?: string | null;
@@ -90,7 +87,7 @@ const SourcesRoot = ({
   children,
   ref,
   ...props
-}: SourcesProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: SourcesProps) => {
   const [open, setOpen] = useControllableState({
     value: controlledOpen,
     defaultValue: defaultOpen,
@@ -107,6 +104,7 @@ const SourcesRoot = ({
   return (
     <SourcesContext value={value}>
       <div
+        data-slot="sources"
         ref={ref}
         data-state={open ? 'open' : 'closed'}
         className={cn('w-full', className)}
@@ -127,21 +125,19 @@ const SourcesTrigger = ({
   onClick,
   ref,
   ...props
-}: SourcesTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: SourcesTriggerProps) => {
   const { open, setOpen, id, count } = useSourcesContext();
   const shouldReduceMotion = useReducedMotion();
 
   return (
     <button
+      data-slot="sources-trigger"
       ref={ref}
       type="button"
       id={`${id}-trigger`}
       aria-expanded={open}
       aria-controls={open ? `${id}-content` : undefined}
-      onClick={(event) => {
-        setOpen(!open);
-        onClick?.(event);
-      }}
+      onClick={chain(onClick, () => setOpen(!open))}
       className={cn(
         'text-muted-foreground hover:text-foreground focus-visible:ring-ring -my-0.5 inline-flex min-h-6 items-center gap-2 rounded-md text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:-my-2 pointer-coarse:min-h-9',
         className,
@@ -155,8 +151,9 @@ const SourcesTrigger = ({
       <motion.span
         aria-hidden="true"
         className="flex shrink-0"
-        animate={shouldReduceMotion ? undefined : { rotate: open ? 180 : 0 }}
-        transition={springs.snappy}
+        initial={false}
+        animate={{ rotate: open ? 180 : 0 }}
+        transition={shouldReduceMotion ? still : springs.snappy}
       >
         <ChevronDownIcon size={14} />
       </motion.span>
@@ -164,49 +161,21 @@ const SourcesTrigger = ({
   );
 };
 
-SourcesTrigger.displayName = 'SourcesTrigger';
-
-const SourcesContent = ({
-  className,
-  children,
-  ref,
-  ...props
-}: SourcesContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const SourcesContent = ({ className, children, ref, ...props }: SourcesContentProps) => {
   const { open, id } = useSourcesContext();
-  const shouldReduceMotion = useReducedMotion();
-
-  const [growRef, growStyle] = useAutoHeight();
 
   return (
-    <AnimatePresence initial={false}>
-      {open && (
-        <motion.div
-          ref={ref}
-          id={`${id}-content`}
-          role="region"
-          aria-labelledby={`${id}-trigger`}
-          variants={shouldReduceMotion ? INSTANT_COLLAPSE : collapse}
-          initial="closed"
-          animate="open"
-          exit="closed"
-          className="overflow-hidden"
-        >
-          <div style={growStyle} className={AUTO_HEIGHT}>
-            <div ref={growRef} className="flow-root">
-              <Arrivals>
-                <div className={cn('mt-2 flex flex-col gap-1', className)} {...props}>
-                  {children}
-                </div>
-              </Arrivals>
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <CollapsePanel ref={ref} id={id} open={open}>
+      <div
+        data-slot="sources-content"
+        className={cn('mt-2 flex flex-col gap-1', className)}
+        {...props}
+      >
+        {children}
+      </div>
+    </CollapsePanel>
   );
 };
-
-SourcesContent.displayName = 'SourcesContent';
 
 const SourcesItem = ({
   className,
@@ -216,7 +185,7 @@ const SourcesItem = ({
   children,
   ref,
   ...props
-}: SourcesItemProps & { ref?: React.Ref<HTMLAnchorElement> }) => {
+}: SourcesItemProps) => {
   const context = React.use(SourcesContext);
   const host = sourceHost(href);
   const faviconSrc = favicon === undefined ? (context?.getFavicon?.(host) ?? null) : favicon;
@@ -224,6 +193,7 @@ const SourcesItem = ({
   const arrived = useArrival();
   return (
     <a
+      data-slot="sources-item"
       ref={ref}
       href={href}
       target="_blank"
@@ -254,8 +224,6 @@ const SourcesItem = ({
     </a>
   );
 };
-
-SourcesItem.displayName = 'SourcesItem';
 
 const Sources = Object.assign(SourcesRoot, {
   Trigger: SourcesTrigger,

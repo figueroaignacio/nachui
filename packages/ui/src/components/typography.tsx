@@ -77,11 +77,10 @@ export const Typography = ({
 
   return (
     <Component
+      data-slot="typography"
       ref={ref}
       className={cn(typographyVariants({ variant, align, weight, className }))}
       {...props}
     />
   );
 };
-
-Typography.displayName = 'Typography';

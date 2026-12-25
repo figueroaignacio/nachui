@@ -253,8 +253,8 @@ export const DEMO_REGISTRY = {
     'with-icon': 'packages/ui/src/demos/badge/with-icon.tsx',
   },
   banner: {
-    danger: 'packages/ui/src/demos/banner/danger.tsx',
     default: 'packages/ui/src/demos/banner/default.tsx',
+    destructive: 'packages/ui/src/demos/banner/destructive.tsx',
     dismissible: 'packages/ui/src/demos/banner/dismissible.tsx',
     info: 'packages/ui/src/demos/banner/info.tsx',
     success: 'packages/ui/src/demos/banner/success.tsx',
@@ -286,8 +286,8 @@ export const DEMO_REGISTRY = {
     range: 'packages/ui/src/demos/calendar/range.tsx',
   },
   callout: {
-    danger: 'packages/ui/src/demos/callout/danger.tsx',
     default: 'packages/ui/src/demos/callout/default.tsx',
+    destructive: 'packages/ui/src/demos/callout/destructive.tsx',
     info: 'packages/ui/src/demos/callout/info.tsx',
     success: 'packages/ui/src/demos/callout/success.tsx',
     variants: 'packages/ui/src/demos/callout/variants.tsx',
@@ -297,7 +297,7 @@ export const DEMO_REGISTRY = {
     compact: 'packages/ui/src/demos/card/compact.tsx',
     default: 'packages/ui/src/demos/card/default.tsx',
     ghost: 'packages/ui/src/demos/card/ghost.tsx',
-    outline: 'packages/ui/src/demos/card/outline.tsx',
+    secondary: 'packages/ui/src/demos/card/secondary.tsx',
   },
   center: {
     axis: 'packages/ui/src/demos/center/axis.tsx',
@@ -319,9 +319,9 @@ export const DEMO_REGISTRY = {
     default: 'packages/ui/src/demos/code-block/default.tsx',
   },
   collapsible: {
-    bordered: 'packages/ui/src/demos/collapsible/bordered.tsx',
     card: 'packages/ui/src/demos/collapsible/card.tsx',
     default: 'packages/ui/src/demos/collapsible/default.tsx',
+    secondary: 'packages/ui/src/demos/collapsible/secondary.tsx',
   },
   combobox: {
     async: 'packages/ui/src/demos/combobox/async.tsx',
@@ -354,7 +354,6 @@ export const DEMO_REGISTRY = {
     range: 'packages/ui/src/demos/date-picker/range.tsx',
   },
   dialog: {
-    alert: 'packages/ui/src/demos/dialog/alert.tsx',
     default: 'packages/ui/src/demos/dialog/default.tsx',
   },
   dock: {
@@ -745,6 +744,7 @@ export const ICON_REGISTRY = {
   'credit-card': 'packages/ui/src/icons/credit-card.tsx',
   cursor: 'packages/ui/src/icons/cursor.tsx',
   'distribute-horizontal': 'packages/ui/src/icons/distribute-horizontal.tsx',
+  dot: 'packages/ui/src/icons/dot.tsx',
   download: 'packages/ui/src/icons/download.tsx',
   'external-link': 'packages/ui/src/icons/external-link.tsx',
   eye: 'packages/ui/src/icons/eye.tsx',

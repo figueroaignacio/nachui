@@ -2,6 +2,8 @@
 
 import * as React from 'react';
 import { cn } from '../lib/cn';
+import { clamp } from '../lib/number';
+import { useComposedRef } from '../lib/slot';
 
 type ResizableDirection = 'horizontal' | 'vertical';
 
@@ -30,10 +32,6 @@ function useResizableContext(): ResizableContextValue {
   const context = React.use(ResizableContext);
   if (!context) throw new Error('Resizable parts must be used within Resizable');
   return context;
-}
-
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(Math.max(value, min), max);
 }
 
 function initialSizes(constraints: PanelConstraints[]): number[] {
@@ -67,12 +65,12 @@ function parseConstraints(key: string): PanelConstraints[] {
   });
 }
 
-interface ResizableProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ResizableProps extends React.ComponentProps<'div'> {
   direction?: ResizableDirection;
   onLayout?: (sizes: number[]) => void;
 }
 
-interface ResizablePanelProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ResizablePanelProps extends React.ComponentProps<'div'> {
   defaultSize?: number;
   minSize?: number;
   maxSize?: number;
@@ -85,8 +83,9 @@ const ResizableRoot = ({
   children,
   ref,
   ...props
-}: ResizableProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ResizableProps) => {
   const containerRef = React.useRef<HTMLDivElement>(null);
+  const setContainer = useComposedRef<HTMLDivElement>(containerRef, ref);
   const [dragging, setDragging] = React.useState(false);
   const baseId = React.useId();
 
@@ -213,11 +212,7 @@ const ResizableRoot = ({
   return (
     <ResizableContext value={context}>
       <div
-        ref={(node) => {
-          containerRef.current = node;
-          if (typeof ref === 'function') ref(node);
-          else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
-        }}
+        ref={setContainer}
         data-slot="resizable"
         data-direction={direction}
         data-dragging={dragging ? '' : undefined}
@@ -243,7 +238,7 @@ const ResizablePanel = ({
   id,
   ref,
   ...props
-}: ResizablePanelProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ResizablePanelProps) => {
   const { sizes, direction, panelIds } = useResizableContext();
   const index = React.use(PanelIndexContext);
   const size = sizes[index] ?? 0;
@@ -260,9 +255,8 @@ const ResizablePanel = ({
     />
   );
 };
-ResizablePanel.displayName = 'ResizablePanel';
 
-interface ResizableHandleProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ResizableHandleProps extends React.ComponentProps<'div'> {
   withHandle?: boolean;
   disabled?: boolean;
   step?: number;
@@ -281,7 +275,7 @@ const ResizableHandle = ({
   onKeyDown,
   ref,
   ...props
-}: ResizableHandleProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ResizableHandleProps) => {
   const { direction, sizes, constraints, panelIds, containerRef, resizeAt, resizeTo, setDragging } =
     useResizableContext();
   const index = React.use(HandleIndexContext);
@@ -419,7 +413,6 @@ const ResizableHandle = ({
     </div>
   );
 };
-ResizableHandle.displayName = 'ResizableHandle';
 
 const Resizable = Object.assign(ResizableRoot, {
   Panel: ResizablePanel,

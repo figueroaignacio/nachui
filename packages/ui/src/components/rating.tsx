@@ -43,10 +43,7 @@ const RATING_HIT_CLASSES: Record<RatingSize, string> = {
   lg: 'pointer-coarse:p-2',
 };
 
-interface RatingProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  'onChange' | 'defaultValue'
-> {
+interface RatingProps extends Omit<React.ComponentProps<'div'>, 'onChange' | 'defaultValue'> {
   value?: number;
   defaultValue?: number;
   onValueChange?: (value: number) => void;
@@ -92,7 +89,7 @@ const RatingRoot = ({
   onPointerLeave,
   ref,
   ...props
-}: RatingProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: RatingProps) => {
   const [value, setStoredValue] = useControllableState({
     value: controlledValue,
     defaultValue,

@@ -93,15 +93,9 @@ const sectionHeaderVariants = cva('flex flex-col gap-3', {
 });
 
 interface SectionHeaderProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof sectionHeaderVariants> {}
+  extends React.ComponentProps<'div'>, VariantProps<typeof sectionHeaderVariants> {}
 
-const SectionHeader = ({
-  align,
-  spacing,
-  className,
-  ref,
-  ...props
-}: SectionHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => (
+const SectionHeader = ({ align, spacing, className, ref, ...props }: SectionHeaderProps) => (
   <div
     ref={ref}
     data-slot="section-header"
@@ -109,13 +103,8 @@ const SectionHeader = ({
     {...props}
   />
 );
-SectionHeader.displayName = 'SectionHeader';
 
-const SectionEyebrow = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLParagraphElement> & { ref?: React.Ref<HTMLParagraphElement> }) => (
+const SectionEyebrow = ({ className, ref, ...props }: React.ComponentProps<'p'>) => (
   <p
     ref={ref}
     data-slot="section-eyebrow"
@@ -126,18 +115,12 @@ const SectionEyebrow = ({
     {...props}
   />
 );
-SectionEyebrow.displayName = 'SectionEyebrow';
 
-interface SectionTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
+interface SectionTitleProps extends React.ComponentProps<'h2'> {
   as?: 'h1' | 'h2' | 'h3' | 'h4';
 }
 
-const SectionTitle = ({
-  as: Component = 'h2',
-  className,
-  ref,
-  ...props
-}: SectionTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => (
+const SectionTitle = ({ as: Component = 'h2', className, ref, ...props }: SectionTitleProps) => (
   <Component
     ref={ref}
     data-slot="section-title"
@@ -148,13 +131,8 @@ const SectionTitle = ({
     {...props}
   />
 );
-SectionTitle.displayName = 'SectionTitle';
 
-const SectionDescription = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLParagraphElement> & { ref?: React.Ref<HTMLParagraphElement> }) => (
+const SectionDescription = ({ className, ref, ...props }: React.ComponentProps<'p'>) => (
   <p
     ref={ref}
     data-slot="section-description"
@@ -165,13 +143,8 @@ const SectionDescription = ({
     {...props}
   />
 );
-SectionDescription.displayName = 'SectionDescription';
 
-const SectionActions = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) => (
+const SectionActions = ({ className, ref, ...props }: React.ComponentProps<'div'>) => (
   <div
     ref={ref}
     data-slot="section-actions"
@@ -179,7 +152,6 @@ const SectionActions = ({
     {...props}
   />
 );
-SectionActions.displayName = 'SectionActions';
 
 const Section = Object.assign(SectionRoot, {
   Header: SectionHeader,

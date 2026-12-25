@@ -15,7 +15,7 @@ export function Default() {
   const { step, rootProps } = usePlayback(STEPS.length, 1100);
 
   const statusOf = (index: number): PlanStepStatus =>
-    index < step ? 'complete' : index === step ? 'active' : 'pending';
+    index < step ? 'complete' : index === step ? 'running' : 'pending';
 
   return (
     <div {...rootProps} className="w-full max-w-lg">

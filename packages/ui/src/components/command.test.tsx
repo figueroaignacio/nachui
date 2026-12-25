@@ -83,7 +83,7 @@ describe('Command', () => {
     await waitFor(() => expect(execCommand).toHaveBeenCalledWith('copy'));
     expect(button).toHaveFocus();
     expect(onCopied).not.toHaveBeenCalled();
-    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    expect(await screen.findByText("Couldn't copy")).toBeInTheDocument();
     expect(document.querySelector('textarea')).toBeNull();
 
     execCommand.mockReturnValue(true);

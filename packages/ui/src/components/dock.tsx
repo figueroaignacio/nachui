@@ -12,6 +12,7 @@ import {
 import * as React from 'react';
 import { cn } from '../lib/cn';
 import { springs, still, tap } from '../lib/motion';
+import { mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { Tooltip } from './tooltip';
 
 type DockContextValue = {
@@ -26,7 +27,7 @@ const DockContext = React.createContext<DockContextValue | null>(null);
 
 const useDockContext = () => {
   const context = React.use(DockContext);
-  if (!context) throw new Error('Dock.Item must be used inside <Dock>.');
+  if (!context) throw new Error('Dock parts must be used within Dock');
   return context;
 };
 
@@ -67,6 +68,7 @@ const DockRoot = ({
   const bar = (
     <DockContext value={context}>
       <motion.nav
+        data-slot="dock"
         aria-label={label}
         data-hidden={hidden ? 'true' : undefined}
         initial={false}
@@ -105,12 +107,11 @@ const DockRoot = ({
 };
 DockRoot.displayName = 'Dock';
 
-interface DockItemProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface DockItemProps extends React.ComponentProps<'button'> {
   label: string;
   active?: boolean;
   asChild?: boolean;
   containerClassName?: string;
-  ref?: React.Ref<HTMLButtonElement>;
 }
 
 const DockItem = ({
@@ -125,6 +126,8 @@ const DockItem = ({
 }: DockItemProps) => {
   const { mouseX, magnify, itemSize, magnifiedSize, range } = useDockContext();
   const reduceMotion = useReducedMotion();
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
+  const setSlot = useComposedRef<HTMLButtonElement>(ref, slot?.props.ref);
   const containerRef = React.useRef<HTMLSpanElement>(null);
   const centerRef = React.useRef<number | null>(null);
 
@@ -166,33 +169,23 @@ const DockItem = ({
     className,
   );
 
-  const control =
-    asChild && React.isValidElement(children) ? (
-      React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
-        ...props,
-        className: cn(
-          classes,
-          (children as React.ReactElement<Record<string, unknown>>).props.className as
-            | string
-            | undefined,
-        ),
-        'aria-label': label,
-        'aria-current': active ? 'page' : undefined,
-        'data-active': active ? 'true' : undefined,
-      })
-    ) : (
-      <button
-        type="button"
-        ref={ref}
-        aria-label={label}
-        aria-current={active ? 'page' : undefined}
-        data-active={active ? 'true' : undefined}
-        className={classes}
-        {...props}
-      >
-        {children}
-      </button>
-    );
+  const state = {
+    'aria-label': label,
+    'aria-current': active ? ('page' as const) : undefined,
+    'data-active': active ? 'true' : undefined,
+  };
+
+  const control = slot ? (
+    React.cloneElement(slot, {
+      ...mergeSlotProps({ ...props, className: classes }, slot.props),
+      ...state,
+      ref: setSlot,
+    })
+  ) : (
+    <button data-slot="dock-item" type="button" ref={ref} className={classes} {...state} {...props}>
+      {children}
+    </button>
+  );
 
   return (
     <Tooltip delayDuration={80}>
@@ -218,17 +211,16 @@ const DockItem = ({
     </Tooltip>
   );
 };
-DockItem.displayName = 'DockItem';
 
-const DockSeparator = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => (
+const DockSeparator = ({ className, ...props }: React.ComponentProps<'span'>) => (
   <span
+    data-slot="dock-separator"
     role="separator"
     aria-orientation="vertical"
     className={cn('bg-border mx-1 mb-2 h-6 w-px shrink-0 self-center', className)}
     {...props}
   />
 );
-DockSeparator.displayName = 'DockSeparator';
 
 interface DockAutoHideOptions {
   threshold?: number;

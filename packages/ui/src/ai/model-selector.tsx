@@ -26,15 +26,11 @@ const ModelSelectorTrigger = ({ className, size = 'sm', ...props }: ModelSelecto
   />
 );
 
-ModelSelectorTrigger.displayName = 'ModelSelectorTrigger';
-
 type ModelSelectorContentProps = React.ComponentProps<typeof Select.Content>;
 
 const ModelSelectorContent = ({ className, ...props }: ModelSelectorContentProps) => (
   <Select.Content className={cn('min-w-72', className)} {...props} />
 );
-
-ModelSelectorContent.displayName = 'ModelSelectorContent';
 
 interface ModelSelectorItemProps extends Omit<
   React.ComponentProps<typeof Select.Item>,
@@ -62,8 +58,6 @@ const ModelSelectorItem = ({ children, description, badge, ...props }: ModelSele
     </span>
   </Select.Item>
 );
-
-ModelSelectorItem.displayName = 'ModelSelectorItem';
 
 const ModelSelector = Object.assign(ModelSelectorRoot, {
   Trigger: ModelSelectorTrigger,

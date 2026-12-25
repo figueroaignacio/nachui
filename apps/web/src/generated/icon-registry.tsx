@@ -41,6 +41,7 @@ import { CornerDownLeftIcon } from '@nachui/ui/icons/corner-down-left';
 import { CreditCardIcon } from '@nachui/ui/icons/credit-card';
 import { CursorIcon } from '@nachui/ui/icons/cursor';
 import { DistributeHorizontalIcon } from '@nachui/ui/icons/distribute-horizontal';
+import { DotIcon } from '@nachui/ui/icons/dot';
 import { DownloadIcon } from '@nachui/ui/icons/download';
 import { ExternalLinkIcon } from '@nachui/ui/icons/external-link';
 import { EyeIcon } from '@nachui/ui/icons/eye';
@@ -212,6 +213,7 @@ export const ICON_COMPONENTS: Record<string, React.ComponentType<IconComponentPr
   'credit-card': CreditCardIcon,
   cursor: CursorIcon,
   'distribute-horizontal': DistributeHorizontalIcon,
+  dot: DotIcon,
   download: DownloadIcon,
   'external-link': ExternalLinkIcon,
   eye: EyeIcon,

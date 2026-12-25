@@ -101,6 +101,7 @@ const calloutVariants = cva(
         default: 'bg-surface-muted text-card-foreground shadow-xs',
         info: 'bg-info-surface text-info-text',
         warning: 'bg-warning-surface text-warning-text',
+        destructive: 'bg-destructive-surface text-destructive-text',
         danger: 'bg-destructive-surface text-destructive-text',
         success: 'bg-success-surface text-success-text',
       },
@@ -111,7 +112,7 @@ const calloutVariants = cva(
   },
 );
 
-type CalloutProps = React.HTMLAttributes<HTMLDivElement> &
+type CalloutProps = React.ComponentProps<'div'> &
   VariantProps<typeof calloutVariants> & {
     ref?: React.Ref<HTMLDivElement>;
     icon?: React.ReactNode;
@@ -125,6 +126,7 @@ const getDefaultIcon = (variant: CalloutVariant) => {
       return <InfoIcon size={18} />;
     case 'warning':
       return <AlertTriangleIcon size={18} />;
+    case 'destructive':
     case 'danger':
       return <AlertCircleIcon size={18} />;
     case 'success':
@@ -134,7 +136,7 @@ const getDefaultIcon = (variant: CalloutVariant) => {
   }
 };
 
-type DivWithRefProps = React.HTMLAttributes<HTMLDivElement> & {
+type DivWithRefProps = React.ComponentProps<'div'> & {
   ref?: React.Ref<HTMLDivElement>;
 };
 
@@ -152,6 +154,7 @@ const CalloutRoot = ({
 
   return (
     <div
+      data-slot="callout"
       ref={ref}
       role={role}
       data-variant={resolvedVariant}
@@ -171,15 +174,16 @@ CalloutRoot.displayName = 'Callout';
 
 const CalloutTitle = ({ className, ref, ...props }: DivWithRefProps) => (
   <div
+    data-slot="callout-title"
     ref={ref}
     className={cn('leading-none font-semibold tracking-tight', className)}
     {...props}
   />
 );
-CalloutTitle.displayName = 'CalloutTitle';
 
 const CalloutContent = ({ className, ref, ...props }: DivWithRefProps) => (
   <div
+    data-slot="callout-content"
     ref={ref}
     className={cn(
       'group-data-[variant=default]/callout:text-muted-foreground [&_p]:leading-relaxed',
@@ -188,7 +192,6 @@ const CalloutContent = ({ className, ref, ...props }: DivWithRefProps) => (
     {...props}
   />
 );
-CalloutContent.displayName = 'CalloutContent';
 
 const Callout = Object.assign(CalloutRoot, {
   Title: CalloutTitle,

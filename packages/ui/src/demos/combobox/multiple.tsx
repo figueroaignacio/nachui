@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { Combobox } from '../../components/combobox';
-import { Label } from '../../components/label';
+import { Field } from '../../components/field';
 
 const topics = [
   {
@@ -36,16 +36,12 @@ export function Multiple() {
   const [value, setValue] = React.useState(['typescript', 'react']);
 
   return (
-    <div className="flex w-full max-w-sm flex-col gap-1.5">
-      <Label htmlFor="repo-topics" description="Topics help people find your repository in search.">
-        Topics
-      </Label>
+    <Field className="max-w-sm">
+      <Field.Label>Topics</Field.Label>
       <Combobox multiple value={value} onValueChange={setValue}>
-        <Combobox.Input
-          id="repo-topics"
-          placeholder="Add topics"
-          aria-describedby="repo-topics-label-description"
-        />
+        <Field.Control>
+          <Combobox.Input id="repo-topics" placeholder="Add topics" />
+        </Field.Control>
         <Combobox.Content>
           <Combobox.Empty>No topics match.</Combobox.Empty>
           {topics.map((group, index) => (
@@ -63,6 +59,7 @@ export function Multiple() {
           ))}
         </Combobox.Content>
       </Combobox>
-    </div>
+      <Field.Description>Topics help people find your repository in search.</Field.Description>
+    </Field>
   );
 }

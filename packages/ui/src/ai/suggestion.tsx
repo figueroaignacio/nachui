@@ -14,7 +14,7 @@ const suggestionVariants = cva(
       variant: {
         outline: 'bg-card hover:bg-hover-layer text-foreground shadow-sm',
         secondary: 'bg-secondary text-secondary-foreground shadow-xs hover:bg-hover-layer',
-        ghost: 'bg-card text-muted-foreground hover:text-foreground hover:bg-hover-layer shadow-sm',
+        ghost: 'text-muted-foreground hover:bg-hover hover:text-foreground',
       },
       size: {
         sm: 'h-7 px-2.5 text-xs',
@@ -30,14 +30,12 @@ const suggestionVariants = cva(
 );
 
 interface SuggestionProps
-  extends
-    Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'>,
-    VariantProps<typeof suggestionVariants> {
+  extends Omit<React.ComponentProps<'button'>, 'onClick'>, VariantProps<typeof suggestionVariants> {
   suggestion: string;
   onClick?: (suggestion: string) => void;
 }
 
-interface SuggestionGroupProps extends React.HTMLAttributes<HTMLDivElement> {
+interface SuggestionGroupProps extends React.ComponentProps<'div'> {
   wrap?: boolean;
 }
 
@@ -50,10 +48,11 @@ const SuggestionRoot = ({
   children,
   ref,
   ...props
-}: SuggestionProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: SuggestionProps) => {
   const arrived = useArrival();
   return (
     <button
+      data-slot="suggestion"
       ref={ref}
       type="button"
       onClick={() => onClick?.(suggestion)}
@@ -67,15 +66,11 @@ const SuggestionRoot = ({
 
 SuggestionRoot.displayName = 'Suggestion';
 
-const SuggestionGroup = ({
-  className,
-  wrap = false,
-  ref,
-  ...props
-}: SuggestionGroupProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const SuggestionGroup = ({ className, wrap = false, ref, ...props }: SuggestionGroupProps) => {
   return (
     <Arrivals>
       <div
+        data-slot="suggestion-group"
         ref={ref}
         data-wrap={wrap ? '' : undefined}
         className={cn(
@@ -90,8 +85,6 @@ const SuggestionGroup = ({
     </Arrivals>
   );
 };
-
-SuggestionGroup.displayName = 'SuggestionGroup';
 
 const Suggestion = Object.assign(SuggestionRoot, {
   Group: SuggestionGroup,

@@ -8,7 +8,8 @@ const cardVariants = cva(
     variants: {
       variant: {
         default: 'bg-card text-card-foreground shadow-sm',
-        outline: 'bg-secondary text-card-foreground shadow-xs',
+        outline: 'bg-card text-card-foreground shadow-sm',
+        secondary: 'bg-secondary text-card-foreground shadow-xs',
         ghost: 'bg-transparent text-card-foreground border-0',
       },
     },
@@ -64,25 +65,24 @@ const cardFooterVariants = cva('flex items-center', {
   },
 });
 
-interface CardProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {
+interface CardProps extends React.ComponentProps<'div'>, VariantProps<typeof cardVariants> {
   as?: React.ElementType;
 }
 
 interface CardHeaderProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardHeaderVariants> {}
+  extends React.ComponentProps<'div'>, VariantProps<typeof cardHeaderVariants> {}
 
-interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
+interface CardTitleProps extends React.ComponentProps<'h2'> {
   as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 }
 
-type CardDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>;
+type CardDescriptionProps = React.ComponentProps<'p'>;
 
 interface CardContentProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardContentVariants> {}
+  extends React.ComponentProps<'div'>, VariantProps<typeof cardContentVariants> {}
 
 interface CardFooterProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardFooterVariants> {}
+  extends React.ComponentProps<'div'>, VariantProps<typeof cardFooterVariants> {}
 
 const CardRoot = ({
   className,
@@ -91,9 +91,14 @@ const CardRoot = ({
   children,
   ref,
   ...props
-}: CardProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: CardProps) => {
   return (
-    <Component ref={ref} className={cn(cardVariants({ variant }), className)} {...props}>
+    <Component
+      data-slot="card"
+      ref={ref}
+      className={cn(cardVariants({ variant }), className)}
+      {...props}
+    >
       {children}
     </Component>
   );
@@ -101,21 +106,18 @@ const CardRoot = ({
 
 CardRoot.displayName = 'Card';
 
-const CardHeader = ({
-  className,
-  compact,
-  children,
-  ref,
-  ...props
-}: CardHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const CardHeader = ({ className, compact, children, ref, ...props }: CardHeaderProps) => {
   return (
-    <div ref={ref} className={cn(cardHeaderVariants({ compact }), className)} {...props}>
+    <div
+      data-slot="card-header"
+      ref={ref}
+      className={cn(cardHeaderVariants({ compact }), className)}
+      {...props}
+    >
       {children}
     </div>
   );
 };
-
-CardHeader.displayName = 'CardHeader';
 
 const CardTitle = ({
   className,
@@ -123,63 +125,57 @@ const CardTitle = ({
   children,
   ref,
   ...props
-}: CardTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => {
+}: CardTitleProps) => {
   return (
-    <Component ref={ref} className={cn(cardTitleVariants(), className)} {...props}>
+    <Component
+      data-slot="card-title"
+      ref={ref}
+      className={cn(cardTitleVariants(), className)}
+      {...props}
+    >
       {children}
     </Component>
   );
 };
 
-CardTitle.displayName = 'CardTitle';
-
-const CardDescription = ({
-  className,
-  children,
-  ref,
-  ...props
-}: CardDescriptionProps & { ref?: React.Ref<HTMLParagraphElement> }) => {
+const CardDescription = ({ className, children, ref, ...props }: CardDescriptionProps) => {
   return (
-    <p ref={ref} className={cn(cardDescriptionVariants(), className)} {...props}>
+    <p
+      data-slot="card-description"
+      ref={ref}
+      className={cn(cardDescriptionVariants(), className)}
+      {...props}
+    >
       {children}
     </p>
   );
 };
 
-CardDescription.displayName = 'CardDescription';
-
-const CardContent = ({
-  className,
-  compact,
-  children,
-  ref,
-  ...props
-}: CardContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const CardContent = ({ className, compact, children, ref, ...props }: CardContentProps) => {
   return (
-    <div ref={ref} className={cn(cardContentVariants({ compact }), className)} {...props}>
+    <div
+      data-slot="card-content"
+      ref={ref}
+      className={cn(cardContentVariants({ compact }), className)}
+      {...props}
+    >
       {children}
     </div>
   );
 };
 
-CardContent.displayName = 'CardContent';
-
-const CardFooter = ({
-  className,
-  align,
-  compact,
-  children,
-  ref,
-  ...props
-}: CardFooterProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const CardFooter = ({ className, align, compact, children, ref, ...props }: CardFooterProps) => {
   return (
-    <div ref={ref} className={cn(cardFooterVariants({ align, compact }), className)} {...props}>
+    <div
+      data-slot="card-footer"
+      ref={ref}
+      className={cn(cardFooterVariants({ align, compact }), className)}
+      {...props}
+    >
       {children}
     </div>
   );
 };
-
-CardFooter.displayName = 'CardFooter';
 
 const Card = Object.assign(CardRoot, {
   Header: CardHeader,

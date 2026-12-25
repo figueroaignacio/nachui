@@ -1,11 +1,12 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { ChevronDownIcon } from '../icons/chevron-down';
 import { cn } from '../lib/cn';
-import { AUTO_HEIGHT, useAutoHeight } from '../lib/arrival';
-import { collapse, springs, still } from '../lib/motion';
+import { CollapsePanel } from '../lib/collapse-panel';
+import { springs, still } from '../lib/motion';
+import { chain, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -35,11 +36,6 @@ function BrainIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   );
 }
 
-const INSTANT_COLLAPSE: Variants = {
-  closed: { height: 0, opacity: 0, transition: still },
-  open: { height: 'auto', opacity: 1, transition: still },
-};
-
 interface ReasoningContextValue {
   isStreaming: boolean;
   isOpen: boolean;
@@ -53,12 +49,12 @@ const ReasoningContext = React.createContext<ReasoningContextValue | null>(null)
 const useReasoning = (): ReasoningContextValue => {
   const context = React.use(ReasoningContext);
   if (!context) {
-    throw new Error('Reasoning components must be used within Reasoning');
+    throw new Error('Reasoning parts must be used within Reasoning');
   }
   return context;
 };
 
-interface ReasoningProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ReasoningProps extends React.ComponentProps<'div'> {
   isStreaming?: boolean;
   open?: boolean;
   defaultOpen?: boolean;
@@ -66,11 +62,11 @@ interface ReasoningProps extends React.HTMLAttributes<HTMLDivElement> {
   duration?: number;
 }
 
-interface ReasoningTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ReasoningTriggerProps extends React.ComponentProps<'button'> {
   getLabel?: (isStreaming: boolean, duration?: number) => React.ReactNode;
 }
 
-type ReasoningContentProps = React.HTMLAttributes<HTMLDivElement>;
+type ReasoningContentProps = React.ComponentProps<'div'>;
 
 const defaultLabel = (isStreaming: boolean, duration?: number): React.ReactNode => {
   if (isStreaming) return 'Thinking…';
@@ -90,7 +86,7 @@ const ReasoningRoot = ({
   onPointerLeave,
   ref,
   ...props
-}: ReasoningProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ReasoningProps) => {
   const [isOpen, setIsOpen] = useControllableState({
     value: controlledOpen,
     defaultValue: defaultOpen,
@@ -102,14 +98,7 @@ const ReasoningRoot = ({
   const hoveredRef = React.useRef(false);
   const id = React.useId();
 
-  const setRefs = React.useCallback(
-    (node: HTMLDivElement | null) => {
-      rootRef.current = node;
-      if (typeof ref === 'function') ref(node);
-      else if (ref) ref.current = node;
-    },
-    [ref],
-  );
+  const setRefs = useComposedRef<HTMLDivElement>(rootRef, ref);
 
   React.useEffect(() => {
     if (isStreaming) {
@@ -138,6 +127,7 @@ const ReasoningRoot = ({
   return (
     <ReasoningContext value={value}>
       <div
+        data-slot="reasoning"
         ref={setRefs}
         data-state={isOpen ? 'open' : 'closed'}
         data-streaming={isStreaming ? '' : undefined}
@@ -167,7 +157,7 @@ const ReasoningTrigger = ({
   onClick,
   ref,
   ...props
-}: ReasoningTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: ReasoningTriggerProps) => {
   const { isStreaming, isOpen, setIsOpen, duration, id } = useReasoning();
   const shouldReduceMotion = useReducedMotion();
 
@@ -175,15 +165,13 @@ const ReasoningTrigger = ({
 
   return (
     <button
+      data-slot="reasoning-trigger"
       ref={ref}
       type="button"
       id={`${id}-trigger`}
       aria-expanded={isOpen}
       aria-controls={isOpen ? `${id}-content` : undefined}
-      onClick={(event) => {
-        setIsOpen(!isOpen);
-        onClick?.(event);
-      }}
+      onClick={chain(onClick, () => setIsOpen(!isOpen))}
       className={cn(
         'text-muted-foreground hover:text-foreground focus-visible:ring-ring -my-0.5 flex min-h-6 w-fit items-center gap-1.5 rounded-md text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:-my-2 pointer-coarse:min-h-9',
         className,
@@ -195,8 +183,9 @@ const ReasoningTrigger = ({
       <motion.span
         aria-hidden="true"
         className="flex shrink-0"
-        animate={shouldReduceMotion ? undefined : { rotate: isOpen ? 180 : 0 }}
-        transition={springs.snappy}
+        initial={false}
+        animate={{ rotate: isOpen ? 180 : 0 }}
+        transition={shouldReduceMotion ? still : springs.snappy}
       >
         <ChevronDownIcon size={14} />
       </motion.span>
@@ -204,53 +193,24 @@ const ReasoningTrigger = ({
   );
 };
 
-ReasoningTrigger.displayName = 'ReasoningTrigger';
-
-const ReasoningContent = ({
-  className,
-  children,
-  ref,
-  ...props
-}: ReasoningContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const ReasoningContent = ({ className, children, ref, ...props }: ReasoningContentProps) => {
   const { isOpen, id } = useReasoning();
-  const shouldReduceMotion = useReducedMotion();
-
-  const [growRef, growStyle] = useAutoHeight();
 
   return (
-    <AnimatePresence initial={false}>
-      {isOpen && (
-        <motion.div
-          ref={ref}
-          id={`${id}-content`}
-          role="region"
-          aria-labelledby={`${id}-trigger`}
-          variants={shouldReduceMotion ? INSTANT_COLLAPSE : collapse}
-          initial="closed"
-          animate="open"
-          exit="closed"
-          className="overflow-hidden"
-        >
-          <div style={growStyle} className={AUTO_HEIGHT}>
-            <div ref={growRef} className="flow-root">
-              <div
-                className={cn(
-                  'border-border text-muted-foreground ms-[7px] mt-1 border-s ps-4 text-sm leading-relaxed',
-                  className,
-                )}
-                {...props}
-              >
-                {children}
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <CollapsePanel ref={ref} id={id} open={isOpen} arrivals={false}>
+      <div
+        data-slot="reasoning-content"
+        className={cn(
+          'border-border text-muted-foreground ms-[7px] mt-1 border-s ps-4 text-sm leading-relaxed',
+          className,
+        )}
+        {...props}
+      >
+        {children}
+      </div>
+    </CollapsePanel>
   );
 };
-
-ReasoningContent.displayName = 'ReasoningContent';
 
 const Reasoning = Object.assign(ReasoningRoot, {
   Trigger: ReasoningTrigger,

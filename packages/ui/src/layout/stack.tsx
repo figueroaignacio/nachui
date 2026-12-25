@@ -20,10 +20,8 @@ const Stack = <E extends React.ElementType = 'div'>({
   ...props
 }: StackProps<E>) => {
   const Component: React.ElementType = as ?? 'div';
-  return <Flex as={Component} direction={direction} {...props} />;
+  return <Flex data-slot="stack" as={Component} direction={direction} {...props} />;
 };
-
-Stack.displayName = 'Stack';
 
 export { Stack };
 export type { StackProps };

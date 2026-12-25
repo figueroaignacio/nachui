@@ -6,6 +6,8 @@ import { ChevronDownIcon } from '../icons/chevron-down';
 import { cn } from '../lib/cn';
 import { Arrivals } from '../lib/arrival';
 import { springs } from '../lib/motion';
+import { useComposedRef } from '../lib/slot';
+import { useIsomorphicLayoutEffect } from '../lib/use-isomorphic-layout-effect';
 
 const SCROLL_BUTTON_VARIANTS = {
   hidden: { opacity: 0, y: 8, scale: 0.9 },
@@ -32,30 +34,27 @@ const ConversationContext = React.createContext<ConversationContextValue | null>
 const useConversationContext = (): ConversationContextValue => {
   const context = React.use(ConversationContext);
   if (!context) {
-    throw new Error('Conversation components must be used within Conversation');
+    throw new Error('Conversation parts must be used within Conversation');
   }
   return context;
 };
 
 const useConversation = (): ConversationContextValue => useConversationContext();
 
-interface ConversationProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ConversationProps extends React.ComponentProps<'div'> {
   stickToBottom?: boolean;
   onStickChange?: (stuck: boolean) => void;
   label?: string;
   announcement?: string;
 }
 
-type ConversationContentProps = React.HTMLAttributes<HTMLDivElement>;
+type ConversationContentProps = React.ComponentProps<'div'>;
 
-interface ConversationScrollButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ConversationScrollButtonProps extends React.ComponentProps<'button'> {
   label?: string;
 }
 
-type ConversationEmptyProps = React.HTMLAttributes<HTMLDivElement>;
-
-const useIsomorphicLayoutEffect =
-  typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
+type ConversationEmptyProps = React.ComponentProps<'div'>;
 
 const isAtBottom = (element: HTMLElement) =>
   element.scrollHeight - element.scrollTop - element.clientHeight <= BOTTOM_THRESHOLD;
@@ -76,7 +75,7 @@ const ConversationRoot = ({
   onScroll,
   ref,
   ...props
-}: ConversationProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ConversationProps) => {
   const scrollRef = React.useRef<HTMLDivElement | null>(null);
   const [stuck, setStuckState] = React.useState(true);
   const stuckRef = React.useRef(true);
@@ -194,14 +193,7 @@ const ConversationRoot = ({
     };
   }, [stickToBottom]);
 
-  const setRefs = React.useCallback(
-    (node: HTMLDivElement | null) => {
-      scrollRef.current = node;
-      if (typeof ref === 'function') ref(node);
-      else if (ref) ref.current = node;
-    },
-    [ref],
-  );
+  const setRefs = useComposedRef<HTMLDivElement>(scrollRef, ref);
 
   const focusThread = React.useCallback(() => {
     scrollRef.current?.focus({ preventScroll: true });
@@ -215,6 +207,7 @@ const ConversationRoot = ({
   return (
     <ConversationContext value={value}>
       <div
+        data-slot="conversation"
         ref={setRefs}
         role="log"
         aria-live="off"
@@ -242,19 +235,18 @@ const ConversationRoot = ({
 
 ConversationRoot.displayName = 'Conversation';
 
-const ConversationContent = ({
-  className,
-  ref,
-  ...props
-}: ConversationContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const ConversationContent = ({ className, ref, ...props }: ConversationContentProps) => {
   return (
     <Arrivals>
-      <div ref={ref} className={cn('flex w-full flex-col gap-4 p-4', className)} {...props} />
+      <div
+        data-slot="conversation-content"
+        ref={ref}
+        className={cn('flex w-full flex-col gap-4 p-4', className)}
+        {...props}
+      />
     </Arrivals>
   );
 };
-
-ConversationContent.displayName = 'ConversationContent';
 
 const ConversationScrollButton = ({
   className,
@@ -263,19 +255,12 @@ const ConversationScrollButton = ({
   children,
   ref,
   ...props
-}: ConversationScrollButtonProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: ConversationScrollButtonProps) => {
   const { stuck, scrollToBottom, focusThread } = useConversationContext();
   const shouldReduceMotion = useReducedMotion();
   const buttonRef = React.useRef<HTMLButtonElement | null>(null);
 
-  const setButtonRef = React.useCallback(
-    (node: HTMLButtonElement | null) => {
-      buttonRef.current = node;
-      if (typeof ref === 'function') ref(node);
-      else if (ref) ref.current = node;
-    },
-    [ref],
-  );
+  const setButtonRef = useComposedRef<HTMLButtonElement>(buttonRef, ref);
 
   React.useEffect(() => {
     const button = buttonRef.current;
@@ -293,13 +278,15 @@ const ConversationScrollButton = ({
           exit="exit"
         >
           <button
+            data-slot="conversation-scroll-button"
             ref={setButtonRef}
             type="button"
             aria-label={label}
             onClick={(event) => {
+              onClick?.(event);
+              if (event.defaultPrevented) return;
               if (event.currentTarget === document.activeElement) focusThread();
               scrollToBottom();
-              onClick?.(event);
             }}
             className={cn(
               'bg-card text-muted-foreground hover:text-foreground focus-visible:ring-ring pointer-events-auto flex size-8 items-center justify-center rounded-full shadow-sm transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:size-11',
@@ -315,15 +302,10 @@ const ConversationScrollButton = ({
   );
 };
 
-ConversationScrollButton.displayName = 'ConversationScrollButton';
-
-const ConversationEmpty = ({
-  className,
-  ref,
-  ...props
-}: ConversationEmptyProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const ConversationEmpty = ({ className, ref, ...props }: ConversationEmptyProps) => {
   return (
     <div
+      data-slot="conversation-empty"
       ref={ref}
       className={cn(
         'text-muted-foreground flex h-full min-h-40 w-full flex-col items-center justify-center gap-1 p-6 text-center text-sm',
@@ -333,8 +315,6 @@ const ConversationEmpty = ({
     />
   );
 };
-
-ConversationEmpty.displayName = 'ConversationEmpty';
 
 const Conversation = Object.assign(ConversationRoot, {
   Content: ConversationContent,

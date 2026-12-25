@@ -23,17 +23,17 @@ const badgeVariants = cva(
 );
 
 export interface BadgeProps
-  extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badgeVariants> {}
+  extends React.ComponentProps<'span'>, VariantProps<typeof badgeVariants> {}
 
-const Badge = ({
-  className,
-  variant,
-  ref,
-  ...props
-}: BadgeProps & { ref?: React.Ref<HTMLSpanElement> }) => {
-  return <span ref={ref} className={cn(badgeVariants({ variant }), className)} {...props} />;
+const Badge = ({ className, variant, ref, ...props }: BadgeProps) => {
+  return (
+    <span
+      data-slot="badge"
+      ref={ref}
+      className={cn(badgeVariants({ variant }), className)}
+      {...props}
+    />
+  );
 };
-
-Badge.displayName = 'Badge';
 
 export { Badge, badgeVariants };

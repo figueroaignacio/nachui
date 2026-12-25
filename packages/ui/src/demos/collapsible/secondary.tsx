@@ -32,11 +32,11 @@ const usage = [
   },
 ];
 
-export function Bordered() {
+export function Secondary() {
   return (
     <div className="w-full max-w-lg space-y-3">
       {usage.map((group, index) => (
-        <Collapsible key={group.title} variant="bordered" defaultOpen={index === 0}>
+        <Collapsible key={group.title} variant="secondary" defaultOpen={index === 0}>
           <Collapsible.Trigger>
             <span className="flex flex-col items-start">
               <span className="text-sm font-medium">{group.title}</span>

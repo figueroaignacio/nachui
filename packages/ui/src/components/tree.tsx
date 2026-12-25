@@ -3,7 +3,9 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
+import { getNavigationIndex, isTypeaheadKey, useTypeahead } from '../lib/collection';
 import { collapse } from '../lib/motion';
+import { chain, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -110,9 +112,7 @@ interface TreeContextValue {
   showLines: boolean;
 }
 
-interface TreeProps {
-  children: React.ReactNode;
-  className?: string;
+interface TreeProps extends React.ComponentProps<'div'> {
   expanded?: string[];
   defaultExpanded?: string[];
   onExpandedChange?: (expanded: string[]) => void;
@@ -125,15 +125,13 @@ interface TreeProps {
   label: string;
 }
 
-interface TreeItemProps {
+interface TreeItemProps extends Omit<React.ComponentProps<'div'>, 'onSelect'> {
   value: string;
   label: React.ReactNode;
   icon?: React.ReactNode;
   iconOpen?: React.ReactNode;
   disabled?: boolean;
   onSelect?: () => void;
-  children?: React.ReactNode;
-  className?: string;
 }
 
 const TreeContext = React.createContext<TreeContextValue | null>(null);
@@ -141,12 +139,11 @@ const DepthContext = React.createContext(0);
 
 const useTreeContext = (): TreeContextValue => {
   const context = React.use(TreeContext);
-  if (!context) throw new Error('Tree components must be used within Tree');
+  if (!context) throw new Error('Tree parts must be used within Tree');
   return context;
 };
 
 const EMPTY_EXPANDED: string[] = [];
-const TYPEAHEAD_RESET_MS = 500;
 
 function isHidden(item: HTMLElement, root: HTMLElement) {
   const inert = item.parentElement?.closest('[inert]');
@@ -166,7 +163,7 @@ function getRow(item: HTMLElement) {
 
 function getLabelText(item: HTMLElement) {
   const label = item.querySelector(':scope > [data-tree-row] > [data-tree-label]');
-  return (label?.textContent ?? '').trim().toLowerCase();
+  return label?.textContent?.trim() ?? '';
 }
 
 function getParentItem(item: HTMLElement, root: HTMLElement): HTMLElement | null {
@@ -187,7 +184,12 @@ const TreeRoot = ({
   toggleIcon = 'chevron',
   showLines = false,
   label,
-}: TreeProps): React.JSX.Element => {
+  onKeyDown,
+  onFocus,
+  onBlur,
+  ref,
+  ...props
+}: TreeProps) => {
   const [expandedList, setExpandedList] = useControllableState<string[]>({
     value: controlledExpanded,
     defaultValue: defaultExpanded,
@@ -204,7 +206,8 @@ const TreeRoot = ({
   const [store] = React.useState(() => createTreeStore({ expanded, selected }));
   const rootRef = React.useRef<HTMLDivElement>(null);
   const tabStopRef = React.useRef<HTMLElement | null>(null);
-  const typeaheadRef = React.useRef({ query: '', at: 0 });
+  const setRoot = useComposedRef<HTMLDivElement>(rootRef, ref);
+  const typeahead = useTypeahead();
   const focusInsideRef = React.useRef(false);
 
   React.useLayoutEffect(() => {
@@ -258,6 +261,8 @@ const TreeRoot = ({
 
   const handleKeyDown = React.useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
+      onKeyDown?.(e);
+      if (e.defaultPrevented) return;
       const root = rootRef.current;
       const target = e.target as HTMLElement;
       if (!root || target.getAttribute('role') !== 'treeitem') return;
@@ -267,37 +272,17 @@ const TreeRoot = ({
       const currentIndex = items.indexOf(target);
       const isDisabled = target.getAttribute('aria-disabled') === 'true';
 
-      let nextIndex: number | null = null;
-      if (e.key === 'ArrowDown') {
-        nextIndex = Math.min(currentIndex + 1, items.length - 1);
-      } else if (e.key === 'ArrowUp') {
-        nextIndex = Math.max(currentIndex - 1, 0);
-      } else if (e.key === 'Home') {
-        nextIndex = 0;
-      } else if (e.key === 'End') {
-        nextIndex = items.length - 1;
-      } else if (e.key === 'ArrowLeft') {
-        if (target.getAttribute('aria-expanded') === 'true' && !isDisabled) {
-          e.preventDefault();
-          getRow(target)?.click();
-          return;
-        }
-        const parent = getParentItem(target, root);
-        if (parent) {
-          e.preventDefault();
-          parent.focus();
-        }
+      const isExpanded = target.getAttribute('aria-expanded');
+
+      if (isTypeaheadKey(e, typeahead.isTyping()) && e.key !== '*') {
+        const match = typeahead.search(e.key, items, currentIndex, getLabelText);
+        if (!match && e.key !== ' ') return;
+        e.preventDefault();
+        match?.focus();
         return;
-      } else if (e.key === 'ArrowRight') {
-        if (target.getAttribute('aria-expanded') === 'false' && !isDisabled) {
-          e.preventDefault();
-          getRow(target)?.click();
-          return;
-        }
-        if (target.getAttribute('aria-expanded') === 'true') {
-          nextIndex = Math.min(currentIndex + 1, items.length - 1);
-        }
-      } else if (e.key === '*') {
+      }
+
+      if (e.key === '*') {
         e.preventDefault();
         const siblings = Array.from(target.parentElement?.children ?? []).filter(
           (item): item is HTMLElement =>
@@ -308,30 +293,31 @@ const TreeRoot = ({
         );
         expandMany(siblings.flatMap((item) => (item.dataset.value ? [item.dataset.value] : [])));
         return;
-      } else if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const typeahead = typeaheadRef.current;
-        const now = Date.now();
-        const key = e.key.toLowerCase();
-        typeahead.query = now - typeahead.at > TYPEAHEAD_RESET_MS ? key : typeahead.query + key;
-        typeahead.at = now;
-        const repeated = typeahead.query.split('').every((char) => char === key);
-        const query = repeated ? key : typeahead.query;
-        const start = repeated ? currentIndex + 1 : currentIndex;
-        const ordered = [...items.slice(start), ...items.slice(0, start)];
-        const match = ordered.find((item) => getLabelText(item).startsWith(query));
-        if (match) {
-          e.preventDefault();
-          match.focus();
-        }
+      }
+
+      const opens = e.key === 'ArrowRight' && isExpanded === 'false';
+      const closes = e.key === 'ArrowLeft' && isExpanded === 'true';
+      if ((opens || closes) && !isDisabled) {
+        e.preventDefault();
+        getRow(target)?.click();
         return;
       }
 
-      if (nextIndex !== null && nextIndex !== currentIndex) {
+      if (e.key === 'ArrowLeft') {
+        const parent = getParentItem(target, root);
+        if (!parent) return;
         e.preventDefault();
-        items[nextIndex]?.focus();
+        parent.focus();
+        return;
       }
+
+      const key = e.key === 'ArrowRight' && isExpanded === 'true' ? 'ArrowDown' : e.key;
+      const nextIndex = getNavigationIndex(key, currentIndex, items.length, { loop: false });
+      if (nextIndex === null || nextIndex === currentIndex) return;
+      e.preventDefault();
+      items[nextIndex]?.focus();
     },
-    [expandMany],
+    [expandMany, onKeyDown, typeahead],
   );
 
   React.useLayoutEffect(() => {
@@ -379,22 +365,26 @@ const TreeRoot = ({
   return (
     <TreeContext value={contextValue}>
       <div
-        ref={rootRef}
+        data-slot="tree"
+        ref={setRoot}
         role="tree"
         tabIndex={-1}
         aria-label={label}
         onKeyDown={handleKeyDown}
         onFocus={(e) => {
+          onFocus?.(e);
           focusInsideRef.current = true;
           const target = e.target as HTMLElement;
           if (target.getAttribute('role') === 'treeitem') moveTabStop(target);
           else if (!tabStopRef.current?.isConnected) syncTabStop();
         }}
         onBlur={(e) => {
+          onBlur?.(e);
           if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
           if ((e.target as Node).isConnected) focusInsideRef.current = false;
         }}
         className={cn('w-full text-sm', className)}
+        {...props}
       >
         {children}
       </div>
@@ -411,12 +401,17 @@ const TreeItem = ({
   onSelect,
   children,
   className,
-}: TreeItemProps): React.JSX.Element => {
+  onClick,
+  onKeyDown,
+  ref,
+  ...props
+}: TreeItemProps) => {
   const { store, toggleExpanded, select, indent, toggleIcon, showLines } = useTreeContext();
   const depth = React.use(DepthContext);
   const shouldReduceMotion = useReducedMotion();
   const labelId = React.useId();
   const itemRef = React.useRef<HTMLDivElement>(null);
+  const setItem = useComposedRef<HTMLDivElement>(itemRef, ref);
   const groupRef = React.useRef<HTMLDivElement>(null);
 
   const hasChildren = React.Children.count(children) > 0;
@@ -451,17 +446,17 @@ const TreeItem = ({
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.target !== e.currentTarget) return;
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      handleActivate();
-    }
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    handleActivate();
   };
 
   const resolvedIcon = isOpen && iconOpen !== undefined ? iconOpen : icon;
 
   return (
     <div
-      ref={itemRef}
+      data-slot="tree-item"
+      ref={setItem}
       role="treeitem"
       tabIndex={-1}
       aria-labelledby={labelId}
@@ -471,9 +466,10 @@ const TreeItem = ({
       aria-disabled={disabled || undefined}
       data-tree-item=""
       data-value={value}
-      onClick={handleClick}
-      onKeyDown={handleKeyDown}
+      onClick={chain(onClick, handleClick)}
+      onKeyDown={chain(onKeyDown, handleKeyDown)}
       className="[&:focus-visible>[data-tree-row]]:ring-ring focus-visible:outline-none [&:focus-visible>[data-tree-row]]:ring-1"
+      {...props}
     >
       <div
         data-tree-row=""
@@ -529,6 +525,7 @@ const TreeItem = ({
         <AnimatePresence initial={false}>
           {isOpen && (
             <motion.div
+              data-slot="tree-group"
               ref={groupRef}
               data-tree-group=""
               role="group"
@@ -547,6 +544,8 @@ const TreeItem = ({
     </div>
   );
 };
+
+TreeRoot.displayName = 'Tree';
 
 const Tree = Object.assign(TreeRoot, {
   Item: TreeItem,

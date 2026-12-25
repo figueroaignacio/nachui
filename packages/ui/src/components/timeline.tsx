@@ -33,7 +33,7 @@ const TimelineItemContext = React.createContext<TimelineItemContextValue | null>
 
 function useTimelineContext(): TimelineContextValue {
   const context = React.use(TimelineContext);
-  if (!context) throw new Error('Timeline components must be used within Timeline');
+  if (!context) throw new Error('Timeline parts must be used within Timeline');
   return context;
 }
 
@@ -83,27 +83,25 @@ const timelineVariants = cva('group/timeline m-0 flex list-none p-0', {
 });
 
 interface TimelineProps
-  extends
-    Omit<React.HTMLAttributes<HTMLOListElement>, 'defaultValue'>,
-    VariantProps<typeof timelineVariants> {
+  extends Omit<React.ComponentProps<'ol'>, 'defaultValue'>, VariantProps<typeof timelineVariants> {
   value?: number;
   labels?: Partial<TimelineLabels>;
 }
 
-interface TimelineItemProps extends React.HTMLAttributes<HTMLLIElement> {
+interface TimelineItemProps extends React.ComponentProps<'li'> {
   step: number;
 }
 
-type TimelineHeaderProps = React.HTMLAttributes<HTMLDivElement>;
-type TimelineDateProps = React.TimeHTMLAttributes<HTMLTimeElement>;
+type TimelineHeaderProps = React.ComponentProps<'div'>;
+type TimelineDateProps = React.ComponentProps<'time'>;
 
-interface TimelineTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
+interface TimelineTitleProps extends React.ComponentProps<'h2'> {
   as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 }
 
-type TimelineIndicatorProps = React.HTMLAttributes<HTMLDivElement>;
-type TimelineSeparatorProps = React.HTMLAttributes<HTMLDivElement>;
-type TimelineContentProps = React.HTMLAttributes<HTMLDivElement>;
+type TimelineIndicatorProps = React.ComponentProps<'div'>;
+type TimelineSeparatorProps = React.ComponentProps<'div'>;
+type TimelineContentProps = React.ComponentProps<'div'>;
 
 const TimelineRoot = ({
   className,
@@ -113,7 +111,7 @@ const TimelineRoot = ({
   labels: labelOverrides,
   ref,
   ...props
-}: TimelineProps & { ref?: React.Ref<HTMLOListElement> }) => {
+}: TimelineProps) => {
   const resolvedOrientation: TimelineOrientation = orientation ?? 'vertical';
   const labels = { ...DEFAULT_LABELS, ...labelOverrides };
   const completedLabel = labels.completed;
@@ -140,13 +138,7 @@ const TimelineRoot = ({
 
 TimelineRoot.displayName = 'Timeline';
 
-const TimelineItem = ({
-  className,
-  step,
-  children,
-  ref,
-  ...props
-}: TimelineItemProps & { ref?: React.Ref<HTMLLIElement> }) => {
+const TimelineItem = ({ className, step, children, ref, ...props }: TimelineItemProps) => {
   const { orientation, value, completedLabel } = useTimelineContext();
   const completed = step <= value;
   const active = step === value;
@@ -177,13 +169,7 @@ const TimelineItem = ({
   );
 };
 
-TimelineItem.displayName = 'TimelineItem';
-
-const TimelineHeader = ({
-  className,
-  ref,
-  ...props
-}: TimelineHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const TimelineHeader = ({ className, ref, ...props }: TimelineHeaderProps) => {
   return (
     <div
       ref={ref}
@@ -194,13 +180,7 @@ const TimelineHeader = ({
   );
 };
 
-TimelineHeader.displayName = 'TimelineHeader';
-
-const TimelineDate = ({
-  className,
-  ref,
-  ...props
-}: TimelineDateProps & { ref?: React.Ref<HTMLTimeElement> }) => {
+const TimelineDate = ({ className, ref, ...props }: TimelineDateProps) => {
   return (
     <time
       ref={ref}
@@ -211,14 +191,7 @@ const TimelineDate = ({
   );
 };
 
-TimelineDate.displayName = 'TimelineDate';
-
-const TimelineTitle = ({
-  className,
-  as: Component = 'h3',
-  ref,
-  ...props
-}: TimelineTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => {
+const TimelineTitle = ({ className, as: Component = 'h3', ref, ...props }: TimelineTitleProps) => {
   return (
     <Component
       ref={ref}
@@ -229,13 +202,7 @@ const TimelineTitle = ({
   );
 };
 
-TimelineTitle.displayName = 'TimelineTitle';
-
-const TimelineIndicator = ({
-  className,
-  ref,
-  ...props
-}: TimelineIndicatorProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const TimelineIndicator = ({ className, ref, ...props }: TimelineIndicatorProps) => {
   const { orientation } = useTimelineContext();
   useTimelineItemContext();
 
@@ -255,13 +222,7 @@ const TimelineIndicator = ({
   );
 };
 
-TimelineIndicator.displayName = 'TimelineIndicator';
-
-const TimelineSeparator = ({
-  className,
-  ref,
-  ...props
-}: TimelineSeparatorProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const TimelineSeparator = ({ className, ref, ...props }: TimelineSeparatorProps) => {
   const { orientation } = useTimelineContext();
   useTimelineItemContext();
 
@@ -283,13 +244,7 @@ const TimelineSeparator = ({
   );
 };
 
-TimelineSeparator.displayName = 'TimelineSeparator';
-
-const TimelineContent = ({
-  className,
-  ref,
-  ...props
-}: TimelineContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const TimelineContent = ({ className, ref, ...props }: TimelineContentProps) => {
   return (
     <div
       ref={ref}
@@ -299,8 +254,6 @@ const TimelineContent = ({
     />
   );
 };
-
-TimelineContent.displayName = 'TimelineContent';
 
 const Timeline = Object.assign(TimelineRoot, {
   Item: TimelineItem,

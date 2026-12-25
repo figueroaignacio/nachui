@@ -7,7 +7,7 @@ export function Default() {
   const { step, rootProps } = usePlayback(4, 1100);
 
   const statusOf = (index: number): ChainOfThoughtStatus =>
-    index < step ? 'complete' : index === step ? 'active' : 'pending';
+    index < step ? 'complete' : index === step ? 'running' : 'pending';
 
   return (
     <div {...rootProps} className="w-full max-w-lg">

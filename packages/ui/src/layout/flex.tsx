@@ -76,13 +76,12 @@ const Flex = <E extends React.ElementType = 'div'>({
   const Component: React.ElementType = as ?? 'div';
   return (
     <Component
+      data-slot="flex"
       className={cn(flexVariants({ direction, align, justify, wrap, gap }), className)}
       {...props}
     />
   );
 };
-
-Flex.displayName = 'Flex';
 
 export { Flex, flexVariants };
 export type { FlexProps };

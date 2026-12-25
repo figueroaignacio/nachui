@@ -21,10 +21,8 @@ export function Disabled() {
     <div className="flex w-full max-w-lg flex-col gap-4">
       {features.map((feature) => (
         <div key={feature.id} className="flex items-start justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <Label htmlFor={feature.id} className="opacity-40">
-              {feature.label}
-            </Label>
+          <div className="flex flex-col gap-1 opacity-50">
+            <Label htmlFor={feature.id}>{feature.label}</Label>
             <span className="text-muted-foreground text-xs">{feature.hint}</span>
           </div>
           <Switch

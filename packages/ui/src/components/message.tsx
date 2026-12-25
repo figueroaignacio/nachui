@@ -2,26 +2,22 @@ import * as React from 'react';
 import { cn } from '../lib/cn';
 import { ARRIVE, useArrival } from '../lib/arrival';
 
-interface MessageProps extends React.HTMLAttributes<HTMLDivElement> {
+interface MessageProps extends React.ComponentProps<'div'> {
   align?: 'start' | 'end';
 }
 
-type MessageAvatarProps = React.HTMLAttributes<HTMLDivElement>;
-type MessageContentProps = React.HTMLAttributes<HTMLDivElement>;
-type MessageHeaderProps = React.HTMLAttributes<HTMLDivElement>;
-type MessageFooterProps = React.HTMLAttributes<HTMLDivElement>;
-type MessageGroupProps = React.HTMLAttributes<HTMLDivElement>;
+type MessageAvatarProps = React.ComponentProps<'div'>;
+type MessageContentProps = React.ComponentProps<'div'>;
+type MessageHeaderProps = React.ComponentProps<'div'>;
+type MessageFooterProps = React.ComponentProps<'div'>;
+type MessageGroupProps = React.ComponentProps<'div'>;
 
-const MessageRoot = ({
-  className,
-  align = 'start',
-  ref,
-  ...props
-}: MessageProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const MessageRoot = ({ className, align = 'start', ref, ...props }: MessageProps) => {
   const arrived = useArrival();
 
   return (
     <div
+      data-slot="message"
       ref={ref}
       data-align={align}
       className={cn(
@@ -37,23 +33,21 @@ const MessageRoot = ({
 
 MessageRoot.displayName = 'Message';
 
-const MessageAvatar = ({
-  className,
-  ref,
-  ...props
-}: MessageAvatarProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  return <div ref={ref} className={cn('shrink-0 self-end', className)} {...props} />;
-};
-
-MessageAvatar.displayName = 'MessageAvatar';
-
-const MessageContent = ({
-  className,
-  ref,
-  ...props
-}: MessageContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const MessageAvatar = ({ className, ref, ...props }: MessageAvatarProps) => {
   return (
     <div
+      data-slot="message-avatar"
+      ref={ref}
+      className={cn('shrink-0 self-end', className)}
+      {...props}
+    />
+  );
+};
+
+const MessageContent = ({ className, ref, ...props }: MessageContentProps) => {
+  return (
+    <div
+      data-slot="message-content"
       ref={ref}
       className={cn(
         'flex max-w-[75%] min-w-0 flex-col items-start gap-1',
@@ -65,15 +59,10 @@ const MessageContent = ({
   );
 };
 
-MessageContent.displayName = 'MessageContent';
-
-const MessageHeader = ({
-  className,
-  ref,
-  ...props
-}: MessageHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const MessageHeader = ({ className, ref, ...props }: MessageHeaderProps) => {
   return (
     <div
+      data-slot="message-header"
       ref={ref}
       className={cn('text-muted-foreground flex items-baseline gap-2 px-1 text-xs', className)}
       {...props}
@@ -81,15 +70,10 @@ const MessageHeader = ({
   );
 };
 
-MessageHeader.displayName = 'MessageHeader';
-
-const MessageFooter = ({
-  className,
-  ref,
-  ...props
-}: MessageFooterProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const MessageFooter = ({ className, ref, ...props }: MessageFooterProps) => {
   return (
     <div
+      data-slot="message-footer"
       ref={ref}
       className={cn('text-muted-foreground flex items-center gap-1 px-1 text-[11px]', className)}
       {...props}
@@ -97,17 +81,16 @@ const MessageFooter = ({
   );
 };
 
-MessageFooter.displayName = 'MessageFooter';
-
-const MessageGroup = ({
-  className,
-  ref,
-  ...props
-}: MessageGroupProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  return <div ref={ref} className={cn('flex w-full flex-col gap-1.5', className)} {...props} />;
+const MessageGroup = ({ className, ref, ...props }: MessageGroupProps) => {
+  return (
+    <div
+      data-slot="message-group"
+      ref={ref}
+      className={cn('flex w-full flex-col gap-1.5', className)}
+      {...props}
+    />
+  );
 };
-
-MessageGroup.displayName = 'MessageGroup';
 
 const Message = Object.assign(MessageRoot, {
   Avatar: MessageAvatar,

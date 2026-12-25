@@ -81,7 +81,7 @@ const SidebarSurfaceContext = React.createContext<SidebarSurfaceValue>({
 
 function useSidebarInternal(): SidebarInternalValue {
   const context = React.use(SidebarContext);
-  if (!context) throw new Error('Sidebar components must be used within Sidebar.Provider');
+  if (!context) throw new Error('Sidebar parts must be used within Sidebar.Provider');
   return context;
 }
 
@@ -148,7 +148,7 @@ function matchesShortcut(event: KeyboardEvent, shortcut: ParsedShortcut, apple: 
   );
 }
 
-interface SidebarProviderProps extends React.HTMLAttributes<HTMLDivElement> {
+interface SidebarProviderProps extends React.ComponentProps<'div'> {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -172,7 +172,7 @@ const SidebarProvider = ({
   children,
   ref,
   ...props
-}: SidebarProviderProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: SidebarProviderProps) => {
   const [open, setOpen] = useControllableState({
     value: controlledOpen,
     defaultValue: defaultOpen,
@@ -260,9 +260,8 @@ const SidebarProvider = ({
     </SidebarContext>
   );
 };
-SidebarProvider.displayName = 'SidebarProvider';
 
-interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
+interface SidebarProps extends React.ComponentProps<'div'> {
   side?: SidebarSide;
   variant?: SidebarVariant;
   collapsible?: SidebarCollapsible;
@@ -290,14 +289,21 @@ const SidebarRoot = ({
   children,
   ref,
   ...props
-}: SidebarProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: SidebarProps) => {
   const { state, isMobile, openMobile, setOpenMobile, sidebarId, mobileId, dir, vars } =
     useSidebarInternal();
   const shouldReduceMotion = useReducedMotion();
+  const collapsed = state === 'collapsed';
+  const mobile = isMobile && collapsible !== 'none';
+  const iconOnly = !mobile && collapsed && collapsible === 'icon';
+  const surface = React.useMemo(
+    () => ({ side, collapsible, iconOnly, mobile }),
+    [side, collapsible, iconOnly, mobile],
+  );
 
   if (collapsible === 'none') {
     return (
-      <SidebarSurfaceContext value={{ side, collapsible, iconOnly: false, mobile: false }}>
+      <SidebarSurfaceContext value={surface}>
         <div
           ref={ref}
           id={sidebarId}
@@ -322,7 +328,7 @@ const SidebarRoot = ({
   if (isMobile) {
     const physical = (side === 'start') === (dir === 'ltr') ? 'left' : 'right';
     return (
-      <SidebarSurfaceContext value={{ side, collapsible, iconOnly: false, mobile: true }}>
+      <SidebarSurfaceContext value={surface}>
         <Sheet open={openMobile} onOpenChange={setOpenMobile}>
           <Sheet.Content
             id={mobileId}
@@ -346,14 +352,12 @@ const SidebarRoot = ({
     );
   }
 
-  const collapsed = state === 'collapsed';
-  const iconOnly = collapsed && collapsible === 'icon';
   const offscreen = collapsed && collapsible === 'offcanvas';
   const towardsStart = side === 'start' ? dir === 'ltr' : dir === 'rtl';
   const x = offscreen ? (towardsStart ? '-100%' : '100%') : '0%';
 
   return (
-    <SidebarSurfaceContext value={{ side, collapsible, iconOnly, mobile: false }}>
+    <SidebarSurfaceContext value={surface}>
       <div
         ref={ref}
         data-slot="sidebar"
@@ -400,9 +404,7 @@ const SidebarRoot = ({
 };
 SidebarRoot.displayName = 'Sidebar';
 
-type SidebarSectionProps = React.HTMLAttributes<HTMLDivElement> & {
-  ref?: React.Ref<HTMLDivElement>;
-};
+type SidebarSectionProps = React.ComponentProps<'div'> & {};
 
 const SidebarHeader = ({ className, ref, ...props }: SidebarSectionProps) => (
   <div
@@ -412,7 +414,6 @@ const SidebarHeader = ({ className, ref, ...props }: SidebarSectionProps) => (
     {...props}
   />
 );
-SidebarHeader.displayName = 'SidebarHeader';
 
 const SidebarFooter = ({ className, ref, ...props }: SidebarSectionProps) => (
   <div
@@ -422,7 +423,6 @@ const SidebarFooter = ({ className, ref, ...props }: SidebarSectionProps) => (
     {...props}
   />
 );
-SidebarFooter.displayName = 'SidebarFooter';
 
 const SidebarContent = ({ className, ref, ...props }: SidebarSectionProps) => {
   const { iconOnly } = React.use(SidebarSurfaceContext);
@@ -439,7 +439,6 @@ const SidebarContent = ({ className, ref, ...props }: SidebarSectionProps) => {
     />
   );
 };
-SidebarContent.displayName = 'SidebarContent';
 
 const SidebarGroupLabel = ({ className, ref, ...props }: SidebarSectionProps) => {
   const { iconOnly } = React.use(SidebarSurfaceContext);
@@ -456,9 +455,8 @@ const SidebarGroupLabel = ({ className, ref, ...props }: SidebarSectionProps) =>
     />
   );
 };
-SidebarGroupLabel.displayName = 'SidebarGroupLabel';
 
-interface SidebarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
+interface SidebarGroupProps extends React.ComponentProps<'div'> {
   label?: React.ReactNode;
   collapsible?: boolean;
   open?: boolean;
@@ -476,7 +474,7 @@ const SidebarGroup = ({
   children,
   ref,
   ...props
-}: SidebarGroupProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: SidebarGroupProps) => {
   const { iconOnly } = React.use(SidebarSurfaceContext);
   const labelId = React.useId();
 
@@ -516,13 +514,8 @@ const SidebarGroup = ({
     </div>
   );
 };
-SidebarGroup.displayName = 'SidebarGroup';
 
-const SidebarMenu = ({
-  className,
-  ref,
-  ...props
-}: React.HTMLAttributes<HTMLUListElement> & { ref?: React.Ref<HTMLUListElement> }) => (
+const SidebarMenu = ({ className, ref, ...props }: React.ComponentProps<'ul'>) => (
   <ul
     ref={ref}
     data-slot="sidebar-menu"
@@ -530,7 +523,6 @@ const SidebarMenu = ({
     {...props}
   />
 );
-SidebarMenu.displayName = 'SidebarMenu';
 
 interface SidebarItemProps extends Omit<React.HTMLAttributes<HTMLElement>, 'children'> {
   children?: React.ReactNode;
@@ -541,6 +533,7 @@ interface SidebarItemProps extends Omit<React.HTMLAttributes<HTMLElement>, 'chil
   tooltip?: React.ReactNode;
   disabled?: boolean;
   asChild?: boolean;
+  ref?: React.Ref<HTMLElement>;
 }
 
 type SlotChild = React.ReactElement<
@@ -564,7 +557,7 @@ const SidebarItem = ({
   onClick,
   ref,
   ...props
-}: SidebarItemProps & { ref?: React.Ref<HTMLElement> }) => {
+}: SidebarItemProps) => {
   const { iconOnly, mobile, side } = React.use(SidebarSurfaceContext);
   const { setOpenMobile, dir } = useSidebarInternal();
   const slot = asChild && React.isValidElement(children) ? (children as SlotChild) : null;
@@ -668,7 +661,6 @@ const SidebarItem = ({
     </li>
   );
 };
-SidebarItem.displayName = 'SidebarItem';
 
 const SidebarSeparator = ({ className, ref, ...props }: SidebarSectionProps) => (
   <div
@@ -679,7 +671,6 @@ const SidebarSeparator = ({ className, ref, ...props }: SidebarSectionProps) => 
     {...props}
   />
 );
-SidebarSeparator.displayName = 'SidebarSeparator';
 
 const SidebarTrigger = ({
   className,
@@ -710,14 +701,8 @@ const SidebarTrigger = ({
     </Button>
   );
 };
-SidebarTrigger.displayName = 'SidebarTrigger';
 
-const SidebarRail = ({
-  className,
-  onClick,
-  ref,
-  ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & { ref?: React.Ref<HTMLButtonElement> }) => {
+const SidebarRail = ({ className, onClick, ref, ...props }: React.ComponentProps<'button'>) => {
   const { toggleSidebar } = useSidebarInternal();
   const { side, mobile, collapsible } = React.use(SidebarSurfaceContext);
   if (mobile || collapsible === 'none') return null;
@@ -742,18 +727,13 @@ const SidebarRail = ({
     />
   );
 };
-SidebarRail.displayName = 'SidebarRail';
 
 interface SidebarInsetProps extends React.HTMLAttributes<HTMLElement> {
   as?: 'main' | 'div' | 'section';
+  ref?: React.Ref<HTMLElement>;
 }
 
-const SidebarInset = ({
-  as: Element = 'main',
-  className,
-  ref,
-  ...props
-}: SidebarInsetProps & { ref?: React.Ref<HTMLElement> }) => (
+const SidebarInset = ({ as: Element = 'main', className, ref, ...props }: SidebarInsetProps) => (
   <Element
     ref={ref as React.Ref<HTMLDivElement>}
     data-slot="sidebar-inset"
@@ -765,7 +745,6 @@ const SidebarInset = ({
     {...props}
   />
 );
-SidebarInset.displayName = 'SidebarInset';
 
 const Sidebar = Object.assign(SidebarRoot, {
   Provider: SidebarProvider,

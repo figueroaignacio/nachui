@@ -76,7 +76,7 @@ interface DateRange {
 type CalendarValue = PlainDate | DateRange | null;
 
 interface CalendarBaseProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
+  React.ComponentProps<'div'>,
   'defaultValue' | 'onChange' | 'dir'
 > {
   month?: PlainDate;
@@ -93,7 +93,6 @@ interface CalendarBaseProps extends Omit<
   dir?: Direction;
   previousMonthLabel?: string;
   nextMonthLabel?: string;
-  ref?: React.Ref<HTMLDivElement>;
 }
 
 interface CalendarSingleProps extends CalendarBaseProps {
@@ -136,7 +135,7 @@ function ordered(a: PlainDate, b: PlainDate): DateRange {
   return a <= b ? { start: a, end: b } : { start: b, end: a };
 }
 
-const CalendarRoot = (props: CalendarProps): React.JSX.Element => {
+const CalendarRoot = (props: CalendarProps) => {
   const {
     mode = 'single',
     value: valueProp,

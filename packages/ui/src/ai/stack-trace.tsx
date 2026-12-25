@@ -5,8 +5,8 @@ import { AlertTriangleIcon } from '../icons/alert-triangle';
 import { CheckIcon } from '../icons/check';
 import { CopyIcon } from '../icons/copy';
 import { cn } from '../lib/cn';
-
-const COPIED_TIMEOUT = 1500;
+import { chain } from '../lib/slot';
+import { useCopy } from '../lib/use-copy';
 
 interface StackFrame {
   fn?: string;
@@ -81,21 +81,21 @@ const StackTraceContext = React.createContext<StackTraceContextValue | null>(nul
 const useStackTraceContext = (): StackTraceContextValue => {
   const context = React.use(StackTraceContext);
   if (!context) {
-    throw new Error('StackTrace components must be used within StackTrace');
+    throw new Error('StackTrace parts must be used within StackTrace');
   }
   return context;
 };
 
-interface StackTraceProps extends React.HTMLAttributes<HTMLDivElement> {
+interface StackTraceProps extends React.ComponentProps<'div'> {
   stack?: string;
   name?: string;
   message?: string;
   frames?: StackFrame[];
 }
 
-type StackTraceHeaderProps = React.HTMLAttributes<HTMLDivElement>;
+type StackTraceHeaderProps = React.ComponentProps<'div'>;
 
-interface StackTraceFramesProps extends React.HTMLAttributes<HTMLDivElement> {
+interface StackTraceFramesProps extends React.ComponentProps<'div'> {
   onFrameSelect?: (frame: StackFrame) => void;
   defaultShowInternal?: boolean;
   showInternalLabel?: (count: number) => string;
@@ -103,7 +103,7 @@ interface StackTraceFramesProps extends React.HTMLAttributes<HTMLDivElement> {
   label?: string;
 }
 
-interface StackTraceCopyButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface StackTraceCopyButtonProps extends React.ComponentProps<'button'> {
   copyLabel?: string;
   copiedLabel?: string;
   failedLabel?: string;
@@ -119,7 +119,7 @@ const StackTraceRoot = ({
   children,
   ref,
   ...props
-}: StackTraceProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: StackTraceProps) => {
   const value = React.useMemo<StackTraceContextValue>(() => {
     const parsed = stack ? parseStack(stack) : { name: 'Error', message: '', frames: [] };
     const resolvedFrames = (frames ?? parsed.frames).map((frame) => ({
@@ -159,12 +159,7 @@ const StackTraceRoot = ({
 
 StackTraceRoot.displayName = 'StackTrace';
 
-const StackTraceHeader = ({
-  className,
-  children,
-  ref,
-  ...props
-}: StackTraceHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const StackTraceHeader = ({ className, children, ref, ...props }: StackTraceHeaderProps) => {
   const { name, message } = useStackTraceContext();
 
   return (
@@ -191,8 +186,6 @@ const StackTraceHeader = ({
   );
 };
 
-StackTraceHeader.displayName = 'StackTraceHeader';
-
 const StackTraceFrames = ({
   className,
   onFrameSelect,
@@ -202,7 +195,7 @@ const StackTraceFrames = ({
   label = 'Stack frames',
   ref,
   ...props
-}: StackTraceFramesProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: StackTraceFramesProps) => {
   const { frames } = useStackTraceContext();
   const [showInternal, setShowInternal] = React.useState(defaultShowInternal);
   const internalCount = frames.filter((frame) => frame.internal).length;
@@ -281,8 +274,6 @@ const StackTraceFrames = ({
   );
 };
 
-StackTraceFrames.displayName = 'StackTraceFrames';
-
 const StackTraceCopyButton = ({
   className,
   copyLabel = 'Copy stack trace',
@@ -292,24 +283,10 @@ const StackTraceCopyButton = ({
   onClick,
   ref,
   ...props
-}: StackTraceCopyButtonProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: StackTraceCopyButtonProps) => {
   const { raw } = useStackTraceContext();
-  const [state, setState] = React.useState<'idle' | 'copied' | 'failed'>('idle');
-  const timeout = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { state, copy } = useCopy({ onCopied });
   const copied = state === 'copied';
-
-  React.useEffect(() => {
-    return () => {
-      if (timeout.current) clearTimeout(timeout.current);
-    };
-  }, []);
-
-  const settle = (next: 'copied' | 'failed') => {
-    setState(next);
-    if (timeout.current) clearTimeout(timeout.current);
-    timeout.current = setTimeout(() => setState('idle'), COPIED_TIMEOUT);
-  };
-
   const label = copied ? copiedLabel : copyLabel;
 
   return (
@@ -321,21 +298,7 @@ const StackTraceCopyButton = ({
         title={label}
         data-slot="stack-trace-copy-button"
         data-copied={copied ? '' : undefined}
-        onClick={(event) => {
-          onClick?.(event);
-          if (event.defaultPrevented) return;
-          if (!navigator.clipboard?.writeText) {
-            settle('failed');
-            return;
-          }
-          navigator.clipboard.writeText(raw).then(
-            () => {
-              onCopied?.(raw);
-              settle('copied');
-            },
-            () => settle('failed'),
-          );
-        }}
+        onClick={chain(onClick, () => copy(raw))}
         className={cn(
           'text-destructive-text/80 hover:bg-destructive-border/40 hover:text-destructive-text focus-visible:ring-ring data-[copied]:text-success-text inline-flex size-7 shrink-0 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:size-9',
           className,
@@ -350,8 +313,6 @@ const StackTraceCopyButton = ({
     </>
   );
 };
-
-StackTraceCopyButton.displayName = 'StackTraceCopyButton';
 
 const StackTrace = Object.assign(StackTraceRoot, {
   Header: StackTraceHeader,

@@ -23,7 +23,7 @@ export function Chips() {
         placeholder="Write a message to the payments team"
         autoResize
         maxRows={5}
-        className="border-0 bg-transparent px-1 shadow-none focus-visible:ring-0 dark:bg-transparent"
+        className="bg-transparent px-1 inset-shadow-none focus-visible:ring-0 dark:bg-transparent"
       />
       {files.length > 0 && (
         <Attachment.List layout="inline">
@@ -44,13 +44,11 @@ export function Chips() {
         </Attachment.List>
       )}
       <div className="flex items-center justify-between">
-        <Button type="button" variant="ghost" size="sm">
-          <PaperclipIcon size={16} />
+        <Button type="button" variant="ghost" size="sm" leftIcon={<PaperclipIcon size={16} />}>
           Attach
         </Button>
-        <Button type="button" size="sm">
+        <Button type="button" size="sm" rightIcon={<SendIcon size={16} />}>
           Send
-          <SendIcon size={16} />
         </Button>
       </div>
     </div>

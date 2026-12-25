@@ -113,7 +113,5 @@ const Split = <E extends React.ElementType = 'div'>({
   );
 };
 
-Split.displayName = 'Split';
-
 export { Split };
 export type { SplitProps, SplitRatio, SplitCollapse, SplitGap, SplitAlign };

@@ -42,14 +42,14 @@ describe('ChainOfThought', () => {
           <ChainOfThought.Step
             label="Searching"
             description="Looking through the registry"
-            status="active"
+            status="running"
             data-testid="step"
           />
         </ChainOfThought.Content>
       </ChainOfThought>,
     );
     expect(screen.getByText('Looking through the registry')).toBeInTheDocument();
-    expect(screen.getByTestId('step')).toHaveAttribute('data-status', 'active');
+    expect(screen.getByTestId('step')).toHaveAttribute('data-status', 'running');
   });
 
   it('renders search results', () => {
@@ -88,7 +88,7 @@ describe('ChainOfThought', () => {
         <ChainOfThought.Header />
         <ChainOfThought.Content>
           <ChainOfThought.Step label="Read the request" status="complete" />
-          <ChainOfThought.Step label="Search the docs" status="active" />
+          <ChainOfThought.Step label="Search the docs" status="running" />
           <ChainOfThought.Step
             label="Write the answer"
             status="pending"

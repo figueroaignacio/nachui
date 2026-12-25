@@ -1,12 +1,25 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
 import { useTypeahead } from '../lib/collection';
 import { FloatingPortal, useFloating } from '../lib/floating';
-import { floatingVariants, reveal, springs, tap } from '../lib/motion';
+import {
+  focusMenuEdge,
+  MENU_CONTENT,
+  MENU_LABEL,
+  MENU_SEPARATOR,
+  MENU_STYLE,
+  type MenuEdge,
+  menuItemClass,
+  menuItemHandlers,
+  menuOrigin,
+  moveMenuFocus,
+} from '../lib/menu';
+import { flip, floatingVariants, reveal, springs, tap } from '../lib/motion';
 import { useClickOutside, useLayer } from '../lib/overlay';
+import { chain, mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -53,64 +66,59 @@ function CheckIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   );
 }
 
-function DotIcon({ size = 24, ...props }: IconProps) {
+function DotIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="currentColor"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       {...props}
     >
-      <circle cx="12" cy="12" r="4" />
+      <circle cx="12" cy="12" r="3" />
+      <circle cx="12" cy="12" r="1" />
     </svg>
   );
 }
-
-type FocusEdge = 'first' | 'last';
 
 interface DropdownContextValue {
   isOpen: boolean;
   toggleMenu: () => void;
   closeMenu: (options?: { restoreFocus?: boolean }) => void;
-  openMenu: (focus?: FocusEdge) => void;
-  initialFocusRef: React.RefObject<FocusEdge>;
+  openMenu: (focus?: MenuEdge) => void;
+  initialFocusRef: React.RefObject<MenuEdge>;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
   contentRef: React.RefObject<HTMLDivElement | null>;
   triggerId: string;
   contentId: string;
 }
 
-interface DropdownMenuProps {
-  children: React.ReactNode;
-  className?: string;
+interface DropdownMenuProps extends React.ComponentProps<'div'> {
   defaultOpen?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
 
-interface DropdownMenuTriggerProps {
-  children: React.ReactNode;
-  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
-  className?: string;
+interface DropdownMenuTriggerProps extends Omit<HTMLMotionProps<'button'>, 'children' | 'id'> {
+  children?: React.ReactNode;
   asChild?: boolean;
 }
 
-interface DropdownMenuContentProps {
-  children: React.ReactNode;
-  className?: string;
+interface DropdownMenuContentProps extends Omit<HTMLMotionProps<'div'>, 'children' | 'id'> {
+  children?: React.ReactNode;
   align?: 'start' | 'center' | 'end';
   sideOffset?: number;
 }
 
 type DropdownMenuItemRole = 'menuitem' | 'menuitemcheckbox' | 'menuitemradio';
 
-interface DropdownMenuItemProps {
-  children: React.ReactNode;
-  onClick?: (event: React.MouseEvent<HTMLDivElement>) => void;
-  className?: string;
+interface DropdownMenuItemProps extends Omit<React.ComponentProps<'div'>, 'onSelect' | 'role'> {
   disabled?: boolean;
   onSelect?: () => void;
   variant?: 'default' | 'destructive';
@@ -128,40 +136,18 @@ interface DropdownMenuCheckableItemProps extends Omit<
   onCheckedChange?: (checked: boolean) => void;
 }
 
-const DROPDOWN_ICON_VARIANTS = {
-  open: { rotate: 180 },
-  closed: { rotate: 0 },
-} as const;
+type DropdownMenuLabelProps = React.ComponentProps<'div'>;
+type DropdownMenuSeparatorProps = React.ComponentProps<'div'>;
 
-const DROPDOWN_ICON_STYLE = { willChange: 'transform' } as const;
-const DROPDOWN_CONTENT_STYLE = { willChange: 'opacity, transform, filter' } as const;
-
-const ORIGIN_CLASSES = {
-  bottom: { start: 'origin-top-left', center: 'origin-top', end: 'origin-top-right' },
-  top: { start: 'origin-bottom-left', center: 'origin-bottom', end: 'origin-bottom-right' },
-} as const;
+const ICON_STYLE = { willChange: 'transform' } as const;
 
 const DropdownContext = React.createContext<DropdownContextValue | null>(null);
 
 const useDropdownContext = (): DropdownContextValue => {
   const context = React.use(DropdownContext);
-  if (!context) throw new Error('Dropdown components must be used within DropdownMenu');
+  if (!context) throw new Error('DropdownMenu parts must be used within DropdownMenu');
   return context;
 };
-
-function getMenuItems(container: HTMLElement | null): HTMLElement[] {
-  if (!container) return [];
-  return Array.from(
-    container.querySelectorAll<HTMLElement>(
-      '[role="menuitem"]:not([aria-disabled="true"]), [role="menuitemcheckbox"]:not([aria-disabled="true"]), [role="menuitemradio"]:not([aria-disabled="true"])',
-    ),
-  );
-}
-
-function focusEdge(container: HTMLElement | null, edge: FocusEdge) {
-  const items = getMenuItems(container);
-  (edge === 'last' ? items[items.length - 1] : items[0])?.focus();
-}
 
 const DropdownMenuRoot = ({
   children,
@@ -169,7 +155,8 @@ const DropdownMenuRoot = ({
   defaultOpen = false,
   open: controlledOpen,
   onOpenChange,
-}: DropdownMenuProps): React.JSX.Element => {
+  ...props
+}: DropdownMenuProps) => {
   const [isOpen, setOpen] = useControllableState({
     value: controlledOpen,
     defaultValue: defaultOpen,
@@ -177,14 +164,15 @@ const DropdownMenuRoot = ({
   });
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const contentRef = React.useRef<HTMLDivElement>(null);
-  const initialFocusRef = React.useRef<FocusEdge>('first');
+  const initialFocusRef = React.useRef<MenuEdge>('first');
 
   const openMenu = React.useCallback(
-    (focus: FocusEdge = 'first') => {
+    (focus: MenuEdge = 'first') => {
       initialFocusRef.current = focus;
-      setOpen(true);
+      if (isOpen) focusMenuEdge(contentRef.current, focus);
+      else setOpen(true);
     },
-    [setOpen],
+    [isOpen, setOpen],
   );
 
   const closeMenu = React.useCallback(
@@ -223,7 +211,13 @@ const DropdownMenuRoot = ({
 
   return (
     <DropdownContext value={contextValue}>
-      <div className={cn('relative inline-block text-start', className)}>{children}</div>
+      <div
+        data-slot="dropdown-menu"
+        className={cn('relative inline-block text-start', className)}
+        {...props}
+      >
+        {children}
+      </div>
     </DropdownContext>
   );
 };
@@ -231,66 +225,48 @@ const DropdownMenuRoot = ({
 const DropdownMenuTrigger = ({
   children,
   onClick,
+  onKeyDown,
   className,
   asChild = false,
-}: DropdownMenuTriggerProps): React.JSX.Element => {
-  const { isOpen, toggleMenu, openMenu, triggerRef, contentRef, triggerId, contentId } =
-    useDropdownContext();
+  ref,
+  ...props
+}: DropdownMenuTriggerProps) => {
+  const { isOpen, toggleMenu, openMenu, triggerRef, triggerId, contentId } = useDropdownContext();
   const shouldReduceMotion = useReducedMotion();
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
+  const setTrigger = useComposedRef<HTMLButtonElement>(triggerRef, ref);
+  const setSlot = useComposedRef<HTMLButtonElement>(setTrigger, slot?.props.ref);
 
-  const handleClick = React.useCallback(
-    (e: React.MouseEvent<HTMLButtonElement>) => {
-      toggleMenu();
-      onClick?.(e);
-    },
-    [toggleMenu, onClick],
-  );
+  const handlers = {
+    onClick: chain(onClick, toggleMenu),
+    onKeyDown: chain(onKeyDown, (event: React.KeyboardEvent<HTMLButtonElement>) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      const edge = event.key === 'ArrowUp' ? 'last' : 'first';
+      openMenu(edge);
+    }),
+  };
 
-  const handleKeyDown = React.useCallback(
-    (e: React.KeyboardEvent<HTMLButtonElement>) => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        const edge = e.key === 'ArrowUp' ? 'last' : 'first';
-        if (isOpen) focusEdge(contentRef.current, edge);
-        else openMenu(edge);
-      }
-    },
-    [isOpen, openMenu, contentRef],
-  );
-
-  const triggerA11yProps = {
+  const a11y = {
     'aria-expanded': isOpen,
     'aria-haspopup': 'menu' as const,
     'aria-controls': isOpen ? contentId : undefined,
     id: triggerId,
   };
 
-  if (asChild && React.isValidElement(children)) {
-    const childProps = children.props as {
-      onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
-      onKeyDown?: (e: React.KeyboardEvent<HTMLButtonElement>) => void;
-    };
-
-    return React.cloneElement(children, {
-      ref: triggerRef,
-      onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
-        childProps.onClick?.(e);
-        handleClick(e);
-      },
-      onKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => {
-        childProps.onKeyDown?.(e);
-        handleKeyDown(e);
-      },
-      ...triggerA11yProps,
-    } as React.HTMLAttributes<HTMLElement>);
+  if (slot) {
+    return React.cloneElement(slot, {
+      ...mergeSlotProps({ ...props, ...handlers, className }, slot.props),
+      ...a11y,
+      ref: setSlot,
+    });
   }
 
   return (
     <motion.button
-      ref={triggerRef}
+      data-slot="dropdown-menu-trigger"
+      ref={setTrigger}
       type="button"
-      onClick={handleClick}
-      onKeyDown={handleKeyDown}
       whileTap={!shouldReduceMotion ? tap : undefined}
       transition={springs.snappy}
       className={cn(
@@ -300,15 +276,17 @@ const DropdownMenuTrigger = ({
         'ring-offset-background focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
         className,
       )}
-      {...triggerA11yProps}
+      {...props}
+      {...handlers}
+      {...a11y}
     >
       {children}
       <motion.span
         aria-hidden="true"
-        variants={DROPDOWN_ICON_VARIANTS}
+        variants={flip}
         animate={isOpen ? 'open' : 'closed'}
         transition={springs.snappy}
-        style={DROPDOWN_ICON_STYLE}
+        style={ICON_STYLE}
       >
         <ChevronDownIcon className="text-muted-foreground size-4" size={16} />
       </motion.span>
@@ -321,9 +299,14 @@ const DropdownMenuContent = ({
   className,
   align = 'start',
   sideOffset = 6,
-}: DropdownMenuContentProps): React.JSX.Element | null => {
+  style,
+  onKeyDownCapture,
+  ref,
+  ...props
+}: DropdownMenuContentProps) => {
   const { isOpen, closeMenu, contentId, triggerId, triggerRef, contentRef, initialFocusRef } =
     useDropdownContext();
+  const setContent = useComposedRef<HTMLDivElement>(contentRef, ref);
   const layer = useLayer(isOpen, false, contentRef);
   const typeahead = useTypeahead();
   const shouldReduceMotion = useReducedMotion();
@@ -347,75 +330,34 @@ const DropdownMenuContent = ({
   React.useEffect(() => {
     if (!isOpen) return;
     const frame = requestAnimationFrame(() => {
-      focusEdge(contentRef.current, initialFocusRef.current);
+      focusMenuEdge(contentRef.current, initialFocusRef.current);
     });
     return () => cancelAnimationFrame(frame);
   }, [isOpen, contentRef, initialFocusRef]);
 
-  const handleKeyDown = React.useCallback(
-    (e: React.KeyboardEvent<HTMLDivElement>) => {
-      if (e.key === 'Escape') {
-        if (!layer.isTopmost()) return;
-        e.preventDefault();
-        closeMenu();
-        return;
-      }
-      if (e.key === 'Tab') {
-        closeMenu();
-        return;
-      }
-
-      const items = getMenuItems(contentRef.current);
-      if (items.length === 0) return;
-
-      const currentIndex = items.indexOf(document.activeElement as HTMLElement);
-
-      let nextIndex: number | null = null;
-      if (e.key === 'ArrowDown') {
-        nextIndex = currentIndex < 0 ? 0 : (currentIndex + 1) % items.length;
-      } else if (e.key === 'ArrowUp') {
-        nextIndex =
-          currentIndex < 0 ? items.length - 1 : (currentIndex - 1 + items.length) % items.length;
-      } else if (e.key === 'Home') {
-        nextIndex = 0;
-      } else if (e.key === 'End') {
-        nextIndex = items.length - 1;
-      } else if (
-        e.key.length === 1 &&
-        !e.altKey &&
-        !e.ctrlKey &&
-        !e.metaKey &&
-        (e.key !== ' ' || typeahead.isTyping())
-      ) {
-        e.preventDefault();
-        e.stopPropagation();
-        typeahead.search(e.key, items, currentIndex)?.focus();
-        return;
-      }
-
-      if (nextIndex !== null) {
-        e.preventDefault();
-        items[nextIndex]?.focus();
-      }
-    },
-    [closeMenu, contentRef, layer, typeahead],
-  );
-
-  const style = React.useMemo(
-    () => ({
-      ...floatingStyle,
-      ...(isOpen ? null : { visibility: undefined }),
-      ...DROPDOWN_CONTENT_STYLE,
-    }),
-    [floatingStyle, isOpen],
-  );
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDownCapture?.(event);
+    if (event.defaultPrevented) return;
+    if (event.key === 'Escape') {
+      if (!layer.isTopmost()) return;
+      event.preventDefault();
+      closeMenu();
+      return;
+    }
+    if (event.key === 'Tab') {
+      closeMenu();
+      return;
+    }
+    moveMenuFocus(event, contentRef.current, typeahead);
+  };
 
   return (
     <FloatingPortal>
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            ref={contentRef}
+            data-slot="dropdown-menu-content"
+            ref={setContent}
             id={contentId}
             role="menu"
             tabIndex={-1}
@@ -425,12 +367,14 @@ const DropdownMenuContent = ({
             initial="hidden"
             animate="visible"
             exit="exit"
-            style={style}
-            className={cn(
-              'bg-popover text-popover-foreground z-500 max-h-(--available-height) min-w-48 overflow-y-auto overscroll-contain rounded-md shadow-md outline-none',
-              ORIGIN_CLASSES[verticalSide][align],
-              className,
-            )}
+            style={{
+              ...style,
+              ...floatingStyle,
+              ...(isOpen ? null : { visibility: undefined }),
+              ...MENU_STYLE,
+            }}
+            className={cn(MENU_CONTENT, menuOrigin[verticalSide][align], className)}
+            {...props}
           >
             <div className="flex flex-col gap-0.5 p-1">{children}</div>
           </motion.div>
@@ -440,18 +384,12 @@ const DropdownMenuContent = ({
   );
 };
 
-const itemClassName = (disabled: boolean, variant: 'default' | 'destructive') =>
-  cn(
-    'relative flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none',
-    'transition-colors duration-150',
-    'focus:bg-hover pointer-coarse:py-2.5',
-    disabled && 'pointer-events-none opacity-50',
-    variant === 'destructive' && 'text-destructive-text focus:text-destructive-text',
-  );
-
 const DropdownMenuItem = ({
   children,
   onClick,
+  onKeyDown,
+  onPointerMove,
+  onPointerLeave,
   className,
   disabled = false,
   variant = 'default',
@@ -460,113 +398,43 @@ const DropdownMenuItem = ({
   role = 'menuitem',
   checked,
   closeOnSelect = role === 'menuitem',
-}: DropdownMenuItemProps): React.JSX.Element => {
+  ref,
+  ...props
+}: DropdownMenuItemProps) => {
   const { closeMenu } = useDropdownContext();
-  const checkable = role !== 'menuitem';
-  const ariaChecked = checkable ? Boolean(checked) : undefined;
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
+  const setSlot = useComposedRef<HTMLDivElement>(ref, slot?.props.ref);
 
-  const handleClick = React.useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
+  const itemProps = {
+    ...props,
+    ...menuItemHandlers({ onKeyDown, onPointerMove, onPointerLeave }, { disabled }),
+    onClick: (event: React.MouseEvent<HTMLDivElement>) => {
       if (disabled) return;
-      e.stopPropagation();
-      onClick?.(e);
+      event.stopPropagation();
+      onClick?.(event);
       onSelect?.();
       if (closeOnSelect) closeMenu();
     },
-    [disabled, onClick, onSelect, closeMenu, closeOnSelect],
-  );
+    className: cn(menuItemClass(disabled, variant), className),
+  };
 
-  const handleKeyDown = React.useCallback(
-    (e: React.KeyboardEvent<HTMLDivElement>) => {
-      if (disabled) return;
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      e.stopPropagation();
-      const target = e.currentTarget as HTMLElement;
-      if (target instanceof HTMLAnchorElement && target.hasAttribute('href')) {
-        if (e.key === ' ') {
-          e.preventDefault();
-          target.click();
-        }
-        return;
-      }
-      e.preventDefault();
-      onClick?.(e as unknown as React.MouseEvent<HTMLDivElement>);
-      onSelect?.();
-      if (closeOnSelect) closeMenu();
-    },
-    [disabled, onClick, onSelect, closeMenu, closeOnSelect],
-  );
+  const a11y = {
+    role,
+    tabIndex: -1,
+    'aria-disabled': disabled || undefined,
+    'aria-checked': role === 'menuitem' ? undefined : Boolean(checked),
+  };
 
-  const handlePointerMove = React.useCallback(
-    (e: React.PointerEvent<HTMLElement>) => {
-      if (disabled || e.pointerType === 'touch') return;
-      if (document.activeElement !== e.currentTarget) e.currentTarget.focus();
-    },
-    [disabled],
-  );
-
-  const handlePointerLeave = React.useCallback((e: React.PointerEvent<HTMLElement>) => {
-    if (document.activeElement !== e.currentTarget) return;
-    e.currentTarget.closest<HTMLElement>('[role="menu"]')?.focus();
-  }, []);
-
-  if (asChild && React.isValidElement(children)) {
-    const childProps = children.props as Record<string, unknown>;
-    const childOnClick = childProps.onClick as
-      | ((e: React.MouseEvent<HTMLDivElement>) => void)
-      | undefined;
-    const childOnKeyDown = childProps.onKeyDown as
-      | ((e: React.KeyboardEvent<HTMLDivElement>) => void)
-      | undefined;
-    const childOnPointerMove = childProps.onPointerMove as
-      | ((e: React.PointerEvent<HTMLElement>) => void)
-      | undefined;
-    const childOnPointerLeave = childProps.onPointerLeave as
-      | ((e: React.PointerEvent<HTMLElement>) => void)
-      | undefined;
-
-    return React.cloneElement(children, {
-      onClick: (e: React.MouseEvent<HTMLDivElement>) => {
-        childOnClick?.(e);
-        handleClick(e);
-      },
-      onKeyDown: (e: React.KeyboardEvent<HTMLDivElement>) => {
-        childOnKeyDown?.(e);
-        handleKeyDown(e);
-      },
-      onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
-        childOnPointerMove?.(e);
-        handlePointerMove(e);
-      },
-      onPointerLeave: (e: React.PointerEvent<HTMLElement>) => {
-        childOnPointerLeave?.(e);
-        handlePointerLeave(e);
-      },
-      role,
-      tabIndex: -1,
-      'aria-disabled': disabled || undefined,
-      'aria-checked': ariaChecked,
-      className: cn(
-        itemClassName(disabled, variant),
-        className,
-        childProps.className as string | undefined,
-      ),
-      style: childProps.style as React.CSSProperties | undefined,
-    } as React.ComponentProps<'div'>);
+  if (slot) {
+    return React.cloneElement(slot, {
+      ...mergeSlotProps(itemProps, slot.props),
+      ...a11y,
+      ref: setSlot,
+    });
   }
 
   return (
-    <div
-      role={role}
-      tabIndex={-1}
-      aria-disabled={disabled || undefined}
-      aria-checked={ariaChecked}
-      onClick={handleClick}
-      onKeyDown={handleKeyDown}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className={cn(itemClassName(disabled, variant), className)}
-    >
+    <div data-slot="dropdown-menu-item" ref={ref} {...itemProps} {...a11y}>
       {children}
     </div>
   );
@@ -624,32 +492,26 @@ const DropdownMenuRadioItem = ({
   </DropdownMenuItem>
 );
 
-const DropdownLabel = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
-  return (
-    <div
-      role="presentation"
-      className={cn('text-muted-foreground px-2 py-2 text-xs font-medium', className)}
-    >
-      {children}
-    </div>
-  );
-};
+const DropdownMenuLabel = ({ className, ...props }: DropdownMenuLabelProps) => (
+  <div
+    data-slot="dropdown-menu-label"
+    role="presentation"
+    className={cn(MENU_LABEL, className)}
+    {...props}
+  />
+);
 
-const DropdownSeparator = ({ className }: { className?: string }) => {
-  return (
-    <div
-      role="separator"
-      aria-orientation="horizontal"
-      className={cn('bg-border/50 my-1 h-px', className)}
-    />
-  );
-};
+const DropdownMenuSeparator = ({ className, ...props }: DropdownMenuSeparatorProps) => (
+  <div
+    data-slot="dropdown-menu-separator"
+    role="separator"
+    aria-orientation="horizontal"
+    className={cn(MENU_SEPARATOR, className)}
+    {...props}
+  />
+);
+
+DropdownMenuRoot.displayName = 'DropdownMenu';
 
 const DropdownMenu = Object.assign(DropdownMenuRoot, {
   Trigger: DropdownMenuTrigger,
@@ -657,8 +519,8 @@ const DropdownMenu = Object.assign(DropdownMenuRoot, {
   Item: DropdownMenuItem,
   CheckboxItem: DropdownMenuCheckboxItem,
   RadioItem: DropdownMenuRadioItem,
-  Label: DropdownLabel,
-  Separator: DropdownSeparator,
+  Label: DropdownMenuLabel,
+  Separator: DropdownMenuSeparator,
 });
 
 export { DropdownMenu };
@@ -666,6 +528,8 @@ export type {
   DropdownMenuCheckableItemProps,
   DropdownMenuContentProps,
   DropdownMenuItemProps,
+  DropdownMenuLabelProps,
   DropdownMenuProps,
+  DropdownMenuSeparatorProps,
   DropdownMenuTriggerProps,
 };

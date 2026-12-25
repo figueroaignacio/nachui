@@ -238,16 +238,29 @@ describe('Tree keyboard', () => {
     const src = item('src');
     act(() => src.focus());
 
-    const now = vi.spyOn(Date, 'now').mockReturnValue(1000);
+    vi.useFakeTimers();
     fireEvent.keyDown(src, { key: 'p' });
     expect(item('package.json')).toHaveFocus();
 
-    now.mockReturnValue(2000);
+    vi.advanceTimersByTime(1000);
     fireEvent.keyDown(item('package.json'), { key: 'i' });
     expect(item('index.ts')).toHaveFocus();
     fireEvent.keyDown(item('index.ts'), { key: 'n' });
     expect(item('index.ts')).toHaveFocus();
-    now.mockRestore();
+    vi.useRealTimers();
+  });
+
+  it('matches a label with a space in it', () => {
+    render(
+      <Tree label="Files">
+        <Tree.Item value="a" label="read later" />
+        <Tree.Item value="b" label="read me" />
+      </Tree>,
+    );
+    const first = item('read later');
+    act(() => first.focus());
+    for (const key of 'read m') fireEvent.keyDown(document.activeElement ?? first, { key });
+    expect(item('read me')).toHaveFocus();
   });
 
   it('expands every sibling branch with *', () => {

@@ -4,10 +4,11 @@ import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 
 import * as React from 'react';
 import { cloneElement } from 'react';
 import { createPortal } from 'react-dom';
+import { isThenable } from '../lib/async';
 import { cn } from '../lib/cn';
 import { backdrop, reveal, surface } from '../lib/motion';
 import { focusFirst, lockPageScroll, trapFocus, useIsClient, useLayer } from '../lib/overlay';
-import { mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
+import { chain, mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 import { Button, type ButtonProps } from './button';
 
@@ -15,15 +16,7 @@ const OVERLAY_STYLE = { willChange: 'opacity' } as const;
 const CONTENT_STYLE = { willChange: 'opacity, transform, filter' } as const;
 const CANCEL_SELECTOR = '[data-slot="alert-dialog-cancel"]';
 
-function isThenable(value: unknown): value is PromiseLike<unknown> {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    typeof (value as PromiseLike<unknown>).then === 'function'
-  );
-}
-
-type AlertDialogContextType = {
+type AlertDialogContextValue = {
   open: boolean;
   setOpen: (open: boolean) => void;
   requestClose: () => void;
@@ -36,7 +29,7 @@ type AlertDialogContextType = {
   setHasDescription: (value: boolean) => void;
 };
 
-const AlertDialogContext = React.createContext<AlertDialogContextType | undefined>(undefined);
+const AlertDialogContext = React.createContext<AlertDialogContextValue | null>(null);
 
 const useAlertDialogContext = () => {
   const context = React.use(AlertDialogContext);
@@ -101,7 +94,7 @@ const AlertDialogRoot = ({
     [setOpen],
   );
 
-  const value = React.useMemo<AlertDialogContextType>(
+  const value = React.useMemo<AlertDialogContextValue>(
     () => ({
       open,
       setOpen,
@@ -121,9 +114,8 @@ const AlertDialogRoot = ({
 };
 AlertDialogRoot.displayName = 'AlertDialog';
 
-interface AlertDialogTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface AlertDialogTriggerProps extends React.ComponentProps<'button'> {
   asChild?: boolean;
-  ref?: React.Ref<HTMLButtonElement>;
 }
 
 const AlertDialogTrigger = ({
@@ -138,10 +130,7 @@ const AlertDialogTrigger = ({
   const composedRef = useComposedRef<HTMLButtonElement>(ref, slot?.props.ref);
   const state = open ? 'open' : 'closed';
 
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    onClick?.(event);
-    if (!event.defaultPrevented) setOpen(true);
-  };
+  const handleClick = chain(onClick, () => setOpen(true));
 
   if (slot) {
     return cloneElement(slot, {
@@ -169,7 +158,6 @@ const AlertDialogTrigger = ({
     </button>
   );
 };
-AlertDialogTrigger.displayName = 'AlertDialogTrigger';
 
 const AlertDialogPortal = ({ children }: { children: React.ReactNode }) => {
   const mounted = useIsClient();
@@ -291,11 +279,8 @@ const AlertDialogContent = ({
     </AnimatePresence>
   );
 };
-AlertDialogContent.displayName = 'AlertDialogContent';
 
-type AlertDialogHeaderProps = React.HTMLAttributes<HTMLDivElement> & {
-  ref?: React.Ref<HTMLDivElement>;
-};
+type AlertDialogHeaderProps = React.ComponentProps<'div'> & {};
 
 const AlertDialogHeader = ({ className, ...props }: AlertDialogHeaderProps) => (
   <div
@@ -304,11 +289,8 @@ const AlertDialogHeader = ({ className, ...props }: AlertDialogHeaderProps) => (
     {...props}
   />
 );
-AlertDialogHeader.displayName = 'AlertDialogHeader';
 
-type AlertDialogFooterProps = React.HTMLAttributes<HTMLDivElement> & {
-  ref?: React.Ref<HTMLDivElement>;
-};
+type AlertDialogFooterProps = React.ComponentProps<'div'> & {};
 
 const AlertDialogFooter = ({ className, ...props }: AlertDialogFooterProps) => (
   <div
@@ -317,11 +299,8 @@ const AlertDialogFooter = ({ className, ...props }: AlertDialogFooterProps) => (
     {...props}
   />
 );
-AlertDialogFooter.displayName = 'AlertDialogFooter';
 
-type AlertDialogTitleProps = React.HTMLAttributes<HTMLHeadingElement> & {
-  ref?: React.Ref<HTMLHeadingElement>;
-};
+type AlertDialogTitleProps = React.ComponentProps<'h2'> & {};
 
 const AlertDialogTitle = ({ className, children, ...props }: AlertDialogTitleProps) => {
   const { id, setHasTitle } = useAlertDialogContext();
@@ -342,11 +321,8 @@ const AlertDialogTitle = ({ className, children, ...props }: AlertDialogTitlePro
     </h2>
   );
 };
-AlertDialogTitle.displayName = 'AlertDialogTitle';
 
-type AlertDialogDescriptionProps = React.HTMLAttributes<HTMLParagraphElement> & {
-  ref?: React.Ref<HTMLParagraphElement>;
-};
+type AlertDialogDescriptionProps = React.ComponentProps<'p'> & {};
 
 const AlertDialogDescription = ({ className, ...props }: AlertDialogDescriptionProps) => {
   const { id, setHasDescription } = useAlertDialogContext();
@@ -365,7 +341,6 @@ const AlertDialogDescription = ({ className, ...props }: AlertDialogDescriptionP
     />
   );
 };
-AlertDialogDescription.displayName = 'AlertDialogDescription';
 
 type AlertDialogCancelProps = ButtonProps & {
   asChild?: boolean;
@@ -388,10 +363,7 @@ const AlertDialogCancel = ({
   );
   const isDisabled = disabled || pending;
 
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    onClick?.(event);
-    if (!event.defaultPrevented) requestClose();
-  };
+  const handleClick = chain(onClick, () => requestClose());
 
   if (slot) {
     return cloneElement(slot, {
@@ -415,7 +387,6 @@ const AlertDialogCancel = ({
     </Button>
   );
 };
-AlertDialogCancel.displayName = 'AlertDialogCancel';
 
 type AlertDialogActionProps = Omit<ButtonProps, 'onClick'> & {
   asChild?: boolean;
@@ -478,7 +449,6 @@ const AlertDialogAction = ({
     </Button>
   );
 };
-AlertDialogAction.displayName = 'AlertDialogAction';
 
 const AlertDialog = Object.assign(AlertDialogRoot, {
   Trigger: AlertDialogTrigger,

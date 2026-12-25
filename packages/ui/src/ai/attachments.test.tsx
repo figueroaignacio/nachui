@@ -23,7 +23,7 @@ describe('Attachments', () => {
       </Attachments>,
     );
     expect(screen.getByText('spec.pdf')).toBeInTheDocument();
-    expect(screen.getByText('243 KB')).toBeInTheDocument();
+    expect(screen.getByText('242.5 KB')).toBeInTheDocument();
   });
 
   it('shows the media type when asked', () => {
@@ -65,7 +65,23 @@ describe('Attachments', () => {
 
   it('carries its variant to the root', () => {
     render(<Attachments variant="list" data-testid="attachments" />);
-    expect(screen.getByTestId('attachments')).toHaveAttribute('data-variant', 'list');
+    expect(screen.getByTestId('attachments')).toHaveAttribute('data-variant', 'row');
+  });
+
+  it('draws each file with Attachment and keeps the old variant names working', () => {
+    const { container, rerender } = render(
+      <Attachments variant="chip">
+        <Attachments.Item data={FILE} />
+      </Attachments>,
+    );
+    const item = () => container.querySelector('[data-slot="attachment"]');
+    expect(item()).toHaveAttribute('data-variant', 'chip');
+    rerender(
+      <Attachments variant="grid">
+        <Attachments.Item data={FILE} />
+      </Attachments>,
+    );
+    expect(item()).toHaveAttribute('data-variant', 'card');
   });
 
   it('renders an empty state', () => {
@@ -79,7 +95,7 @@ describe('Attachments', () => {
 
   it('formats sizes and falls back to the url for a label', () => {
     expect(formatSize(512)).toBe('512 B');
-    expect(formatSize(2048)).toBe('2.0 KB');
+    expect(formatSize(2048)).toBe('2 KB');
     expect(attachmentLabel({ id: '3', url: 'https://example.com/a/report.csv' })).toBe(
       'report.csv',
     );

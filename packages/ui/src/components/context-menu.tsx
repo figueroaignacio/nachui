@@ -1,12 +1,25 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
 import { useTypeahead } from '../lib/collection';
 import { FloatingPortal, useFloating } from '../lib/floating';
+import {
+  focusMenuEdge,
+  MENU_CONTENT,
+  MENU_LABEL,
+  MENU_SEPARATOR,
+  MENU_SHORTCUT,
+  MENU_STYLE,
+  menuItemClass,
+  menuItemHandlers,
+  menuOrigin,
+  moveMenuFocus,
+} from '../lib/menu';
 import { floatingVariants, reveal } from '../lib/motion';
 import { useLayer } from '../lib/overlay';
+import { chain, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 interface ContextMenuContextValue {
@@ -19,34 +32,29 @@ interface ContextMenuContextValue {
   contentId: string;
 }
 
-interface ContextMenuProps {
-  children: React.ReactNode;
-  className?: string;
+interface ContextMenuProps extends React.ComponentProps<'div'> {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
 
-interface ContextMenuTriggerProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode;
+interface ContextMenuTriggerProps extends Omit<React.ComponentProps<'div'>, 'id'> {
   disabled?: boolean;
 }
 
-interface ContextMenuContentProps {
-  children: React.ReactNode;
-  className?: string;
+interface ContextMenuContentProps extends Omit<HTMLMotionProps<'div'>, 'children' | 'id'> {
+  children?: React.ReactNode;
 }
 
-interface ContextMenuItemProps {
-  children: React.ReactNode;
-  onClick?: (event: React.MouseEvent<HTMLDivElement>) => void;
-  className?: string;
+interface ContextMenuItemProps extends Omit<React.ComponentProps<'div'>, 'onSelect' | 'role'> {
   disabled?: boolean;
   onSelect?: () => void;
   variant?: 'default' | 'destructive';
 }
 
-const CONTEXT_MENU_STYLE = { willChange: 'opacity, transform, filter' } as const;
+type ContextMenuLabelProps = React.ComponentProps<'div'>;
+type ContextMenuSeparatorProps = React.ComponentProps<'div'>;
+type ContextMenuShortcutProps = React.ComponentProps<'span'>;
 
 const LONG_PRESS_MS = 500;
 const LONG_PRESS_TOLERANCE = 10;
@@ -54,16 +62,9 @@ const ContextMenuContext = React.createContext<ContextMenuContextValue | null>(n
 
 const useContextMenuContext = (): ContextMenuContextValue => {
   const context = React.use(ContextMenuContext);
-  if (!context) throw new Error('ContextMenu components must be used within ContextMenu');
+  if (!context) throw new Error('ContextMenu parts must be used within ContextMenu');
   return context;
 };
-
-function getMenuItems(container: HTMLElement | null): HTMLElement[] {
-  if (!container) return [];
-  return Array.from(
-    container.querySelectorAll<HTMLElement>('[role="menuitem"]:not([aria-disabled="true"])'),
-  );
-}
 
 const ContextMenuRoot = ({
   children,
@@ -71,7 +72,8 @@ const ContextMenuRoot = ({
   open,
   defaultOpen = false,
   onOpenChange,
-}: ContextMenuProps): React.JSX.Element => {
+  ...props
+}: ContextMenuProps) => {
   const [isOpen, setIsOpen] = useControllableState({
     value: open,
     defaultValue: defaultOpen,
@@ -109,7 +111,9 @@ const ContextMenuRoot = ({
 
   return (
     <ContextMenuContext value={contextValue}>
-      <div className={cn('relative', className)}>{children}</div>
+      <div data-slot="context-menu" className={cn('relative', className)} {...props}>
+        {children}
+      </div>
     </ContextMenuContext>
   );
 };
@@ -120,9 +124,11 @@ const ContextMenuTrigger = ({
   disabled = false,
   onContextMenu,
   onKeyDown,
+  ref,
   ...props
-}: ContextMenuTriggerProps): React.JSX.Element => {
+}: ContextMenuTriggerProps) => {
   const { isOpen, openAt, triggerRef, triggerId } = useContextMenuContext();
+  const setTrigger = useComposedRef<HTMLDivElement>(triggerRef, ref);
   const longPressTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressStart = React.useRef<{ x: number; y: number } | null>(null);
 
@@ -172,7 +178,7 @@ const ContextMenuTrigger = ({
   const handleKeyDown = React.useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
       onKeyDown?.(e);
-      if (disabled) return;
+      if (disabled || e.defaultPrevented) return;
       if ((e.shiftKey && e.key === 'F10') || e.key === 'ContextMenu') {
         e.preventDefault();
         const rect = triggerRef.current?.getBoundingClientRect();
@@ -184,7 +190,8 @@ const ContextMenuTrigger = ({
 
   return (
     <div
-      ref={triggerRef}
+      data-slot="context-menu-trigger"
+      ref={setTrigger}
       id={triggerId}
       tabIndex={disabled ? undefined : 0}
       aria-keyshortcuts={disabled ? undefined : 'Shift+F10 ContextMenu'}
@@ -209,9 +216,15 @@ const ContextMenuTrigger = ({
 const ContextMenuContent = ({
   children,
   className,
-}: ContextMenuContentProps): React.JSX.Element | null => {
+  style,
+  onKeyDownCapture,
+  onContextMenu,
+  ref,
+  ...props
+}: ContextMenuContentProps) => {
   const { isOpen, point, closeMenu, triggerRef, contentId, triggerId } = useContextMenuContext();
   const contentRef = React.useRef<HTMLDivElement>(null);
+  const setContent = useComposedRef<HTMLDivElement>(contentRef, ref);
   const layer = useLayer(isOpen, false, contentRef);
   const typeahead = useTypeahead();
   const shouldReduceMotion = useReducedMotion();
@@ -253,91 +266,52 @@ const ContextMenuContent = ({
   React.useEffect(() => {
     if (!isOpen) return;
     const frame = requestAnimationFrame(() => {
-      getMenuItems(contentRef.current)[0]?.focus({ preventScroll: true });
+      focusMenuEdge(contentRef.current, 'first', { preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
   }, [isOpen]);
 
-  const handleKeyDown = React.useCallback(
-    (e: React.KeyboardEvent<HTMLDivElement>) => {
-      if (e.key === 'Escape') {
-        if (!layer.isTopmost()) return;
-        e.preventDefault();
-        closeMenu();
-        return;
-      }
-      if (e.key === 'Tab') {
-        closeMenu();
-        return;
-      }
-
-      const items = getMenuItems(contentRef.current);
-      if (items.length === 0) return;
-
-      const currentIndex = items.indexOf(document.activeElement as HTMLElement);
-
-      let nextIndex: number | null = null;
-      if (e.key === 'ArrowDown') {
-        nextIndex = currentIndex < 0 ? 0 : (currentIndex + 1) % items.length;
-      } else if (e.key === 'ArrowUp') {
-        nextIndex =
-          currentIndex < 0 ? items.length - 1 : (currentIndex - 1 + items.length) % items.length;
-      } else if (e.key === 'Home') {
-        nextIndex = 0;
-      } else if (e.key === 'End') {
-        nextIndex = items.length - 1;
-      } else if (
-        e.key.length === 1 &&
-        !e.altKey &&
-        !e.ctrlKey &&
-        !e.metaKey &&
-        (e.key !== ' ' || typeahead.isTyping())
-      ) {
-        e.preventDefault();
-        e.stopPropagation();
-        typeahead.search(e.key, items, currentIndex)?.focus();
-        return;
-      }
-
-      if (nextIndex !== null) {
-        e.preventDefault();
-        items[nextIndex]?.focus();
-      }
-    },
-    [closeMenu, layer, typeahead],
-  );
-
-  const style = React.useMemo(
-    () => ({
-      ...floatingStyle,
-      ...(isOpen ? null : { visibility: undefined }),
-      ...CONTEXT_MENU_STYLE,
-    }),
-    [floatingStyle, isOpen],
-  );
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDownCapture?.(event);
+    if (event.defaultPrevented) return;
+    if (event.key === 'Escape') {
+      if (!layer.isTopmost()) return;
+      event.preventDefault();
+      closeMenu();
+      return;
+    }
+    if (event.key === 'Tab') {
+      closeMenu();
+      return;
+    }
+    moveMenuFocus(event, contentRef.current, typeahead);
+  };
 
   return (
     <FloatingPortal>
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            ref={contentRef}
+            data-slot="context-menu-content"
+            ref={setContent}
             id={contentId}
             role="menu"
             tabIndex={-1}
             aria-labelledby={triggerId}
             onKeyDownCapture={handleKeyDown}
-            onContextMenu={(event: React.MouseEvent) => event.preventDefault()}
+            onContextMenu={chain(onContextMenu, (event) => event.preventDefault())}
             variants={shouldReduceMotion ? reveal : floatingVariants[verticalSide]}
             initial="hidden"
             animate="visible"
             exit="exit"
-            style={style}
-            className={cn(
-              'bg-popover text-popover-foreground z-500 max-h-(--available-height) min-w-48 overflow-y-auto overscroll-contain rounded-md shadow-md outline-none',
-              verticalSide === 'top' ? 'origin-bottom-left' : 'origin-top-left',
-              className,
-            )}
+            style={{
+              ...style,
+              ...floatingStyle,
+              ...(isOpen ? null : { visibility: undefined }),
+              ...MENU_STYLE,
+            }}
+            className={cn(MENU_CONTENT, menuOrigin[verticalSide].start, className)}
+            {...props}
           >
             <div className="flex flex-col gap-0.5 p-1">{children}</div>
           </motion.div>
@@ -347,119 +321,69 @@ const ContextMenuContent = ({
   );
 };
 
-const itemClassName = (disabled: boolean, variant: 'default' | 'destructive') =>
-  cn(
-    'relative flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none',
-    'transition-colors duration-150',
-    'focus:bg-hover pointer-coarse:py-2.5',
-    disabled && 'pointer-events-none opacity-50',
-    variant === 'destructive' && 'text-destructive-text focus:text-destructive-text',
-  );
-
 const ContextMenuItem = ({
-  children,
   onClick,
+  onKeyDown,
+  onPointerMove,
+  onPointerLeave,
   className,
   disabled = false,
   variant = 'default',
   onSelect,
-}: ContextMenuItemProps): React.JSX.Element => {
+  ...props
+}: ContextMenuItemProps) => {
   const { closeMenu } = useContextMenuContext();
 
-  const handleClick = React.useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (disabled) return;
-      e.stopPropagation();
-      onClick?.(e);
-      onSelect?.();
-      closeMenu();
-    },
-    [disabled, onClick, onSelect, closeMenu],
-  );
+  const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (disabled) return;
+    event.stopPropagation();
+    onClick?.(event);
+    onSelect?.();
+    closeMenu();
+  };
 
-  const handleKeyDown = React.useCallback(
-    (e: React.KeyboardEvent<HTMLDivElement>) => {
-      if (disabled) return;
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        e.stopPropagation();
-        onClick?.(e as unknown as React.MouseEvent<HTMLDivElement>);
-        onSelect?.();
-        closeMenu();
-      }
-    },
-    [disabled, onClick, onSelect, closeMenu],
-  );
-
-  const handlePointerMove = React.useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
-      if (disabled || e.pointerType === 'touch') return;
-      if (document.activeElement !== e.currentTarget) e.currentTarget.focus();
-    },
-    [disabled],
-  );
-
-  const handlePointerLeave = React.useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    if (document.activeElement !== e.currentTarget) return;
-    e.currentTarget.closest<HTMLElement>('[role="menu"]')?.focus();
-  }, []);
+  const handlers = menuItemHandlers({ onKeyDown, onPointerMove, onPointerLeave }, { disabled });
 
   return (
     <div
+      data-slot="context-menu-item"
       role="menuitem"
       tabIndex={-1}
       aria-disabled={disabled || undefined}
+      className={cn(menuItemClass(disabled, variant), className)}
+      {...props}
       onClick={handleClick}
-      onKeyDown={handleKeyDown}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className={cn(itemClassName(disabled, variant), className)}
-    >
-      {children}
-    </div>
-  );
-};
-
-const ContextMenuLabel = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
-  return (
-    <div
-      role="presentation"
-      className={cn('text-muted-foreground px-2 py-2 text-xs font-medium', className)}
-    >
-      {children}
-    </div>
-  );
-};
-
-const ContextMenuSeparator = ({ className }: { className?: string }) => {
-  return (
-    <div
-      role="separator"
-      aria-orientation="horizontal"
-      className={cn('bg-border/50 my-1 h-px', className)}
+      onKeyDown={handlers.onKeyDown}
+      onPointerMove={handlers.onPointerMove}
+      onPointerLeave={handlers.onPointerLeave}
     />
   );
 };
 
-const ContextMenuShortcut = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
-  return (
-    <span className={cn('text-muted-foreground ms-auto ps-6 text-xs tracking-widest', className)}>
-      {children}
-    </span>
-  );
-};
+const ContextMenuLabel = ({ className, ...props }: ContextMenuLabelProps) => (
+  <div
+    data-slot="context-menu-label"
+    role="presentation"
+    className={cn(MENU_LABEL, className)}
+    {...props}
+  />
+);
+
+const ContextMenuSeparator = ({ className, ...props }: ContextMenuSeparatorProps) => (
+  <div
+    data-slot="context-menu-separator"
+    role="separator"
+    aria-orientation="horizontal"
+    className={cn(MENU_SEPARATOR, className)}
+    {...props}
+  />
+);
+
+const ContextMenuShortcut = ({ className, ...props }: ContextMenuShortcutProps) => (
+  <span data-slot="context-menu-shortcut" className={cn(MENU_SHORTCUT, className)} {...props} />
+);
+
+ContextMenuRoot.displayName = 'ContextMenu';
 
 const ContextMenu = Object.assign(ContextMenuRoot, {
   Trigger: ContextMenuTrigger,
@@ -474,6 +398,9 @@ export { ContextMenu };
 export type {
   ContextMenuContentProps,
   ContextMenuItemProps,
+  ContextMenuLabelProps,
   ContextMenuProps,
+  ContextMenuSeparatorProps,
+  ContextMenuShortcutProps,
   ContextMenuTriggerProps,
 };

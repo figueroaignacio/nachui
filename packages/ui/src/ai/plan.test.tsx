@@ -11,7 +11,7 @@ function Example(props: { onOpenChange?: (open: boolean) => void }) {
       <Plan.Content>
         <Plan.Step status="complete">Reproduce the failure</Plan.Step>
         <Plan.Step status="complete">Find the rounding bug</Plan.Step>
-        <Plan.Step status="active" description="pnpm test checkout">
+        <Plan.Step status="running" description="pnpm test checkout">
           Run the checkout suite
         </Plan.Step>
         <Plan.Step status="skipped">Update the snapshot</Plan.Step>

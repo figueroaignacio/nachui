@@ -2,7 +2,9 @@
 
 import * as React from 'react';
 import { cn } from '../lib/cn';
+import { assignRef } from '../lib/overlay';
 import { scrollFadeStyle, useScrollEdges } from '../lib/scroll-hint';
+import { useComposedRef } from '../lib/slot';
 
 type ScrollAreaType = 'auto' | 'always' | 'hover' | 'scroll';
 type ScrollAreaOrientation = 'vertical' | 'horizontal' | 'both';
@@ -24,7 +26,7 @@ function useScrollAreaContext(): ScrollAreaContextValue {
   return context;
 }
 
-interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ScrollAreaProps extends React.ComponentProps<'div'> {
   type?: ScrollAreaType;
   orientation?: ScrollAreaOrientation;
   scrollHideDelay?: number;
@@ -35,11 +37,6 @@ interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const MIN_THUMB_SIZE = 18;
-
-function assignRef<T>(ref: React.Ref<T> | undefined, node: T) {
-  if (typeof ref === 'function') ref(node);
-  else if (ref) ref.current = node;
-}
 
 const ScrollAreaRoot = ({
   type = 'hover',
@@ -55,7 +52,7 @@ const ScrollAreaRoot = ({
   onPointerLeave,
   ref,
   ...props
-}: ScrollAreaProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ScrollAreaProps) => {
   const viewportRef = React.useRef<HTMLDivElement>(null);
   const [hovering, setHovering] = React.useState(false);
   const [scrolling, setScrolling] = React.useState(false);
@@ -139,7 +136,7 @@ const ScrollAreaRoot = ({
 };
 ScrollAreaRoot.displayName = 'ScrollArea';
 
-interface ScrollAreaBarProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ScrollAreaBarProps extends React.ComponentProps<'div'> {
   orientation?: ScrollBarOrientation;
   forceMount?: boolean;
 }
@@ -156,9 +153,10 @@ const ScrollAreaBar = ({
   className,
   ref,
   ...props
-}: ScrollAreaBarProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: ScrollAreaBarProps) => {
   const { viewportRef, type, hovering, scrolling } = useScrollAreaContext();
   const trackRef = React.useRef<HTMLDivElement>(null);
+  const setTrack = useComposedRef<HTMLDivElement>(trackRef, ref);
   const dragRef = React.useRef<{ start: number; scroll: number } | null>(null);
   const [metrics, setMetrics] = React.useState<ThumbMetrics>({
     overflow: false,
@@ -313,11 +311,7 @@ const ScrollAreaBar = ({
 
   return (
     <div
-      ref={(node) => {
-        trackRef.current = node;
-        if (typeof ref === 'function') ref(node);
-        else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
-      }}
+      ref={setTrack}
       data-slot="scroll-area-scrollbar"
       data-orientation={orientation}
       data-state={visible ? 'visible' : 'hidden'}
@@ -348,7 +342,6 @@ const ScrollAreaBar = ({
     </div>
   );
 };
-ScrollAreaBar.displayName = 'ScrollAreaBar';
 
 const ScrollArea = Object.assign(ScrollAreaRoot, {
   Bar: ScrollAreaBar,

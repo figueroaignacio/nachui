@@ -1,6 +1,6 @@
 'use client';
 
-import { Label } from '../../components/label';
+import { Field } from '../../components/field';
 import { Select } from '../../components/select';
 
 const regions = [
@@ -13,12 +13,12 @@ const regions = [
 
 export function Default() {
   return (
-    <div className="flex w-full max-w-sm flex-col gap-1.5">
-      <Label htmlFor="deploy-region" description="Your database is created in the same region.">
-        Deployment region
-      </Label>
+    <Field className="max-w-sm">
+      <Field.Label>Deployment region</Field.Label>
       <Select defaultValue="eu-central-1">
-        <Select.Trigger id="deploy-region" placeholder="Select a region" />
+        <Field.Control>
+          <Select.Trigger id="deploy-region" placeholder="Select a region" />
+        </Field.Control>
         <Select.Content>
           {regions.map((region) => (
             <Select.Item key={region.value} value={region.value}>
@@ -27,6 +27,7 @@ export function Default() {
           ))}
         </Select.Content>
       </Select>
-    </div>
+      <Field.Description>Your database is created in the same region.</Field.Description>
+    </Field>
   );
 }

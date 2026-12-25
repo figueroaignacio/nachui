@@ -7,7 +7,7 @@ import { createPortal } from 'react-dom';
 import { cn } from '../lib/cn';
 import { focusFirst, lockPageScroll, trapFocus, useIsClient, useLayer } from '../lib/overlay';
 import { backdrop, reveal, surface } from '../lib/motion';
-import { mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
+import { chain, mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
@@ -38,7 +38,7 @@ function XIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
 const OVERLAY_STYLE = { willChange: 'opacity' } as const;
 const DIALOG_STYLE = { willChange: 'opacity, transform, filter' } as const;
 
-type DialogContextType = {
+type DialogContextValue = {
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
   id: string;
@@ -48,12 +48,12 @@ type DialogContextType = {
   setHasDescription: (value: boolean) => void;
 };
 
-const DialogContext = React.createContext<DialogContextType | undefined>(undefined);
+const DialogContext = React.createContext<DialogContextValue | null>(null);
 
 const useDialogContext = () => {
   const context = React.use(DialogContext);
   if (!context) {
-    throw new Error('useDialogContext must be used within a Dialog');
+    throw new Error('Dialog parts must be used within Dialog');
   }
   return context;
 };
@@ -80,7 +80,7 @@ const DialogRoot = ({
   const [hasDescription, setHasDescription] = React.useState(false);
   const id = React.useId();
 
-  const value = React.useMemo<DialogContextType>(
+  const value = React.useMemo<DialogContextValue>(
     () => ({ open, setOpen, id, hasTitle, setHasTitle, hasDescription, setHasDescription }),
     [open, setOpen, id, hasTitle, hasDescription],
   );
@@ -88,25 +88,16 @@ const DialogRoot = ({
   return <DialogContext value={value}>{children}</DialogContext>;
 };
 
-interface DialogTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface DialogTriggerProps extends React.ComponentProps<'button'> {
   asChild?: boolean;
 }
 
-const DialogTrigger = ({
-  asChild,
-  onClick,
-  children,
-  ref,
-  ...props
-}: DialogTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+const DialogTrigger = ({ asChild, onClick, children, ref, ...props }: DialogTriggerProps) => {
   const { open, setOpen } = useDialogContext();
   const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const composedRef = useComposedRef<HTMLButtonElement>(ref, slot?.props.ref);
 
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    setOpen(true);
-    onClick?.(e);
-  };
+  const handleClick = chain(onClick, () => setOpen(true));
 
   if (slot) {
     return cloneElement(slot, {
@@ -119,6 +110,7 @@ const DialogTrigger = ({
 
   return (
     <button
+      data-slot="dialog-trigger"
       type="button"
       aria-haspopup="dialog"
       aria-expanded={open}
@@ -130,7 +122,6 @@ const DialogTrigger = ({
     </button>
   );
 };
-DialogTrigger.displayName = 'DialogTrigger';
 
 interface DialogPortalProps {
   children: React.ReactNode;
@@ -144,25 +135,16 @@ const DialogPortal = ({ children }: DialogPortalProps) => {
   return createPortal(children, document.body);
 };
 
-interface DialogCloseProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface DialogCloseProps extends React.ComponentProps<'button'> {
   asChild?: boolean;
 }
 
-const DialogClose = ({
-  asChild,
-  onClick,
-  children,
-  ref,
-  ...props
-}: DialogCloseProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+const DialogClose = ({ asChild, onClick, children, ref, ...props }: DialogCloseProps) => {
   const { setOpen } = useDialogContext();
   const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const composedRef = useComposedRef<HTMLButtonElement>(ref, slot?.props.ref);
 
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    setOpen(false);
-    onClick?.(e);
-  };
+  const handleClick = chain(onClick, () => setOpen(false));
 
   if (slot) {
     return cloneElement(slot, {
@@ -172,27 +154,23 @@ const DialogClose = ({
   }
 
   return (
-    <button type="button" onClick={handleClick} ref={ref} {...props}>
+    <button data-slot="dialog-close" type="button" onClick={handleClick} ref={ref} {...props}>
       {children}
     </button>
   );
 };
-DialogClose.displayName = 'DialogClose';
 
 type DialogOverlayProps = HTMLMotionProps<'div'> & {
   className?: string;
 };
 
-const DialogOverlay = ({
-  className,
-  ref,
-  ...props
-}: DialogOverlayProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const DialogOverlay = ({ className, ref, ...props }: DialogOverlayProps) => {
   const { setOpen } = useDialogContext();
   const shouldReduceMotion = useReducedMotion();
 
   return (
     <motion.div
+      data-slot="dialog-overlay"
       ref={ref}
       variants={shouldReduceMotion ? reveal : backdrop}
       initial="hidden"
@@ -205,7 +183,6 @@ const DialogOverlay = ({
     />
   );
 };
-DialogOverlay.displayName = 'DialogOverlay';
 
 interface DialogContentProps extends HTMLMotionProps<'div'> {
   children?: React.ReactNode;
@@ -220,7 +197,7 @@ const DialogContent = ({
   closeLabel = 'Close',
   ref,
   ...props
-}: DialogContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: DialogContentProps) => {
   const { id, open, setOpen, hasTitle, hasDescription } = useDialogContext();
   const contentRef = React.useRef<HTMLDivElement>(null);
   const composedRef = useComposedRef<HTMLDivElement>(contentRef, ref);
@@ -269,6 +246,7 @@ const DialogContent = ({
         <DialogPortal>
           <DialogOverlay />
           <motion.div
+            data-slot="dialog-content"
             ref={composedRef}
             role="dialog"
             aria-modal="true"
@@ -289,7 +267,7 @@ const DialogContent = ({
           >
             {children}
             {showClose && (
-              <DialogClose className="ring-offset-background focus-visible:ring-ring text-muted-foreground hover:text-foreground absolute end-2 top-2 rounded-sm p-2 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none">
+              <DialogClose className="text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring absolute end-3 top-3 inline-flex size-8 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none pointer-coarse:size-11">
                 <XIcon className="h-4 w-4" size={16} />
                 <span className="sr-only">{closeLabel}</span>
               </DialogClose>
@@ -300,40 +278,34 @@ const DialogContent = ({
     </AnimatePresence>
   );
 };
-DialogContent.displayName = 'DialogContent';
 
-type DialogHeaderProps = React.HTMLAttributes<HTMLDivElement>;
+type DialogHeaderProps = React.ComponentProps<'div'>;
 
 const DialogHeader = ({ className, ...props }: DialogHeaderProps) => {
   return (
     <div
+      data-slot="dialog-header"
       className={cn('flex flex-col space-y-1.5 text-center sm:text-start', className)}
       {...props}
     />
   );
 };
-DialogHeader.displayName = 'DialogHeader';
 
-type DialogFooterProps = React.HTMLAttributes<HTMLDivElement>;
+type DialogFooterProps = React.ComponentProps<'div'>;
 
 const DialogFooter = ({ className, ...props }: DialogFooterProps) => {
   return (
     <div
+      data-slot="dialog-footer"
       className={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2', className)}
       {...props}
     />
   );
 };
-DialogFooter.displayName = 'DialogFooter';
 
-type DialogTitleProps = React.HTMLAttributes<HTMLHeadingElement>;
+type DialogTitleProps = React.ComponentProps<'h2'>;
 
-const DialogTitle = ({
-  className,
-  children,
-  ref,
-  ...props
-}: DialogTitleProps & { ref?: React.Ref<HTMLHeadingElement> }) => {
+const DialogTitle = ({ className, children, ref, ...props }: DialogTitleProps) => {
   const { id, setHasTitle } = useDialogContext();
 
   React.useEffect(() => {
@@ -343,6 +315,7 @@ const DialogTitle = ({
 
   return (
     <h2
+      data-slot="dialog-title"
       id={`${id}-title`}
       ref={ref}
       className={cn('text-lg leading-none font-semibold tracking-tight', className)}
@@ -352,15 +325,10 @@ const DialogTitle = ({
     </h2>
   );
 };
-DialogTitle.displayName = 'DialogTitle';
 
-type DialogDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>;
+type DialogDescriptionProps = React.ComponentProps<'p'>;
 
-const DialogDescription = ({
-  className,
-  ref,
-  ...props
-}: DialogDescriptionProps & { ref?: React.Ref<HTMLParagraphElement> }) => {
+const DialogDescription = ({ className, ref, ...props }: DialogDescriptionProps) => {
   const { id, setHasDescription } = useDialogContext();
 
   React.useEffect(() => {
@@ -370,6 +338,7 @@ const DialogDescription = ({
 
   return (
     <p
+      data-slot="dialog-description"
       id={`${id}-description`}
       ref={ref}
       className={cn('text-muted-foreground text-sm', className)}
@@ -377,7 +346,7 @@ const DialogDescription = ({
     />
   );
 };
-DialogDescription.displayName = 'DialogDescription';
+DialogRoot.displayName = 'Dialog';
 
 const Dialog = Object.assign(DialogRoot, {
   Trigger: DialogTrigger,
@@ -392,3 +361,15 @@ const Dialog = Object.assign(DialogRoot, {
 });
 
 export { Dialog };
+export type {
+  DialogCloseProps,
+  DialogContentProps,
+  DialogDescriptionProps,
+  DialogFooterProps,
+  DialogHeaderProps,
+  DialogOverlayProps,
+  DialogPortalProps,
+  DialogProps,
+  DialogTitleProps,
+  DialogTriggerProps,
+};

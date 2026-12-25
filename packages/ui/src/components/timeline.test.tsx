@@ -81,7 +81,7 @@ describe('Timeline', () => {
     const error = console.error;
     console.error = () => {};
     expect(() => render(<Timeline.Item step={1}>Orphan</Timeline.Item>)).toThrow(
-      'Timeline components must be used within Timeline',
+      'Timeline parts must be used within Timeline',
     );
     console.error = error;
   });

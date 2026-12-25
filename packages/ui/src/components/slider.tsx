@@ -4,13 +4,14 @@ import * as React from 'react';
 import { cn } from '../lib/cn';
 import { resolveDirection, useDirection, type Direction } from '../lib/direction';
 import { FormValue, useFormReset } from '../lib/form-control';
+import { decimalsOf, clamp } from '../lib/number';
 import { assignRef } from '../lib/overlay';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type SliderOrientation = 'horizontal' | 'vertical';
 
 interface SliderProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
+  React.ComponentProps<'div'>,
   'defaultValue' | 'onChange' | 'dir'
 > {
   value?: number[];
@@ -29,20 +30,14 @@ interface SliderProps extends Omit<
   name?: string;
   form?: string;
   getAriaValueText?: (value: number, index: number) => string;
-  ref?: React.Ref<HTMLDivElement>;
 }
 
-interface SliderTrackProps extends React.HTMLAttributes<HTMLDivElement> {
-  ref?: React.Ref<HTMLDivElement>;
-}
+type SliderTrackProps = React.ComponentProps<'div'>;
 
-interface SliderRangeProps extends React.HTMLAttributes<HTMLDivElement> {
-  ref?: React.Ref<HTMLDivElement>;
-}
+type SliderRangeProps = React.ComponentProps<'div'>;
 
-interface SliderThumbProps extends React.HTMLAttributes<HTMLSpanElement> {
+interface SliderThumbProps extends React.ComponentProps<'span'> {
   index?: number;
-  ref?: React.Ref<HTMLSpanElement>;
 }
 
 interface SliderContextValue {
@@ -73,18 +68,8 @@ const ThumbIndexContext = React.createContext<number | null>(null);
 
 function useSliderContext(): SliderContextValue {
   const context = React.use(SliderContext);
-  if (!context) throw new Error('Slider components must be used within Slider');
+  if (!context) throw new Error('Slider parts must be used within Slider');
   return context;
-}
-
-function decimalsOf(value: number) {
-  if (!Number.isFinite(value)) return 0;
-  const [, fraction = ''] = String(value).split('.');
-  return fraction.length;
-}
-
-function clamp(value: number, lower: number, upper: number) {
-  return Math.min(Math.max(value, lower), upper);
 }
 
 function snapToStep(value: number, min: number, step: number) {
@@ -404,7 +389,6 @@ function SliderTrack({ className, ref, ...props }: SliderTrackProps) {
     />
   );
 }
-SliderTrack.displayName = 'SliderTrack';
 
 function SliderRange({ className, style, ref, ...props }: SliderRangeProps) {
   const { values, min, max, orientation, inverted } = useSliderContext();
@@ -436,7 +420,6 @@ function SliderRange({ className, style, ref, ...props }: SliderRangeProps) {
     />
   );
 }
-SliderRange.displayName = 'SliderRange';
 
 function SliderThumb({
   index: indexProp,
@@ -500,7 +483,6 @@ function SliderThumb({
     />
   );
 }
-SliderThumb.displayName = 'SliderThumb';
 
 const Slider = Object.assign(SliderRoot, {
   Track: SliderTrack,

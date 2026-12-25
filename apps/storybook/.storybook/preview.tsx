@@ -30,7 +30,7 @@ function PlaybackStage({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative flex w-full items-center justify-center">
       {children}
       {target ? (
         <button

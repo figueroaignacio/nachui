@@ -5,7 +5,8 @@ import * as React from 'react';
 import { cn } from '../lib/cn';
 import { FloatingPortal, useFloating } from '../lib/floating';
 import { floatingOrigin, floatingVariants, reveal } from '../lib/motion';
-import { assignRef, getFocusable, useLayer } from '../lib/overlay';
+import { getFocusable, useLayer } from '../lib/overlay';
+import { joinIds, mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
 const TOOLTIP_ARROW_CLASSES = {
@@ -23,7 +24,7 @@ const ARROW_INSET = 8;
 
 type TooltipSide = 'top' | 'bottom' | 'left' | 'right';
 
-interface TooltipContextType {
+interface TooltipContextValue {
   open: boolean;
   setOpen: (open: boolean) => void;
   delayDuration: number;
@@ -32,14 +33,16 @@ interface TooltipContextType {
   contentRef: React.RefObject<HTMLDivElement | null>;
   schedule: (open: boolean, delay: number) => void;
   cancel: () => void;
+  trackPointer: (type: string | null) => void;
+  openOnFocus: () => void;
 }
 
-const TooltipContext = React.createContext<TooltipContextType | undefined>(undefined);
+const TooltipContext = React.createContext<TooltipContextValue | null>(null);
 
 const useTooltip = () => {
   const context = React.use(TooltipContext);
   if (!context) {
-    throw new Error('useTooltip must be used within a TooltipProvider');
+    throw new Error('Tooltip parts must be used within Tooltip');
   }
   return context;
 };
@@ -69,6 +72,7 @@ const TooltipRoot = ({
   const triggerRef = React.useRef<HTMLElement>(null);
   const contentRef = React.useRef<HTMLDivElement>(null);
   const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pointerTypeRef = React.useRef<string | null>(null);
   const layer = useLayer(open, false, contentRef);
 
   const cancel = React.useCallback(() => {
@@ -86,6 +90,16 @@ const TooltipRoot = ({
     },
     [cancel, setOpen],
   );
+
+  const trackPointer = React.useCallback((type: string | null) => {
+    pointerTypeRef.current = type;
+  }, []);
+
+  const openOnFocus = React.useCallback(() => {
+    if (pointerTypeRef.current === 'touch') return;
+    cancel();
+    setOpen(true);
+  }, [cancel, setOpen]);
 
   React.useEffect(() => cancel, [cancel]);
 
@@ -113,8 +127,19 @@ const TooltipRoot = ({
   }, [open, setOpen, cancel, layer]);
 
   const contextValue = React.useMemo(
-    () => ({ open, setOpen, delayDuration, id, triggerRef, contentRef, schedule, cancel }),
-    [open, setOpen, delayDuration, id, schedule, cancel],
+    () => ({
+      open,
+      setOpen,
+      delayDuration,
+      id,
+      triggerRef,
+      contentRef,
+      schedule,
+      cancel,
+      trackPointer,
+      openOnFocus,
+    }),
+    [open, setOpen, delayDuration, id, schedule, cancel, trackPointer, openOnFocus],
   );
 
   return (
@@ -130,24 +155,18 @@ interface TooltipTriggerProps extends React.HTMLAttributes<HTMLElement> {
   asChild?: boolean;
 }
 
-type TriggerHandlers = {
-  onPointerEnter?: (event: React.PointerEvent<HTMLElement>) => void;
-  onPointerLeave?: (event: React.PointerEvent<HTMLElement>) => void;
-  onPointerDown?: (event: React.PointerEvent<HTMLElement>) => void;
-  onPointerUp?: (event: React.PointerEvent<HTMLElement>) => void;
-  onPointerCancel?: (event: React.PointerEvent<HTMLElement>) => void;
-  onClick?: (event: React.MouseEvent<HTMLElement>) => void;
-  onFocus?: (event: React.FocusEvent<HTMLElement>) => void;
-  onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
-};
-
-function joinIds(...ids: Array<string | undefined>) {
-  return ids.filter(Boolean).join(' ') || undefined;
-}
-
 function TooltipTrigger({ children, asChild = false, className, ...props }: TooltipTriggerProps) {
-  const { open, setOpen, delayDuration, id, triggerRef, schedule, cancel } = useTooltip();
-  const pointerTypeRef = React.useRef<string | null>(null);
+  const {
+    open,
+    setOpen,
+    delayDuration,
+    id,
+    triggerRef,
+    schedule,
+    cancel,
+    trackPointer,
+    openOnFocus,
+  } = useTooltip();
   const [nestedTarget, setNestedTarget] = React.useState<HTMLElement | null>(null);
 
   const wrapperRef = React.useCallback(
@@ -168,74 +187,55 @@ function TooltipTrigger({ children, asChild = false, className, ...props }: Tool
     };
   }, [open, nestedTarget, id]);
 
-  const slotted = asChild && React.isValidElement(children);
-  const childProps = (slotted ? (children as React.ReactElement).props : {}) as TriggerHandlers & {
-    className?: string;
-    ref?: React.Ref<HTMLElement>;
-    'aria-describedby'?: string;
-  };
+  const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
+  const setSlot = useComposedRef<HTMLElement>(triggerRef, slot?.props.ref);
 
-  const handlers: TriggerHandlers = {
+  const handlers: React.DOMAttributes<HTMLElement> = {
     onPointerEnter: (event) => {
       if (event.pointerType !== 'touch') schedule(true, delayDuration);
       props.onPointerEnter?.(event);
-      childProps.onPointerEnter?.(event);
     },
     onPointerLeave: (event) => {
       if (event.pointerType !== 'touch') schedule(false, CLOSE_DELAY);
       else if (!open) cancel();
       props.onPointerLeave?.(event);
-      childProps.onPointerLeave?.(event);
     },
     onPointerDown: (event) => {
-      pointerTypeRef.current = event.pointerType;
+      trackPointer(event.pointerType);
       if (event.pointerType === 'touch') schedule(true, LONG_PRESS_DELAY);
       props.onPointerDown?.(event);
-      childProps.onPointerDown?.(event);
     },
     onPointerUp: (event) => {
       if (event.pointerType === 'touch' && !open) cancel();
       props.onPointerUp?.(event);
-      childProps.onPointerUp?.(event);
     },
     onPointerCancel: (event) => {
       if (event.pointerType === 'touch' && !open) cancel();
       props.onPointerCancel?.(event);
-      childProps.onPointerCancel?.(event);
     },
     onClick: (event) => {
-      pointerTypeRef.current = null;
+      trackPointer(null);
       props.onClick?.(event);
-      childProps.onClick?.(event);
     },
     onFocus: (event) => {
-      if (pointerTypeRef.current !== 'touch') {
-        cancel();
-        setOpen(true);
-      }
+      openOnFocus();
       props.onFocus?.(event);
-      childProps.onFocus?.(event);
     },
     onBlur: (event) => {
       cancel();
       setOpen(false);
       props.onBlur?.(event);
-      childProps.onBlur?.(event);
     },
   };
 
-  if (slotted) {
-    const baseDescribedBy = childProps['aria-describedby'] ?? props['aria-describedby'];
+  if (slot) {
+    const describedBy =
+      (slot.props['aria-describedby'] as string | undefined) ?? props['aria-describedby'];
 
-    return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
-      ...props,
-      ...handlers,
-      'aria-describedby': open ? joinIds(baseDescribedBy, id) : baseDescribedBy,
-      className: cn(className, childProps.className),
-      ref: (node: HTMLElement | null) => {
-        triggerRef.current = node;
-        assignRef(childProps.ref, node);
-      },
+    return React.cloneElement(slot, {
+      ...mergeSlotProps({ ...props, ...handlers, className }, slot.props),
+      'aria-describedby': open ? joinIds(describedBy, id) : describedBy,
+      ref: setSlot,
     });
   }
 
@@ -244,6 +244,7 @@ function TooltipTrigger({ children, asChild = false, className, ...props }: Tool
 
   return (
     <span
+      data-slot="tooltip-trigger"
       tabIndex={nestedTarget ? undefined : 0}
       className={cn('cursor-pointer', className)}
       {...props}
@@ -270,9 +271,11 @@ const TooltipPanel = ({
   style,
   onPointerEnter,
   onPointerLeave,
+  ref,
   ...props
 }: TooltipContentProps) => {
   const { id, triggerRef, contentRef, schedule, cancel } = useTooltip();
+  const setContent = useComposedRef<HTMLDivElement>(contentRef, ref);
   const shouldReduceMotion = useReducedMotion();
   const arrowRef = React.useRef<HTMLSpanElement>(null);
   const floating = useFloating({
@@ -307,7 +310,8 @@ const TooltipPanel = ({
 
   return (
     <motion.div
-      ref={contentRef}
+      data-slot="tooltip-content"
+      ref={setContent}
       id={id}
       role="tooltip"
       data-side={side}
@@ -353,6 +357,8 @@ const TooltipContent = (props: TooltipContentProps) => {
     </FloatingPortal>
   );
 };
+
+TooltipRoot.displayName = 'Tooltip';
 
 const Tooltip = Object.assign(TooltipRoot, {
   Trigger: TooltipTrigger,

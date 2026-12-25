@@ -5,8 +5,9 @@ import { CheckIcon } from '../icons/check';
 import { ChevronDownIcon } from '../icons/chevron-down';
 import { CopyIcon } from '../icons/copy';
 import { cn } from '../lib/cn';
-
-const COPIED_TIMEOUT = 1500;
+import { chain } from '../lib/slot';
+import { splitLines } from '../lib/text';
+import { useCopy } from '../lib/use-copy';
 
 interface CodeBlockContextValue {
   code: string;
@@ -25,12 +26,12 @@ const CodeBlockContext = React.createContext<CodeBlockContextValue | null>(null)
 const useCodeBlockContext = (): CodeBlockContextValue => {
   const context = React.use(CodeBlockContext);
   if (!context) {
-    throw new Error('CodeBlock components must be used within CodeBlock');
+    throw new Error('CodeBlock parts must be used within CodeBlock');
   }
   return context;
 };
 
-interface CodeBlockProps extends React.HTMLAttributes<HTMLDivElement> {
+interface CodeBlockProps extends React.ComponentProps<'div'> {
   code: string;
   language?: string;
   showLineNumbers?: boolean;
@@ -39,27 +40,21 @@ interface CodeBlockProps extends React.HTMLAttributes<HTMLDivElement> {
   renderLine?: (line: string, index: number) => React.ReactNode;
 }
 
-interface CodeBlockCopyButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface CodeBlockCopyButtonProps extends React.ComponentProps<'button'> {
   copyLabel?: string;
   copiedLabel?: string;
   failedLabel?: string;
   onCopied?: (code: string) => void;
 }
 
-interface CodeBlockContentProps extends React.HTMLAttributes<HTMLPreElement> {
+interface CodeBlockContentProps extends React.ComponentProps<'pre'> {
   label?: string;
 }
 
-interface CodeBlockExpandProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface CodeBlockExpandProps extends React.ComponentProps<'button'> {
   expandLabel?: (hidden: number) => string;
   collapseLabel?: string;
 }
-
-const splitLines = (code: string): string[] => {
-  const lines = code.replace(/\r\n/g, '\n').split('\n');
-  if (lines.length > 1 && lines[lines.length - 1] === '') lines.pop();
-  return lines;
-};
 
 const CodeBlockRoot = ({
   className,
@@ -72,7 +67,7 @@ const CodeBlockRoot = ({
   children,
   ref,
   ...props
-}: CodeBlockProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: CodeBlockProps) => {
   const [expanded, setExpanded] = React.useState(false);
   const lines = React.useMemo(() => splitLines(code), [code]);
 
@@ -94,6 +89,7 @@ const CodeBlockRoot = ({
   return (
     <CodeBlockContext value={value}>
       <div
+        data-slot="code-block"
         ref={ref}
         data-language={language}
         data-state={collapsible ? (expanded ? 'expanded' : 'collapsed') : undefined}
@@ -120,49 +116,22 @@ const CodeBlockCopyButton = ({
   onClick,
   ref,
   ...props
-}: CodeBlockCopyButtonProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: CodeBlockCopyButtonProps) => {
   const { code } = useCodeBlockContext();
-  const [state, setState] = React.useState<'idle' | 'copied' | 'failed'>('idle');
-  const timeout = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { state, copy } = useCopy({ onCopied });
   const copied = state === 'copied';
-
-  React.useEffect(() => {
-    return () => {
-      if (timeout.current) clearTimeout(timeout.current);
-    };
-  }, []);
-
-  const settle = (next: 'copied' | 'failed') => {
-    setState(next);
-    if (timeout.current) clearTimeout(timeout.current);
-    timeout.current = setTimeout(() => setState('idle'), COPIED_TIMEOUT);
-  };
-
   const label = copied ? copiedLabel : copyLabel;
 
   return (
     <>
       <button
+        data-slot="code-block-copy-button"
         ref={ref}
         type="button"
         aria-label={label}
         title={label}
         data-copied={copied ? '' : undefined}
-        onClick={(event) => {
-          onClick?.(event);
-          if (event.defaultPrevented) return;
-          if (!navigator.clipboard?.writeText) {
-            settle('failed');
-            return;
-          }
-          navigator.clipboard.writeText(code).then(
-            () => {
-              onCopied?.(code);
-              settle('copied');
-            },
-            () => settle('failed'),
-          );
-        }}
+        onClick={chain(onClick, () => copy(code))}
         className={cn(
           'bg-code/80 text-muted-foreground hover:bg-hover-layer hover:text-foreground focus-visible:ring-ring data-[copied]:text-success-text absolute end-2 top-2 inline-flex size-7 items-center justify-center rounded-md backdrop-blur-sm transition-opacity group-hover/code:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:outline-none data-[copied]:opacity-100 pointer-coarse:size-9 [@media(hover:hover)_and_(pointer:fine)]:opacity-0',
           className,
@@ -177,8 +146,6 @@ const CodeBlockCopyButton = ({
     </>
   );
 };
-
-CodeBlockCopyButton.displayName = 'CodeBlockCopyButton';
 
 interface CodeBlockLineProps {
   line: string;
@@ -213,13 +180,7 @@ const CodeBlockLine = React.memo(function CodeBlockLine({
   );
 });
 
-const CodeBlockContent = ({
-  className,
-  label,
-  tabIndex,
-  ref,
-  ...props
-}: CodeBlockContentProps & { ref?: React.Ref<HTMLPreElement> }) => {
+const CodeBlockContent = ({ className, label, tabIndex, ref, ...props }: CodeBlockContentProps) => {
   const { lines, language, showLineNumbers, collapsible, maxLines, expanded, renderLine } =
     useCodeBlockContext();
 
@@ -228,6 +189,7 @@ const CodeBlockContent = ({
 
   return (
     <pre
+      data-slot="code-block-content"
       ref={ref}
       role="region"
       tabIndex={tabIndex ?? 0}
@@ -255,8 +217,6 @@ const CodeBlockContent = ({
   );
 };
 
-CodeBlockContent.displayName = 'CodeBlockContent';
-
 const CodeBlockExpand = ({
   className,
   expandLabel = (hidden) => `Show ${hidden} more ${hidden === 1 ? 'line' : 'lines'}`,
@@ -264,7 +224,7 @@ const CodeBlockExpand = ({
   onClick,
   ref,
   ...props
-}: CodeBlockExpandProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: CodeBlockExpandProps) => {
   const { lines, collapsible, maxLines, expanded, setExpanded } = useCodeBlockContext();
   const hidden = lines.length - maxLines;
 
@@ -272,6 +232,7 @@ const CodeBlockExpand = ({
 
   return (
     <button
+      data-slot="code-block-expand"
       ref={ref}
       type="button"
       aria-expanded={expanded}
@@ -296,8 +257,6 @@ const CodeBlockExpand = ({
     </button>
   );
 };
-
-CodeBlockExpand.displayName = 'CodeBlockExpand';
 
 const CodeBlock = Object.assign(CodeBlockRoot, {
   CopyButton: CodeBlockCopyButton,

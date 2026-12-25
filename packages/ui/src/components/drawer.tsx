@@ -16,15 +16,9 @@ import { createPortal } from 'react-dom';
 import { cn } from '../lib/cn';
 import { GESTURE_RESIST, isFinger, shouldCommit } from '../lib/gesture';
 import { scrollShadowClassName, useScrollEdges, type ScrollEdges } from '../lib/scroll-hint';
-import {
-  assignRef,
-  focusFirst,
-  lockPageScroll,
-  trapFocus,
-  useIsClient,
-  useLayer,
-} from '../lib/overlay';
+import { focusFirst, lockPageScroll, trapFocus, useIsClient, useLayer } from '../lib/overlay';
 import { backdrop, reveal, slideVariants, springs } from '../lib/motion';
+import { chain, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 import { Button, type ButtonProps } from './button';
 
@@ -75,7 +69,7 @@ function subscribeIndent(listener: () => void) {
 const getIndent = () => indentedDrawers > 0;
 const getServerIndent = () => false;
 
-type DrawerContextProps = {
+type DrawerContextValue = {
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
   id: string;
@@ -85,7 +79,7 @@ type DrawerContextProps = {
   setHasDescription: (value: boolean) => void;
 };
 
-const DrawerContext = React.createContext<DrawerContextProps | null>(null);
+const DrawerContext = React.createContext<DrawerContextValue | null>(null);
 
 interface DrawerScrollContextValue {
   edges: ScrollEdges;
@@ -96,7 +90,7 @@ const DrawerScrollContext = React.createContext<DrawerScrollContextValue | null>
 
 function useDrawerContext() {
   const ctx = React.use(DrawerContext);
-  if (!ctx) throw new Error('Drawer components must be inside <Drawer>.');
+  if (!ctx) throw new Error('Drawer parts must be used within Drawer');
   return ctx;
 }
 
@@ -106,6 +100,12 @@ interface DrawerProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
+
+type DrawerCloseProps = React.ComponentProps<'button'>;
+type DrawerHeaderProps = React.ComponentProps<'div'>;
+type DrawerTitleProps = Omit<React.ComponentProps<'h2'>, 'id'>;
+type DrawerDescriptionProps = Omit<React.ComponentProps<'p'>, 'id'>;
+type DrawerFooterProps = React.ComponentProps<'div'>;
 
 const DrawerRoot = ({
   children,
@@ -127,7 +127,7 @@ const DrawerRoot = ({
     return lockPageScroll();
   }, [open]);
 
-  const value = React.useMemo<DrawerContextProps>(
+  const value = React.useMemo<DrawerContextValue>(
     () => ({ open, setOpen, id, hasTitle, setHasTitle, hasDescription, setHasDescription }),
     [open, setOpen, id, hasTitle, hasDescription],
   );
@@ -135,24 +135,16 @@ const DrawerRoot = ({
   return <DrawerContext value={value}>{children}</DrawerContext>;
 };
 
-const DrawerTrigger = ({ children, className, variant, size, onClick, ...props }: ButtonProps) => {
+const DrawerTrigger = ({ onClick, ...props }: ButtonProps) => {
   const { open, setOpen } = useDrawerContext();
 
   return (
     <Button
-      className={className}
       aria-haspopup="dialog"
       aria-expanded={open}
-      onClick={(e) => {
-        onClick?.(e);
-        setOpen(true);
-      }}
-      variant={variant}
-      size={size}
+      onClick={chain(onClick, () => setOpen(true))}
       {...props}
-    >
-      {children}
-    </Button>
+    />
   );
 };
 
@@ -224,10 +216,11 @@ const DrawerContent = ({
   handleLabel = 'Expand drawer',
   ref,
   ...props
-}: DrawerContentProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: DrawerContentProps) => {
   const { open, setOpen, id, hasTitle, hasDescription } = useDrawerContext();
   const mounted = useIsClient();
   const contentRef = React.useRef<HTMLDivElement>(null);
+  const setContent = useComposedRef<HTMLDivElement>(contentRef, ref);
   const { track: trackBody, edges: bodyEdges } = useScrollEdges<HTMLDivElement>('y');
   const [hasFooter, setHasFooter] = React.useState(false);
   const scrollContext = React.useMemo(() => ({ edges: bodyEdges, setHasFooter }), [bodyEdges]);
@@ -322,10 +315,8 @@ const DrawerContent = ({
         <>
           <DrawerOverlay />
           <motion.div
-            ref={(node: HTMLDivElement | null) => {
-              contentRef.current = node;
-              assignRef(ref, node);
-            }}
+            data-slot="drawer-content"
+            ref={setContent}
             role="dialog"
             aria-modal="true"
             aria-labelledby={hasTitle ? `${id}-title` : undefined}
@@ -370,7 +361,7 @@ const DrawerContent = ({
                   type="button"
                   whileTap={shouldReduceMotion ? undefined : CLOSE_BUTTON_TAP}
                   onClick={() => setOpen(false)}
-                  className="hover:bg-hover focus-visible:ring-ring absolute end-3 top-4 inline-flex size-9 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:size-11"
+                  className="text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring absolute end-3 top-4 inline-flex size-8 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:size-11"
                   aria-label={closeLabel}
                 >
                   <XIcon size={16} />
@@ -422,34 +413,20 @@ const DrawerContent = ({
   return createPortal(drawer, document.body);
 };
 
-const DrawerClose = ({
-  children,
-  onClick,
-  ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement>) => {
+const DrawerClose = ({ onClick, ...props }: DrawerCloseProps) => {
   const { setOpen } = useDrawerContext();
 
   return (
     <button
+      data-slot="drawer-close"
       type="button"
-      onClick={(e) => {
-        onClick?.(e);
-        setOpen(false);
-      }}
+      onClick={chain(onClick, () => setOpen(false))}
       {...props}
-    >
-      {children}
-    </button>
+    />
   );
 };
 
-const DrawerFooter = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
+const DrawerFooter = ({ children, className, ...props }: DrawerFooterProps) => {
   const scroll = React.use(DrawerScrollContext);
   const setHasFooter = scroll?.setHasFooter;
 
@@ -466,6 +443,7 @@ const DrawerFooter = ({
         'bg-popover sticky bottom-0 z-10 -mx-5 mt-6 -mb-5 flex items-center gap-2 px-5 py-3',
         className,
       )}
+      {...props}
     >
       <div
         aria-hidden="true"
@@ -476,14 +454,15 @@ const DrawerFooter = ({
   );
 };
 
-const DrawerIndent = ({ children, className, ...props }: React.HTMLAttributes<HTMLDivElement>) => {
+const DrawerIndent = ({ children, className, ref, ...props }: React.ComponentProps<'div'>) => {
   const active = React.useSyncExternalStore(subscribeIndent, getIndent, getServerIndent);
   const shouldReduceMotion = useReducedMotion();
   const indented = active && !shouldReduceMotion;
-  const ref = React.useRef<HTMLDivElement>(null);
+  const indentRef = React.useRef<HTMLDivElement>(null);
+  const setIndent = useComposedRef<HTMLDivElement>(indentRef, ref);
 
   React.useLayoutEffect(() => {
-    const node = ref.current;
+    const node = indentRef.current;
     if (!indented || !node) return;
     const top = Math.max(0, -node.getBoundingClientRect().top);
     const bottom = Math.max(0, node.offsetHeight - top - window.innerHeight);
@@ -494,7 +473,8 @@ const DrawerIndent = ({ children, className, ...props }: React.HTMLAttributes<HT
   return (
     <div className="bg-foreground dark:bg-background">
       <div
-        ref={ref}
+        data-slot="drawer-indent"
+        ref={setIndent}
         data-drawer-indent=""
         data-active={indented ? '' : undefined}
         className={cn(
@@ -510,23 +490,11 @@ const DrawerIndent = ({ children, className, ...props }: React.HTMLAttributes<HT
   );
 };
 
-const DrawerHeader = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
-  return <div className={cn('mb-4 pe-10', className)}>{children}</div>;
-};
+const DrawerHeader = ({ className, ...props }: DrawerHeaderProps) => (
+  <div data-slot="drawer-header" className={cn('mb-4 pe-10', className)} {...props} />
+);
 
-const DrawerTitle = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
+const DrawerTitle = ({ className, children, ...props }: DrawerTitleProps) => {
   const { id, setHasTitle } = useDrawerContext();
 
   React.useEffect(() => {
@@ -535,19 +503,18 @@ const DrawerTitle = ({
   }, [setHasTitle]);
 
   return (
-    <h2 id={`${id}-title`} className={cn('text-xl font-semibold tracking-tight', className)}>
+    <h2
+      data-slot="drawer-title"
+      id={`${id}-title`}
+      className={cn('text-lg leading-tight font-semibold tracking-tight', className)}
+      {...props}
+    >
       {children}
     </h2>
   );
 };
 
-const DrawerDescription = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
+const DrawerDescription = ({ className, ...props }: DrawerDescriptionProps) => {
   const { id, setHasDescription } = useDrawerContext();
 
   React.useEffect(() => {
@@ -556,11 +523,16 @@ const DrawerDescription = ({
   }, [setHasDescription]);
 
   return (
-    <p id={`${id}-description`} className={cn('text-muted-foreground mt-1 text-sm', className)}>
-      {children}
-    </p>
+    <p
+      data-slot="drawer-description"
+      id={`${id}-description`}
+      className={cn('text-muted-foreground mt-1 text-sm', className)}
+      {...props}
+    />
   );
 };
+
+DrawerRoot.displayName = 'Drawer';
 
 const Drawer = Object.assign(DrawerRoot, {
   Trigger: DrawerTrigger,
@@ -574,3 +546,12 @@ const Drawer = Object.assign(DrawerRoot, {
 });
 
 export { Drawer };
+export type {
+  DrawerCloseProps,
+  DrawerContentProps,
+  DrawerDescriptionProps,
+  DrawerFooterProps,
+  DrawerHeaderProps,
+  DrawerProps,
+  DrawerTitleProps,
+};

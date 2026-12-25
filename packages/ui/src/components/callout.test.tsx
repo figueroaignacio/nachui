@@ -18,9 +18,9 @@ describe('Callout', () => {
     expect(screen.getByRole('note')).toBeInTheDocument();
   });
 
-  it('renders danger variant as a note with default icon', () => {
+  it('renders the destructive variant as a note with default icon', () => {
     const { container } = render(
-      <Callout variant="danger">
+      <Callout variant="destructive">
         <Callout.Title>Error</Callout.Title>
         <Callout.Content>Something went wrong.</Callout.Content>
       </Callout>,

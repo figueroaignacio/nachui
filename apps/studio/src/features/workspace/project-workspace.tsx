@@ -179,7 +179,10 @@ function Loaded({ project, reload }: { project: Project; reload: () => Promise<P
               onRestore={restoring ? undefined : (version) => void restore(version)}
               footer={
                 failure && failure.kind !== 'auth' ? (
-                  <Callout variant={failure.kind === 'limit' ? 'warning' : 'danger'} role="alert">
+                  <Callout
+                    variant={failure.kind === 'limit' ? 'warning' : 'destructive'}
+                    role="alert"
+                  >
                     <Callout.Title>{failure.title}</Callout.Title>
                     <Callout.Content className="flex flex-col items-start gap-2">
                       <span>{failure.message}</span>

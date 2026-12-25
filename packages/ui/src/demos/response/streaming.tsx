@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Response } from '../../ai/response';
+import { Button } from '../../components/button';
 
 const TEXT =
   'The caret sits after the last character and blinks until the stream closes. Before the first token arrives, the skeleton takes its place so the column never sits empty.';
@@ -18,13 +19,9 @@ export function Streaming() {
 
   return (
     <div className="flex w-full max-w-lg flex-col gap-4">
-      <button
-        type="button"
-        onClick={() => setCount(0)}
-        className="bg-card hover:bg-hover-layer w-fit rounded-full px-3 py-1.5 text-xs shadow-sm transition-colors"
-      >
+      <Button variant="outline" size="sm" className="w-fit" onClick={() => setCount(0)}>
         Stream again
-      </button>
+      </Button>
       {count === 0 ? (
         <Response.Skeleton />
       ) : (

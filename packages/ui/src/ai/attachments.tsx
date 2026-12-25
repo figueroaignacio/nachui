@@ -1,9 +1,8 @@
 'use client';
 
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import * as React from 'react';
-import { FileIcon } from '../icons/file';
-import { XIcon } from '../icons/x';
+import { Attachment, formatFileSize as formatSize } from '../components/attachment';
 import { cn } from '../lib/cn';
 import { ARRIVE, Arrivals, useArrival } from '../lib/arrival';
 
@@ -15,18 +14,6 @@ interface AttachmentData {
   size?: number;
 }
 
-const UNITS = ['B', 'KB', 'MB', 'GB'] as const;
-
-function formatSize(bytes: number): string {
-  let value = bytes;
-  let unit = 0;
-  while (value >= 1024 && unit < UNITS.length - 1) {
-    value /= 1024;
-    unit += 1;
-  }
-  return `${value >= 10 || unit === 0 ? Math.round(value) : value.toFixed(1)} ${UNITS[unit]}`;
-}
-
 function isImage(data: AttachmentData): boolean {
   return Boolean(data.mediaType?.startsWith('image/'));
 }
@@ -35,48 +22,46 @@ function attachmentLabel(data: AttachmentData): string {
   return data.filename ?? data.url?.split('/').pop() ?? 'Attachment';
 }
 
+type AttachmentsVariant = 'row' | 'card' | 'chip';
+type LegacyAttachmentsVariant = 'grid' | 'inline' | 'list';
+
+const LEGACY_VARIANTS: Record<LegacyAttachmentsVariant, AttachmentsVariant> = {
+  grid: 'card',
+  inline: 'chip',
+  list: 'row',
+};
+
+function resolveVariant(
+  variant: AttachmentsVariant | LegacyAttachmentsVariant,
+): AttachmentsVariant {
+  return LEGACY_VARIANTS[variant as LegacyAttachmentsVariant] ?? (variant as AttachmentsVariant);
+}
+
 const attachmentsVariants = cva('flex w-full min-w-0', {
   variants: {
     variant: {
-      grid: 'flex-wrap gap-2',
-      inline: 'hide-scrollbar items-center gap-2 overflow-x-auto',
-      list: 'flex-col gap-1.5',
+      row: 'flex-col gap-2',
+      card: 'flex-wrap gap-3',
+      chip: 'hide-scrollbar items-center gap-1.5 overflow-x-auto',
     },
   },
   defaultVariants: {
-    variant: 'grid',
+    variant: 'row',
   },
 });
 
-const attachmentItemVariants = cva(
-  'group/attachment bg-card relative flex min-w-0 items-center shadow-sm',
-  {
-    variants: {
-      variant: {
-        grid: 'w-40 gap-2 rounded-md p-2',
-        inline: 'h-9 shrink-0 gap-2 rounded-full py-1 pe-2 ps-1',
-        list: 'w-full gap-3 rounded-md p-2',
-      },
-    },
-    defaultVariants: {
-      variant: 'grid',
-    },
-  },
-);
-
 interface AttachmentsContextValue {
-  variant: 'grid' | 'inline' | 'list';
+  variant: AttachmentsVariant;
 }
 
 interface AttachmentItemContextValue {
   data: AttachmentData;
   onRemove?: () => void;
-  variant: 'grid' | 'inline' | 'list';
   hasInfo: boolean;
   registerInfo: () => () => void;
 }
 
-const AttachmentsContext = React.createContext<AttachmentsContextValue>({ variant: 'grid' });
+const AttachmentsContext = React.createContext<AttachmentsContextValue>({ variant: 'row' });
 const AttachmentItemContext = React.createContext<AttachmentItemContextValue | null>(null);
 
 const useAttachment = (): AttachmentItemContextValue => {
@@ -87,46 +72,48 @@ const useAttachment = (): AttachmentItemContextValue => {
   return context;
 };
 
-interface AttachmentsProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof attachmentsVariants> {}
+interface AttachmentsProps extends React.ComponentProps<'div'> {
+  variant?: AttachmentsVariant | LegacyAttachmentsVariant;
+}
 
-interface AttachmentItemProps extends React.HTMLAttributes<HTMLDivElement> {
+interface AttachmentItemProps extends React.ComponentProps<'div'> {
   data: AttachmentData;
   onRemove?: () => void;
 }
 
-interface AttachmentPreviewProps extends React.HTMLAttributes<HTMLDivElement> {
+interface AttachmentPreviewProps extends React.ComponentProps<'div'> {
   fallbackIcon?: React.ReactNode;
 }
 
-interface AttachmentInfoProps extends React.HTMLAttributes<HTMLDivElement> {
+interface AttachmentInfoProps extends React.ComponentProps<'div'> {
   showMediaType?: boolean;
 }
 
-interface AttachmentRemoveProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface AttachmentRemoveProps extends React.ComponentProps<'button'> {
   label?: string | ((name: string) => string);
 }
 
-type AttachmentEmptyProps = React.HTMLAttributes<HTMLDivElement>;
+type AttachmentEmptyProps = React.ComponentProps<'div'>;
 
 const AttachmentsRoot = ({
   className,
-  variant,
+  variant = 'row',
   children,
   ref,
   ...props
-}: AttachmentsProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  const resolved = variant ?? 'grid';
+}: AttachmentsProps) => {
+  const resolved = resolveVariant(variant);
   const value = React.useMemo<AttachmentsContextValue>(() => ({ variant: resolved }), [resolved]);
 
   return (
     <AttachmentsContext value={value}>
       <Arrivals>
         <div
+          data-slot="attachments"
           ref={ref}
           data-attachments=""
           data-variant={resolved}
-          className={cn(attachmentsVariants({ variant }), className)}
+          className={cn(attachmentsVariants({ variant: resolved }), className)}
           {...props}
         >
           {children}
@@ -145,7 +132,7 @@ const AttachmentItem = ({
   children,
   ref,
   ...props
-}: AttachmentItemProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: AttachmentItemProps) => {
   const { variant } = React.use(AttachmentsContext);
   const [infoCount, setInfoCount] = React.useState(0);
 
@@ -157,60 +144,42 @@ const AttachmentItem = ({
   const hasInfo = infoCount > 0;
 
   const value = React.useMemo<AttachmentItemContextValue>(
-    () => ({ data, onRemove, variant, hasInfo, registerInfo }),
-    [data, onRemove, variant, hasInfo, registerInfo],
+    () => ({ data, onRemove, hasInfo, registerInfo }),
+    [data, onRemove, hasInfo, registerInfo],
   );
 
   const arrived = useArrival();
   return (
     <AttachmentItemContext value={value}>
-      <div
+      <Attachment
         ref={ref}
-        className={cn(attachmentItemVariants({ variant }), arrived && ARRIVE, className)}
+        variant={variant}
+        className={cn(variant === 'chip' && 'shrink-0', arrived && ARRIVE, className)}
         {...props}
       >
         {children}
-      </div>
+      </Attachment>
     </AttachmentItemContext>
   );
 };
 
-AttachmentItem.displayName = 'AttachmentItem';
-
-const AttachmentPreview = ({
-  className,
-  fallbackIcon,
-  ref,
-  ...props
-}: AttachmentPreviewProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  const { data, variant, hasInfo } = useAttachment();
-  const size = variant === 'inline' ? 'size-7' : 'size-9';
+const AttachmentPreview = ({ fallbackIcon, children, ref, ...props }: AttachmentPreviewProps) => {
+  const { data, hasInfo } = useAttachment();
+  const src = isImage(data) ? data.url : undefined;
 
   return (
-    <div
+    <Attachment.Preview
       ref={ref}
-      className={cn(
-        'bg-muted text-muted-foreground flex shrink-0 items-center justify-center overflow-hidden rounded-sm',
-        variant === 'inline' && 'rounded-full',
-        size,
-        className,
-      )}
+      src={src}
+      type={data.mediaType}
+      name={attachmentLabel(data)}
+      alt={hasInfo ? '' : attachmentLabel(data)}
       {...props}
     >
-      {isImage(data) && data.url ? (
-        <img
-          src={data.url}
-          alt={hasInfo ? '' : attachmentLabel(data)}
-          className="size-full object-cover"
-        />
-      ) : (
-        (fallbackIcon ?? <FileIcon size={16} />)
-      )}
-    </div>
+      {children ?? (src ? undefined : fallbackIcon)}
+    </Attachment.Preview>
   );
 };
-
-AttachmentPreview.displayName = 'AttachmentPreview';
 
 const AttachmentInfo = ({
   className,
@@ -218,7 +187,7 @@ const AttachmentInfo = ({
   children,
   ref,
   ...props
-}: AttachmentInfoProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: AttachmentInfoProps) => {
   const { data, registerInfo } = useAttachment();
 
   React.useEffect(() => registerInfo(), [registerInfo]);
@@ -229,22 +198,16 @@ const AttachmentInfo = ({
   ].filter(Boolean);
 
   return (
-    <div ref={ref} className={cn('flex min-w-0 flex-col', className)} {...props}>
+    <Attachment.Content ref={ref} className={className} {...props}>
       {children ?? (
         <>
-          <span className="text-foreground truncate text-xs font-medium">
-            {attachmentLabel(data)}
-          </span>
-          {meta.length > 0 && (
-            <span className="text-muted-foreground truncate text-[11px]">{meta.join(' · ')}</span>
-          )}
+          <Attachment.Name>{attachmentLabel(data)}</Attachment.Name>
+          {meta.length > 0 && <Attachment.Meta>{meta.join(' · ')}</Attachment.Meta>}
         </>
       )}
-    </div>
+    </Attachment.Content>
   );
 };
-
-AttachmentInfo.displayName = 'AttachmentInfo';
 
 const AttachmentRemove = ({
   className,
@@ -253,8 +216,8 @@ const AttachmentRemove = ({
   onClick,
   ref,
   ...props
-}: AttachmentRemoveProps & { ref?: React.Ref<HTMLButtonElement> }) => {
-  const { data, onRemove, variant } = useAttachment();
+}: AttachmentRemoveProps) => {
+  const { data, onRemove } = useAttachment();
   const name = attachmentLabel(data);
   const accessibleName =
     typeof label === 'function' ? label(name) : label.includes(name) ? label : `${label} ${name}`;
@@ -277,40 +240,30 @@ const AttachmentRemove = ({
   };
 
   return (
-    <button
-      ref={ref}
-      type="button"
-      aria-label={accessibleName}
-      data-attachment-remove=""
-      onClick={(event) => {
-        if (event.currentTarget === document.activeElement) removeAndRefocus(event.currentTarget);
-        else onRemove?.();
-        onClick?.(event);
-      }}
-      className={cn(
-        'bg-card text-muted-foreground hover:text-foreground focus-visible:ring-ring relative flex size-5 shrink-0 items-center justify-center rounded-full shadow-sm transition-colors after:absolute after:-inset-2 focus-visible:ring-2 focus-visible:outline-none',
-        variant === 'grid' &&
-          'absolute -end-2 -top-2 group-hover/attachment:opacity-100 focus-visible:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:opacity-0',
-        variant === 'list' && 'ms-auto',
-        className,
-      )}
-      {...props}
-    >
-      {children ?? <XIcon size={12} />}
-    </button>
+    <Attachment.Actions>
+      <Attachment.Remove
+        ref={ref}
+        label={accessibleName}
+        data-attachment-remove=""
+        onClick={(event) => {
+          onClick?.(event);
+          if (event.defaultPrevented) return;
+          if (event.currentTarget === document.activeElement) removeAndRefocus(event.currentTarget);
+          else onRemove?.();
+        }}
+        className={className}
+        {...props}
+      >
+        {children}
+      </Attachment.Remove>
+    </Attachment.Actions>
   );
 };
 
-AttachmentRemove.displayName = 'AttachmentRemove';
-
-const AttachmentEmpty = ({
-  className,
-  children,
-  ref,
-  ...props
-}: AttachmentEmptyProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const AttachmentEmpty = ({ className, children, ref, ...props }: AttachmentEmptyProps) => {
   return (
     <div
+      data-slot="attachment-empty"
       ref={ref}
       className={cn(
         'border-border text-muted-foreground flex w-full items-center justify-center rounded-md border border-dashed px-4 py-6 text-xs',
@@ -322,8 +275,6 @@ const AttachmentEmpty = ({
     </div>
   );
 };
-
-AttachmentEmpty.displayName = 'AttachmentEmpty';
 
 const Attachments = Object.assign(AttachmentsRoot, {
   Item: AttachmentItem,
@@ -342,4 +293,5 @@ export type {
   AttachmentPreviewProps,
   AttachmentRemoveProps,
   AttachmentsProps,
+  AttachmentsVariant,
 };

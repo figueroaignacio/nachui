@@ -42,10 +42,14 @@ const Container = <E extends React.ElementType = 'div'>({
   ...props
 }: ContainerProps<E>) => {
   const Component: React.ElementType = as ?? 'div';
-  return <Component className={cn(containerVariants({ size, align }), className)} {...props} />;
+  return (
+    <Component
+      data-slot="container"
+      className={cn(containerVariants({ size, align }), className)}
+      {...props}
+    />
+  );
 };
-
-Container.displayName = 'Container';
 
 export { Container, containerVariants };
 export type { ContainerProps };

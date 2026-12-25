@@ -5,6 +5,10 @@ import { CheckIcon } from '../icons/check';
 import { CopyIcon } from '../icons/copy';
 import { LoaderIcon } from '../icons/loader';
 import { cn } from '../lib/cn';
+import { chain } from '../lib/slot';
+import { useCopy } from '../lib/use-copy';
+import type { RunStatus } from '../lib/status';
+import { splitLines } from '../lib/text';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
@@ -39,10 +43,9 @@ function PromptIcon(props: IconProps) {
   );
 }
 
-const COPIED_TIMEOUT = 1500;
 const STICK_THRESHOLD = 24;
 
-type TerminalStatus = 'running' | 'complete';
+type TerminalStatus = Exclude<RunStatus, 'pending'>;
 
 interface TerminalContextValue {
   command?: string;
@@ -58,12 +61,12 @@ const TerminalContext = React.createContext<TerminalContextValue | null>(null);
 const useTerminalContext = (): TerminalContextValue => {
   const context = React.use(TerminalContext);
   if (!context) {
-    throw new Error('Terminal components must be used within Terminal');
+    throw new Error('Terminal parts must be used within Terminal');
   }
   return context;
 };
 
-interface TerminalProps extends React.HTMLAttributes<HTMLDivElement> {
+interface TerminalProps extends React.ComponentProps<'div'> {
   command?: string;
   output?: string;
   status?: TerminalStatus;
@@ -71,30 +74,24 @@ interface TerminalProps extends React.HTMLAttributes<HTMLDivElement> {
   duration?: React.ReactNode;
 }
 
-interface TerminalHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
+interface TerminalHeaderProps extends React.ComponentProps<'div'> {
   runningLabel?: string;
+  failedLabel?: string;
   exitLabel?: (code: number) => string;
 }
 
-interface TerminalContentProps extends React.HTMLAttributes<HTMLPreElement> {
+interface TerminalContentProps extends React.ComponentProps<'pre'> {
   label?: string;
   renderLine?: (line: string, index: number) => React.ReactNode;
   finishedLabel?: (exitCode: number | undefined) => string;
 }
 
-interface TerminalCopyButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface TerminalCopyButtonProps extends React.ComponentProps<'button'> {
   copyLabel?: string;
   copiedLabel?: string;
   failedLabel?: string;
   onCopied?: (output: string) => void;
 }
-
-const splitLines = (output: string): string[] => {
-  if (output === '') return [];
-  const lines = output.replace(/\r\n/g, '\n').split('\n');
-  if (lines.length > 1 && lines[lines.length - 1] === '') lines.pop();
-  return lines;
-};
 
 const TerminalRoot = ({
   className,
@@ -106,15 +103,16 @@ const TerminalRoot = ({
   children,
   ref,
   ...props
-}: TerminalProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  const lines = React.useMemo(() => splitLines(output), [output]);
+}: TerminalProps) => {
+  const lines = React.useMemo(() => (output === '' ? [] : splitLines(output)), [output]);
 
   const value = React.useMemo<TerminalContextValue>(
     () => ({ command, output, lines, status, exitCode, duration }),
     [command, output, lines, status, exitCode, duration],
   );
 
-  const failed = status === 'complete' && typeof exitCode === 'number' && exitCode !== 0;
+  const failed =
+    status === 'error' || (status === 'complete' && typeof exitCode === 'number' && exitCode !== 0);
 
   return (
     <TerminalContext value={value}>
@@ -140,13 +138,14 @@ TerminalRoot.displayName = 'Terminal';
 const TerminalHeader = ({
   className,
   runningLabel = 'Running',
+  failedLabel = 'Failed',
   exitLabel = (code) => `exit ${code}`,
   children,
   ref,
   ...props
-}: TerminalHeaderProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: TerminalHeaderProps) => {
   const { command, status, exitCode, duration } = useTerminalContext();
-  const failed = typeof exitCode === 'number' && exitCode !== 0;
+  const failed = status === 'error' || (typeof exitCode === 'number' && exitCode !== 0);
 
   return (
     <div
@@ -178,6 +177,8 @@ const TerminalHeader = ({
         >
           {exitLabel(exitCode)}
         </span>
+      ) : failed ? (
+        <span className="text-destructive-text shrink-0">{failedLabel}</span>
       ) : null}
       {duration ? (
         <span className="text-muted-foreground shrink-0 tabular-nums">{duration}</span>
@@ -186,8 +187,6 @@ const TerminalHeader = ({
     </div>
   );
 };
-
-TerminalHeader.displayName = 'TerminalHeader';
 
 const TerminalContent = ({
   className,
@@ -199,7 +198,7 @@ const TerminalContent = ({
   onScroll,
   ref,
   ...props
-}: TerminalContentProps & { ref?: React.Ref<HTMLPreElement> }) => {
+}: TerminalContentProps) => {
   const { command, lines, status, exitCode } = useTerminalContext();
   const innerRef = React.useRef<HTMLPreElement>(null);
   const stuck = React.useRef(true);
@@ -208,7 +207,7 @@ const TerminalContent = ({
 
   if (status !== previousStatus) {
     setPreviousStatus(status);
-    setFinished(previousStatus === 'running' && status === 'complete');
+    setFinished(previousStatus === 'running');
   }
 
   React.useImperativeHandle(ref, () => innerRef.current as HTMLPreElement, []);
@@ -273,8 +272,6 @@ const TerminalContent = ({
   );
 };
 
-TerminalContent.displayName = 'TerminalContent';
-
 const TerminalCopyButton = ({
   className,
   copyLabel = 'Copy output',
@@ -284,24 +281,10 @@ const TerminalCopyButton = ({
   onClick,
   ref,
   ...props
-}: TerminalCopyButtonProps & { ref?: React.Ref<HTMLButtonElement> }) => {
+}: TerminalCopyButtonProps) => {
   const { output } = useTerminalContext();
-  const [state, setState] = React.useState<'idle' | 'copied' | 'failed'>('idle');
-  const timeout = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { state, copy } = useCopy({ onCopied });
   const copied = state === 'copied';
-
-  React.useEffect(() => {
-    return () => {
-      if (timeout.current) clearTimeout(timeout.current);
-    };
-  }, []);
-
-  const settle = (next: 'copied' | 'failed') => {
-    setState(next);
-    if (timeout.current) clearTimeout(timeout.current);
-    timeout.current = setTimeout(() => setState('idle'), COPIED_TIMEOUT);
-  };
-
   const label = copied ? copiedLabel : copyLabel;
 
   return (
@@ -313,21 +296,7 @@ const TerminalCopyButton = ({
         title={label}
         data-slot="terminal-copy-button"
         data-copied={copied ? '' : undefined}
-        onClick={(event) => {
-          onClick?.(event);
-          if (event.defaultPrevented) return;
-          if (!navigator.clipboard?.writeText) {
-            settle('failed');
-            return;
-          }
-          navigator.clipboard.writeText(output).then(
-            () => {
-              onCopied?.(output);
-              settle('copied');
-            },
-            () => settle('failed'),
-          );
-        }}
+        onClick={chain(onClick, () => copy(output))}
         className={cn(
           'text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring data-[copied]:text-success-text inline-flex size-7 shrink-0 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:size-9',
           className,
@@ -342,8 +311,6 @@ const TerminalCopyButton = ({
     </>
   );
 };
-
-TerminalCopyButton.displayName = 'TerminalCopyButton';
 
 const Terminal = Object.assign(TerminalRoot, {
   Header: TerminalHeader,

@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { useFormStatus } from 'react-dom';
 import { cn } from '../lib/cn';
-import { assignRef } from '../lib/overlay';
+import { useComposedRef } from '../lib/slot';
 import { Button, type ButtonProps } from './button';
 import { Field, type FieldProps, useFieldContext } from './field';
 
@@ -44,7 +44,7 @@ const FormContext = React.createContext<FormInternalValue | null>(null);
 
 function useFormInternal(): FormInternalValue {
   const context = React.use(FormContext);
-  if (!context) throw new Error('Form components must be used within Form');
+  if (!context) throw new Error('Form parts must be used within Form');
   return context;
 }
 
@@ -227,7 +227,7 @@ function hasEntries(errors: FormErrors) {
 }
 
 interface FormProps<T = FormValues> extends Omit<
-  React.FormHTMLAttributes<HTMLFormElement>,
+  React.ComponentProps<'form'>,
   'onSubmit' | 'action'
 > {
   schema?: FormSchema<T>;
@@ -236,7 +236,6 @@ interface FormProps<T = FormValues> extends Omit<
   onSubmit?: (data: T, event: React.FormEvent<HTMLFormElement>) => void | Promise<unknown>;
   validationMode?: FormValidationMode;
   getValidationMessage?: FormMessageGetter;
-  ref?: React.Ref<HTMLFormElement>;
 }
 
 function FormRoot<T = FormValues>({
@@ -281,13 +280,7 @@ function FormRoot<T = FormValues>({
     [clientErrors, serverErrors],
   );
 
-  const setRefs = React.useCallback(
-    (node: HTMLFormElement | null) => {
-      formRef.current = node;
-      assignRef(ref, node);
-    },
-    [ref],
-  );
+  const setRefs = useComposedRef<HTMLFormElement>(formRef, ref);
 
   const register = React.useCallback((name: string, controlId: string) => {
     setControls((previous) => {
@@ -621,14 +614,7 @@ interface FormFieldProps extends FieldProps {
   name: string;
 }
 
-const FormField = ({
-  name,
-  id,
-  invalid,
-  children,
-  ref,
-  ...props
-}: FormFieldProps & { ref?: React.Ref<HTMLDivElement> }) => {
+const FormField = ({ name, id, invalid, children, ref, ...props }: FormFieldProps) => {
   const { errors } = useFormField(name);
   const generatedId = React.useId();
   const fieldId = id ?? generatedId;
@@ -646,9 +632,8 @@ const FormField = ({
     </Field>
   );
 };
-FormField.displayName = 'FormField';
 
-interface FormErrorSummaryProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+interface FormErrorSummaryProps extends Omit<React.ComponentProps<'div'>, 'title'> {
   title?: React.ReactNode;
 }
 
@@ -657,7 +642,7 @@ const FormErrorSummary = ({
   className,
   ref,
   ...props
-}: FormErrorSummaryProps & { ref?: React.Ref<HTMLDivElement> }) => {
+}: FormErrorSummaryProps) => {
   const { showSummary, summary, focusField } = useFormInternal();
   const titleId = React.useId();
   if (!showSummary || summary.length === 0) return null;
@@ -701,7 +686,6 @@ const FormErrorSummary = ({
     </div>
   );
 };
-FormErrorSummary.displayName = 'FormErrorSummary';
 
 const FormSubmit = ({ loading, ...props }: ButtonProps) => {
   const { pending } = useFormStatus();
@@ -716,7 +700,7 @@ const FormSubmit = ({ loading, ...props }: ButtonProps) => {
     />
   );
 };
-FormSubmit.displayName = 'FormSubmit';
+FormRoot.displayName = 'Form';
 
 const Form = Object.assign(FormRoot, {
   Field: FormField,
