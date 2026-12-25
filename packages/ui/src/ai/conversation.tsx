@@ -92,6 +92,7 @@ const ConversationRoot = ({
     onStickChangeRef.current?.(next);
   }, []);
 
+  const pinnedTopRef = React.useRef<number | null>(null);
   const programmaticRef = React.useRef(false);
   const programmaticTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -147,9 +148,9 @@ const ConversationRoot = ({
     let frame: number | null = null;
 
     const pin = () => {
-      if (stuckRef.current) {
-        element.scrollTop = element.scrollHeight;
-      }
+      if (!stuckRef.current) return;
+      element.scrollTop = element.scrollHeight;
+      pinnedTopRef.current = element.scrollTop;
     };
 
     const schedulePin = () => {
@@ -215,11 +216,15 @@ const ConversationRoot = ({
         tabIndex={tabIndex ?? 0}
         data-stuck={stuck ? 'true' : 'false'}
         onScroll={(event) => {
-          if (!programmaticRef.current) setStuck(isAtBottom(event.currentTarget));
+          const element = event.currentTarget;
+          if (!programmaticRef.current) {
+            if (isAtBottom(element)) setStuck(true);
+            else if (element.scrollTop !== pinnedTopRef.current) setStuck(false);
+          }
           onScroll?.(event);
         }}
         className={cn(
-          'focus-visible:ring-ring relative min-h-0 w-full overflow-y-auto overscroll-contain focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
+          'focus-visible:ring-ring relative min-h-0 w-full overflow-y-auto overscroll-contain scroll-auto focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
           className,
         )}
         {...props}

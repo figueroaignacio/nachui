@@ -27,6 +27,18 @@ describe('Terminal in a real browser', () => {
     await expect.poll(gap).toBeLessThan(2);
   });
 
+  it('keeps following while output streams in bursts', async () => {
+    const screen = await render(<Example output={lines(60)} />);
+    const output = screen.getByRole('region').element() as HTMLElement;
+    for (let count = 80; count <= 300; count += 20) {
+      await screen.rerender(<Example output={lines(count)} />);
+      await new Promise((resolve) => setTimeout(resolve, 40));
+    }
+    await expect
+      .poll(() => output.scrollHeight - output.scrollTop - output.clientHeight, { timeout: 5000 })
+      .toBeLessThan(2);
+  });
+
   it('stops following once the reader scrolls up', async () => {
     const screen = await render(<Example output={lines(60)} />);
     const output = screen.getByRole('region').element() as HTMLElement;

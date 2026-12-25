@@ -245,7 +245,7 @@ const TerminalContent = ({
           onScroll?.(event);
         }}
         className={cn(
-          'focus-visible:ring-ring m-0 max-h-80 overflow-auto px-3 py-2.5 font-mono text-xs leading-relaxed focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
+          'focus-visible:ring-ring m-0 max-h-80 overflow-auto scroll-auto px-3 py-2.5 font-mono text-xs leading-relaxed focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
           className,
         )}
         {...props}
