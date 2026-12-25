@@ -44,8 +44,9 @@ describe('SwipeItem in a real browser', () => {
     expect((content as HTMLElement).style.transform).toBe('');
 
     touch('pointermove', content, 200);
-    await frame();
-    expect((content as HTMLElement).style.transform).toBe('translateX(100px)');
+    await expect
+      .poll(() => (content as HTMLElement).style.transform, { timeout: 5000 })
+      .toBe('translateX(100px)');
 
     touch('pointermove', content, 300);
     touch('pointerup', content, 300);

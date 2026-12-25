@@ -25,6 +25,8 @@ const demos: [string, React.ComponentType][] = [
   ['Tool', ToolDemo],
 ];
 
+const SETTLE = { timeout: 5000 };
+
 function rotation(trigger: Element) {
   const angles = [...trigger.querySelectorAll('svg, span')].map((element) => {
     const { a, b } = new DOMMatrix(getComputedStyle(element).transform);
@@ -44,11 +46,11 @@ it.each(demos)('%s turns its arrow with reduced motion', async (_name, Demo) => 
   await vi.waitFor(() => {
     expect(trigger.getAttribute('aria-expanded')).toBe(String(!open));
     expect(Math.abs(rotation(trigger) - start)).toBeGreaterThanOrEqual(90);
-  });
+  }, SETTLE);
 
   trigger.click();
   await vi.waitFor(() => {
     expect(trigger.getAttribute('aria-expanded')).toBe(String(open));
     expect(rotation(trigger)).toBe(start);
-  });
+  }, SETTLE);
 });

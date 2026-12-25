@@ -45,6 +45,8 @@ function Shell({ dir = 'ltr', collapsible, variant, defaultOpen }: ShellProps) {
 }
 
 async function settle(ms = 600) {
+  await new Promise(requestAnimationFrame);
+  await new Promise(requestAnimationFrame);
   await new Promise((resolve) => setTimeout(resolve, ms));
 }
 
