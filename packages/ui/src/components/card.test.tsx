@@ -51,4 +51,22 @@ describe('Card', () => {
     expect(card).toBeInTheDocument();
     expect(card).toHaveClass('bg-transparent');
   });
+
+  it('is a ticket by default, and never when ghost or plain', () => {
+    const { rerender } = render(<Card data-testid="card">Body</Card>);
+    const card = screen.getByTestId('card');
+    expect(card).toHaveAttribute('data-shape', 'ticket');
+    rerender(
+      <Card variant="ghost" data-testid="card">
+        Body
+      </Card>,
+    );
+    expect(card).toHaveAttribute('data-shape', 'plain');
+    rerender(
+      <Card shape="plain" data-testid="card">
+        Body
+      </Card>,
+    );
+    expect(card).toHaveAttribute('data-shape', 'plain');
+  });
 });
