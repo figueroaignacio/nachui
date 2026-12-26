@@ -17,6 +17,8 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   'alert-dialog': {
     async: () => import('@nachui/ui/demos/alert-dialog/async').then((m) => m.Async),
     default: () => import('@nachui/ui/demos/alert-dialog/default').then((m) => m.Default),
+    details: () => import('@nachui/ui/demos/alert-dialog/details').then((m) => m.Details),
+    plain: () => import('@nachui/ui/demos/alert-dialog/plain').then((m) => m.Plain),
   },
   'aspect-ratio': {
     default: () => import('@nachui/ui/demos/aspect-ratio/default').then((m) => m.Default),

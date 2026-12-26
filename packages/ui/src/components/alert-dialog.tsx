@@ -1,12 +1,19 @@
 'use client';
 
-import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 'motion/react';
+import { cva } from 'class-variance-authority';
+import {
+  AnimatePresence,
+  type HTMLMotionProps,
+  motion,
+  useReducedMotion,
+  type Variants,
+} from 'motion/react';
 import * as React from 'react';
 import { cloneElement } from 'react';
 import { createPortal } from 'react-dom';
 import { isThenable } from '../lib/async';
 import { cn } from '../lib/cn';
-import { backdrop, reveal, surface } from '../lib/motion';
+import { backdrop, reveal, springs, surface } from '../lib/motion';
 import { focusFirst, lockPageScroll, trapFocus, useIsClient, useLayer } from '../lib/overlay';
 import { chain, mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
@@ -16,7 +23,46 @@ const OVERLAY_STYLE = { willChange: 'opacity' } as const;
 const CONTENT_STYLE = { willChange: 'opacity, transform, filter' } as const;
 const CANCEL_SELECTOR = '[data-slot="alert-dialog-cancel"]';
 
+type AlertDialogVariant = 'split' | 'plain';
+
+const PIECE_GAP = 10;
+
+const piece = (offset: number): Variants => ({
+  hidden: { y: offset },
+  visible: { y: 0, transition: springs.gentle },
+  exit: { y: offset, transition: { duration: 0.16, ease: 'easeIn' } },
+});
+
+const messagePiece = piece(-PIECE_GAP);
+const answersPiece = piece(PIECE_GAP);
+
+const contentVariants = cva(
+  'text-popover-foreground fixed inset-0 z-500 m-auto h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md outline-none',
+  {
+    variants: {
+      variant: {
+        split: '@container/alert flex flex-col gap-1.5',
+        plain: 'bg-popover grid gap-5 overflow-y-auto rounded-lg p-6 shadow-lg',
+      },
+    },
+  },
+);
+
+const splitFooterClassName = [
+  'flex flex-col-reverse gap-1.5 @sm/alert:flex-row',
+  '*:h-auto *:min-h-16 *:flex-1 *:rounded-sm *:px-5 *:py-4 *:whitespace-normal *:shadow-sm',
+  '*:data-[slot=alert-dialog-cancel]:bg-popover *:data-[slot=alert-dialog-cancel]:shadow-lg',
+  '@max-sm/alert:first:*:rounded-b-xl',
+  '@sm/alert:first:*:rounded-es-xl @sm/alert:last:*:rounded-ee-xl',
+  '*:disabled:opacity-100 *:aria-disabled:opacity-100',
+  '*:data-[slot=alert-dialog-cancel]:disabled:text-muted-foreground',
+  '*:data-[slot=alert-dialog-action]:not-data-pending:disabled:bg-secondary *:data-[slot=alert-dialog-action]:not-data-pending:disabled:text-muted-foreground',
+];
+
+const AnswersContext = React.createContext(false);
+
 type AlertDialogContextValue = {
+  variant: AlertDialogVariant;
   open: boolean;
   setOpen: (open: boolean) => void;
   requestClose: () => void;
@@ -41,6 +87,7 @@ const useAlertDialogContext = () => {
 
 interface AlertDialogProps {
   children: React.ReactNode;
+  variant?: AlertDialogVariant;
   defaultOpen?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -48,6 +95,7 @@ interface AlertDialogProps {
 
 const AlertDialogRoot = ({
   children,
+  variant = 'split',
   defaultOpen = false,
   open: controlledOpen,
   onOpenChange,
@@ -96,6 +144,7 @@ const AlertDialogRoot = ({
 
   const value = React.useMemo<AlertDialogContextValue>(
     () => ({
+      variant,
       open,
       setOpen,
       requestClose,
@@ -107,7 +156,7 @@ const AlertDialogRoot = ({
       hasDescription,
       setHasDescription,
     }),
-    [open, setOpen, requestClose, pending, runAction, id, hasTitle, hasDescription],
+    [variant, open, setOpen, requestClose, pending, runAction, id, hasTitle, hasDescription],
   );
 
   return <AlertDialogContext value={value}>{children}</AlertDialogContext>;
@@ -165,6 +214,46 @@ const AlertDialogPortal = ({ children }: { children: React.ReactNode }) => {
   return createPortal(children, document.body);
 };
 
+const AlertDialogMessage = ({ children }: { children: React.ReactNode }) => {
+  const { id } = useAlertDialogContext();
+  const ref = React.useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const [scrolls, setScrolls] = React.useState(false);
+
+  React.useEffect(() => {
+    const element = ref.current;
+    if (!element || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() =>
+      setScrolls(element.scrollHeight > element.clientHeight + 1),
+    );
+    observer.observe(element);
+    for (const child of element.children) observer.observe(child);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <motion.div
+      ref={ref}
+      data-slot="alert-dialog-message"
+      variants={shouldReduceMotion ? undefined : messagePiece}
+      className="bg-popover focus-visible:ring-ring grid min-h-0 gap-5 overflow-y-auto rounded-t-xl rounded-b-sm p-6 shadow-lg outline-none focus-visible:ring-2"
+      {...(scrolls && { tabIndex: 0, role: 'group', 'aria-labelledby': `${id}-title` })}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+const splitAnswers = (children: React.ReactNode) => {
+  const message: React.ReactNode[] = [];
+  const answers: React.ReactNode[] = [];
+  for (const child of React.Children.toArray(children)) {
+    const isFooter = React.isValidElement(child) && child.type === AlertDialogFooter;
+    (isFooter ? answers : message).push(child);
+  }
+  return { message, answers };
+};
+
 interface AlertDialogContentProps extends HTMLMotionProps<'div'> {
   children?: React.ReactNode;
   overlayClassName?: string;
@@ -177,7 +266,8 @@ const AlertDialogContent = ({
   ref,
   ...props
 }: AlertDialogContentProps) => {
-  const { id, open, requestClose, pending, hasTitle, hasDescription } = useAlertDialogContext();
+  const { id, variant, open, requestClose, pending, hasTitle, hasDescription } =
+    useAlertDialogContext();
   const contentRef = React.useRef<HTMLDivElement>(null);
   const composedRef = useComposedRef<HTMLDivElement>(contentRef, ref);
   const layer = useLayer(open, true, contentRef);
@@ -185,6 +275,7 @@ const AlertDialogContent = ({
   const shouldReduceMotion = useReducedMotion();
   const titleId = `${id}-title`;
   const descriptionId = `${id}-description`;
+  const pieces = variant === 'split' ? splitAnswers(children) : null;
 
   React.useEffect(() => {
     if (!open) return;
@@ -266,13 +357,25 @@ const AlertDialogContent = ({
             animate="visible"
             exit="exit"
             style={CONTENT_STYLE}
-            className={cn(
-              'bg-popover text-popover-foreground fixed inset-0 z-500 m-auto grid h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md gap-5 overflow-y-auto rounded-lg p-6 shadow-lg outline-none',
-              className,
-            )}
+            className={cn(contentVariants({ variant }), className)}
             {...props}
           >
-            {children}
+            {pieces ? (
+              <>
+                <AlertDialogMessage>{pieces.message}</AlertDialogMessage>
+                {pieces.answers.length > 0 && (
+                  <motion.div
+                    data-slot="alert-dialog-answers"
+                    variants={shouldReduceMotion ? undefined : answersPiece}
+                    className="shrink-0"
+                  >
+                    <AnswersContext value>{pieces.answers}</AnswersContext>
+                  </motion.div>
+                )}
+              </>
+            ) : (
+              children
+            )}
           </motion.div>
         </AlertDialogPortal>
       )}
@@ -282,23 +385,36 @@ const AlertDialogContent = ({
 
 type AlertDialogHeaderProps = React.ComponentProps<'div'> & {};
 
-const AlertDialogHeader = ({ className, ...props }: AlertDialogHeaderProps) => (
-  <div
-    data-slot="alert-dialog-header"
-    className={cn('flex flex-col gap-2 text-center sm:text-start', className)}
-    {...props}
-  />
-);
+const AlertDialogHeader = ({ className, ...props }: AlertDialogHeaderProps) => {
+  const { variant } = useAlertDialogContext();
+  return (
+    <div
+      data-slot="alert-dialog-header"
+      className={cn(
+        'flex flex-col gap-2',
+        variant === 'plain' && 'text-center sm:text-start',
+        className,
+      )}
+      {...props}
+    />
+  );
+};
 
 type AlertDialogFooterProps = React.ComponentProps<'div'> & {};
 
-const AlertDialogFooter = ({ className, ...props }: AlertDialogFooterProps) => (
-  <div
-    data-slot="alert-dialog-footer"
-    className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)}
-    {...props}
-  />
-);
+const AlertDialogFooter = ({ className, ...props }: AlertDialogFooterProps) => {
+  const isAnswers = React.use(AnswersContext);
+  return (
+    <div
+      data-slot="alert-dialog-footer"
+      className={cn(
+        isAnswers ? splitFooterClassName : 'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end',
+        className,
+      )}
+      {...props}
+    />
+  );
+};
 
 type AlertDialogTitleProps = React.ComponentProps<'h2'> & {};
 
@@ -472,4 +588,5 @@ export type {
   AlertDialogProps,
   AlertDialogTitleProps,
   AlertDialogTriggerProps,
+  AlertDialogVariant,
 };

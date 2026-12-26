@@ -227,6 +227,8 @@ export const DEMO_REGISTRY = {
   'alert-dialog': {
     async: 'packages/ui/src/demos/alert-dialog/async.tsx',
     default: 'packages/ui/src/demos/alert-dialog/default.tsx',
+    details: 'packages/ui/src/demos/alert-dialog/details.tsx',
+    plain: 'packages/ui/src/demos/alert-dialog/plain.tsx',
   },
   'aspect-ratio': {
     default: 'packages/ui/src/demos/aspect-ratio/default.tsx',
