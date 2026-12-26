@@ -1,9 +1,11 @@
 {
   "notFound": {
-    "title": "Page not found",
-    "description": "It moved, or the address has a typo. Go back, or start again from the home page.",
+    "title": "This page isn't in the catalog",
+    "description": "<path></path> doesn't exist or has moved.",
     "actionBack": "Go back",
-    "actionHome": "Go home"
+    "actionHome": "Go home",
+    "pause": "Pause",
+    "play": "Play"
   },
   "error": {
     "title": "This page didn't load",

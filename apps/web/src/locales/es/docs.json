@@ -1,9 +1,6 @@
 {
   "notFound": {
-    "title": "Página no encontrada",
     "metaTitle": "Página no encontrada",
-    "description": "Se movió o la dirección tiene un error. Empezá desde la introducción de los docs o volvé al inicio.",
-    "goHome": "Ir al inicio",
     "goDocs": "Ir a la introducción"
   },
   "navigation": [
@@ -724,9 +721,7 @@
   },
   "renderError": "Esta página no cargó. Recargala o leela en Markdown.",
   "preview": {
-    "loadError": "No se pudo cargar este demo",
-    "missingTitle": "Demo no registrado",
-    "missingDescription": "No hay un demo \"{demo}\" para {component} en el registro de demos."
+    "loadError": "No se pudo cargar este demo"
   },
   "stage": {
     "label": "Demo de {title}",
