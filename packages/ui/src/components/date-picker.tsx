@@ -1,11 +1,13 @@
 'use client';
 
 import { cva, type VariantProps } from 'class-variance-authority';
+import { motion, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
 import { format, type PlainDate, startOfMonth, today as getToday, type Weekday } from '../lib/date';
 import { type Direction, resolveDirection, useDirection } from '../lib/direction';
 import { FormValue, useFormReset } from '../lib/form-control';
+import { springs } from '../lib/motion';
 import { assignRef, useIsClient } from '../lib/overlay';
 import { useControllableState } from '../lib/use-controllable-state';
 import { Calendar, type DateRange } from './calendar';
@@ -62,6 +64,8 @@ const datePickerTriggerVariants = cva(
   },
 );
 
+type DatePickerVariant = 'hanging' | 'plain';
+
 type PresetValue<T> = T | (() => T);
 
 interface DatePickerPreset<T> {
@@ -76,6 +80,7 @@ interface DatePickerBaseProps
       'value' | 'defaultValue' | 'onChange' | 'children' | 'dir' | 'name' | 'form'
     >,
     VariantProps<typeof datePickerTriggerVariants> {
+  variant?: DatePickerVariant;
   placeholder?: string;
   open?: boolean;
   defaultOpen?: boolean;
@@ -130,6 +135,63 @@ const footerButtonClass = cn(
   'disabled:pointer-events-none disabled:opacity-50',
 );
 
+const RINGS = 9;
+const SWING_FROM = { rotateX: -50 } as const;
+const SWING_TO = { rotateX: 0 } as const;
+const SWING_STYLE = { transformPerspective: 800 } as const;
+
+const leafSize = {
+  sm: 'h-5 w-4.5 text-[10px]',
+  default: 'h-5.5 w-5 text-[11px]',
+  lg: 'h-6 w-5.5 text-xs',
+} as const;
+
+function DayLeaf({ day, size }: { day: number | null; size: keyof typeof leafSize }) {
+  return (
+    <span
+      aria-hidden="true"
+      data-slot="date-picker-leaf"
+      className={cn(
+        'bg-card text-foreground ring-border-interactive before:bg-primary relative flex shrink-0 items-end justify-center overflow-hidden rounded-xs pb-0.75 leading-none font-semibold tabular-nums ring-1 before:absolute before:inset-x-0 before:top-0 before:h-1.25',
+        leafSize[size],
+      )}
+    >
+      {day}
+    </span>
+  );
+}
+
+function HangingPaper({ rings, children }: { rings: number; children: React.ReactNode }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      data-slot="date-picker-paper"
+      initial={shouldReduceMotion ? false : SWING_FROM}
+      animate={SWING_TO}
+      transition={springs.gentle}
+      style={SWING_STYLE}
+      className="bg-card before:bg-card after:bg-secondary relative isolate mb-2 flex min-h-0 origin-top flex-col rounded-t-sm rounded-b-lg shadow-md before:absolute before:inset-x-1 before:top-full before:h-1 before:rounded-b-lg before:shadow-sm after:absolute after:inset-x-2 after:top-full after:-z-1 after:h-2 after:rounded-b-lg after:shadow-sm"
+    >
+      <div
+        aria-hidden="true"
+        data-slot="date-picker-rings"
+        className="pointer-events-none absolute inset-x-8 -top-5.5 z-2 flex h-9 justify-between group-data-[side=top]/picker:-top-2.5 group-data-[side=top]/picker:h-6.5"
+      >
+        {Array.from({ length: rings }, (_, ring) => (
+          <span
+            key={ring}
+            className="from-muted-foreground via-border to-muted-foreground w-1 rounded-full bg-linear-to-r max-sm:nth-[n+10]:hidden"
+          />
+        ))}
+      </div>
+      <div className="min-h-0 overflow-y-auto overscroll-contain rounded-[inherit] pt-4">
+        {children}
+      </div>
+    </motion.div>
+  );
+}
+
 function startOf(value: PickerValue) {
   if (!value) return null;
   return typeof value === 'string' ? value : value.start;
@@ -137,6 +199,7 @@ function startOf(value: PickerValue) {
 
 const DatePicker = (props: DatePickerProps) => {
   const {
+    variant = 'hanging',
     mode = 'single',
     value: valueProp,
     defaultValue,
@@ -264,10 +327,15 @@ const DatePicker = (props: DatePickerProps) => {
         ? value
         : '';
 
+  const hanging = variant === 'hanging';
+  const months = numberOfMonths ?? (mode === 'range' ? 2 : 1);
+  const leafDate = startOf(value);
+
   const calendarShared = {
+    variant: hanging ? ('pad' as const) : ('plain' as const),
     month: month ?? undefined,
     onMonthChange: setMonth,
-    numberOfMonths: numberOfMonths ?? (mode === 'range' ? 2 : 1),
+    numberOfMonths: months,
     min,
     max,
     isDateDisabled,
@@ -278,13 +346,88 @@ const DatePicker = (props: DatePickerProps) => {
     dir: contentDir,
     previousMonthLabel,
     nextMonthLabel,
-    className: calendarClassName,
+    className: cn(
+      hanging &&
+        'm-0 bg-transparent pt-3 shadow-none before:hidden after:hidden [&>[data-slot=calendar-rings]]:hidden',
+      calendarClassName,
+    ),
   };
+
+  const panel = (
+    <div className="flex flex-col sm:flex-row">
+      {presets && presets.length > 0 && (
+        <div
+          data-slot="date-picker-presets"
+          className="border-border flex flex-row flex-wrap gap-0.5 border-b p-1 sm:w-36 sm:flex-col sm:border-e sm:border-b-0"
+        >
+          {presets.map((preset) => (
+            <button
+              key={preset.label}
+              type="button"
+              data-slot="date-picker-preset"
+              onClick={() =>
+                commit(typeof preset.value === 'function' ? preset.value() : preset.value)
+              }
+              className="text-foreground hover:bg-hover focus-visible:bg-hover flex items-center rounded-sm px-2 py-1.5 text-start text-sm transition-colors outline-none"
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="flex flex-col">
+        {mode === 'range' ? (
+          <Calendar
+            {...calendarShared}
+            mode="range"
+            value={value && typeof value !== 'string' ? value : null}
+            onValueChange={commit}
+          />
+        ) : (
+          <Calendar
+            {...calendarShared}
+            mode="single"
+            value={typeof value === 'string' ? value : null}
+            onValueChange={commit}
+          />
+        )}
+        {showFooter && (
+          <div
+            data-slot="date-picker-footer"
+            className="border-border flex items-center justify-between gap-2 border-t p-2"
+          >
+            <button
+              type="button"
+              data-slot="date-picker-today"
+              disabled={!todayDate || isDisabled(todayDate)}
+              onClick={() => {
+                if (!todayDate) return;
+                commit(mode === 'range' ? { start: todayDate, end: todayDate } : todayDate);
+              }}
+              className={footerButtonClass}
+            >
+              {todayLabel}
+            </button>
+            <button
+              type="button"
+              data-slot="date-picker-clear"
+              disabled={!value}
+              onClick={() => setValue(null)}
+              className={footerButtonClass}
+            >
+              {clearLabel}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 
   return (
     <div
       ref={wrapperRef}
       data-slot="date-picker"
+      data-variant={variant}
       data-state={open ? 'open' : 'closed'}
       className="relative w-full [&>span]:flex"
     >
@@ -305,7 +448,11 @@ const DatePicker = (props: DatePickerProps) => {
           }
           className={cn(datePickerTriggerVariants({ size }), className)}
         >
-          <CalendarIcon size={16} className="text-muted-foreground size-4 shrink-0" />
+          {hanging ? (
+            <DayLeaf day={leafDate ? Number(leafDate.slice(-2)) : null} size={size ?? 'default'} />
+          ) : (
+            <CalendarIcon size={16} className="text-muted-foreground size-4 shrink-0" />
+          )}
           <span id={valueId} data-slot="date-picker-value" className="flex-1 truncate">
             {formatted ?? placeholder ?? ' '}
           </span>
@@ -315,77 +462,14 @@ const DatePicker = (props: DatePickerProps) => {
           aria-label={dialogLabel}
           dir={contentDir}
           onFocus={handleContentFocus}
-          className="w-auto max-w-[calc(100vw-1rem)] p-0"
+          sideOffset={hanging ? 14 : undefined}
+          className={cn(
+            'w-auto max-w-[calc(100vw-1rem)] p-0',
+            hanging &&
+              'group/picker flex flex-col overflow-visible rounded-none bg-transparent shadow-none',
+          )}
         >
-          <div className="flex flex-col sm:flex-row">
-            {presets && presets.length > 0 && (
-              <div
-                data-slot="date-picker-presets"
-                className="border-border flex flex-row flex-wrap gap-0.5 border-b p-1 sm:w-36 sm:flex-col sm:border-e sm:border-b-0"
-              >
-                {presets.map((preset) => (
-                  <button
-                    key={preset.label}
-                    type="button"
-                    data-slot="date-picker-preset"
-                    onClick={() =>
-                      commit(typeof preset.value === 'function' ? preset.value() : preset.value)
-                    }
-                    className="text-foreground hover:bg-hover focus-visible:bg-hover flex items-center rounded-sm px-2 py-1.5 text-start text-sm transition-colors outline-none"
-                  >
-                    {preset.label}
-                  </button>
-                ))}
-              </div>
-            )}
-            <div className="flex flex-col">
-              {mode === 'range' ? (
-                <Calendar
-                  variant="plain"
-                  {...calendarShared}
-                  mode="range"
-                  value={value && typeof value !== 'string' ? value : null}
-                  onValueChange={commit}
-                />
-              ) : (
-                <Calendar
-                  variant="plain"
-                  {...calendarShared}
-                  mode="single"
-                  value={typeof value === 'string' ? value : null}
-                  onValueChange={commit}
-                />
-              )}
-              {showFooter && (
-                <div
-                  data-slot="date-picker-footer"
-                  className="border-border flex items-center justify-between gap-2 border-t p-2"
-                >
-                  <button
-                    type="button"
-                    data-slot="date-picker-today"
-                    disabled={!todayDate || isDisabled(todayDate)}
-                    onClick={() => {
-                      if (!todayDate) return;
-                      commit(mode === 'range' ? { start: todayDate, end: todayDate } : todayDate);
-                    }}
-                    className={footerButtonClass}
-                  >
-                    {todayLabel}
-                  </button>
-                  <button
-                    type="button"
-                    data-slot="date-picker-clear"
-                    disabled={!value}
-                    onClick={() => setValue(null)}
-                    className={footerButtonClass}
-                  >
-                    {clearLabel}
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
+          {hanging ? <HangingPaper rings={months * RINGS}>{panel}</HangingPaper> : panel}
         </Popover.Content>
       </Popover>
       <FormValue
@@ -401,4 +485,10 @@ const DatePicker = (props: DatePickerProps) => {
 };
 
 export { DatePicker, datePickerTriggerVariants };
-export type { DatePickerPreset, DatePickerProps, DatePickerRangeProps, DatePickerSingleProps };
+export type {
+  DatePickerPreset,
+  DatePickerProps,
+  DatePickerRangeProps,
+  DatePickerSingleProps,
+  DatePickerVariant,
+};

@@ -251,4 +251,24 @@ describe('DatePicker', () => {
     await userEvent.click(trigger());
     await expectNoAxeViolations(document.body);
   });
+
+  it('shows the picked day on the leaf and hangs the calendar, unless plain', async () => {
+    const user = userEvent.setup();
+    const picker = (variant?: 'plain') => (
+      <DatePicker aria-label="Due" locale="en-US" defaultValue="2026-11-09" variant={variant} />
+    );
+    const { unmount } = render(picker());
+    const slot = (name: string) => document.querySelector(`[data-slot="${name}"]`);
+    expect(slot('date-picker-leaf')).toHaveTextContent('9');
+    expect(slot('date-picker-leaf')).toHaveAttribute('aria-hidden', 'true');
+    await user.click(screen.getByRole('button', { name: 'Due' }));
+    expect(slot('date-picker-rings')).not.toBeNull();
+    expect(slot('date-picker-paper')).toContainElement(screen.getAllByRole('grid')[0]!);
+    unmount();
+
+    render(picker('plain'));
+    expect(slot('date-picker-leaf')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Due' }));
+    expect(slot('date-picker-rings')).toBeNull();
+  });
 });

@@ -88,4 +88,18 @@ describe('DatePicker in a real browser', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Next week' }));
     await expect.element(trigger).toHaveTextContent('Nov 16, 2026 - Nov 22, 2026');
   });
+
+  it('hangs the calendar from the field by its rings', async () => {
+    const screen = await render(<Picker position="start-4 top-4" />);
+    const trigger = screen.getByRole('button', { name: 'Delivery date' });
+    await userEvent.click(trigger);
+    const box = (slot: string) =>
+      document.querySelector(`[data-slot="${slot}"]`)!.getBoundingClientRect();
+    await expect.element(screen.getByRole('dialog')).toBeVisible();
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    const field = trigger.element().getBoundingClientRect();
+    expect(box('date-picker-rings').top).toBeLessThan(field.bottom);
+    expect(box('date-picker-paper').top).toBeGreaterThan(field.bottom);
+    expect(box('date-picker-rings').bottom).toBeGreaterThan(box('date-picker-paper').top);
+  });
 });
