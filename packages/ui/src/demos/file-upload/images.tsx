@@ -11,7 +11,7 @@ export function Images() {
         <p className="text-foreground font-medium">Drop images here</p>
         <p className="text-xs">Up to 6 images</p>
       </FileUpload.Dropzone>
-      <FileUpload.List className="grid grid-cols-3 gap-2">
+      <FileUpload.List attached={false} className="grid grid-cols-3 gap-2">
         {(file) => (
           <FileUpload.Item file={file} className="group relative aspect-square p-0">
             <FileUpload.ItemPreview className="size-full rounded-lg [&_svg]:size-8" />
