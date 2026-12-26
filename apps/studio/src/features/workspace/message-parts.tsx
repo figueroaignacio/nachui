@@ -213,7 +213,7 @@ export function UserMessage({ message }: { message: UIMessage }) {
   return (
     <Message align="end">
       <Message.Content className="max-w-[85%]">
-        <Bubble variant="muted">
+        <Bubble variant="muted" align="end">
           <Bubble.Content className="whitespace-pre-wrap">{text}</Bubble.Content>
         </Bubble>
       </Message.Content>

@@ -14,7 +14,7 @@ export function Default() {
     <div {...rootProps} className="flex min-h-40 w-full max-w-lg flex-col gap-3">
       <Message align="end">
         <Message.Content>
-          <Bubble>
+          <Bubble align="end">
             <Bubble.Content>Rename every Card prop from title to heading.</Bubble.Content>
           </Bubble>
         </Message.Content>

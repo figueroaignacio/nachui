@@ -1,33 +1,57 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { cn } from '../lib/cn';
+import { BubbleJoints } from '../lib/bubble-joints';
 import { assignRef } from '../lib/overlay';
 import { mergeSlotProps, type SlotProps } from '../lib/slot';
 
-const bubbleVariants = cva(
-  'relative flex w-fit max-w-full flex-col rounded-md text-sm transition-colors',
-  {
-    variants: {
-      variant: {
-        default: 'bg-primary text-primary-foreground inset-shadow-xs',
-        secondary: 'bg-secondary text-secondary-foreground shadow-xs',
-        muted: 'bg-muted text-foreground shadow-xs',
-        tinted: 'bg-primary/10 text-foreground',
-        outline: 'text-foreground bg-card shadow-sm',
-        ghost: 'text-foreground bg-transparent',
-        destructive: 'bg-destructive-surface text-destructive-text',
-      },
-      align: {
-        start: 'self-start',
-        end: 'self-end',
-      },
+const bubbleVariants = cva('relative flex w-fit max-w-full flex-col text-sm transition-colors', {
+  variants: {
+    shape: {
+      melt: 'rounded-[17px]',
+      plain: 'rounded-md',
     },
-    defaultVariants: {
-      variant: 'default',
-      align: 'start',
+    variant: {
+      default: 'bg-primary text-primary-foreground',
+      secondary: 'bg-secondary text-secondary-foreground',
+      muted: 'bg-muted text-foreground',
+      tinted: 'bg-primary/10 text-foreground',
+      outline: 'text-foreground bg-card',
+      ghost: 'text-foreground bg-transparent',
+      destructive: 'bg-destructive-surface text-destructive-text',
+    },
+    align: {
+      start: 'self-start',
+      end: 'self-end',
     },
   },
-);
+  compoundVariants: [
+    {
+      shape: 'melt',
+      variant: ['default', 'secondary', 'muted', 'outline', 'destructive'],
+      className:
+        "[filter:var(--bubble-outline)] [--bubble-outline:drop-shadow(0_0_0.6px_color-mix(in_oklab,var(--foreground)_34%,transparent))_drop-shadow(0_1px_1px_rgb(0_0_0/0.06))] before:pointer-events-none before:absolute before:-top-[17px] before:-z-1 before:h-[34px] before:w-(--joint-width) before:bg-inherit before:[clip-path:var(--joint,inset(50%))] after:absolute after:bottom-0 after:h-4 after:w-3.5 after:bg-inherit after:[clip-path:path('M6_0C6_7_4_12_0_15C5_17_11_15_14_12V0Z')] in-[[data-slot=bubble-group][data-shape=melt]]:[filter:none] in-[[data-slot=bubble-group][data-shape=melt]]:not-last:after:hidden",
+    },
+    {
+      shape: 'melt',
+      align: 'start',
+      className: 'before:start-0 after:-start-1.5 rtl:after:-scale-x-100',
+    },
+    {
+      shape: 'melt',
+      align: 'end',
+      className: 'before:end-0 after:-end-1.5 after:-scale-x-100 rtl:after:scale-x-100',
+    },
+    { shape: 'plain', variant: 'default', className: 'inset-shadow-xs' },
+    { shape: 'plain', variant: ['secondary', 'muted'], className: 'shadow-xs' },
+    { shape: 'plain', variant: 'outline', className: 'shadow-sm' },
+  ],
+  defaultVariants: {
+    shape: 'melt',
+    variant: 'default',
+    align: 'start',
+  },
+});
 
 const bubbleReactionsVariants = cva(
   'bg-card absolute z-10 flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-xs leading-none shadow-sm select-none',
@@ -49,14 +73,19 @@ const bubbleReactionsVariants = cva(
   },
 );
 
-const bubbleGroupVariants = cva('flex w-full flex-col gap-1', {
+const bubbleGroupVariants = cva('flex w-full flex-col', {
   variants: {
+    shape: {
+      melt: 'relative isolate not-has-data-[variant=ghost]:not-has-data-[variant=tinted]:[filter:drop-shadow(0_0_0.6px_color-mix(in_oklab,var(--foreground)_34%,transparent))_drop-shadow(0_1px_1px_rgb(0_0_0/0.06))]',
+      plain: 'gap-1',
+    },
     align: {
       start: 'items-start',
       end: 'items-end',
     },
   },
   defaultVariants: {
+    shape: 'melt',
     align: 'start',
   },
 });
@@ -73,12 +102,22 @@ interface BubbleReactionsProps
 interface BubbleGroupProps
   extends React.ComponentProps<'div'>, VariantProps<typeof bubbleGroupVariants> {}
 
-const BubbleRoot = ({ className, variant, align, ref, ...props }: BubbleProps) => {
+const BubbleRoot = ({
+  className,
+  shape = 'melt',
+  variant = 'default',
+  align = 'start',
+  ref,
+  ...props
+}: BubbleProps) => {
   return (
     <div
       data-slot="bubble"
+      data-shape={shape}
+      data-variant={variant}
+      data-align={align}
       ref={ref}
-      className={cn(bubbleVariants({ variant, align }), className)}
+      className={cn(bubbleVariants({ shape, variant, align }), className)}
       {...props}
     />
   );
@@ -131,14 +170,25 @@ const BubbleReactions = ({ className, side, align, ref, ...props }: BubbleReacti
   );
 };
 
-const BubbleGroup = ({ className, align, ref, ...props }: BubbleGroupProps) => {
+const BubbleGroup = ({
+  className,
+  shape = 'melt',
+  align,
+  children,
+  ref,
+  ...props
+}: BubbleGroupProps) => {
   return (
     <div
       data-slot="bubble-group"
+      data-shape={shape}
       ref={ref}
-      className={cn(bubbleGroupVariants({ align }), className)}
+      className={cn(bubbleGroupVariants({ shape, align }), className)}
       {...props}
-    />
+    >
+      {shape === 'melt' ? <BubbleJoints /> : null}
+      {children}
+    </div>
   );
 };
 
