@@ -130,7 +130,7 @@ export function DocActions({
       >
         <span>{isCopied ? t('copyMarkdown.copied') : t('copyMarkdown.label')}</span>
       </Button>
-      <DropdownMenu>
+      <DropdownMenu variant="plain">
         <DropdownMenu.Trigger asChild>
           <Button
             variant="outline"

@@ -188,7 +188,8 @@ describe('DropdownMenu reworked behavior', () => {
 
     const menu = screen.getByRole('menu');
     expect(container).not.toContainElement(menu);
-    expect(menu).toHaveClass('max-h-(--available-height)', 'overflow-y-auto', 'z-500');
+    expect(menu).toHaveClass('max-h-(--available-height)', 'z-500');
+    expect(menu.querySelector('[data-slot="dropdown-menu-panel"]')).toHaveClass('overflow-y-auto');
     expect(menu.style.position).toBe('fixed');
   });
 
@@ -317,5 +318,30 @@ describe('DropdownMenu checkable items', () => {
     render(<Columns />);
     await user.click(screen.getByRole('button', { name: 'View' }));
     await expectNoAxeViolations(await screen.findByRole('menu'));
+  });
+
+  it('joins the trigger while open, and floats apart when plain', async () => {
+    const user = userEvent.setup();
+    const menu = (variant?: 'plain') => (
+      <DropdownMenu variant={variant}>
+        <DropdownMenu.Trigger>File</DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Item>Rename</DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu>
+    );
+    const { unmount } = render(menu());
+    const trigger = () => screen.getByRole('button', { name: 'File' });
+    const panel = () => document.querySelector('[data-slot="dropdown-menu-panel"]');
+    expect(trigger()).not.toHaveAttribute('data-joined');
+    await user.click(trigger());
+    expect(trigger()).toHaveAttribute('data-joined', 'bottom');
+    expect(panel()).toHaveTextContent('Rename');
+    unmount();
+
+    render(menu('plain'));
+    await user.click(trigger());
+    expect(trigger()).not.toHaveAttribute('data-joined');
+    expect(panel()).toBeNull();
   });
 });

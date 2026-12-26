@@ -35,7 +35,7 @@ export function DropdownForActions() {
         <p className="truncate text-sm font-medium">acme-web</p>
         <p className="text-muted-foreground truncate text-xs">{t.meta}</p>
       </div>
-      <DropdownMenu>
+      <DropdownMenu variant="plain">
         <DropdownMenu.Trigger asChild>
           <Button variant="ghost" size="icon" aria-label={t.trigger}>
             <MoreHorizontalIcon size={18} aria-hidden="true" />

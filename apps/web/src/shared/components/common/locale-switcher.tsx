@@ -32,7 +32,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
   const localeName = (code: string) => LOCALE_NAMES[code] ?? code.toUpperCase();
 
   return (
-    <DropdownMenu>
+    <DropdownMenu variant="plain">
       <DropdownMenu.Trigger asChild>
         <Button
           variant="ghost"

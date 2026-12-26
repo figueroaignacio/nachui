@@ -1,6 +1,12 @@
 'use client';
 
-import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 'motion/react';
+import {
+  AnimatePresence,
+  type HTMLMotionProps,
+  motion,
+  useReducedMotion,
+  type Variants,
+} from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
 import { useTypeahead } from '../lib/collection';
@@ -87,7 +93,14 @@ function DotIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   );
 }
 
+type DropdownMenuVariant = 'joined' | 'plain';
+
+type SeamSide = 'top' | 'bottom';
+
 interface DropdownContextValue {
+  variant: DropdownMenuVariant;
+  seam: SeamSide;
+  setSeam: (side: SeamSide) => void;
   isOpen: boolean;
   toggleMenu: () => void;
   closeMenu: (options?: { restoreFocus?: boolean }) => void;
@@ -100,6 +113,7 @@ interface DropdownContextValue {
 }
 
 interface DropdownMenuProps extends React.ComponentProps<'div'> {
+  variant?: DropdownMenuVariant;
   defaultOpen?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -141,6 +155,64 @@ type DropdownMenuSeparatorProps = React.ComponentProps<'div'>;
 
 const ICON_STYLE = { willChange: 'transform' } as const;
 
+const SHOULDER = 14;
+const BLEED = 40;
+
+const EDGE =
+  '[--menu-edge:color-mix(in_oklab,var(--foreground)_18%,var(--popover))] [filter:drop-shadow(0_0_0.6px_var(--menu-edge))_drop-shadow(0_0_0.6px_var(--menu-edge))_drop-shadow(0_2px_3px_rgb(0_0_0/0.08))]';
+
+const JOINED_TRIGGER = cn(
+  'data-joined:bg-popover! data-joined:bg-none! data-joined:text-popover-foreground! data-joined:translate-none data-joined:shadow-none data-joined:transition-none',
+  'data-[joined=bottom]:rounded-b-none data-[joined=top]:rounded-t-none',
+  'data-joined:[--menu-edge:color-mix(in_oklab,var(--foreground)_18%,var(--popover))] data-joined:[filter:drop-shadow(0_0_0.6px_var(--menu-edge))_drop-shadow(0_0_0.6px_var(--menu-edge))]',
+);
+
+const open = `inset(-${BLEED}px)`;
+
+const grow = (folded: string): Variants => ({
+  hidden: { opacity: 1, clipPath: folded },
+  visible: { opacity: 1, clipPath: open, transition: { duration: 0.24, ease: [0.2, 0.9, 0.3, 1] } },
+  exit: { opacity: 0, clipPath: open, transition: { duration: 0.1 } },
+});
+
+const growVariants: Record<SeamSide, Variants> = {
+  bottom: grow(`inset(-${BLEED}px -${BLEED}px 260px -${BLEED}px)`),
+  top: grow(`inset(260px -${BLEED}px -${BLEED}px -${BLEED}px)`),
+};
+
+function joinShape(side: SeamSide, neck: number, anchorWidth: number, width: number) {
+  const before = Math.min(SHOULDER, Math.max(0, neck) / 2);
+  const after = Math.min(SHOULDER, Math.max(0, width - neck - anchorWidth) / 2);
+  const end = neck + anchorWidth;
+  const seam = side === 'bottom' ? '0px' : '100%';
+  const away = side === 'bottom' ? `-${BLEED}px` : `calc(100% + ${BLEED}px)`;
+  const far = side === 'bottom' ? `calc(100% + ${BLEED}px)` : `-${BLEED}px`;
+  const right = `calc(100% + ${BLEED}px)`;
+  const near = side === 'bottom' ? 'Top' : 'Bottom';
+  const centre = side === 'bottom' ? '0%' : '100%';
+  const curve = (size: number, left: number, x: string): React.CSSProperties => ({
+    width: size,
+    height: size,
+    left,
+    [side === 'bottom' ? 'bottom' : 'top']: 'calc(100% - 1px)',
+    background: `radial-gradient(circle at ${x} ${centre}, transparent ${size - 0.5}px, var(--popover) ${size}px)`,
+  });
+
+  return {
+    clip: {
+      clipPath: `polygon(-${BLEED}px ${away}, ${neck}px ${away}, ${neck}px ${seam}, ${end}px ${seam}, ${end}px ${away}, ${right} ${away}, ${right} ${far}, -${BLEED}px ${far})`,
+    } as React.CSSProperties,
+    corners: {
+      [`border${near}LeftRadius`]: before,
+      [`border${near}RightRadius`]: after,
+    } as React.CSSProperties,
+    shoulders: [
+      { key: 'before', size: before, style: curve(before, neck - before, '0%') },
+      { key: 'after', size: after, style: curve(after, end, '100%') },
+    ].filter((shoulder) => shoulder.size > 1),
+  };
+}
+
 const DropdownContext = React.createContext<DropdownContextValue | null>(null);
 
 const useDropdownContext = (): DropdownContextValue => {
@@ -150,6 +222,7 @@ const useDropdownContext = (): DropdownContextValue => {
 };
 
 const DropdownMenuRoot = ({
+  variant = 'joined',
   children,
   className,
   defaultOpen = false,
@@ -165,6 +238,7 @@ const DropdownMenuRoot = ({
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const contentRef = React.useRef<HTMLDivElement>(null);
   const initialFocusRef = React.useRef<MenuEdge>('first');
+  const [seam, setSeam] = React.useState<SeamSide>('bottom');
 
   const openMenu = React.useCallback(
     (focus: MenuEdge = 'first') => {
@@ -196,6 +270,9 @@ const DropdownMenuRoot = ({
 
   const contextValue = React.useMemo(
     () => ({
+      variant,
+      seam,
+      setSeam,
       isOpen,
       openMenu,
       closeMenu,
@@ -206,13 +283,14 @@ const DropdownMenuRoot = ({
       triggerId,
       contentId,
     }),
-    [isOpen, openMenu, closeMenu, toggleMenu, triggerId, contentId],
+    [variant, seam, isOpen, openMenu, closeMenu, toggleMenu, triggerId, contentId],
   );
 
   return (
     <DropdownContext value={contextValue}>
       <div
         data-slot="dropdown-menu"
+        data-variant={variant}
         className={cn('relative inline-block text-start', className)}
         {...props}
       >
@@ -231,7 +309,9 @@ const DropdownMenuTrigger = ({
   ref,
   ...props
 }: DropdownMenuTriggerProps) => {
-  const { isOpen, toggleMenu, openMenu, triggerRef, triggerId, contentId } = useDropdownContext();
+  const { variant, seam, isOpen, toggleMenu, openMenu, triggerRef, triggerId, contentId } =
+    useDropdownContext();
+  const joined = variant === 'joined';
   const shouldReduceMotion = useReducedMotion();
   const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const setTrigger = useComposedRef<HTMLButtonElement>(triggerRef, ref);
@@ -251,12 +331,16 @@ const DropdownMenuTrigger = ({
     'aria-expanded': isOpen,
     'aria-haspopup': 'menu' as const,
     'aria-controls': isOpen ? contentId : undefined,
+    'data-joined': joined && isOpen ? seam : undefined,
     id: triggerId,
   };
 
   if (slot) {
     return React.cloneElement(slot, {
-      ...mergeSlotProps({ ...props, ...handlers, className }, slot.props),
+      ...mergeSlotProps(
+        { ...props, ...handlers, className: cn(joined && JOINED_TRIGGER, className) },
+        slot.props,
+      ),
       ...a11y,
       ref: setSlot,
     });
@@ -267,13 +351,14 @@ const DropdownMenuTrigger = ({
       data-slot="dropdown-menu-trigger"
       ref={setTrigger}
       type="button"
-      whileTap={!shouldReduceMotion ? tap : undefined}
+      whileTap={!shouldReduceMotion && !joined ? tap : undefined}
       transition={springs.snappy}
       className={cn(
         'inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium',
         'text-foreground',
         'hover:bg-hover transition-colors',
         'ring-offset-background focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
+        joined && JOINED_TRIGGER,
         className,
       )}
       {...props}
@@ -304,21 +389,49 @@ const DropdownMenuContent = ({
   ref,
   ...props
 }: DropdownMenuContentProps) => {
-  const { isOpen, closeMenu, contentId, triggerId, triggerRef, contentRef, initialFocusRef } =
-    useDropdownContext();
+  const {
+    variant,
+    setSeam,
+    isOpen,
+    closeMenu,
+    contentId,
+    triggerId,
+    triggerRef,
+    contentRef,
+    initialFocusRef,
+  } = useDropdownContext();
+  const joined = variant === 'joined';
   const setContent = useComposedRef<HTMLDivElement>(contentRef, ref);
   const layer = useLayer(isOpen, false, contentRef);
   const typeahead = useTypeahead();
   const shouldReduceMotion = useReducedMotion();
-  const { style: floatingStyle, side } = useFloating({
+  const {
+    style: floatingStyle,
+    side,
+    anchorLeft,
+    anchorWidth = 0,
+    floatingWidth,
+  } = useFloating({
     open: isOpen,
     anchorRef: triggerRef,
     floatingRef: contentRef,
     side: 'bottom',
     align,
-    sideOffset,
+    sideOffset: joined ? 0 : sideOffset,
   });
   const verticalSide = side === 'top' ? 'top' : 'bottom';
+  const shape = joined
+    ? joinShape(
+        verticalSide,
+        anchorLeft - Number(floatingStyle.left ?? 0),
+        anchorWidth,
+        floatingWidth,
+      )
+    : null;
+
+  React.useLayoutEffect(() => {
+    if (isOpen) setSeam(verticalSide);
+  }, [isOpen, setSeam, verticalSide]);
 
   const closeWithoutFocus = React.useCallback(
     () => closeMenu({ restoreFocus: false }),
@@ -363,7 +476,14 @@ const DropdownMenuContent = ({
             tabIndex={-1}
             aria-labelledby={triggerId}
             onKeyDownCapture={handleKeyDown}
-            variants={shouldReduceMotion ? reveal : floatingVariants[verticalSide]}
+            data-side={verticalSide}
+            variants={
+              shouldReduceMotion
+                ? reveal
+                : joined
+                  ? growVariants[verticalSide]
+                  : floatingVariants[verticalSide]
+            }
             initial="hidden"
             animate="visible"
             exit="exit"
@@ -373,10 +493,43 @@ const DropdownMenuContent = ({
               ...(isOpen ? null : { visibility: undefined }),
               ...MENU_STYLE,
             }}
-            className={cn(MENU_CONTENT, menuOrigin[verticalSide][align], className)}
+            className={cn(
+              shape
+                ? 'text-popover-foreground z-500 flex max-h-(--available-height) min-w-[max(12rem,var(--anchor-width))] flex-col outline-none'
+                : cn(MENU_CONTENT, menuOrigin[verticalSide][align]),
+              className,
+            )}
             {...props}
           >
-            <div className="flex flex-col gap-0.5 p-1">{children}</div>
+            {shape ? (
+              <div
+                className={cn(
+                  'relative flex min-h-0 flex-col',
+                  verticalSide === 'bottom' ? '-mt-px' : '-mb-px',
+                  EDGE,
+                )}
+                style={shape.clip}
+              >
+                {shape.shoulders.map((shoulder) => (
+                  <span
+                    key={shoulder.key}
+                    aria-hidden="true"
+                    data-slot="dropdown-menu-shoulder"
+                    className="absolute"
+                    style={shoulder.style}
+                  />
+                ))}
+                <div
+                  data-slot="dropdown-menu-panel"
+                  style={shape.corners}
+                  className="bg-popover min-h-0 overflow-y-auto overscroll-contain rounded-xl"
+                >
+                  <div className="flex flex-col gap-0.5 p-1.5">{children}</div>
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-0.5 p-1">{children}</div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
@@ -532,4 +685,5 @@ export type {
   DropdownMenuProps,
   DropdownMenuSeparatorProps,
   DropdownMenuTriggerProps,
+  DropdownMenuVariant,
 };
