@@ -115,7 +115,7 @@ describe('ScrollArea edge hints', () => {
 
   it('fades only the edge that has more content', async () => {
     const { container } = render(
-      <ScrollArea>
+      <ScrollArea variant="plain">
         <p>Content</p>
       </ScrollArea>,
     );
@@ -139,11 +139,38 @@ describe('ScrollArea edge hints', () => {
 
   it('can turn the fade off', () => {
     const { container } = render(
-      <ScrollArea fade={false}>
+      <ScrollArea variant="plain" fade={false}>
         <p>Content</p>
       </ScrollArea>,
     );
     const viewport = container.querySelector<HTMLElement>('[data-slot="scroll-area-viewport"]')!;
     expect(viewport.style.getPropertyValue('--scroll-fade-end')).toBe('');
+  });
+
+  it('rolls up the side that hides more content', async () => {
+    const { container, rerender } = render(
+      <ScrollArea>
+        <p>Content</p>
+      </ScrollArea>,
+    );
+    const viewport = container.querySelector<HTMLElement>('[data-slot="scroll-area-viewport"]')!;
+    const roll = (edge: string) =>
+      container.querySelector<HTMLElement>(`[data-slot="scroll-area-roll"][data-edge="${edge}"]`)!;
+    overflowing(viewport, 0);
+    await act(async () => {
+      fireEvent.scroll(viewport);
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    });
+    expect(roll('start').style.opacity).toBe('0');
+    expect(roll('end').style.opacity).toBe('1');
+    expect(roll('end').style.getPropertyValue('--roll')).not.toBe('0.0px');
+    expect(viewport.style.mask).toBe('');
+
+    rerender(
+      <ScrollArea variant="plain">
+        <p>Content</p>
+      </ScrollArea>,
+    );
+    expect(roll('start')).toBeNull();
   });
 });

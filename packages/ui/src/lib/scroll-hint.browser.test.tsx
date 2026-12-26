@@ -40,7 +40,7 @@ describe('scroll hints', () => {
 
   it('shows no hint when the content fits', async () => {
     await render(
-      <ScrollArea style={{ height: 200 }}>
+      <ScrollArea variant="plain" style={{ height: 200 }}>
         <p>Short</p>
       </ScrollArea>,
     );

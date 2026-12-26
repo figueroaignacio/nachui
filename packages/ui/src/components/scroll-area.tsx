@@ -8,6 +8,7 @@ import { useComposedRef } from '../lib/slot';
 
 type ScrollAreaType = 'auto' | 'always' | 'hover' | 'scroll';
 type ScrollAreaOrientation = 'vertical' | 'horizontal' | 'both';
+type ScrollAreaVariant = 'roll' | 'plain';
 type ScrollBarOrientation = 'vertical' | 'horizontal';
 
 interface ScrollAreaContextValue {
@@ -34,7 +35,94 @@ interface ScrollAreaProps extends React.ComponentProps<'div'> {
   viewportClassName?: string;
   label?: string;
   fade?: boolean;
+  variant?: ScrollAreaVariant;
 }
+
+const ROLL_MAX = 20;
+const ROLL_RATIO = 0.07;
+const ROLL_FULL_AT = 30;
+
+function setRoll(roll: HTMLElement | null, hidden: number) {
+  if (!roll) return;
+  const left = Math.max(0, hidden);
+  roll.style.setProperty('--roll', `${Math.min(ROLL_MAX, left * ROLL_RATIO).toFixed(1)}px`);
+  roll.style.opacity = Math.min(1, left / ROLL_FULL_AT).toFixed(2);
+}
+
+const ROLL_PAPER =
+  'pointer-events-none absolute z-10 rounded-full opacity-0 [--roll-dark:color-mix(in_oklab,var(--foreground)_20%,var(--card))] [--roll-dim:color-mix(in_oklab,var(--foreground)_10%,var(--card))] shadow-[0_0_0_1px_color-mix(in_oklab,var(--foreground)_18%,var(--card)),0_2px_6px_rgb(40_34_20/0.16)] dark:shadow-[0_0_0_1px_color-mix(in_oklab,var(--foreground)_22%,var(--card)),0_2px_6px_rgb(0_0_0/0.5)]';
+
+const ROLL_AXIS = {
+  y: 'inset-x-[-7px] h-(--roll) bg-[linear-gradient(var(--roll-dim),var(--card)_40%,var(--roll-dark))]',
+  x: 'inset-y-[-7px] w-(--roll) bg-[linear-gradient(90deg,var(--roll-dim),var(--card)_40%,var(--roll-dark))]',
+};
+
+const ROLL_SIDE = {
+  y: { start: '-top-1.5', end: '-bottom-1.5' },
+  x: { start: '-start-1.5', end: '-end-1.5' },
+};
+
+interface ScrollAreaRollsProps {
+  axis: 'x' | 'y';
+  viewportRef: React.RefObject<HTMLDivElement | null>;
+}
+
+const ScrollAreaRolls = ({ axis, viewportRef }: ScrollAreaRollsProps) => {
+  const startRef = React.useRef<HTMLSpanElement>(null);
+  const endRef = React.useRef<HTMLSpanElement>(null);
+
+  React.useLayoutEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const vertical = axis === 'y';
+      const range = vertical
+        ? viewport.scrollHeight - viewport.clientHeight
+        : viewport.scrollWidth - viewport.clientWidth;
+      const position = Math.abs(vertical ? viewport.scrollTop : viewport.scrollLeft);
+      setRoll(startRef.current, range > 1 ? position : 0);
+      setRoll(endRef.current, range > 1 ? range - position : 0);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    viewport.addEventListener('scroll', schedule, { passive: true });
+    const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
+    resize?.observe(viewport);
+    for (const child of Array.from(viewport.children)) resize?.observe(child);
+    const mutation =
+      typeof MutationObserver === 'undefined' ? null : new MutationObserver(schedule);
+    mutation?.observe(viewport, { childList: true, subtree: true, characterData: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      viewport.removeEventListener('scroll', schedule);
+      resize?.disconnect();
+      mutation?.disconnect();
+    };
+  }, [axis, viewportRef]);
+
+  return (
+    <>
+      <span
+        ref={startRef}
+        aria-hidden="true"
+        data-slot="scroll-area-roll"
+        data-edge="start"
+        className={cn(ROLL_PAPER, ROLL_AXIS[axis], ROLL_SIDE[axis].start)}
+      />
+      <span
+        ref={endRef}
+        aria-hidden="true"
+        data-slot="scroll-area-roll"
+        data-edge="end"
+        className={cn(ROLL_PAPER, ROLL_AXIS[axis], ROLL_SIDE[axis].end)}
+      />
+    </>
+  );
+};
 
 const MIN_THUMB_SIZE = 18;
 
@@ -46,6 +134,7 @@ const ScrollAreaRoot = ({
   viewportClassName,
   label,
   fade = true,
+  variant = 'roll',
   className,
   children,
   onPointerEnter,
@@ -95,8 +184,9 @@ const ScrollAreaRoot = ({
       <div
         ref={ref}
         data-slot="scroll-area"
+        data-variant={variant}
         data-orientation={orientation}
-        className={cn('relative overflow-hidden', className)}
+        className={cn('relative', variant === 'plain' && 'overflow-hidden', className)}
         onPointerEnter={(event) => {
           onPointerEnter?.(event);
           setHovering(true);
@@ -115,7 +205,7 @@ const ScrollAreaRoot = ({
           aria-label={label}
           onScroll={handleScroll}
           style={
-            fade && orientation !== 'both'
+            fade && variant === 'plain' && orientation !== 'both'
               ? scrollFadeStyle(fadeAxis, scrollEdges.edges, scrollEdges.dir)
               : undefined
           }
@@ -128,6 +218,7 @@ const ScrollAreaRoot = ({
         >
           {children}
         </div>
+        {variant === 'roll' && <ScrollAreaRolls axis={fadeAxis} viewportRef={viewportRef} />}
         {showVertical && <ScrollAreaBar orientation="vertical" />}
         {showHorizontal && <ScrollAreaBar orientation="horizontal" />}
       </div>
@@ -348,4 +439,10 @@ const ScrollArea = Object.assign(ScrollAreaRoot, {
 });
 
 export { ScrollArea, useScrollAreaContext };
-export type { ScrollAreaProps, ScrollAreaBarProps, ScrollAreaType, ScrollAreaOrientation };
+export type {
+  ScrollAreaProps,
+  ScrollAreaBarProps,
+  ScrollAreaType,
+  ScrollAreaOrientation,
+  ScrollAreaVariant,
+};

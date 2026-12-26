@@ -23,7 +23,7 @@ export function Both() {
       className="bg-card h-56 w-full max-w-lg rounded-lg shadow-sm"
     >
       <table className="w-max min-w-full text-left text-sm">
-        <thead className="bg-muted/60 text-muted-foreground sticky top-0 text-xs">
+        <thead className="bg-muted text-muted-foreground sticky top-0 text-xs">
           <tr>
             {columns.map((column) => (
               <th key={column} className="px-3 py-2 font-medium whitespace-nowrap">
