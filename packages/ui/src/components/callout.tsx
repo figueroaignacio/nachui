@@ -93,24 +93,48 @@ function InfoIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   );
 }
 
-const calloutVariants = cva(
-  'group/callout flex w-full items-start gap-3 rounded-md p-3.5 text-sm',
-  {
-    variants: {
-      variant: {
-        default: 'bg-surface-muted text-card-foreground shadow-xs',
-        info: 'bg-info-surface text-info-text',
-        warning: 'bg-warning-surface text-warning-text',
-        destructive: 'bg-destructive-surface text-destructive-text',
-        danger: 'bg-destructive-surface text-destructive-text',
-        success: 'bg-success-surface text-success-text',
-      },
+function LightbulbIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M12 4a6 6 0 0 0-3 11.2V17h6v-1.8A6 6 0 0 0 12 4Z" />
+      <path d="M10 20h4" />
+    </svg>
+  );
+}
+
+const calloutVariants = cva('group/callout flex w-full items-start gap-3 text-sm', {
+  variants: {
+    variant: {
+      default: 'bg-surface-muted text-card-foreground shadow-xs',
+      info: 'bg-info-surface text-info-text',
+      warning: 'bg-warning-surface text-warning-text',
+      destructive: 'bg-destructive-surface text-destructive-text',
+      danger: 'bg-destructive-surface text-destructive-text',
+      success: 'bg-success-surface text-success-text',
     },
-    defaultVariants: {
-      variant: 'default',
+    shape: {
+      bookmark:
+        'relative mt-1.5 min-h-14 rounded-lg bg-card py-3.5 ps-15 pe-4 text-card-foreground shadow-sm',
+      plain: 'rounded-md p-3.5',
     },
   },
-);
+  defaultVariants: {
+    variant: 'default',
+    shape: 'bookmark',
+  },
+});
 
 type CalloutProps = React.ComponentProps<'div'> &
   VariantProps<typeof calloutVariants> & {
@@ -119,6 +143,15 @@ type CalloutProps = React.ComponentProps<'div'> &
   };
 
 type CalloutVariant = NonNullable<CalloutProps['variant']>;
+
+const RIBBON: Record<CalloutVariant, string> = {
+  default: 'bg-primary text-primary-foreground',
+  info: 'bg-info text-info-foreground',
+  warning: 'bg-warning text-warning-foreground',
+  destructive: 'bg-destructive text-destructive-foreground',
+  danger: 'bg-destructive text-destructive-foreground',
+  success: 'bg-success text-success-foreground',
+};
 
 const getDefaultIcon = (variant: CalloutVariant) => {
   switch (variant) {
@@ -143,6 +176,7 @@ type DivWithRefProps = React.ComponentProps<'div'> & {
 const CalloutRoot = ({
   className,
   variant = 'default',
+  shape = 'bookmark',
   icon,
   children,
   ref,
@@ -150,7 +184,9 @@ const CalloutRoot = ({
 }: CalloutProps) => {
   const resolvedVariant: CalloutVariant = variant ?? 'default';
   const role = 'note';
-  const resolvedIcon = icon ?? getDefaultIcon(resolvedVariant);
+  const bookmark = shape !== 'plain';
+  const resolvedIcon =
+    icon ?? getDefaultIcon(resolvedVariant) ?? (bookmark ? <LightbulbIcon size={18} /> : null);
 
   return (
     <div
@@ -158,10 +194,33 @@ const CalloutRoot = ({
       ref={ref}
       role={role}
       data-variant={resolvedVariant}
-      className={cn(calloutVariants({ variant: resolvedVariant }), className)}
+      data-shape={bookmark ? 'bookmark' : 'plain'}
+      className={cn(calloutVariants({ variant: resolvedVariant, shape }), className)}
       {...props}
     >
-      {resolvedIcon && (
+      {bookmark && (
+        <div
+          aria-hidden="true"
+          data-slot="callout-ribbon"
+          className="absolute start-4.5 -top-1.5 select-none"
+        >
+          <span
+            className={cn(
+              'absolute start-full top-0 size-1.5 brightness-65 [clip-path:polygon(0_0,100%_100%,0_100%)] rtl:-scale-x-100',
+              RIBBON[resolvedVariant],
+            )}
+          />
+          <span
+            className={cn(
+              'flex h-11.5 w-7 justify-center pt-3 [clip-path:polygon(0_0,100%_0,100%_100%,50%_calc(100%-8px),0_100%)] [&_svg]:size-4',
+              RIBBON[resolvedVariant],
+            )}
+          >
+            {resolvedIcon}
+          </span>
+        </div>
+      )}
+      {!bookmark && resolvedIcon && (
         <div aria-hidden="true" className="mt-0.5 shrink-0 text-base select-none">
           {resolvedIcon}
         </div>
@@ -186,7 +245,7 @@ const CalloutContent = ({ className, ref, ...props }: DivWithRefProps) => (
     data-slot="callout-content"
     ref={ref}
     className={cn(
-      'group-data-[variant=default]/callout:text-muted-foreground [&_p]:leading-relaxed',
+      'group-data-[shape=bookmark]/callout:text-muted-foreground group-data-[variant=default]/callout:text-muted-foreground [&_p]:leading-relaxed',
       className,
     )}
     {...props}
