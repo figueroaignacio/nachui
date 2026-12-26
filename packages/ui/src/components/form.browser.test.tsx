@@ -104,7 +104,7 @@ describe('Form in a real browser', () => {
     const summary = screen.getByRole('alert', { name: 'Check these fields' });
     await expect.element(summary).toBeVisible();
 
-    await userEvent.click(summary.getByRole('link', { name: 'Pick a plan.' }));
+    await userEvent.click(summary.getByRole('link', { name: 'Plan' }));
     await expect.element(screen.getByRole('combobox', { name: 'Plan' })).toHaveFocus();
 
     summary.element().scrollIntoView();
@@ -143,4 +143,42 @@ describe('Form in a real browser', () => {
     await expect.element(screen.getByRole('status')).toHaveTextContent('Created');
     await expect.element(screen.getByRole('alert')).not.toBeInTheDocument();
   });
+
+  for (const dir of ['ltr', 'rtl'] as const) {
+    it(`sticks a flag out of the sheet, but never out of a scroller (${dir})`, async () => {
+      const form = (name: string) => (
+        <Form aria-label={name}>
+          <Form.Field name="city">
+            <Field.Label>City</Field.Label>
+            <Field.Control>
+              <Input required />
+            </Field.Control>
+          </Form.Field>
+          <Form.Submit>{`Send ${name}`}</Form.Submit>
+        </Form>
+      );
+      const screen = await render(
+        <div dir={dir}>
+          <div style={{ width: 300, padding: 30 }}>{form('free')}</div>
+          <div data-testid="scroller" style={{ width: 300, overflow: 'auto' }}>
+            {form('tight')}
+          </div>
+        </div>,
+      );
+      const overhang = (name: string) => {
+        const sheet = screen.getByRole('form', { name }).element();
+        const flag = sheet.querySelector<HTMLElement>('[data-slot="form-flag"]');
+        if (!flag) return -1;
+        const a = flag.getBoundingClientRect();
+        const b = sheet.getBoundingClientRect();
+        return dir === 'ltr' ? a.right - b.right : b.left - a.left;
+      };
+      await userEvent.click(screen.getByRole('button', { name: 'Send free' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Send tight' }));
+      await expect.poll(() => overhang('free')).toBeCloseTo(14, 0);
+      await expect.poll(() => overhang('tight')).toBeCloseTo(0, 0);
+      const scroller = screen.getByTestId('scroller').element();
+      expect(scroller.scrollWidth).toBe(scroller.clientWidth);
+    });
+  }
 });

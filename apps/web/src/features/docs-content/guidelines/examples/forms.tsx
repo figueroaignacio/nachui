@@ -57,7 +57,7 @@ export function FormWithSummary() {
       schema={schema}
       onSubmit={(data) => setCreated(data.name)}
       onReset={() => setCreated(null)}
-      className="bg-card w-full max-w-sm gap-5 rounded-lg p-5 shadow-sm"
+      className="w-full max-w-sm gap-5"
     >
       <Form.ErrorSummary title={t.summary} />
       <Form.Field name="name">

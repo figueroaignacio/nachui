@@ -32,11 +32,7 @@ export function ServerErrors() {
   const [state, formAction] = React.useActionState(createAccount, initialState);
 
   return (
-    <Form
-      action={formAction}
-      errors={state.errors}
-      className="bg-card w-full max-w-sm gap-5 rounded-lg p-6 shadow-sm"
-    >
+    <Form action={formAction} errors={state.errors} className="w-full max-w-sm gap-5">
       <Form.ErrorSummary title="We could not create your account" />
       <Form.Field name="email">
         <Field.Label>Work email</Field.Label>

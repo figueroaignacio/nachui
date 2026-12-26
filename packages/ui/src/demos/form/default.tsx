@@ -28,11 +28,7 @@ export function Default() {
   const [account, setAccount] = React.useState<Signup | null>(null);
 
   return (
-    <Form
-      schema={schema}
-      onSubmit={(data) => setAccount(data)}
-      className="bg-card w-full max-w-sm gap-5 rounded-lg p-6 shadow-sm"
-    >
+    <Form schema={schema} onSubmit={(data) => setAccount(data)} className="w-full max-w-sm gap-5">
       <Form.ErrorSummary title="Check these fields" />
       <Form.Field name="name">
         <Field.Label>Full name</Field.Label>
