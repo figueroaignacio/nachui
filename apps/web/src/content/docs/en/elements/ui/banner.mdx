@@ -40,6 +40,12 @@ Banner
 └── Banner.Action
 ```
 
+## Shape
+
+An awning that hangs from the edge above it, and rolls up when you dismiss it. Put it at the top of the page or of a panel, with no space above. On narrow screens the action moves below the text.
+
+For a rounded rectangle in the middle of the content, pass `shape="plain"`.
+
 ## Examples
 
 ### Info
@@ -62,6 +68,12 @@ Banner
 
 <ComponentPreview component="banner" demo="dismissible" />
 
+### Plain
+
+For a message that does not touch the top edge.
+
+<ComponentPreview component="banner" demo="plain" />
+
 ## API reference
 
 `Banner.Content`, `Banner.Title` and `Banner.Description` take `children` and `className`.
@@ -70,6 +82,7 @@ Banner
 
 | Prop           | Type                                                                     | Default            | Description                                                                                                                                      |
 | -------------- | ------------------------------------------------------------------------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `shape`        | `"awning"` \| `"plain"`                                                  | `"awning"`         | The outline of the banner                                                                                                                        |
 | `variant`      | `"default"` \| `"info"` \| `"warning"` \| `"destructive"` \| `"success"` | `"default"`        | Controls the visual treatment and surface colors                                                                                                 |
 | `icon`         | `React.ReactNode`                                                        | -                  | Optional custom icon overriding the variant icon                                                                                                 |
 | `open`         | `boolean`                                                                | -                  | Controlled visibility                                                                                                                            |

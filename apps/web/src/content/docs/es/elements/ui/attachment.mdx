@@ -38,7 +38,7 @@ import { Attachment } from '@/components/attachment';
 
 `Attachment` solo muestra. No sabe cómo llegó el archivo, así que sirve para una cola de subida, un compositor de mensajes, un hilo de comentarios o una lista de archivos que ya están en el servidor. Combinalo con [File Upload](/docs/elements/ui/file-upload) cuando necesites el selector y la validación.
 
-La variante `row` por defecto, una lista apilada con ícono por tipo, nombre, tamaño y acciones.
+La variante `row` por defecto, una lista apilada con tipo de archivo, nombre, tamaño y acciones.
 
 ## Composición
 
@@ -57,6 +57,16 @@ Attachment.List
         └── Attachment.Progress
 ```
 
+## Forma
+
+Cada archivo es una hoja de papel con la punta doblada. La punta se abre un poco al pasar el cursor, y la hoja se llena mientras el archivo sube.
+
+- En filas y tarjetas sin miniatura, `Preview` escribe la extensión que saca de `name`, como `PDF`. Los nombres sin una extensión corta conservan el ícono.
+- En filas y chips, `Attachment.Progress` llena la hoja. En tarjetas sigue siendo una barra fina abajo.
+- Un error pinta el borde y la punta. El mensaje de `Attachment.Meta` sigue diciendo qué pasó.
+
+Para una superficie lisa con íconos por tipo, pasale `shape="plain"` a `Attachment`.
+
 ## Ejemplos
 
 ### Tarjetas
@@ -67,15 +77,21 @@ Attachment.List
 
 ### Chips
 
-`variant="chip"` es una píldora compacta para compositores y cajas de comentarios.
+`variant="chip"` es una versión compacta para compositores y cajas de comentarios.
 
 <ComponentPreview component="attachment" demo="chips" />
 
 ### Subiendo
 
-`status` define el aspecto: `uploading` atenúa la fila, `error` la delinea. `Progress` dibuja una barra en el borde inferior.
+`status` define el aspecto: `uploading` atenúa la fila, `error` la delinea. `Progress` la llena.
 
 <ComponentPreview component="attachment" demo="uploading" />
+
+### Plain
+
+Una superficie lisa con un ícono por tipo.
+
+<ComponentPreview component="attachment" demo="plain" />
 
 ## Helpers
 
@@ -87,6 +103,7 @@ Attachment.List
 
 | Prop           | Tipo                                                   | Por defecto                                                         | Descripción                                                                      |
 | -------------- | ------------------------------------------------------ | ------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `shape`        | `"sheet"` \| `"plain"`                                 | `"sheet"`                                                           | El contorno de cada archivo                                                      |
 | `variant`      | `"row"` \| `"card"` \| `"chip"`                        | `"row"`                                                             | Layout de las partes                                                             |
 | `status`       | `"idle"` \| `"uploading"` \| `"complete"` \| `"error"` | `"idle"`                                                            | Se expone como `data-status` y da estilo                                         |
 | `statusLabels` | `{ uploading?: string; error?: string }`               | `{ uploading: "Uploading…", error: "Couldn't upload. Try again." }` | Texto que escuchan los lectores de pantalla en los estados `uploading` y `error` |

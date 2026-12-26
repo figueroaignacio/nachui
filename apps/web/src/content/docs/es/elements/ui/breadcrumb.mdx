@@ -50,6 +50,12 @@ Breadcrumb
         └── Breadcrumb.Page
 ```
 
+## Forma
+
+Cada nivel se mete debajo del anterior, y la página actual es la oscura. La superposición ya muestra el orden, así que `Breadcrumb.Separator` queda oculto y podés no ponerlo.
+
+Para texto con separadores entre los niveles, pasale `variant="plain"` a `Breadcrumb`.
+
 ## Ejemplos
 
 ### Contraído
@@ -60,16 +66,29 @@ Breadcrumb
 
 <ComponentPreview component="breadcrumb" demo="custom-separator" />
 
+### Plegado
+
+Poné los niveles del medio en `Breadcrumb.Fold` cuando el camino es largo. Apretá los niveles plegados para verlos todos.
+
+<ComponentPreview component="breadcrumb" demo="folded" />
+
+### Plain
+
+Texto con una flecha entre los niveles.
+
+<ComponentPreview component="breadcrumb" demo="plain" />
+
 ## Referencia de API
 
 `Breadcrumb.List`, `Breadcrumb.Item` y `Breadcrumb.Page` aceptan `className`.
 
 ### Breadcrumb
 
-| Prop         | Tipo     | Por defecto    | Descripción                       |
-| ------------ | -------- | -------------- | --------------------------------- |
-| `aria-label` | `string` | `"Breadcrumb"` | Nombre del landmark de navegación |
-| `className`  | `string` | -              | Clases CSS adicionales            |
+| Prop         | Tipo                   | Por defecto    | Descripción                       |
+| ------------ | ---------------------- | -------------- | --------------------------------- |
+| `variant`    | `"flaps"` \| `"plain"` | `"flaps"`      | El aspecto de los niveles         |
+| `aria-label` | `string`               | `"Breadcrumb"` | Nombre del landmark de navegación |
+| `className`  | `string`               | -              | Clases CSS adicionales            |
 
 ### Breadcrumb.Link
 
@@ -91,3 +110,10 @@ Breadcrumb
 | ----------- | -------- | --------------------- | ------------------------------------------------------------------ |
 | `label`     | `string` | `"Show hidden pages"` | Texto que escuchan los lectores de pantalla para los ítems ocultos |
 | `className` | `string` | -                     | Clases CSS adicionales                                             |
+
+### Breadcrumb.Fold
+
+| Prop       | Tipo        | Por defecto           | Descripción                             |
+| ---------- | ----------- | --------------------- | --------------------------------------- |
+| `label`    | `string`    | `"Show hidden pages"` | Nombre del botón. Decí qué niveles abre |
+| `children` | `ReactNode` | -                     | Los `Breadcrumb.Item` que se pliegan    |

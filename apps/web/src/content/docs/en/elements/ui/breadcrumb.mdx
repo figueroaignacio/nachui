@@ -50,6 +50,12 @@ Breadcrumb
         └── Breadcrumb.Page
 ```
 
+## Shape
+
+Each level tucks under the one before it, and the current page is the dark one. The overlap already shows the order, so `Breadcrumb.Separator` is hidden and you can leave it out.
+
+For text with separators between the levels, pass `variant="plain"` to `Breadcrumb`.
+
 ## Examples
 
 ### Collapsed
@@ -60,16 +66,29 @@ Breadcrumb
 
 <ComponentPreview component="breadcrumb" demo="custom-separator" />
 
+### Folded
+
+Wrap the middle levels in `Breadcrumb.Fold` when the path is long. Press the folded levels to see them all.
+
+<ComponentPreview component="breadcrumb" demo="folded" />
+
+### Plain
+
+Text with a chevron between the levels.
+
+<ComponentPreview component="breadcrumb" demo="plain" />
+
 ## API reference
 
 `Breadcrumb.List`, `Breadcrumb.Item` and `Breadcrumb.Page` take `className`.
 
 ### Breadcrumb
 
-| Prop         | Type     | Default        | Description                     |
-| ------------ | -------- | -------------- | ------------------------------- |
-| `aria-label` | `string` | `"Breadcrumb"` | Name of the navigation landmark |
-| `className`  | `string` | -              | Additional CSS classes          |
+| Prop         | Type                   | Default        | Description                     |
+| ------------ | ---------------------- | -------------- | ------------------------------- |
+| `variant`    | `"flaps"` \| `"plain"` | `"flaps"`      | The look of the levels          |
+| `aria-label` | `string`               | `"Breadcrumb"` | Name of the navigation landmark |
+| `className`  | `string`               | -              | Additional CSS classes          |
 
 ### Breadcrumb.Link
 
@@ -91,3 +110,10 @@ Breadcrumb
 | ----------- | -------- | --------------------- | ------------------------------------------------ |
 | `label`     | `string` | `"Show hidden pages"` | Text screen readers hear for the collapsed items |
 | `className` | `string` | -                     | Additional CSS classes                           |
+
+### Breadcrumb.Fold
+
+| Prop       | Type        | Default               | Description                                   |
+| ---------- | ----------- | --------------------- | --------------------------------------------- |
+| `label`    | `string`    | `"Show hidden pages"` | Name of the button. Say which levels it opens |
+| `children` | `ReactNode` | -                     | The `Breadcrumb.Item`s to fold                |

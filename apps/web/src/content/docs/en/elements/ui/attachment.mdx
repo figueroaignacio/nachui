@@ -38,7 +38,7 @@ import { Attachment } from '@/components/attachment';
 
 `Attachment` is display only. It does not know how the file got there, so it fits an upload queue, a message composer, a comment thread or a list of files already on the server. Pair it with [File Upload](/docs/elements/ui/file-upload) when you need the picker and the validation.
 
-The default `row` variant, a stacked list with a type icon, name, size and actions.
+The default `row` variant, a stacked list with the file type, name, size and actions.
 
 ## Composition
 
@@ -57,6 +57,16 @@ Attachment.List
         └── Attachment.Progress
 ```
 
+## Shape
+
+Each file is a sheet of paper with a folded corner. The corner opens a little on hover, and the sheet fills up while the file uploads.
+
+- In rows and cards without a thumbnail, `Preview` prints the extension taken from `name`, like `PDF`. Names without a short extension keep the type icon.
+- In rows and chips, `Attachment.Progress` fills the sheet. In cards it stays a thin bar at the bottom.
+- An error colors the edge and the corner. The message in `Attachment.Meta` still says what happened.
+
+For a flat surface with type icons, pass `shape="plain"` to `Attachment`.
+
 ## Examples
 
 ### Cards
@@ -67,15 +77,21 @@ Attachment.List
 
 ### Chips
 
-`variant="chip"` is a compact pill for composers and comment boxes.
+`variant="chip"` is a compact version for composers and comment boxes.
 
 <ComponentPreview component="attachment" demo="chips" />
 
 ### Uploading
 
-`status` drives the look: `uploading` dims the row, `error` outlines it. `Progress` draws a bar along the bottom edge.
+`status` drives the look: `uploading` dims the row, `error` outlines it. `Progress` fills it.
 
 <ComponentPreview component="attachment" demo="uploading" />
+
+### Plain
+
+A flat surface with an icon for each type.
+
+<ComponentPreview component="attachment" demo="plain" />
 
 ## Helpers
 
@@ -87,6 +103,7 @@ Attachment.List
 
 | Prop           | Type                                                   | Default                                                             | Description                                                     |
 | -------------- | ------------------------------------------------------ | ------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `shape`        | `"sheet"` \| `"plain"`                                 | `"sheet"`                                                           | The outline of each file                                        |
 | `variant`      | `"row"` \| `"card"` \| `"chip"`                        | `"row"`                                                             | Layout of the parts                                             |
 | `status`       | `"idle"` \| `"uploading"` \| `"complete"` \| `"error"` | `"idle"`                                                            | Exposed as `data-status`, styles it                             |
 | `statusLabels` | `{ uploading?: string; error?: string }`               | `{ uploading: "Uploading…", error: "Couldn't upload. Try again." }` | Text screen readers hear for the `uploading` and `error` states |

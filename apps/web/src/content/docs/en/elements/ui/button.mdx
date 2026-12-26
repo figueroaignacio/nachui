@@ -24,6 +24,14 @@ import { Button } from '@/components/button';
 <Button variant="outline">Button</Button>
 ```
 
+## Shape
+
+A key with a visible side. It goes down when you press it, and stays down while `loading` is on. `ghost` and `link` have no side, so they stay flat.
+
+The side is drawn below the button, outside its height: 3px, 2px in `sm` and 4px in `lg`. Set `--key-depth` from `className` to change it.
+
+For a flat button, pass `shape="plain"`.
+
 ## Examples
 
 ### Sizes
@@ -50,12 +58,19 @@ import { Button } from '@/components/button';
 
 <ComponentPreview component="button" demo="link" />
 
+### Plain
+
+For dense toolbars and rows of small buttons.
+
+<ComponentPreview component="button" demo="plain" />
+
 ## API reference
 
 ### Button
 
 | Prop        | Type                                                                                    | Default       | Description                                                                                    |
 | ----------- | --------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------- |
+| `shape`     | `"key"` \| `"plain"`                                                                    | `"key"`       | The outline of the button                                                                      |
 | `variant`   | `"default"` \| `"destructive"` \| `"outline"` \| `"secondary"` \| `"ghost"` \| `"link"` | `"default"`   | The button style                                                                               |
 | `size`      | `"default"` \| `"sm"` \| `"lg"` \| `"icon"`                                             | `"default"`   | The button size                                                                                |
 | `loading`   | `boolean`                                                                               | `false`       | Shows the loader and ignores clicks. The button stays focusable and is marked `aria-disabled`. |

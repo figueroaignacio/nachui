@@ -32,8 +32,15 @@ import { Avatar } from '@/components/avatar';
 ```tree
 Avatar
 ├── Avatar.Image
-└── Avatar.Fallback
+├── Avatar.Fallback
+└── Avatar.Status
 ```
+
+## Forma
+
+Los avatares le hacen lugar a lo que tienen al lado. En un grupo, cada uno se recorta alrededor del siguiente, y `Avatar.Status` tiene su propia muesca. El recorte es transparente, así que funciona sobre cualquier fondo.
+
+Para separarlos con un anillo de color, pasale `variant="plain"` a `Avatar.Group`. El anillo usa el fondo de la página: sobre una tarjeta, sumá `className="*:ring-card"`.
 
 ## Ejemplos
 
@@ -55,11 +62,36 @@ Mostrá varios avatares solapados agrupándolos con `Avatar.Group`.
 
 <ComponentPreview component="avatar" demo="avatar-group" />
 
+### Estado
+
+`Avatar.Status` agrega un punto. Su `label` es lo que dicen los lectores de pantalla, y `className` le cambia el color.
+
+<ComponentPreview component="avatar" demo="status" />
+
+### Plain
+
+Avatares separados por un anillo.
+
+<ComponentPreview component="avatar" demo="plain" />
+
 ## Referencia de API
 
 ### Avatar
 
-| Prop        | Tipo                   | Por defecto | Descripción              |
-| ----------- | ---------------------- | ----------- | ------------------------ |
-| `size`      | `'sm' \| 'md' \| 'lg'` | `'md'`      | Tamaño visual del avatar |
-| `className` | `string`               | -           | Clases CSS adicionales   |
+| Prop        | Tipo                   | Por defecto | Descripción                                                          |
+| ----------- | ---------------------- | ----------- | -------------------------------------------------------------------- |
+| `variant`   | `'cutout' \| 'plain'`  | `'cutout'`  | Cómo les hace lugar a sus vecinos. Dentro de un grupo sigue al grupo |
+| `size`      | `'sm' \| 'md' \| 'lg'` | `'md'`      | Tamaño visual del avatar                                             |
+| `className` | `string`               | -           | Clases CSS adicionales                                               |
+
+### Avatar.Group
+
+| Prop      | Tipo                  | Por defecto | Descripción                              |
+| --------- | --------------------- | ----------- | ---------------------------------------- |
+| `variant` | `'cutout' \| 'plain'` | `'cutout'`  | Se aplica a todos los avatares del grupo |
+
+### Avatar.Status
+
+| Prop    | Tipo     | Por defecto | Descripción                              |
+| ------- | -------- | ----------- | ---------------------------------------- |
+| `label` | `string` | `'Online'`  | Texto que dicen los lectores de pantalla |

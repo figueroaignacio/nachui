@@ -40,6 +40,16 @@ Bubble.Group
     └── Bubble.Reactions
 ```
 
+## Shape
+
+Messages in a row from the same person melt into one shape, and only the last one has a tail.
+
+- Put them in the same `Bubble.Group`, with the same `variant` and `align`.
+- The tail points to the side set in `align`.
+- `tinted` and `ghost` stay apart and have no tail.
+
+For separate rounded rectangles, pass `shape="plain"` to `Bubble` and `Bubble.Group`.
+
 ## Examples
 
 ### Variants
@@ -48,17 +58,24 @@ Seven variants cover both sides of a conversation and the states around it: `def
 
 <ComponentPreview component="bubble" demo="variants" />
 
+### Plain
+
+Separate rectangles with no tail.
+
+<ComponentPreview component="bubble" demo="plain" />
+
 ## API reference
 
 `Bubble.Content` takes `asChild` and `className`.
 
 ### Bubble
 
-| Prop        | Type                                                                                       | Default     | Description                     |
-| ----------- | ------------------------------------------------------------------------------------------ | ----------- | ------------------------------- |
-| `variant`   | `'default' \| 'secondary' \| 'muted' \| 'tinted' \| 'outline' \| 'ghost' \| 'destructive'` | `'default'` | Visual treatment of the surface |
-| `align`     | `'start' \| 'end'`                                                                         | `'start'`   | Which side the bubble hugs      |
-| `className` | `string`                                                                                   | -           | Additional CSS classes          |
+| Prop        | Type                                                                                       | Default     | Description                                            |
+| ----------- | ------------------------------------------------------------------------------------------ | ----------- | ------------------------------------------------------ |
+| `shape`     | `'melt' \| 'plain'`                                                                        | `'melt'`    | The outline of the bubble. `Bubble.Group` takes it too |
+| `variant`   | `'default' \| 'secondary' \| 'muted' \| 'tinted' \| 'outline' \| 'ghost' \| 'destructive'` | `'default'` | Visual treatment of the surface                        |
+| `align`     | `'start' \| 'end'`                                                                         | `'start'`   | Which side the bubble hugs                             |
+| `className` | `string`                                                                                   | -           | Additional CSS classes                                 |
 
 ### Bubble.Reactions
 

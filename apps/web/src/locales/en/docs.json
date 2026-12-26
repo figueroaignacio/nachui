@@ -188,37 +188,51 @@
         {
           "title": "Attachment",
           "href": "/docs/elements/ui/attachment",
-          "description": "Show files as rows, cards or chips with a preview, size, actions and upload progress."
+          "description": "Show files as rows, cards or chips with a preview, size, actions and upload progress.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Avatar",
           "href": "/docs/elements/ui/avatar",
-          "description": "A person's photo, with their initials when the photo is missing."
+          "description": "A person's photo, with their initials when the photo is missing.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Badge",
           "href": "/docs/elements/ui/badge",
-          "description": "A short label for a status, a count or a category."
+          "description": "A short label for a status, a count or a category.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Banner",
           "href": "/docs/elements/ui/banner",
-          "description": "A message across the page for news, an outage or an action that is due."
+          "description": "A message across the page for news, an outage or an action that is due.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Breadcrumb",
           "href": "/docs/elements/ui/breadcrumb",
-          "description": "The path from the top of the site to the current page, as links."
+          "description": "The path from the top of the site to the current page, as links.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Bubble",
           "href": "/docs/elements/ui/bubble",
-          "description": "The message surface for chat interfaces, with variants and reactions."
+          "description": "The message surface for chat interfaces, with variants and reactions.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Button",
           "href": "/docs/elements/ui/button",
-          "description": "Starts an action. Six variants by importance, and a loading state."
+          "description": "Starts an action. Six variants by importance, and a loading state.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Calendar",
