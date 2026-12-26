@@ -188,4 +188,12 @@ describe('Banner', () => {
     );
     await expectNoAxeViolations(container);
   });
+
+  it('is an awning by default and accepts the plain shape', () => {
+    const { rerender } = render(<Banner>News</Banner>);
+    expect(screen.getByRole('region')).toHaveAttribute('data-shape', 'awning');
+    rerender(<Banner shape="plain">News</Banner>);
+    expect(screen.getByRole('region')).toHaveAttribute('data-shape', 'plain');
+    expect(screen.getByRole('region')).toHaveClass('rounded-md');
+  });
 });

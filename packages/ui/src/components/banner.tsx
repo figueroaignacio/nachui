@@ -121,26 +121,31 @@ function XIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   );
 }
 
-const bannerVariants = cva(
-  'relative flex w-full items-center justify-center gap-3 border-b px-4 py-2 text-sm rounded-md',
-  {
-    variants: {
-      variant: {
-        default: 'bg-inverse text-inverse-foreground',
-        info: 'bg-info text-info-foreground',
-        warning: 'bg-warning text-warning-foreground',
-        destructive: 'bg-destructive text-destructive-foreground',
-        danger: 'bg-destructive text-destructive-foreground',
-        success: 'bg-success text-success-foreground',
-      },
+const bannerVariants = cva('relative flex w-full items-center justify-center gap-3 px-4 text-sm', {
+  variants: {
+    shape: {
+      awning:
+        'bg-[repeating-linear-gradient(90deg,transparent_0_24px,color-mix(in_oklab,currentColor_14%,transparent)_24px_48px)] bg-size-[100%_18px] bg-bottom bg-no-repeat pt-2.5 pb-6 [mask:linear-gradient(black_0_0)_0_0/100%_calc(100%-11px)_no-repeat,radial-gradient(circle_12px_at_50%_0,black_11.5px,transparent_12px)_0_100%/24px_12px_repeat-x]',
+      plain: 'rounded-md border-b py-2',
     },
-    defaultVariants: {
-      variant: 'default',
+    variant: {
+      default: 'bg-inverse text-inverse-foreground',
+      info: 'bg-info text-info-foreground',
+      warning: 'bg-warning text-warning-foreground',
+      destructive: 'bg-destructive text-destructive-foreground',
+      danger: 'bg-destructive text-destructive-foreground',
+      success: 'bg-success text-success-foreground',
     },
   },
-);
+  defaultVariants: {
+    shape: 'awning',
+    variant: 'default',
+  },
+});
 
 type BannerVariant = NonNullable<VariantProps<typeof bannerVariants>['variant']>;
+
+type BannerShape = NonNullable<VariantProps<typeof bannerVariants>['shape']>;
 
 type BannerRole = 'region' | 'status' | 'alert';
 
@@ -188,6 +193,16 @@ const BANNER_EXIT = {
 } as const;
 
 const BANNER_EXIT_TRANSITION = { duration: 0.2, ease: 'easeIn' } as const;
+const BANNER_ROLL_TRANSITION = { duration: 0.28, ease: 'easeInOut' } as const;
+
+function exitFor(shape: BannerShape, reduced: boolean) {
+  if (reduced) return { ...BANNER_EXIT, transition: REDUCED_MOTION_PROPS.transition };
+  if (shape === 'awning') {
+    return { ...BANNER_EXIT, opacity: 1, transition: BANNER_ROLL_TRANSITION };
+  }
+  return { ...BANNER_EXIT, transition: BANNER_EXIT_TRANSITION };
+}
+
 const REDUCED_MOTION_PROPS = {
   initial: { opacity: 0 },
   animate: { opacity: 1 },
@@ -250,6 +265,7 @@ function findFocusAfter(node: HTMLElement) {
 
 const BannerRoot = ({
   className,
+  shape: shapeProp,
   variant = 'default',
   icon,
   open: openProp,
@@ -272,6 +288,7 @@ const BannerRoot = ({
   });
   const shouldReduceMotion = useReducedMotion();
   const resolvedVariant: BannerVariant = variant ?? 'default';
+  const shape: BannerShape = shapeProp ?? 'awning';
   const VariantIcon = icon === undefined ? VARIANT_ICONS[resolvedVariant] : null;
   const nodeRef = React.useRef<HTMLDivElement | null>(null);
   const focusTargetRef = React.useRef<HTMLElement | null>(null);
@@ -303,20 +320,17 @@ const BannerRoot = ({
       {open && (
         <motion.div
           data-slot="banner"
+          data-shape={shape}
           {...props}
           ref={setRefs}
           role={role}
           aria-label={ariaLabel}
           initial={shouldReduceMotion ? REDUCED_MOTION_PROPS.initial : BANNER_INITIAL}
           animate={shouldReduceMotion ? REDUCED_MOTION_PROPS.animate : BANNER_ANIMATE}
-          exit={
-            shouldReduceMotion
-              ? { ...BANNER_EXIT, transition: REDUCED_MOTION_PROPS.transition }
-              : { ...BANNER_EXIT, transition: BANNER_EXIT_TRANSITION }
-          }
+          exit={exitFor(shape, shouldReduceMotion ?? false)}
           transition={shouldReduceMotion ? REDUCED_MOTION_PROPS.transition : BANNER_TRANSITION}
           className={cn(
-            bannerVariants({ variant: resolvedVariant }),
+            bannerVariants({ shape, variant: resolvedVariant }),
             sticky && 'sticky top-0 z-50',
             className,
           )}
@@ -327,7 +341,15 @@ const BannerRoot = ({
             </div>
           )}
 
-          <div className="flex flex-1 items-center gap-3">{children}</div>
+          <div
+            className={cn(
+              'flex flex-1 items-center gap-3',
+              shape === 'awning' &&
+                'flex-wrap gap-y-1 *:data-[slot=banner-action]:-mx-3 *:data-[slot=banner-content]:min-w-[min(100%,14rem)] sm:*:data-[slot=banner-action]:mx-0',
+            )}
+          >
+            {children}
+          </div>
 
           {dismissible && (
             <button
@@ -354,4 +376,4 @@ const Banner = Object.assign(BannerRoot, {
 });
 
 export { Banner, bannerVariants };
-export type { BannerProps, BannerVariant };
+export type { BannerProps, BannerShape, BannerVariant };
