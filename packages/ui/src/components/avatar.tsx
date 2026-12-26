@@ -5,8 +5,12 @@ import * as React from 'react';
 import { cn } from '../lib/cn';
 import { useComposedRef } from '../lib/slot';
 
-const avatarVariants = cva('relative flex shrink-0 overflow-hidden rounded-full', {
+const avatarVariants = cva('group/avatar relative flex shrink-0 overflow-hidden rounded-full', {
   variants: {
+    variant: {
+      cutout: 'has-data-[slot=avatar-status]:overflow-visible',
+      plain: 'has-data-[slot=avatar-status]:overflow-visible',
+    },
     size: {
       sm: 'size-8 text-[11px]',
       md: 'size-10 text-sm',
@@ -14,16 +18,24 @@ const avatarVariants = cva('relative flex shrink-0 overflow-hidden rounded-full'
     },
   },
   defaultVariants: {
+    variant: 'cutout',
     size: 'md',
   },
 });
 
+type AvatarVariant = NonNullable<VariantProps<typeof avatarVariants>['variant']>;
+
 interface AvatarContextValue {
+  variant: AvatarVariant;
   status: 'loading' | 'loaded' | 'error';
   setStatus: (status: 'loading' | 'loaded' | 'error') => void;
 }
 
 const AvatarContext = React.createContext<AvatarContextValue | null>(null);
+const AvatarGroupContext = React.createContext<AvatarVariant>('cutout');
+
+const STATUS_CUTOUT =
+  'group-has-data-[slot=avatar-status]/avatar:[mask-image:radial-gradient(circle_at_88%_88%,transparent_14.4%,black_15.2%)] rtl:group-has-data-[slot=avatar-status]/avatar:[mask-image:radial-gradient(circle_at_12%_88%,transparent_14.4%,black_15.2%)]';
 
 function useAvatarContext() {
   const context = React.use(AvatarContext);
@@ -34,13 +46,23 @@ function useAvatarContext() {
 export interface AvatarProps
   extends React.ComponentProps<'span'>, VariantProps<typeof avatarVariants> {}
 
-const AvatarRoot = ({ className, size, ...props }: AvatarProps) => {
+const AvatarRoot = ({ className, size, variant, ...props }: AvatarProps) => {
+  const groupVariant = React.use(AvatarGroupContext);
+  const resolvedVariant = variant ?? groupVariant;
   const [status, setStatus] = React.useState<'loading' | 'loaded' | 'error'>('loading');
-  const contextValue = React.useMemo<AvatarContextValue>(() => ({ status, setStatus }), [status]);
+  const contextValue = React.useMemo<AvatarContextValue>(
+    () => ({ variant: resolvedVariant, status, setStatus }),
+    [resolvedVariant, status],
+  );
 
   return (
     <AvatarContext value={contextValue}>
-      <span data-slot="avatar" className={cn(avatarVariants({ size }), className)} {...props} />
+      <span
+        data-slot="avatar"
+        data-variant={resolvedVariant}
+        className={cn(avatarVariants({ size, variant: resolvedVariant }), className)}
+        {...props}
+      />
     </AvatarContext>
   );
 };
@@ -59,7 +81,7 @@ const AvatarImage = ({
   ref,
   ...props
 }: AvatarImageProps) => {
-  const { status, setStatus } = useAvatarContext();
+  const { variant, status, setStatus } = useAvatarContext();
   const imgRef = React.useRef<HTMLImageElement>(null);
   const setImage = useComposedRef<HTMLImageElement>(imgRef, ref);
   const onLoadingStatusChangeRef = React.useRef(onLoadingStatusChange);
@@ -92,7 +114,11 @@ const AvatarImage = ({
       src={src}
       alt=""
       data-status={status}
-      className={cn('absolute inset-0 size-full object-cover', className)}
+      className={cn(
+        'absolute inset-0 size-full rounded-[inherit] object-cover',
+        variant === 'cutout' && STATUS_CUTOUT,
+        className,
+      )}
       onLoad={(e) => {
         setStatus('loaded');
         onLoadingStatusChange?.('loaded');
@@ -109,13 +135,14 @@ const AvatarImage = ({
 };
 
 const AvatarFallback = ({ className, ...props }: React.ComponentProps<'span'>) => {
-  const { status } = useAvatarContext();
+  const { variant, status } = useAvatarContext();
   if (status === 'loaded') return null;
   return (
     <span
       data-slot="avatar-fallback"
       className={cn(
         'bg-muted flex h-full w-full items-center justify-center rounded-full font-medium shadow-xs',
+        variant === 'cutout' && STATUS_CUTOUT,
         className,
       )}
       {...props}
@@ -123,18 +150,54 @@ const AvatarFallback = ({ className, ...props }: React.ComponentProps<'span'>) =
   );
 };
 
-const AvatarGroup = ({ className, ...props }: React.ComponentProps<'div'>) => (
-  <div
-    data-slot="avatar-group"
-    className={cn('*:ring-background flex items-center -space-x-1.5 *:ring-2', className)}
-    {...props}
-  />
+export interface AvatarStatusProps extends React.ComponentProps<'span'> {
+  label?: string;
+}
+
+const AvatarStatus = ({ className, label = 'Online', ...props }: AvatarStatusProps) => {
+  const { variant } = useAvatarContext();
+  return (
+    <span
+      data-slot="avatar-status"
+      role="img"
+      aria-label={label}
+      className={cn(
+        'bg-success absolute end-0 bottom-0 size-[24%] rounded-full',
+        variant === 'plain' && 'ring-background ring-2',
+        className,
+      )}
+      {...props}
+    />
+  );
+};
+
+export interface AvatarGroupProps extends React.ComponentProps<'div'> {
+  variant?: AvatarVariant;
+}
+
+const AvatarGroup = ({ className, variant = 'cutout', ...props }: AvatarGroupProps) => (
+  <AvatarGroupContext value={variant}>
+    <div
+      data-slot="avatar-group"
+      data-variant={variant}
+      className={cn(
+        'flex items-center -space-x-1.5',
+        variant === 'cutout'
+          ? '*:not-last:[mask-image:radial-gradient(circle_closest-side_at_calc(150%-6px)_50%,transparent_calc(100%+7.5px),black_calc(100%+8px))] rtl:*:not-last:[mask-image:radial-gradient(circle_closest-side_at_calc(-50%+6px)_50%,transparent_calc(100%+7.5px),black_calc(100%+8px))]'
+          : '*:ring-background *:ring-2',
+        className,
+      )}
+      {...props}
+    />
+  </AvatarGroupContext>
 );
 
 const Avatar = Object.assign(AvatarRoot, {
   Image: AvatarImage,
   Fallback: AvatarFallback,
+  Status: AvatarStatus,
   Group: AvatarGroup,
 });
 
 export { Avatar, avatarVariants };
+export type { AvatarVariant };
