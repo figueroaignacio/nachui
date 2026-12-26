@@ -515,10 +515,12 @@ export const DEMO_REGISTRY = {
   },
   popover: {
     default: 'packages/ui/src/demos/popover/default.tsx',
+    plain: 'packages/ui/src/demos/popover/plain.tsx',
   },
   progress: {
     default: 'packages/ui/src/demos/progress/default.tsx',
     indeterminate: 'packages/ui/src/demos/progress/indeterminate.tsx',
+    plain: 'packages/ui/src/demos/progress/plain.tsx',
     'with-value': 'packages/ui/src/demos/progress/with-value.tsx',
   },
   'prompt-input': {
@@ -558,6 +560,7 @@ export const DEMO_REGISTRY = {
     both: 'packages/ui/src/demos/scroll-area/both.tsx',
     default: 'packages/ui/src/demos/scroll-area/default.tsx',
     horizontal: 'packages/ui/src/demos/scroll-area/horizontal.tsx',
+    plain: 'packages/ui/src/demos/scroll-area/plain.tsx',
   },
   section: {
     backgrounds: 'packages/ui/src/demos/section/backgrounds.tsx',
@@ -567,13 +570,16 @@ export const DEMO_REGISTRY = {
   select: {
     default: 'packages/ui/src/demos/select/default.tsx',
     'grouped-items': 'packages/ui/src/demos/select/grouped-items.tsx',
+    plain: 'packages/ui/src/demos/select/plain.tsx',
   },
   separator: {
     default: 'packages/ui/src/demos/separator/default.tsx',
+    plain: 'packages/ui/src/demos/separator/plain.tsx',
     'with-label': 'packages/ui/src/demos/separator/with-label.tsx',
   },
   sheet: {
     default: 'packages/ui/src/demos/sheet/default.tsx',
+    plain: 'packages/ui/src/demos/sheet/plain.tsx',
     sides: 'packages/ui/src/demos/sheet/sides.tsx',
     sizes: 'packages/ui/src/demos/sheet/sizes.tsx',
   },
@@ -584,13 +590,16 @@ export const DEMO_REGISTRY = {
   sidebar: {
     default: 'packages/ui/src/demos/sidebar/default.tsx',
     icon: 'packages/ui/src/demos/sidebar/icon.tsx',
+    plain: 'packages/ui/src/demos/sidebar/plain.tsx',
   },
   skeleton: {
     card: 'packages/ui/src/demos/skeleton/card.tsx',
     default: 'packages/ui/src/demos/skeleton/default.tsx',
+    plain: 'packages/ui/src/demos/skeleton/plain.tsx',
   },
   slider: {
     default: 'packages/ui/src/demos/slider/default.tsx',
+    plain: 'packages/ui/src/demos/slider/plain.tsx',
     range: 'packages/ui/src/demos/slider/range.tsx',
     vertical: 'packages/ui/src/demos/slider/vertical.tsx',
   },
@@ -604,6 +613,7 @@ export const DEMO_REGISTRY = {
   },
   spinner: {
     default: 'packages/ui/src/demos/spinner/default.tsx',
+    plain: 'packages/ui/src/demos/spinner/plain.tsx',
     sizes: 'packages/ui/src/demos/spinner/sizes.tsx',
     variants: 'packages/ui/src/demos/spinner/variants.tsx',
   },
@@ -615,6 +625,7 @@ export const DEMO_REGISTRY = {
   sprite: {
     default: 'packages/ui/src/demos/sprite/default.tsx',
     parts: 'packages/ui/src/demos/sprite/parts.tsx',
+    plain: 'packages/ui/src/demos/sprite/plain.tsx',
     seeds: 'packages/ui/src/demos/sprite/seeds.tsx',
     states: 'packages/ui/src/demos/sprite/states.tsx',
   },
@@ -634,10 +645,12 @@ export const DEMO_REGISTRY = {
   },
   'swipe-item': {
     default: 'packages/ui/src/demos/swipe-item/default.tsx',
+    plain: 'packages/ui/src/demos/swipe-item/plain.tsx',
   },
   switch: {
     default: 'packages/ui/src/demos/switch/default.tsx',
     disabled: 'packages/ui/src/demos/switch/disabled.tsx',
+    plain: 'packages/ui/src/demos/switch/plain.tsx',
     'with-label': 'packages/ui/src/demos/switch/with-label.tsx',
   },
   table: {
