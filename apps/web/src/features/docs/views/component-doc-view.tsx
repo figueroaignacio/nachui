@@ -1,6 +1,6 @@
 import { NavBadge } from '@/components/common/nav-badge';
-import { DEMO_COMPONENTS } from '@/generated/demo-registry';
 import { DemoStage } from '@/features/docs/components/demo-stage';
+import { DocDemo } from '@/features/docs/components/doc-demo';
 import { DocActions } from '@/features/docs/components/doc-actions';
 import { DocsPagination } from '@/features/docs/components/docs-pagination';
 import { IssueCta } from '@/features/docs/components/issue-cta';
@@ -32,9 +32,6 @@ export async function ComponentDocView({ doc, preview }: ComponentDocViewProps) 
   const toc: TocEntry[] = Array.isArray(doc.toc?.content) ? doc.toc.content : [];
   const installHref = toc.find((entry) => INSTALL_HEADING.test(entry.url))?.url;
 
-  const loadDemo = DEMO_COMPONENTS[preview.component]?.[preview.demo];
-  const Demo = loadDemo ? await loadDemo() : undefined;
-
   const techArticleSchema = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
@@ -55,7 +52,7 @@ export async function ComponentDocView({ doc, preview }: ComponentDocViewProps) 
         title={doc.title}
         url={docUrl}
         defaultKey={`${preview.component}/${preview.demo}`}
-        defaultDemo={Demo ? <Demo /> : null}
+        defaultDemo={<DocDemo component={preview.component} demo={preview.demo} />}
         installHref={installHref}
       >
         <article className="@container min-w-0 pb-4">

@@ -14,13 +14,6 @@ export const fontHeading = Bricolage_Grotesque({
   preload: true,
 });
 
-export const fontSerif = Hanken_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-serif',
-  display: 'swap',
-  preload: false,
-});
-
 export const fontCode = DM_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
