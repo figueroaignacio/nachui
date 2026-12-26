@@ -36,7 +36,7 @@ describe('Attachment', () => {
 
   it('falls back to a type icon without a source', () => {
     const { container } = render(
-      <Attachment>
+      <Attachment shape="plain">
         <Attachment.Preview type="application/pdf" name="deck.pdf" />
       </Attachment>,
     );
@@ -176,5 +176,24 @@ describe('Attachment', () => {
       </Attachment>,
     );
     await expectNoAxeViolations(container);
+  });
+
+  it('prints the extension on a sheet and keeps the icon when there is none', () => {
+    const { container, rerender } = render(
+      <Attachment>
+        <Attachment.Preview type="application/pdf" name="deck.v2.pdf" />
+      </Attachment>,
+    );
+    const preview = () => container.querySelector('[data-slot="attachment-preview"]');
+    expect(preview()).toHaveAttribute('data-kind', 'extension');
+    expect(preview()).toHaveTextContent('PDF');
+
+    rerender(
+      <Attachment>
+        <Attachment.Preview type="text/plain" name="LICENSE" />
+      </Attachment>,
+    );
+    expect(preview()).toHaveAttribute('data-kind', 'icon');
+    expect(preview()?.querySelector('svg')).not.toBeNull();
   });
 });

@@ -185,9 +185,11 @@ function XIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
 }
 
 type AttachmentVariant = 'row' | 'card' | 'chip';
+type AttachmentShape = 'sheet' | 'plain';
 type AttachmentStatus = 'idle' | 'uploading' | 'complete' | 'error';
 
 interface AttachmentContextValue {
+  shape: AttachmentShape;
   variant: AttachmentVariant;
   status: AttachmentStatus;
   nameId: string | undefined;
@@ -245,12 +247,25 @@ const DEFAULT_STATUS_LABELS: AttachmentStatusLabels = {
 };
 
 interface AttachmentProps extends React.ComponentProps<'div'> {
+  shape?: AttachmentShape;
   variant?: AttachmentVariant;
   status?: AttachmentStatus | LegacyRunStatus;
   statusLabels?: Partial<AttachmentStatusLabels>;
 }
 
+const SHEET_CLIP =
+  '[clip-path:polygon(0_0,calc(100%-var(--fold))_0,100%_var(--fold),100%_100%,0_100%)] rtl:[clip-path:polygon(var(--fold)_0,100%_0,100%_100%,0_100%,0_var(--fold))]';
+
+const SHEET =
+  'bg-clip-text transition-colors [--fold:18px] [--sheet-edge:color-mix(in_oklab,var(--foreground)_18%,var(--card))] [filter:drop-shadow(0_0_0.6px_var(--sheet-edge))_drop-shadow(0_0_0.6px_var(--sheet-edge))_drop-shadow(0_2px_3px_rgb(0_0_0/0.08))] before:absolute before:inset-0 before:-z-2 before:bg-inherit before:transition-[clip-path] before:duration-200 before:[clip-path:polygon(0_0,calc(100%-var(--fold))_0,100%_var(--fold),100%_100%,0_100%)] after:pointer-events-none after:absolute after:end-0 after:top-0 after:size-(--fold) after:rounded-es-[5px] after:bg-(--sheet-edge) after:transition-[width,height] after:duration-200 after:[clip-path:polygon(0_0,100%_100%,0_100%)] hover:[--fold:24px] data-[status=error]:[--sheet-edge:var(--destructive)] motion-reduce:before:transition-none motion-reduce:after:transition-none rtl:before:-scale-x-100 rtl:after:-scale-x-100';
+
+function extensionOf(name: string | undefined) {
+  const extension = /\.([a-z0-9]{1,4})$/i.exec(name ?? '')?.[1];
+  return extension?.toUpperCase();
+}
+
 const AttachmentRoot = ({
+  shape = 'sheet',
   variant = 'row',
   status: statusProp = 'idle',
   statusLabels,
@@ -268,8 +283,8 @@ const AttachmentRoot = ({
   }, []);
 
   const context = React.useMemo(
-    () => ({ variant, status, nameId, registerName }),
-    [variant, status, nameId, registerName],
+    () => ({ shape, variant, status, nameId, registerName }),
+    [shape, variant, status, nameId, registerName],
   );
 
   const labels = { ...DEFAULT_STATUS_LABELS, ...statusLabels };
@@ -281,16 +296,23 @@ const AttachmentRoot = ({
       <div
         ref={ref}
         data-slot="attachment"
+        data-shape={shape}
         data-variant={variant}
         data-status={status}
         aria-busy={status === 'uploading' || undefined}
         className={cn(
-          'group/attachment bg-card text-card-foreground relative overflow-hidden shadow-sm transition-colors',
-          'data-[status=error]:ring-destructive/60 data-[status=uploading]:text-muted-foreground data-[status=error]:ring-2',
+          'group/attachment bg-card text-card-foreground data-[status=uploading]:text-muted-foreground relative overflow-hidden',
+          shape === 'sheet'
+            ? SHEET
+            : 'data-[status=error]:ring-destructive/60 shadow-sm transition-colors data-[status=error]:ring-2',
           variant === 'row' && 'flex items-center gap-3 rounded-lg p-2.5 pe-2',
           variant === 'card' && 'flex w-40 flex-col rounded-lg',
           variant === 'chip' &&
             'inline-flex h-8 max-w-60 items-center gap-1.5 rounded-full py-1 ps-1.5 pe-1',
+          shape === 'sheet' && variant === 'row' && 'pe-5',
+          shape === 'sheet' &&
+            variant === 'chip' &&
+            'rounded-sm pe-2.5 [--fold:9px] after:rounded-es-[3px] hover:[--fold:12px]',
           className,
         )}
         {...props}
@@ -322,19 +344,26 @@ const AttachmentPreview = ({
   ref,
   ...props
 }: AttachmentPreviewProps) => {
-  const { variant } = useAttachmentContext();
+  const { shape, variant } = useAttachmentContext();
   const isImage = Boolean(src);
+  const extension = shape === 'sheet' && variant !== 'chip' ? extensionOf(name) : undefined;
+  const showsExtension = !children && !isImage && extension !== undefined;
 
   return (
     <div
       ref={ref}
       data-slot="attachment-preview"
-      data-kind={isImage ? 'image' : 'icon'}
+      data-kind={isImage ? 'image' : showsExtension ? 'extension' : 'icon'}
       className={cn(
         'bg-muted text-muted-foreground flex shrink-0 items-center justify-center overflow-hidden',
         variant === 'row' && 'size-10 rounded-md [&_svg]:size-5',
         variant === 'card' && 'aspect-square w-full [&_svg]:size-8',
         variant === 'chip' && 'size-6 rounded-full [&_svg]:size-3.5',
+        shape === 'sheet' && variant === 'chip' && 'rounded-xs bg-transparent',
+        shape === 'sheet' && variant === 'card' && SHEET_CLIP,
+        showsExtension && 'font-heading group-data-[status=error]/attachment:text-destructive-text',
+        showsExtension && variant === 'row' && 'w-12 bg-transparent text-sm font-semibold',
+        showsExtension && variant === 'card' && 'text-3xl font-semibold',
         className,
       )}
       {...props}
@@ -342,6 +371,8 @@ const AttachmentPreview = ({
       {children ??
         (isImage ? (
           <img src={src} alt={alt ?? name ?? ''} className="size-full object-cover" />
+        ) : showsExtension ? (
+          <span aria-hidden="true">{extension}</span>
         ) : (
           <AttachmentTypeIcon type={type} name={name} />
         ))}
@@ -412,7 +443,7 @@ const AttachmentSize = ({ bytes, decimals, className, ref, ...props }: Attachmen
 );
 
 const AttachmentActions = ({ className, ref, ...props }: React.ComponentProps<'div'>) => {
-  const { variant } = useAttachmentContext();
+  const { shape, variant } = useAttachmentContext();
 
   return (
     <div
@@ -422,6 +453,7 @@ const AttachmentActions = ({ className, ref, ...props }: React.ComponentProps<'d
         'flex shrink-0 items-center gap-0.5',
         variant === 'card' &&
           'absolute end-1.5 top-1.5 transition-opacity group-focus-within/attachment:opacity-100 group-hover/attachment:opacity-100 [@media(hover:hover)]:opacity-0',
+        shape === 'sheet' && variant === 'card' && 'end-7',
         className,
       )}
       {...props}
@@ -516,7 +548,9 @@ const AttachmentProgress = ({
   ref,
   ...props
 }: AttachmentProgressProps) => {
-  const nameId = React.use(AttachmentContext)?.nameId;
+  const context = React.use(AttachmentContext);
+  const nameId = context?.nameId;
+  const fillsSheet = context?.shape === 'sheet' && context.variant !== 'card';
   const clamped = Math.min(Math.max(value, 0), 100);
   const labelledBy = ariaLabelledBy ?? (ariaLabel ? undefined : nameId);
 
@@ -530,11 +564,19 @@ const AttachmentProgress = ({
       aria-valuemax={100}
       aria-valuenow={Math.round(clamped)}
       data-slot="attachment-progress"
-      className={cn('bg-muted absolute inset-x-0 bottom-0 h-0.5', className)}
+      className={cn(
+        fillsSheet
+          ? cn('absolute inset-0 -z-1', SHEET_CLIP)
+          : 'bg-muted absolute inset-x-0 bottom-0 h-0.5',
+        className,
+      )}
       {...props}
     >
       <div
-        className="bg-primary h-full transition-[width] duration-300"
+        className={cn(
+          'h-full transition-[width] duration-300',
+          fillsSheet ? 'bg-secondary' : 'bg-primary',
+        )}
         style={{ width: `${clamped}%` }}
       />
     </div>
@@ -582,6 +624,7 @@ const Attachment = Object.assign(AttachmentRoot, {
 export { Attachment, formatBytes as formatFileSize, useAttachmentContext };
 export type {
   AttachmentProps,
+  AttachmentShape,
   AttachmentStatusLabels,
   AttachmentVariant,
   AttachmentStatus,
