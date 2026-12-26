@@ -86,4 +86,20 @@ describe('Label', () => {
     );
     expect(screen.getByText('Helper')).toHaveAttribute('id', 'hint');
   });
+
+  it('keeps the optional mark on its own piece of tape', () => {
+    const { rerender } = render(<Label optional>Tax ID</Label>);
+    const root = () => document.querySelector('[data-slot="label"]')!;
+    expect(root()).toHaveAttribute('data-variant', 'tape');
+    expect(root().children).toHaveLength(2);
+    rerender(
+      <Label optional variant="plain">
+        Tax ID
+      </Label>,
+    );
+    expect(root()).toHaveAttribute('data-variant', 'plain');
+    expect(root().children).toHaveLength(1);
+    rerender(<Label description="Printed on invoices.">Tax ID</Label>);
+    expect(root()).toHaveAttribute('data-variant', 'plain');
+  });
 });

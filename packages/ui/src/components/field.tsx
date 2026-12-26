@@ -172,13 +172,14 @@ const FieldControl = ({ children }: FieldControlSlotProps) => {
   return React.cloneElement(children, injected);
 };
 
-type FieldLabelProps = React.ComponentProps<typeof Label>;
+type FieldLabelProps = Omit<React.ComponentProps<typeof Label>, 'variant'>;
 
 const FieldLabel = ({ className, htmlFor, ...props }: FieldLabelProps) => {
   const field = useFieldContext();
 
   return (
     <Label
+      variant="plain"
       data-slot="field-label"
       htmlFor={htmlFor ?? field?.controlId}
       className={cn(
