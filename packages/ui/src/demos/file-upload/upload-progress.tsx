@@ -29,7 +29,7 @@ function UploadRow({ file }: { file: FileWithPreview }) {
       <FileUpload.ItemPreview />
       <FileUpload.ItemInfo>
         <div className="mt-1 flex items-center gap-2">
-          <Progress value={value} className="h-1 rounded-full" />
+          <Progress variant="plain" value={value} className="h-1 rounded-full" />
           <span className="text-muted-foreground w-9 text-end text-xs tabular-nums">{value}%</span>
         </div>
       </FileUpload.ItemInfo>
