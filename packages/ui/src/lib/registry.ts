@@ -400,11 +400,13 @@ export const DEMO_REGISTRY = {
   empty: {
     default: 'packages/ui/src/demos/empty/default.tsx',
     outline: 'packages/ui/src/demos/empty/outline.tsx',
+    plain: 'packages/ui/src/demos/empty/plain.tsx',
   },
   field: {
     default: 'packages/ui/src/demos/field/default.tsx',
     fieldset: 'packages/ui/src/demos/field/fieldset.tsx',
     horizontal: 'packages/ui/src/demos/field/horizontal.tsx',
+    plain: 'packages/ui/src/demos/field/plain.tsx',
     'with-error': 'packages/ui/src/demos/field/with-error.tsx',
   },
   'file-tree': {
@@ -416,6 +418,7 @@ export const DEMO_REGISTRY = {
     default: 'packages/ui/src/demos/file-upload/default.tsx',
     images: 'packages/ui/src/demos/file-upload/images.tsx',
     multiple: 'packages/ui/src/demos/file-upload/multiple.tsx',
+    plain: 'packages/ui/src/demos/file-upload/plain.tsx',
     'upload-progress': 'packages/ui/src/demos/file-upload/upload-progress.tsx',
   },
   flex: {
@@ -423,11 +426,13 @@ export const DEMO_REGISTRY = {
   },
   form: {
     default: 'packages/ui/src/demos/form/default.tsx',
+    plain: 'packages/ui/src/demos/form/plain.tsx',
     'server-errors': 'packages/ui/src/demos/form/server-errors.tsx',
   },
   frame: {
     default: 'packages/ui/src/demos/frame/default.tsx',
     nested: 'packages/ui/src/demos/frame/nested.tsx',
+    plain: 'packages/ui/src/demos/frame/plain.tsx',
     stacked: 'packages/ui/src/demos/frame/stacked.tsx',
   },
   grid: {

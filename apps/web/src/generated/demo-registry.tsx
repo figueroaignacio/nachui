@@ -190,11 +190,13 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   empty: {
     default: () => import('@nachui/ui/demos/empty/default').then((m) => m.Default),
     outline: () => import('@nachui/ui/demos/empty/outline').then((m) => m.Outline),
+    plain: () => import('@nachui/ui/demos/empty/plain').then((m) => m.Plain),
   },
   field: {
     default: () => import('@nachui/ui/demos/field/default').then((m) => m.Default),
     fieldset: () => import('@nachui/ui/demos/field/fieldset').then((m) => m.Fieldset),
     horizontal: () => import('@nachui/ui/demos/field/horizontal').then((m) => m.Horizontal),
+    plain: () => import('@nachui/ui/demos/field/plain').then((m) => m.Plain),
     'with-error': () => import('@nachui/ui/demos/field/with-error').then((m) => m.WithError),
   },
   'file-tree': {
@@ -206,6 +208,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     default: () => import('@nachui/ui/demos/file-upload/default').then((m) => m.Default),
     images: () => import('@nachui/ui/demos/file-upload/images').then((m) => m.Images),
     multiple: () => import('@nachui/ui/demos/file-upload/multiple').then((m) => m.Multiple),
+    plain: () => import('@nachui/ui/demos/file-upload/plain').then((m) => m.Plain),
     'upload-progress': () => import('@nachui/ui/demos/file-upload/upload-progress').then((m) => m.UploadProgress),
   },
   flex: {
@@ -213,11 +216,13 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   form: {
     default: () => import('@nachui/ui/demos/form/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/form/plain').then((m) => m.Plain),
     'server-errors': () => import('@nachui/ui/demos/form/server-errors').then((m) => m.ServerErrors),
   },
   frame: {
     default: () => import('@nachui/ui/demos/frame/default').then((m) => m.Default),
     nested: () => import('@nachui/ui/demos/frame/nested').then((m) => m.Nested),
+    plain: () => import('@nachui/ui/demos/frame/plain').then((m) => m.Plain),
     stacked: () => import('@nachui/ui/demos/frame/stacked').then((m) => m.Stacked),
   },
   grid: {
