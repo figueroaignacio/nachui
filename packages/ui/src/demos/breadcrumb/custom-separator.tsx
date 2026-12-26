@@ -11,7 +11,7 @@ const crumbs = [
 
 export function CustomSeparator() {
   return (
-    <Breadcrumb>
+    <Breadcrumb variant="plain">
       <Breadcrumb.List>
         {crumbs.map((crumb, index) => (
           <Fragment key={crumb.label}>
