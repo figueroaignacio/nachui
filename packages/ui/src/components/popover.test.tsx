@@ -239,4 +239,20 @@ describe('Popover', () => {
     await user.click(screen.getByRole('button', { name: 'Rename' }));
     await expectNoAxeViolations(document.body);
   });
+
+  it('unfolds by default and keeps the plain panel', async () => {
+    const user = userEvent.setup();
+    const panel = (variant?: 'fold' | 'plain') => (
+      <Popover>
+        <Popover.Trigger>Open</Popover.Trigger>
+        <Popover.Content variant={variant}>Content</Popover.Content>
+      </Popover>
+    );
+    const { rerender } = render(panel());
+    await user.click(screen.getByRole('button', { name: 'Open' }));
+    expect(screen.getByRole('dialog')).toHaveAttribute('data-variant', 'fold');
+    expect(screen.getByRole('dialog').className).toContain('linear-gradient');
+    rerender(panel('plain'));
+    expect(screen.getByRole('dialog').className).not.toContain('linear-gradient');
+  });
 });

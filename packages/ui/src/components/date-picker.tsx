@@ -459,6 +459,7 @@ const DatePicker = (props: DatePickerProps) => {
         </Popover.Trigger>
         <Popover.Content
           data-slot="date-picker-content"
+          variant="plain"
           aria-label={dialogLabel}
           dir={contentDir}
           onFocus={handleContentFocus}
