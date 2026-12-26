@@ -5,6 +5,9 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     collapsed: () => import('@nachui/ui/demos/accordion/collapsed').then((m) => m.Collapsed),
     default: () => import('@nachui/ui/demos/accordion/default').then((m) => m.Default),
     multiple: () => import('@nachui/ui/demos/accordion/multiple').then((m) => m.Multiple),
+    plain: () => import('@nachui/ui/demos/accordion/plain').then((m) => m.Plain),
+    slot: () => import('@nachui/ui/demos/accordion/slot').then((m) => m.Slot),
+    split: () => import('@nachui/ui/demos/accordion/split').then((m) => m.Split),
   },
   actions: {
     branches: () => import('@nachui/ui/demos/actions/branches').then((m) => m.Branches),

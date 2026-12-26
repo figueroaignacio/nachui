@@ -215,6 +215,9 @@ export const DEMO_REGISTRY = {
     collapsed: 'packages/ui/src/demos/accordion/collapsed.tsx',
     default: 'packages/ui/src/demos/accordion/default.tsx',
     multiple: 'packages/ui/src/demos/accordion/multiple.tsx',
+    plain: 'packages/ui/src/demos/accordion/plain.tsx',
+    slot: 'packages/ui/src/demos/accordion/slot.tsx',
+    split: 'packages/ui/src/demos/accordion/split.tsx',
   },
   actions: {
     branches: 'packages/ui/src/demos/actions/branches.tsx',

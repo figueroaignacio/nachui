@@ -28,10 +28,8 @@ export function Multiple() {
     <Accordion type="multiple" className="w-full max-w-lg">
       {causes.map((cause) => (
         <Accordion.Item key={cause.value} value={cause.value}>
-          <Accordion.Trigger value={cause.value}>{cause.trigger}</Accordion.Trigger>
-          <Accordion.Content value={cause.value} className="text-muted-foreground text-sm">
-            {cause.content}
-          </Accordion.Content>
+          <Accordion.Trigger>{cause.trigger}</Accordion.Trigger>
+          <Accordion.Content>{cause.content}</Accordion.Content>
         </Accordion.Item>
       ))}
     </Accordion>

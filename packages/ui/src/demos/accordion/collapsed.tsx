@@ -34,10 +34,8 @@ export function Collapsed() {
     <Accordion type="single" className="w-full max-w-lg">
       {sections.map((section) => (
         <Accordion.Item key={section.value} value={section.value}>
-          <Accordion.Trigger value={section.value}>{section.trigger}</Accordion.Trigger>
-          <Accordion.Content value={section.value} className="text-muted-foreground text-sm">
-            {section.content}
-          </Accordion.Content>
+          <Accordion.Trigger>{section.trigger}</Accordion.Trigger>
+          <Accordion.Content>{section.content}</Accordion.Content>
         </Accordion.Item>
       ))}
     </Accordion>
