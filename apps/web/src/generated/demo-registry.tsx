@@ -163,23 +163,28 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   'date-picker': {
     default: () => import('@nachui/ui/demos/date-picker/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/date-picker/plain').then((m) => m.Plain),
     range: () => import('@nachui/ui/demos/date-picker/range').then((m) => m.Range),
   },
   dialog: {
     default: () => import('@nachui/ui/demos/dialog/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/dialog/plain').then((m) => m.Plain),
   },
   dock: {
     default: () => import('@nachui/ui/demos/dock/default').then((m) => m.Default),
     links: () => import('@nachui/ui/demos/dock/links').then((m) => m.Links),
+    plain: () => import('@nachui/ui/demos/dock/plain').then((m) => m.Plain),
   },
   drawer: {
     default: () => import('@nachui/ui/demos/drawer/default').then((m) => m.Default),
     form: () => import('@nachui/ui/demos/drawer/form').then((m) => m.Form),
+    plain: () => import('@nachui/ui/demos/drawer/plain').then((m) => m.Plain),
     positions: () => import('@nachui/ui/demos/drawer/positions').then((m) => m.Positions),
   },
   'dropdown-menu': {
     checkboxes: () => import('@nachui/ui/demos/dropdown-menu/checkboxes').then((m) => m.Checkboxes),
     default: () => import('@nachui/ui/demos/dropdown-menu/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/dropdown-menu/plain').then((m) => m.Plain),
     'radio-group': () => import('@nachui/ui/demos/dropdown-menu/radio-group').then((m) => m.RadioGroup),
   },
   empty: {

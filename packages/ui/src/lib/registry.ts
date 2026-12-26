@@ -373,23 +373,28 @@ export const DEMO_REGISTRY = {
   },
   'date-picker': {
     default: 'packages/ui/src/demos/date-picker/default.tsx',
+    plain: 'packages/ui/src/demos/date-picker/plain.tsx',
     range: 'packages/ui/src/demos/date-picker/range.tsx',
   },
   dialog: {
     default: 'packages/ui/src/demos/dialog/default.tsx',
+    plain: 'packages/ui/src/demos/dialog/plain.tsx',
   },
   dock: {
     default: 'packages/ui/src/demos/dock/default.tsx',
     links: 'packages/ui/src/demos/dock/links.tsx',
+    plain: 'packages/ui/src/demos/dock/plain.tsx',
   },
   drawer: {
     default: 'packages/ui/src/demos/drawer/default.tsx',
     form: 'packages/ui/src/demos/drawer/form.tsx',
+    plain: 'packages/ui/src/demos/drawer/plain.tsx',
     positions: 'packages/ui/src/demos/drawer/positions.tsx',
   },
   'dropdown-menu': {
     checkboxes: 'packages/ui/src/demos/dropdown-menu/checkboxes.tsx',
     default: 'packages/ui/src/demos/dropdown-menu/default.tsx',
+    plain: 'packages/ui/src/demos/dropdown-menu/plain.tsx',
     'radio-group': 'packages/ui/src/demos/dropdown-menu/radio-group.tsx',
   },
   empty: {
