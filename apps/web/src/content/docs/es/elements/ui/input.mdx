@@ -24,6 +24,14 @@ import { Input } from '@/components/input';
 <Input label="Email" placeholder="tu@ejemplo.com" />
 ```
 
+## Forma
+
+En reposo es un campo común. Con el foco, una línea fina de tinta va debajo de lo que escribís y termina donde termina el texto. Si el valor no es válido, la línea se ondula, como la de un corrector.
+
+La tinta aparece en los campos de texto: `text`, `email`, `url`, `tel`, `search`, `password` y `number`. Las fechas, los archivos y el resto no la llevan.
+
+Para un campo sin tinta, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Con label
@@ -56,6 +64,12 @@ Un estado deshabilitado previene toda interacción.
 
 <ComponentPreview component="input" demo="disabled" />
 
+### Plain
+
+Sin tinta debajo del texto.
+
+<ComponentPreview component="input" demo="plain" />
+
 ## Layouts propios
 
 El Input también expone sub-componentes para layouts personalizados:
@@ -77,6 +91,7 @@ El Input también expone sub-componentes para layouts personalizados:
 
 | Prop          | Tipo                            | Por defecto | Descripción                                  |
 | ------------- | ------------------------------- | ----------- | -------------------------------------------- |
+| `variant`     | `'ink' \| 'plain'`              | `'ink'`     | Forma del componente                         |
 | `label`       | `string`                        | -           | Texto del label renderizado arriba del input |
 | `error`       | `string`                        | -           | Mensaje de error mostrado debajo del input   |
 | `description` | `string`                        | -           | Texto de ayuda mostrado debajo del input     |

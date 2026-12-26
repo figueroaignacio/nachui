@@ -28,6 +28,14 @@ import { IconTile } from '@/components/icon-tile';
 
 El tile fija el tamaño de la caja y del glifo para que los íconos queden alineados en filas de lista, tarjetas de features y estados vacíos, sin importar el set de íconos que uses. Acepta un ícono, iniciales o una etiqueta corta como children. El color viene de un `tone`, que define el par `--tile-color` y `--tile-contrast` que leen todas las variantes, así que un color propio está a una clase de distancia: `className="[--tile-color:var(--color-pink-500)]"`.
 
+## Forma
+
+El recuadro es una estampilla: bordes dentados y un filete alrededor del ícono. Lleva cualquier `variant` y `tone`, y con `radius="full"` es un círculo liso.
+
+Los dientes miden 8px y los cinco tamaños entran justos. Para otro tamaño, poné en `--tooth` un divisor: `className="size-9 [--tooth:9px]"`.
+
+Para un recuadro liso, pasá `shape="plain"`.
+
 ## Ejemplos
 
 ### Superficies
@@ -60,12 +68,19 @@ Iniciales o un contador corto entran en la misma caja que un ícono.
 
 <ComponentPreview component="icon-tile" demo="text" />
 
+### Plain
+
+Recuadros redondeados, sin dientes.
+
+<ComponentPreview component="icon-tile" demo="plain" />
+
 ## Referencia de API
 
 ### IconTile
 
 | Prop        | Type                                                                                     | Default     | Description                                         |
 | ----------- | ---------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------- |
+| `shape`     | `'stamp' \| 'plain'`                                                                     | `'stamp'`   | Forma del componente                                |
 | `variant`   | `'outline' \| 'elevated' \| 'soft' \| 'solid' \| 'frame'`                                | `'outline'` | Tratamiento de la superficie                        |
 | `size`      | `'xs' \| 'sm' \| 'default' \| 'lg' \| 'xl'`                                              | `'default'` | Tamaño del tile y del glifo                         |
 | `radius`    | `'default' \| 'full'`                                                                    | `'default'` | Esquinas redondeadas o círculo completo             |

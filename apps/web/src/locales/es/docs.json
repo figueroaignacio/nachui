@@ -363,32 +363,44 @@
         {
           "title": "Hover Card",
           "href": "/docs/elements/ui/hover-card",
-          "description": "Vista previa enriquecida que se abre al pasar el cursor o enfocar un enlace o disparador."
+          "description": "Vista previa enriquecida que se abre al pasar el cursor o enfocar un enlace o disparador.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Icon Tile",
           "href": "/docs/elements/ui/icon-tile",
-          "description": "Una superficie cuadrada y consistente para un ícono, iniciales o una etiqueta corta."
+          "description": "Una superficie cuadrada y consistente para un ícono, iniciales o una etiqueta corta.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Input",
           "href": "/docs/elements/ui/input",
-          "description": "Un campo de texto con label, mensaje de error, íconos y tres tamaños."
+          "description": "Un campo de texto con label, mensaje de error, íconos y tres tamaños.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Input OTP",
           "href": "/docs/elements/ui/input-otp",
-          "description": "Campo para códigos de un solo uso, una casilla por carácter, con autocompletado de SMS y pegado."
+          "description": "Campo para códigos de un solo uso, una casilla por carácter, con autocompletado de SMS y pegado.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Kbd",
           "href": "/docs/elements/ui/kbd",
-          "description": "Una tecla o un atajo, escrito como lo muestra el teclado."
+          "description": "Una tecla o un atajo, escrito como lo muestra el teclado.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Label",
           "href": "/docs/elements/ui/label",
-          "description": "Nombra un campo, con marca de obligatorio, una indicación de opcional y una descripción."
+          "description": "Nombra un campo, con marca de obligatorio, una indicación de opcional y una descripción.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Menubar",

@@ -24,6 +24,14 @@ import { Label } from '@/components/label';
 <Label htmlFor="email">Email</Label>
 ```
 
+## Shape
+
+A strip of paper tape stuck over the top edge of the field. `optional` goes on its own piece, and the tape straightens when the field has focus.
+
+The tape shows only when a boxed control comes right after the label: `Input`, `Textarea`, `Select`, `Combobox`, `NumberField` or `DatePicker`. Next to a checkbox, a radio or a switch, and with `description`, it is plain text. Inside [Field](/docs/elements/ui/field) the label is the tab of the tray.
+
+It expects a gap of 6 to 8px between the label and the field. For plain text, pass `variant="plain"`.
+
 ## Examples
 
 ### Required and optional
@@ -36,16 +44,23 @@ The description gets the id `{htmlFor}-label-description`, or the one you pass i
 
 <ComponentPreview component="label" demo="required" />
 
+### Plain
+
+Plain text above the field.
+
+<ComponentPreview component="label" demo="plain" />
+
 ## API reference
 
 ### Label
 
-| Prop            | Type              | Default                       | Description                                               |
-| --------------- | ----------------- | ----------------------------- | --------------------------------------------------------- |
-| `required`      | `boolean`         | -                             | Shows a red `*` indicator next to the label text          |
-| `optional`      | `boolean`         | -                             | Shows "(optional)" text next to the label                 |
-| `description`   | `string`          | -                             | Helper text displayed below the label                     |
-| `descriptionId` | `string`          | `{htmlFor}-label-description` | Id of the description, for the input's `aria-describedby` |
-| `htmlFor`       | `string`          | -                             | Associates the label with a form element                  |
-| `className`     | `string`          | -                             | Additional CSS classes                                    |
-| `children`      | `React.ReactNode` | -                             | The label content                                         |
+| Prop            | Type                | Default                       | Description                                               |
+| --------------- | ------------------- | ----------------------------- | --------------------------------------------------------- |
+| `variant`       | `'tape' \| 'plain'` | `'tape'`                      | Shape of the component                                    |
+| `required`      | `boolean`           | -                             | Shows a red `*` indicator next to the label text          |
+| `optional`      | `boolean`           | -                             | Shows "(optional)" text next to the label                 |
+| `description`   | `string`            | -                             | Helper text displayed below the label                     |
+| `descriptionId` | `string`            | `{htmlFor}-label-description` | Id of the description, for the input's `aria-describedby` |
+| `htmlFor`       | `string`            | -                             | Associates the label with a form element                  |
+| `className`     | `string`            | -                             | Additional CSS classes                                    |
+| `children`      | `React.ReactNode`   | -                             | The label content                                         |

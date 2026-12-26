@@ -363,32 +363,44 @@
         {
           "title": "Hover Card",
           "href": "/docs/elements/ui/hover-card",
-          "description": "Rich preview that opens when a link or trigger is hovered or focused."
+          "description": "Rich preview that opens when a link or trigger is hovered or focused.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Icon Tile",
           "href": "/docs/elements/ui/icon-tile",
-          "description": "A consistent square surface for an icon, initials or a short label."
+          "description": "A consistent square surface for an icon, initials or a short label.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Input",
           "href": "/docs/elements/ui/input",
-          "description": "A text field with a label, an error message, icons and three sizes."
+          "description": "A text field with a label, an error message, icons and three sizes.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Input OTP",
           "href": "/docs/elements/ui/input-otp",
-          "description": "One-time code input with one slot per character, SMS autofill and paste."
+          "description": "One-time code input with one slot per character, SMS autofill and paste.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Kbd",
           "href": "/docs/elements/ui/kbd",
-          "description": "A key or a shortcut, written the way the keyboard shows it."
+          "description": "A key or a shortcut, written the way the keyboard shows it.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Label",
           "href": "/docs/elements/ui/label",
-          "description": "Names a field, with a required mark, an optional hint and a description."
+          "description": "Names a field, with a required mark, an optional hint and a description.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Menubar",

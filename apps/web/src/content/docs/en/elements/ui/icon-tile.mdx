@@ -28,6 +28,14 @@ import { IconTile } from '@/components/icon-tile';
 
 The tile fixes the box and the glyph size so icons line up across list rows, feature cards and empty states no matter which icon set you use. It takes an icon, initials or a short label as children. Color comes from a `tone`, which sets a `--tile-color` and `--tile-contrast` pair that every variant reads, so a custom color is one class away: `className="[--tile-color:var(--color-pink-500)]"`.
 
+## Shape
+
+The tile is a postage stamp: perforated edges and a thin frame around the icon. Every `variant` and `tone` prints on it, and `radius="full"` is a plain circle.
+
+The teeth are 8px wide and the five sizes fit a whole number of them. For another size, set `--tooth` to a divisor of it: `className="size-9 [--tooth:9px]"`.
+
+For a flat tile, pass `shape="plain"`.
+
 ## Examples
 
 ### Surfaces
@@ -60,12 +68,19 @@ Initials or a short count fit in the same box as an icon.
 
 <ComponentPreview component="icon-tile" demo="text" />
 
+### Plain
+
+Rounded tiles with no perforation.
+
+<ComponentPreview component="icon-tile" demo="plain" />
+
 ## API reference
 
 ### IconTile
 
 | Prop        | Type                                                                                     | Default     | Description                                      |
 | ----------- | ---------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------ |
+| `shape`     | `'stamp' \| 'plain'`                                                                     | `'stamp'`   | Shape of the component                           |
 | `variant`   | `'outline' \| 'elevated' \| 'soft' \| 'solid' \| 'frame'`                                | `'outline'` | Surface treatment                                |
 | `size`      | `'xs' \| 'sm' \| 'default' \| 'lg' \| 'xl'`                                              | `'default'` | Tile and glyph size                              |
 | `radius`    | `'default' \| 'full'`                                                                    | `'default'` | Rounded corners or a full circle                 |

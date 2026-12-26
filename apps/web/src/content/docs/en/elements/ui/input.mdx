@@ -24,6 +24,14 @@ import { Input } from '@/components/input';
 <Input label="Email" placeholder="you@example.com" />
 ```
 
+## Shape
+
+At rest it is a quiet field. With focus, a thin line of ink runs under what you write and stops where the text stops. When the value is invalid, the line turns wavy, like a spelling mark.
+
+The ink shows in text fields: `text`, `email`, `url`, `tel`, `search`, `password` and `number`. Dates, files and the rest have none.
+
+For a field with no ink, pass `variant="plain"`.
+
 ## Examples
 
 ### With label
@@ -56,6 +64,12 @@ A disabled state prevents all interactions.
 
 <ComponentPreview component="input" demo="disabled" />
 
+### Plain
+
+No ink under the text.
+
+<ComponentPreview component="input" demo="plain" />
+
 ## Custom layouts
 
 The Input also exposes sub-components for custom layouts:
@@ -77,6 +91,7 @@ The Input also exposes sub-components for custom layouts:
 
 | Prop          | Type                            | Default     | Description                                   |
 | ------------- | ------------------------------- | ----------- | --------------------------------------------- |
+| `variant`     | `'ink' \| 'plain'`              | `'ink'`     | Shape of the component                        |
 | `label`       | `string`                        | -           | Label text rendered above the input           |
 | `error`       | `string`                        | -           | Error message displayed below the input       |
 | `description` | `string`                        | -           | Helper text displayed below the input         |
