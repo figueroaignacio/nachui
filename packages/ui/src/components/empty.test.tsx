@@ -36,4 +36,19 @@ describe('Empty', () => {
     render(<Empty.Title as="h2">Nothing here</Empty.Title>);
     expect(screen.getByRole('heading', { level: 2, name: 'Nothing here' })).toBeInTheDocument();
   });
+
+  it('draws an open box, closes it when filled, and drops it for the other looks', () => {
+    const { container, rerender } = render(<Empty data-testid="empty" />);
+    const box = () => container.querySelector('[data-slot="empty-box"]');
+    expect(box()).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByTestId('empty')).not.toHaveAttribute('data-filled');
+    rerender(<Empty filled data-testid="empty" />);
+    expect(screen.getByTestId('empty')).toHaveAttribute('data-filled');
+    rerender(<Empty shape="plain" data-testid="empty" />);
+    expect(box()).toBeNull();
+    rerender(<Empty variant="outline" data-testid="empty" />);
+    expect(box()).toBeNull();
+    rerender(<Empty variant="outline" shape="box" data-testid="empty" />);
+    expect(box()).not.toBeNull();
+  });
 });
