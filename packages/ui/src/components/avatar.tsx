@@ -60,6 +60,7 @@ const AvatarRoot = ({ className, size, variant, ...props }: AvatarProps) => {
       <span
         data-slot="avatar"
         data-variant={resolvedVariant}
+        data-size={size ?? 'md'}
         className={cn(avatarVariants({ size, variant: resolvedVariant }), className)}
         {...props}
       />
