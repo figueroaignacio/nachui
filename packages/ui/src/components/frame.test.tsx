@@ -22,7 +22,7 @@ describe('Frame', () => {
 
   it('applies the default variant classes', () => {
     render(<Frame data-testid="frame" />);
-    expect(screen.getByTestId('frame')).toHaveClass('bg-muted/40');
+    expect(screen.getByTestId('frame')).toHaveClass('bg-(--rail-side)');
   });
 
   it('applies the ghost variant classes', () => {
@@ -48,5 +48,13 @@ describe('Frame', () => {
   it('renders the title with a custom heading level', () => {
     render(<Frame.Title as="h2">Logs</Frame.Title>);
     expect(screen.getByRole('heading', { level: 2, name: 'Logs' })).toBeInTheDocument();
+  });
+
+  it('keeps the flat surface when plain or ghost', () => {
+    const { rerender } = render(<Frame shape="plain" data-testid="frame" />);
+    expect(screen.getByTestId('frame')).toHaveClass('bg-muted/40', 'p-1.5');
+    expect(screen.getByTestId('frame')).toHaveAttribute('data-shape', 'plain');
+    rerender(<Frame variant="ghost" data-testid="frame" />);
+    expect(screen.getByTestId('frame')).not.toHaveClass('bg-(--rail-side)');
   });
 });

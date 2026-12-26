@@ -30,7 +30,7 @@ export function ComponentPreviewClient({
 
   return (
     <div data-no-select className={className}>
-      <Frame>
+      <Frame shape="plain">
         <Frame.Panel
           className={cn(
             'bg-background flex min-h-72 items-center overflow-visible p-6 *:min-w-0 sm:p-8',
