@@ -58,7 +58,29 @@ Reach for it when the person has to answer before moving on, like deleting data 
 - Puts focus on `AlertDialog.Cancel` when it opens, so a stray `Enter` never confirms.
 - Needs both a `Title` and a `Description`. It logs an error in the console when one is missing.
 
+## Pieces
+
+The dialog is a block split into a message and two large answers. `AlertDialog.Content` puts `AlertDialog.Footer` in its own pieces and everything else in the message, so your extra content needs no wrapper.
+
+- When the dialog is narrower than 384px, the answers stack, with Cancel at the bottom.
+- When the message does not fit the screen, only the message scrolls. The answers stay in view.
+- Keep `AlertDialog.Footer` as a direct child of `AlertDialog.Content`. Inside another element, such as a form, it shows regular buttons in the message.
+
+For a single surface with regular buttons, pass `variant="plain"` to `AlertDialog`.
+
 ## Examples
+
+### With details
+
+List what changes, so the answer does not depend on memory.
+
+<ComponentPreview component="alert-dialog" demo="details" />
+
+### Plain
+
+For questions that are easy to undo.
+
+<ComponentPreview component="alert-dialog" demo="plain" />
 
 ### Async action
 
@@ -90,11 +112,12 @@ Call `event.preventDefault()` inside `onClick` to keep the dialog open without a
 
 ### AlertDialog
 
-| Prop           | Type                      | Default | Description                          |
-| -------------- | ------------------------- | ------- | ------------------------------------ |
-| `open`         | `boolean`                 | -       | Controlled open state                |
-| `defaultOpen`  | `boolean`                 | `false` | Initial open state when uncontrolled |
-| `onOpenChange` | `(open: boolean) => void` | -       | Called when the open state changes   |
+| Prop           | Type                      | Default   | Description                                    |
+| -------------- | ------------------------- | --------- | ---------------------------------------------- |
+| `variant`      | `"split"` \| `"plain"`    | `"split"` | A block split into pieces, or a single surface |
+| `open`         | `boolean`                 | -         | Controlled open state                          |
+| `defaultOpen`  | `boolean`                 | `false`   | Initial open state when uncontrolled           |
+| `onOpenChange` | `(open: boolean) => void` | -         | Called when the open state changes             |
 
 ### AlertDialog.Content
 

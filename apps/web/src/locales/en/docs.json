@@ -181,7 +181,9 @@
         {
           "title": "Alert Dialog",
           "href": "/docs/elements/ui/alert-dialog",
-          "description": "Asks before something destructive. Cancel gets focus first, and async actions wait."
+          "description": "Asks before something destructive. Cancel gets focus first, and async actions wait.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Attachment",

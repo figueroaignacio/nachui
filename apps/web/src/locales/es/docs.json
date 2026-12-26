@@ -181,7 +181,9 @@
         {
           "title": "Alert Dialog",
           "href": "/docs/elements/ui/alert-dialog",
-          "description": "Pregunta antes de algo destructivo. Cancelar recibe el foco primero y las acciones async esperan."
+          "description": "Pregunta antes de algo destructivo. Cancelar recibe el foco primero y las acciones async esperan.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Attachment",
