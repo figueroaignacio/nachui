@@ -24,14 +24,14 @@ describe('foundations MDX components', () => {
   it('renders the token values from the theme files', () => {
     const html = renderToStaticMarkup(createElement(foundationsComponents.ColorPalette));
     expect(html).toContain('oklch(94% 0.0105 82)');
-    expect(html).toContain('oklch(14% 0.004 70)');
+    expect(html).toContain('oklch(14.5% 0 0)');
     expect(html).toContain('--muted-foreground');
     expect(html).toContain('text-muted-foreground');
   });
 
   it('shows a grade for every contrast pair', () => {
     const html = renderToStaticMarkup(createElement(foundationsComponents.ContrastTable));
-    expect(html).toContain('15.53:1');
+    expect(html).toContain('15.52:1');
     expect(html).not.toContain('>fail<');
   });
 });

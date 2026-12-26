@@ -8,7 +8,7 @@ date: 2026-11-09
 locale: en
 ---
 
-Color in NachUI is mostly neutral. Both modes are built from warm neutrals with very low chroma, stepped so surfaces stack clearly: an ivory page with lighter islands and near-white cards in light mode, a carbon page in dark mode. The only real hues are the feedback colors and a quiet syntax palette.
+Color in NachUI is mostly neutral. Light mode is built from warm neutrals with very low chroma and dark mode from a carbon with no tint, stepped so surfaces stack clearly: an ivory page with lighter islands and near-white cards in light mode, a carbon page in dark mode. The only real hues are the feedback colors and the syntax palette.
 
 Every value below is read straight from the `nachui` theme files, `light.tokens.json` and `dark.tokens.json`, so this page cannot drift from what the components ship.
 
@@ -30,7 +30,7 @@ A few tokens have no Tailwind utility on purpose. `--grid-color` only feeds deco
 
 ## How the groups work
 
-**Surface** is the stacking order of the interface. Surfaces get lighter as they rise in both modes. In dark mode that is background 14%, surface muted 18.5%, card 23%, popover 27%. That is why anything floating uses `bg-popover` and never `bg-background`: on a dark page a `bg-background` menu has no edge.
+**Surface** is the stacking order of the interface. Surfaces get lighter as they rise in both modes. In dark mode that is background 14.5%, surface muted 19%, card 23.5%, popover 27.5%. That is why anything floating uses `bg-popover` and never `bg-background`: on a dark page a `bg-background` menu has no edge.
 
 **Interactive** covers fills for controls. `primary` fills main buttons and checked controls, carbon in light mode and ivory in dark mode, `secondary` is the quiet fill of secondary buttons, and `muted` fills inert areas like skeletons. `hover` and `selected` are translucent, so the change feels the same on any surface: `selected` is almost twice as strong. `accent` is the solid fill for a selected area that cannot be translucent. `muted-foreground` is for captions and placeholders, and `muted-strong` is the softer body color for long reading text.
 
@@ -38,7 +38,7 @@ A few tokens have no Tailwind utility on purpose. `--grid-color` only feeds deco
 
 **Feedback** has four hues, each with five tokens. More on that below.
 
-**Code** colors the code block surface and its syntax tokens, in earthy low chroma tones that sit next to the neutrals.
+**Code** colors the code block surface and its syntax tokens, with one hue for each role: violet for keywords, blue for components, amber for functions and props, green for strings and coral for numbers.
 
 ## The foreground convention
 

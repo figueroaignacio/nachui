@@ -302,7 +302,7 @@ const ContextHeader = ({ className, children, ref, ...props }: ContextHeaderProp
               {formatTokens(usedTokens)} / {formatTokens(maxTokens)}
             </span>
           </div>
-          <div className="bg-well h-1 w-full overflow-hidden rounded-full inset-shadow-sm">
+          <div className="bg-well dark:bg-border h-1 w-full overflow-hidden rounded-full inset-shadow-sm dark:inset-shadow-none">
             <div
               className="bg-foreground h-full rounded-full"
               style={{ width: `${percent * 100}%` }}

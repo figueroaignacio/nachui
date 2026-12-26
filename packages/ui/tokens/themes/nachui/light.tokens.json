@@ -16,8 +16,8 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.209, 0.004, 70],
-          "hex": "#191816"
+          "components": [0.209, 0, 0],
+          "hex": "#181818"
         },
         "$extensions": {
           "tech.nachui.primitive": "charcoal.800"
@@ -38,8 +38,8 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.209, 0.004, 70],
-          "hex": "#191816"
+          "components": [0.209, 0, 0],
+          "hex": "#181818"
         },
         "$extensions": {
           "tech.nachui.primitive": "charcoal.800"
@@ -60,8 +60,8 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.209, 0.004, 70],
-          "hex": "#191816"
+          "components": [0.209, 0, 0],
+          "hex": "#181818"
         },
         "$extensions": {
           "tech.nachui.primitive": "charcoal.800"
@@ -104,8 +104,8 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.209, 0.004, 70],
-          "hex": "#191816"
+          "components": [0.209, 0, 0],
+          "hex": "#181818"
         },
         "$extensions": {
           "tech.nachui.primitive": "charcoal.800"
@@ -126,9 +126,9 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.209, 0.004, 70],
+          "components": [0.209, 0, 0],
           "alpha": 0.42,
-          "hex": "#191816"
+          "hex": "#181818"
         },
         "$extensions": {
           "tech.nachui.primitive": "charcoal.800"
@@ -140,8 +140,8 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.23, 0.004, 70],
-          "hex": "#1e1d1b"
+          "components": [0.235, 0, 0],
+          "hex": "#1e1e1e"
         },
         "$extensions": {
           "tech.nachui.primitive": "charcoal.750"
@@ -173,8 +173,8 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.209, 0.004, 70],
-          "hex": "#191816"
+          "components": [0.209, 0, 0],
+          "hex": "#181818"
         },
         "$extensions": {
           "tech.nachui.primitive": "charcoal.800"
@@ -195,8 +195,8 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.209, 0.004, 70],
-          "hex": "#191816"
+          "components": [0.209, 0, 0],
+          "hex": "#181818"
         },
         "$extensions": {
           "tech.nachui.primitive": "charcoal.800"
@@ -314,9 +314,9 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.209, 0.004, 70],
+          "components": [0.209, 0, 0],
           "alpha": 0.04,
-          "hex": "#191816"
+          "hex": "#181818"
         },
         "$extensions": {
           "tech.nachui.primitive": "charcoal.800"
@@ -502,19 +502,19 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.94, 0.0105, 82],
-          "hex": "#efebe3"
+          "components": [0.994, 0.003, 82],
+          "hex": "#fefdfb"
         },
         "$extensions": {
-          "tech.nachui.primitive": "ivory.300"
+          "tech.nachui.primitive": "ivory.50"
         }
       },
       "code-plain": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.209, 0.004, 70],
-          "hex": "#191816"
+          "components": [0.209, 0, 0],
+          "hex": "#181818"
         },
         "$extensions": {
           "tech.nachui.primitive": "charcoal.800"
@@ -546,43 +546,40 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.42, 0.075, 28],
-          "hex": "#703c36"
+          "components": [0.48, 0.17, 300],
+          "hex": "#6e3ead"
         }
       },
       "code-string": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.44, 0.06, 130],
-          "hex": "#475935"
+          "components": [0.47, 0.115, 148],
+          "hex": "#216c33"
         }
       },
       "code-function": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.3, 0.004, 70],
-          "hex": "#2f2d2c"
-        },
-        "$extensions": {
-          "tech.nachui.primitive": "charcoal.600"
+          "components": [0.48, 0.111, 62],
+          "hex": "#894c00"
         }
       },
       "code-number": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.46, 0.08, 74],
-          "hex": "#72511e"
+          "components": [0.5, 0.16, 32],
+          "hex": "#ab331f"
         }
       },
       "code-tag": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.46, 0.1, 40],
-          "hex": "#86422a"
+          "components": [0.48, 0.13, 250],
+          "hex": "#0c60a3"
         }
       }
     }

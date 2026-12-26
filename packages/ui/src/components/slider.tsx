@@ -381,7 +381,7 @@ function SliderTrack({ className, ref, ...props }: SliderTrackProps) {
       data-slot="slider-track"
       data-orientation={orientation}
       className={cn(
-        'bg-well relative grow overflow-hidden rounded-full inset-shadow-sm',
+        'bg-well dark:bg-border relative grow overflow-hidden rounded-full inset-shadow-sm dark:inset-shadow-none',
         orientation === 'horizontal' ? 'h-1 w-full' : 'h-full w-1',
         className,
       )}

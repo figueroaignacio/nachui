@@ -31,7 +31,7 @@ function Progress({ className, value, max = 100, label, ref, ...props }: Progres
       aria-valuemax={safeMax}
       aria-valuenow={clampedValue}
       className={cn(
-        'bg-well relative h-1 w-full overflow-hidden rounded-none inset-shadow-sm',
+        'bg-well dark:bg-border relative h-1 w-full overflow-hidden rounded-none inset-shadow-sm dark:inset-shadow-none',
         className,
       )}
       {...props}
