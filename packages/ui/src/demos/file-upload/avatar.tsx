@@ -19,7 +19,12 @@ function AvatarDropzone() {
 
 export function Avatar() {
   return (
-    <FileUpload accept="image/*" maxSize={1024 * 1024} className="w-auto items-center gap-2">
+    <FileUpload
+      variant="plain"
+      accept="image/*"
+      maxSize={1024 * 1024}
+      className="w-auto items-center gap-2"
+    >
       <AvatarDropzone />
       <p className="text-muted-foreground text-xs">PNG or JPG up to 1 MB</p>
       <FileUpload.Clear>Remove photo</FileUpload.Clear>

@@ -105,7 +105,7 @@ export async function SpriteView({ id }: { id: string }) {
         </dl>
 
         <h2 className="text-muted-foreground mt-12 mb-4 font-mono text-xs">{t('codeTitle')}</h2>
-        <Frame spacing="sm">
+        <Frame shape="plain" spacing="sm">
           <Frame.Header className="flex-row items-center justify-between py-1 pr-1 pl-3">
             <Frame.Title className="text-muted-foreground font-mono text-xs font-normal">
               {'<Sprite />'}

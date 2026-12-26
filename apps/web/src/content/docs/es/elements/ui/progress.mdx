@@ -24,11 +24,17 @@ import { Progress } from '@/components/progress';
 <Progress value={33} />
 ```
 
+## Forma
+
+Una regla de 48 rayitas que se van llenando. La última es la más alta, y baja a la altura del resto cuando el valor llega a `max`. Las rayitas ocupan el alto de la raíz, 22px por defecto. Con movimiento reducido, la ola del estado indeterminado pasa a ser un cambio lento de color.
+
+Para el aspecto anterior, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Indeterminado
 
-Cuando el `value` es nulo o no se proporciona, la barra se anima infinitamente para mostrar un proceso de duración desconocida.
+Cuando el `value` es nulo o no se proporciona, una ola recorre las rayitas mientras dure el proceso.
 
 <ComponentPreview component="progress" demo="indeterminate" />
 
@@ -38,13 +44,20 @@ Combiná este componente con etiquetas personalizadas que marquen el porcentaje.
 
 <ComponentPreview component="progress" demo="with-value" />
 
+### Plain
+
+Una barra fina que se llena desde el inicio. Usala donde no entran las rayitas.
+
+<ComponentPreview component="progress" demo="plain" />
+
 ## Referencia de API
 
 ### Progress
 
-| Prop        | Tipo             | Por defecto | Descripción                                                                       |
-| ----------- | ---------------- | ----------- | --------------------------------------------------------------------------------- |
-| `value`     | `number \| null` | -           | Porcentaje del progreso (animación infinita si es null)                           |
-| `max`       | `number`         | `100`       | El valor máximo para 100% de progreso                                             |
-| `label`     | `string`         | -           | Nombre accesible, se lee antes del valor. Si pasás `aria-label` también, gana ese |
-| `className` | `string`         | -           | Clases CSS adicionales                                                            |
+| Prop        | Tipo                 | Por defecto | Descripción                                                                       |
+| ----------- | -------------------- | ----------- | --------------------------------------------------------------------------------- |
+| `variant`   | `'ticks' \| 'plain'` | `'ticks'`   | Forma del componente                                                              |
+| `value`     | `number \| null`     | -           | Porcentaje del progreso (animación infinita si es null)                           |
+| `max`       | `number`             | `100`       | El valor máximo para 100% de progreso                                             |
+| `label`     | `string`             | -           | Nombre accesible, se lee antes del valor. Si pasás `aria-label` también, gana ese |
+| `className` | `string`             | -           | Clases CSS adicionales                                                            |

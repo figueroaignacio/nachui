@@ -52,8 +52,7 @@ anchors comunes y los links del router conviven con los items desplegables.
 Solo un `Item` queda abierto a la vez: abrir otro cierra el anterior. Se abren
 con clic, nunca con hover, así los paneles solo aparecen cuando el lector los
 pide, y se cierran con `Escape`, con un clic afuera, cuando el foco sale del
-item con Tab, o al navegar por un link. El panel lleva una pequeña flecha que
-apunta al trigger que lo abrió.
+item con Tab, o al navegar por un link.
 
 ## Links del router
 
@@ -73,6 +72,14 @@ el menú igual se cierra al navegar:
 </NavigationMenu.Link>
 ```
 
+## Forma
+
+Una línea corre por debajo del menú. Cuando abrís un ítem, la línea se abre, baja y dibuja el panel sin cortarse.
+
+El panel usa `bg-background` para que la línea sea el único borde. Sobre una tarjeta, pasale `className="bg-card"` a `NavigationMenu.Content`. La línea mide lo mismo que el `<nav>`, así que el espacio de la página va alrededor, no en el menú. Si el panel es más ancho que el menú, cierra su propia esquina.
+
+Para un panel flotante con una flechita, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Con badges
@@ -83,15 +90,22 @@ que pongas dentro de `Content` se renderiza tal cual, como esta fila
 
 <ComponentPreview component="navigation-menu" demo="badges" />
 
+### Plain
+
+Un panel flotante con una flechita y los íconos en recuadros.
+
+<ComponentPreview component="navigation-menu" demo="plain" />
+
 ## Referencia de API
 
 ### NavigationMenu
 
 Renderiza un elemento `<nav>`. Acepta todos los atributos de `HTMLElement`.
 
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Clases CSS adicionales |
+| Prop        | Type                 | Default   | Description                                      |
+| ----------- | -------------------- | --------- | ------------------------------------------------ |
+| `variant`   | `'trace' \| 'plain'` | `'trace'` | Panel dibujado por la línea del menú, o flotante |
+| `className` | `string`             | -         | Clases CSS adicionales                           |
 
 ### NavigationMenu.Item
 
@@ -119,12 +133,12 @@ El panel flotante, anclado debajo del item y animado al abrir/cerrar.
 
 ### NavigationMenu.Link
 
-| Prop          | Type              | Default | Description                                    |
-| ------------- | ----------------- | ------- | ---------------------------------------------- |
-| `title`       | `string`          | -       | Título de la fila (requerido)                  |
-| `description` | `string`          | -       | Descripción de una línea en color muted        |
-| `icon`        | `React.ReactNode` | -       | Se renderiza dentro de la cajita de ícono      |
-| `badge`       | `React.ReactNode` | -       | Se renderiza al lado del título                |
-| `asChild`     | `boolean`         | `false` | Inyecta la fila en un `<Link>` de routing hijo |
-| `href`        | `string`          | -       | Destino del anchor cuando no se usa `asChild`  |
-| `className`   | `string`          | -       | Clases CSS adicionales                         |
+| Prop          | Type              | Default | Description                                                  |
+| ------------- | ----------------- | ------- | ------------------------------------------------------------ |
+| `title`       | `string`          | -       | Título de la fila (requerido)                                |
+| `description` | `string`          | -       | Descripción en color muted. En `plain` se corta en una línea |
+| `icon`        | `React.ReactNode` | -       | Se renderiza antes del título                                |
+| `badge`       | `React.ReactNode` | -       | Se renderiza al lado del título                              |
+| `asChild`     | `boolean`         | `false` | Inyecta la fila en un `<Link>` de routing hijo               |
+| `href`        | `string`          | -       | Destino del anchor cuando no se usa `asChild`                |
+| `className`   | `string`          | -       | Clases CSS adicionales                                       |

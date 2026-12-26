@@ -24,6 +24,12 @@ import { Switch } from '@/components/switch';
 <Switch id="airplane-mode" />
 ```
 
+## Forma
+
+Un pasador y su cerradero. Apagado, el pasador queda suelto en su mitad. Prendido, cruza la separación y une las dos partes.
+
+Para el aspecto anterior, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Con etiqueta
@@ -38,11 +44,18 @@ Estado en el que el usuario no puede interactuar con él.
 
 <ComponentPreview component="switch" demo="disabled" />
 
+### Plain
+
+Una píldora con un thumb redondo.
+
+<ComponentPreview component="switch" demo="plain" />
+
 ## Referencia de API
 
 ### Switch
 
 | Prop              | Tipo                         | Por defecto | Descripción                         |
 | ----------------- | ---------------------------- | ----------- | ----------------------------------- |
+| `variant`         | `'bolt' \| 'plain'`          | `'bolt'`    | Forma del componente                |
 | `onCheckedChange` | `(checked: boolean) => void` | -           | Handler cuando el estado cambia     |
 | `disabled`        | `boolean`                    | -           | Evita interacción y reduce opacidad |

@@ -7,8 +7,8 @@ from lift import B, D, P, R, WORD_W, f, symbol_paths, word_svg_body
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-INK = '#191816'
-NIGHT = '#0a0908'
+INK = '#181818'
+NIGHT = '#0a0a0a'
 PAPER = '#faf8f3'
 STONE = '#7f7972'
 

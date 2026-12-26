@@ -4,7 +4,7 @@ import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 
 import * as React from 'react';
 import { cn } from '../lib/cn';
 import { FloatingPortal, useFloating } from '../lib/floating';
-import { floatingOrigin, floatingVariants, reveal } from '../lib/motion';
+import { floatingOrigin, floatingVariants, reveal, still } from '../lib/motion';
 import { getFocusable, nextFocusableAfter, useLayer } from '../lib/overlay';
 import { chain, mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
@@ -252,7 +252,61 @@ const PopoverClose = ({
   );
 };
 
+type PopoverVariant = 'fold' | 'plain';
+
+type FoldPhase = 'folding' | 'landed' | 'flat';
+
+const HALF_CLIP = {
+  down: 'inset(-48px -48px 50% -48px)',
+  up: 'inset(50% -48px -48px -48px)',
+};
+
+const CREASE =
+  'bg-[image:linear-gradient(transparent_50%,color-mix(in_oklab,var(--foreground)_7%,transparent)_50%,transparent_calc(50%+22px))]';
+
+interface PopoverFlapProps {
+  position: React.CSSProperties;
+  width: number;
+  height: number;
+  upward: boolean;
+  phase: FoldPhase;
+  onPhase: (phase: FoldPhase) => void;
+}
+
+const PopoverFlap = ({ position, width, height, upward, phase, onPhase }: PopoverFlapProps) => {
+  const half = height / 2;
+  const landed = phase === 'landed';
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      data-slot="popover-flap"
+      initial={{ rotateX: upward ? 178 : -178 }}
+      animate={landed ? { rotateX: 0, opacity: 0 } : { rotateX: 0, opacity: 1 }}
+      exit={{ opacity: 0, transition: still }}
+      transition={
+        landed ? { duration: 0.14, ease: 'easeOut' } : { duration: 0.3, ease: [0.3, 0.1, 0.3, 1] }
+      }
+      onAnimationComplete={() => onPhase(landed ? 'flat' : 'landed')}
+      transformTemplate={(_, generated) => `perspective(900px) ${generated}`}
+      style={{
+        position: 'fixed',
+        left: position.left,
+        top: Number(position.top) + (upward ? 0 : half),
+        width,
+        height: half,
+        transformOrigin: upward ? '50% 100%' : '50% 0%',
+      }}
+      className={cn(
+        'bg-popover pointer-events-none z-500 shadow-md',
+        upward ? 'rounded-t-md' : 'rounded-b-md',
+      )}
+    />
+  );
+};
+
 interface PopoverContentProps extends HTMLMotionProps<'div'> {
+  variant?: PopoverVariant;
   side?: PopoverSide;
   sideOffset?: number;
   children?: React.ReactNode;
@@ -263,6 +317,7 @@ interface PopoverContentProps extends HTMLMotionProps<'div'> {
 const PopoverPanel = ({
   side: preferredSide = 'bottom',
   sideOffset = 4,
+  variant = 'fold',
   className,
   children,
   showClose = false,
@@ -285,6 +340,11 @@ const PopoverPanel = ({
     sideOffset,
   });
   const side = floating.side;
+  const folded = variant === 'fold';
+  const upward = side === 'top';
+  const [phase, setPhase] = React.useState<FoldPhase>('folding');
+  const unfolding =
+    folded && !shouldReduceMotion && phase !== 'flat' && floating.floatingHeight > 0;
 
   React.useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -320,9 +380,10 @@ const PopoverPanel = ({
     }
   };
 
-  return (
+  const panel = (
     <motion.div
       data-slot="popover-content"
+      data-variant={variant}
       ref={setContent}
       id={id}
       role="dialog"
@@ -330,15 +391,22 @@ const PopoverPanel = ({
       aria-labelledby={ariaLabelledBy ?? (ariaLabel ? undefined : triggerId)}
       tabIndex={-1}
       data-side={side}
-      variants={shouldReduceMotion ? reveal : floatingVariants[side]}
+      variants={shouldReduceMotion || folded ? reveal : floatingVariants[side]}
       initial="hidden"
       animate="visible"
       exit="exit"
-      style={{ ...POPOVER_STYLE, ...style, ...floating.style }}
+      style={{
+        ...POPOVER_STYLE,
+        ...style,
+        ...floating.style,
+        clipPath:
+          unfolding && phase === 'folding' ? HALF_CLIP[upward ? 'up' : 'down'] : style?.clipPath,
+      }}
       onKeyDown={handleKeyDown}
       className={cn(
         'bg-popover text-popover-foreground z-500 max-h-(--available-height) w-72 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-md p-4 shadow-md outline-none',
         floatingOrigin[side],
+        folded && CREASE,
         className,
       )}
       {...props}
@@ -355,6 +423,22 @@ const PopoverPanel = ({
         </button>
       )}
     </motion.div>
+  );
+
+  return (
+    <>
+      {panel}
+      {unfolding && (
+        <PopoverFlap
+          position={floating.style}
+          width={floating.floatingWidth}
+          height={floating.floatingHeight}
+          upward={upward}
+          phase={phase}
+          onPhase={setPhase}
+        />
+      )}
+    </>
   );
 };
 
@@ -376,4 +460,4 @@ const Popover = Object.assign(PopoverRoot, {
 });
 
 export { Popover };
-export type { PopoverProps, PopoverTriggerProps, PopoverContentProps, PopoverSide };
+export type { PopoverProps, PopoverTriggerProps, PopoverContentProps, PopoverSide, PopoverVariant };

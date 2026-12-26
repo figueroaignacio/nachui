@@ -6,14 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { cn } from '@nachui/ui/lib/cn';
 import * as React from 'react';
 import type { CatalogEntry } from '../lib/catalog';
-import {
-  TileArrow,
-  tileClassName,
-  tileFooterClassName,
-  tileGroundClassName,
-  tileStageClassName,
-  type TileGround,
-} from './tile-parts';
+import { TileArrow, tileClassName, tileFooterClassName, tileStageClassName } from './tile-parts';
 
 const NEAR_VIEWPORT = '240px';
 
@@ -39,11 +32,10 @@ function useNearViewport<T extends Element>() {
 
 interface CatalogTileProps {
   entry: CatalogEntry;
-  ground?: TileGround;
   className?: string;
 }
 
-export function CatalogTile({ entry, ground = 'page', className }: CatalogTileProps) {
+export function CatalogTile({ entry, className }: CatalogTileProps) {
   const [stageRef, near] = useNearViewport<HTMLDivElement>();
   const demo = useDemo(entry.component, entry.demo, near);
 
@@ -51,7 +43,6 @@ export function CatalogTile({ entry, ground = 'page', className }: CatalogTilePr
     <div
       className={cn(
         tileClassName,
-        tileGroundClassName[ground],
         'has-focus-visible:ring-ring relative h-72 has-focus-visible:ring-2',
         className,
       )}

@@ -72,7 +72,9 @@ export function Pricing01() {
           {TIERS.map((tier) => (
             <Card
               key={tier.name}
-              className={tier.name === 'Pro' ? 'ring-primary/20 relative ring-2' : 'relative'}
+              className={
+                tier.name === 'Pro' ? 'relative [--card-edge:var(--foreground)]' : 'relative'
+              }
             >
               <Card.Header>
                 <div className="flex items-start justify-between gap-3">

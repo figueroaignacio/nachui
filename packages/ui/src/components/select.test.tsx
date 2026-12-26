@@ -206,7 +206,7 @@ describe('Select focus, forms and naming', () => {
   });
 
   it('portals the listbox to the body with a viewport bound height', () => {
-    const { container } = renderSelect();
+    const { container } = renderSelect({ variant: 'plain' });
     fireEvent.click(screen.getByRole('combobox'));
 
     const listbox = screen.getByRole('listbox', { hidden: true });
@@ -228,5 +228,15 @@ describe('Select focus, forms and naming', () => {
       </Select>,
     );
     await expectNoAxeViolations(document.body);
+  });
+
+  it('is a window by default and keeps the plain list', () => {
+    const { unmount } = renderSelect();
+    const list = () => screen.getByRole('listbox', { hidden: true });
+    expect(list()).toHaveAttribute('data-variant', 'window');
+    unmount();
+    renderSelect({ variant: 'plain' });
+    expect(list()).toHaveAttribute('data-variant', 'plain');
+    expect(list()).toHaveClass('rounded-md', 'p-1');
   });
 });

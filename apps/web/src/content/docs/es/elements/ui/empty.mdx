@@ -46,6 +46,12 @@ Empty
 └── Empty.Content
 ```
 
+## Forma
+
+Una caja abierta sin nada adentro, con `Empty.Media` asomando. Pasá `filled` cuando llega el primer elemento: lo que asoma cae adentro y la tapa se cierra.
+
+Para el texto sin caja, pasá `shape="plain"`. `variant="outline"` y `variant="card"` también van sin caja, salvo que la pidas.
+
 ## Ejemplos
 
 ### Outline
@@ -54,12 +60,20 @@ Un borde discontinuo enmarca el estado vacío, útil en layouts densos donde el 
 
 <ComponentPreview component="empty" demo="outline" />
 
+### Plain
+
+El texto y las acciones, sin caja.
+
+<ComponentPreview component="empty" demo="plain" />
+
 ## Referencia de API
 
 ### Empty
 
 | Prop        | Type                               | Default     | Description                                       |
 | ----------- | ---------------------------------- | ----------- | ------------------------------------------------- |
+| `shape`     | `'box' \| 'plain'`                 | `'box'`     | Forma del componente                              |
+| `filled`    | `boolean`                          | `false`     | Mete lo que asoma en la caja y cierra la tapa     |
 | `variant`   | `'default' \| 'outline' \| 'card'` | `'default'` | Marco del estado: borde discontinuo o una tarjeta |
 | `className` | `string`                           | -           | Clases CSS adicionales                            |
 

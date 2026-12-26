@@ -241,4 +241,28 @@ describe('Dialog asChild and refs', () => {
     expect(close).not.toHaveClass('opacity-70');
     await expectNoAxeViolations(document.body);
   });
+
+  it('only gets a pocket when there is a footer, and none when plain', () => {
+    const dialog = (footer: boolean, variant?: 'plain') => (
+      <Dialog defaultOpen variant={variant}>
+        <Dialog.Content>
+          <Dialog.Title>Invite</Dialog.Title>
+          {footer && (
+            <form>
+              <Dialog.Footer>
+                <button type="submit">Send</button>
+              </Dialog.Footer>
+            </form>
+          )}
+        </Dialog.Content>
+      </Dialog>
+    );
+    const { rerender } = render(dialog(true));
+    expect(screen.getByRole('dialog')).toHaveAttribute('data-pocket');
+    expect(screen.getByRole('button', { name: 'Send' }).closest('form')).not.toBeNull();
+    rerender(dialog(false));
+    expect(screen.getByRole('dialog')).not.toHaveAttribute('data-pocket');
+    rerender(dialog(true, 'plain'));
+    expect(screen.getByRole('dialog')).not.toHaveAttribute('data-pocket');
+  });
 });

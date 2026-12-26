@@ -24,6 +24,14 @@ import { Button } from '@/components/button';
 <Button variant="outline">Button</Button>
 ```
 
+## Forma
+
+Una tecla con el costado a la vista. Baja cuando la apretás y queda abajo mientras `loading` está activo. `ghost` y `link` no tienen costado, así que quedan planos.
+
+El costado se dibuja debajo del botón, fuera de su alto: 3px, 2px en `sm` y 4px en `lg`. Cambialo con `--key-depth` desde `className`.
+
+Para un botón plano, pasale `shape="plain"`.
+
 ## Ejemplos
 
 ### Tamaños
@@ -50,12 +58,19 @@ import { Button } from '@/components/button';
 
 <ComponentPreview component="button" demo="link" />
 
+### Plain
+
+Para barras densas y filas de botones chicos.
+
+<ComponentPreview component="button" demo="plain" />
+
 ## Referencia de API
 
 ### Button
 
 | Prop        | Tipo                                                                                    | Default       | Descripción                                                                                                 |
 | ----------- | --------------------------------------------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------- |
+| `shape`     | `"key"` \| `"plain"`                                                                    | `"key"`       | El contorno del botón                                                                                       |
 | `variant`   | `"default"` \| `"destructive"` \| `"outline"` \| `"secondary"` \| `"ghost"` \| `"link"` | `"default"`   | Estilo del botón                                                                                            |
 | `size`      | `"default"` \| `"sm"` \| `"lg"` \| `"icon"`                                             | `"default"`   | Tamaño del botón                                                                                            |
 | `loading`   | `boolean`                                                                               | `false`       | Muestra el loader e ignora los clicks. El botón sigue siendo enfocable y queda marcado con `aria-disabled`. |

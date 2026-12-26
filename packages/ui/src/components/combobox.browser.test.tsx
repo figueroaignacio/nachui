@@ -159,4 +159,16 @@ describe('Combobox in a real browser', () => {
     await settle();
     await expectNoAxeViolations(document.body);
   });
+
+  it('stays visible when typing opens the list right after it mounts', async () => {
+    for (let round = 0; round < 5; round += 1) {
+      const screen = await render(<Frameworks />);
+      const input = screen.getByRole('combobox');
+      await input.fill('re');
+      await expect.element(screen.getByRole('option', { name: 'Remix' })).toBeVisible();
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      await expect.element(screen.getByRole('option', { name: 'Remix' })).toBeVisible();
+      await screen.unmount();
+    }
+  });
 });

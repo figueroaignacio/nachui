@@ -55,6 +55,14 @@ Field.Set
 
 `Group` separa los campos de un formulario. `Set` y `Legend` agrupan controles relacionados en un `fieldset` real. `Content` mantiene juntos un label y su descripción cuando el control va al lado.
 
+## Forma
+
+El control se apoya en una bandeja. La etiqueta es una pestaña arriba, y la ayuda y los errores son el borde de abajo, que crece cuando llega un error.
+
+La bandeja es para campos verticales con un control de caja: `Input`, `Textarea`, `Select`, `Combobox`, `NumberField` y `DatePicker`. Las filas, los sliders, los radios y los checkboxes quedan como texto suelto. Para apoyar un control tuyo, agregá `className="[--tray:1]"` a `Field`.
+
+Para texto suelto alrededor del control, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Horizontal
@@ -79,6 +87,12 @@ Pasá `invalid` a la raíz y los errores a `Error`. Acepta strings, objetos con 
 
 `orientation="responsive"` es vertical por defecto y pasa a horizontal cuando el `Field.Group` que lo contiene mide al menos `28rem`. Usa una container query, así que sigue al formulario y no al viewport.
 
+### Plain
+
+Texto suelto arriba y abajo del control.
+
+<ComponentPreview component="field" demo="plain" />
+
 ## Hook
 
 ```tsx
@@ -98,6 +112,7 @@ function ColorPicker() {
 
 | Prop          | Tipo                                             | Por defecto  | Descripción                                     |
 | ------------- | ------------------------------------------------ | ------------ | ----------------------------------------------- |
+| `variant`     | `'tray' \| 'plain'`                              | `'tray'`     | Forma del componente                            |
 | `orientation` | `"vertical"` \| `"horizontal"` \| `"responsive"` | `"vertical"` | Layout de las partes                            |
 | `invalid`     | `boolean`                                        | `false`      | Marca el campo y su control como inválidos      |
 | `disabled`    | `boolean`                                        | `false`      | Atenúa el campo y deshabilita el control        |

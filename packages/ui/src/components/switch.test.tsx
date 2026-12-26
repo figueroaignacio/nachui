@@ -53,9 +53,19 @@ describe('Switch hit area and motion', () => {
   });
 
   it('stops the thumb transition when reduced motion is requested', () => {
-    const { container } = render(<Switch />);
-    const thumb = container.querySelector('span[aria-hidden="true"]');
-    expect(thumb).toHaveClass('transition-transform', 'motion-reduce:transition-none');
+    const { container, rerender } = render(<Switch />);
+    const thumb = () => container.querySelector('[data-slot="switch-thumb"]');
+    expect(thumb()).toHaveClass('transition-[translate]', 'motion-reduce:transition-none');
+    rerender(<Switch variant="plain" />);
+    expect(thumb()).toHaveClass('transition-transform', 'motion-reduce:transition-none');
+  });
+
+  it('is a bolt and its keeper by default and keeps the plain pill', () => {
+    const { container, rerender } = render(<Switch />);
+    expect(container.querySelector('[data-slot="switch-keeper"]')).toBeInTheDocument();
+    rerender(<Switch variant="plain" />);
+    expect(container.querySelector('[data-slot="switch-keeper"]')).not.toBeInTheDocument();
+    expect(container.querySelector('label')).toHaveClass('w-9', 'rounded-full');
   });
 
   it('has no axe violations', async () => {

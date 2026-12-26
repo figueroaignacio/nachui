@@ -10,13 +10,38 @@ import { useTranslations } from 'next-intl';
 
 interface CopyButtonProps {
   value: string;
+  label?: string;
   className?: string;
 }
 
-export function CopyButton({ value, className }: CopyButtonProps) {
+export function CopyButton({ value, label: text, className }: CopyButtonProps) {
   const { isCopied, copyToClipboard } = useCopyToClipboard(2000);
   const t = useTranslations('components.codeblockWrapper');
   const label = isCopied ? t('copied') : t('copy');
+  const icon = isCopied ? (
+    <CheckIcon size={14} aria-hidden="true" />
+  ) : (
+    <CopyIcon size={14} aria-hidden="true" />
+  );
+
+  if (text) {
+    return (
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={() => copyToClipboard(value)}
+        aria-label={label}
+        leftIcon={icon}
+        className={cn(
+          'text-muted-foreground hover:text-foreground h-7 shrink-0 rounded-sm px-2 text-xs pointer-coarse:h-11',
+          isCopied && 'text-success-text hover:text-success-text',
+          className,
+        )}
+      >
+        {isCopied ? t('copied') : text}
+      </Button>
+    );
+  }
 
   return (
     <Tooltip>
@@ -28,11 +53,7 @@ export function CopyButton({ value, className }: CopyButtonProps) {
           aria-label={label}
           className={cn('text-muted-foreground hover:text-foreground size-8', className)}
         >
-          {isCopied ? (
-            <CheckIcon size={16} aria-hidden="true" />
-          ) : (
-            <CopyIcon size={16} aria-hidden="true" />
-          )}
+          {icon}
         </Button>
       </Tooltip.Trigger>
       <Tooltip.Content>{label}</Tooltip.Content>

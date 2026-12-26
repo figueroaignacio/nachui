@@ -167,16 +167,13 @@ export function Pre({ children, 'data-title': title, collapsible }: PreProps) {
 
   return (
     <figure data-code-figure="">
-      {title && <figcaption data-code-title="">{title}</figcaption>}
-      <div className="w-full overflow-x-auto">
-        <CodeBlock
-          code={code}
-          language={language}
-          showLineNumbers={!isPlainText}
-          collapsible={collapsible}
-          className="min-w-0 shadow-sm"
-        />
-      </div>
+      <CodeBlock
+        code={code}
+        language={language}
+        showLineNumbers={!isPlainText}
+        collapsible={collapsible}
+        title={title}
+      />
     </figure>
   );
 }

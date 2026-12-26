@@ -74,4 +74,26 @@ describe('Avatar', () => {
     expect(img).toHaveAttribute('data-status', 'loaded');
     expect(screen.queryByTestId('fallback')).not.toBeInTheDocument();
   });
+
+  it('names the status dot', () => {
+    render(
+      <Avatar>
+        <Avatar.Fallback>NV</Avatar.Fallback>
+        <Avatar.Status label="In a meeting" />
+      </Avatar>,
+    );
+    expect(screen.getByRole('img', { name: 'In a meeting' })).toBeInTheDocument();
+  });
+
+  it('passes the group variant to its avatars', () => {
+    render(
+      <Avatar.Group variant="plain" data-testid="group">
+        <Avatar data-testid="avatar">
+          <Avatar.Fallback>NV</Avatar.Fallback>
+        </Avatar>
+      </Avatar.Group>,
+    );
+    expect(screen.getByTestId('group')).toHaveClass('*:ring-2');
+    expect(screen.getByTestId('avatar')).toHaveAttribute('data-variant', 'plain');
+  });
 });

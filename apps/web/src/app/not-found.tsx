@@ -10,7 +10,7 @@ export default function GlobalNotFound() {
     <html lang="en">
       <body>
         <Flex direction="column" align="center" justify="center" className="min-h-screen">
-          <Empty>
+          <Empty shape="plain">
             <Empty.Header>
               <Empty.Title as="h2" className="text-4xl font-bold">
                 404

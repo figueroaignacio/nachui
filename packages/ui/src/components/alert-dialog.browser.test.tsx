@@ -111,4 +111,36 @@ describe('AlertDialog in a real browser', () => {
     expect(Math.abs(rect.left - (360 - rect.right))).toBeLessThan(2);
     await page.viewport(1024, 768);
   });
+
+  it('puts the answers side by side when they fit and stacks them when they do not', async () => {
+    await page.viewport(900, 800);
+    const screen = await render(<DeleteProject />);
+    await userEvent.click(screen.getByRole('button', { name: 'Delete project' }));
+    const top = (name: string) =>
+      screen.getByRole('button', { name, exact: true }).element().getBoundingClientRect().top;
+    await expect.poll(() => Math.abs(top('Cancel') - top('Delete'))).toBeLessThan(1);
+    await page.viewport(360, 800);
+    await expect.poll(() => top('Cancel') - top('Delete')).toBeGreaterThan(60);
+  });
+
+  it('scrolls only a long message and lets the keyboard reach it', async () => {
+    await page.viewport(400, 420);
+    const screen = await render(
+      <AlertDialog defaultOpen>
+        <AlertDialog.Content>
+          <AlertDialog.Title>Delete project?</AlertDialog.Title>
+          <AlertDialog.Description>A long explanation.</AlertDialog.Description>
+          <div style={{ height: 900 }} />
+          <AlertDialog.Footer>
+            <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog>,
+    );
+    const cancel = screen.getByRole('button', { name: 'Cancel' });
+    await expect.poll(() => cancel.element().getBoundingClientRect().bottom).toBeLessThan(420);
+    await expect.element(cancel).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    await expect.element(screen.getByRole('group', { name: 'Delete project?' })).toHaveFocus();
+  });
 });

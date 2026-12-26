@@ -307,4 +307,24 @@ describe('FileUpload focus and announcements', () => {
     rerender(<Probe tick={2} />);
     expect(seen.at(-1)).toBe(seen.at(-2));
   });
+
+  it('feeds files through a slot, and has none when plain', () => {
+    const upload = (variant?: 'plain') => (
+      <FileUpload
+        variant={variant}
+        initialFiles={[{ id: '1', name: 'a.pdf', size: 10, type: 'application/pdf', url: '/a' }]}
+      >
+        <FileUpload.Dropzone>Drop</FileUpload.Dropzone>
+        <FileUpload.List />
+      </FileUpload>
+    );
+    const { container, rerender } = render(upload());
+    const slot = () => container.querySelector('[data-slot="file-upload-slot"]');
+    const list = () => container.querySelector('[data-slot="file-upload-list"]')!;
+    expect(slot()).toHaveAttribute('aria-hidden', 'true');
+    expect(list().className).toContain('rounded-none');
+    rerender(upload('plain'));
+    expect(slot()).toBeNull();
+    expect(list().className).not.toContain('rounded-none');
+  });
 });

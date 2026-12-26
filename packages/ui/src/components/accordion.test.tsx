@@ -174,6 +174,66 @@ describe('Accordion', () => {
     expect(chevron).toHaveAttribute('data-transition', JSON.stringify({ duration: 0 }));
   });
 
+  it('takes the value from the item when the parts do not set one', async () => {
+    render(
+      <Accordion>
+        <Accordion.Item value="a">
+          <Accordion.Trigger>Question</Accordion.Trigger>
+          <Accordion.Content>Answer</Accordion.Content>
+        </Accordion.Item>
+      </Accordion>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Question' }));
+    expect(screen.getByRole('region', { name: 'Question' })).toHaveTextContent('Answer');
+  });
+
+  it('is a bellows by default and folds again around the open item', async () => {
+    const { container } = render(
+      <Accordion>
+        {['a', 'b', 'c', 'd'].map((value) => (
+          <Accordion.Item key={value} value={value}>
+            <Accordion.Trigger>{value}</Accordion.Trigger>
+            <Accordion.Content>Answer</Accordion.Content>
+          </Accordion.Item>
+        ))}
+      </Accordion>,
+    );
+    const folds = () =>
+      Array.from(container.querySelectorAll<HTMLElement>('[data-slot="accordion-item"]')).map(
+        (item) => `${item.dataset.pleatTop}-${item.dataset.pleatBottom}`,
+      );
+    expect(container.firstChild).toHaveAttribute('data-variant', 'bellows');
+    expect(folds()).toEqual(['out-in', 'in-out', 'out-in', 'in-out']);
+
+    await userEvent.click(screen.getByRole('button', { name: 'a' }));
+    await waitFor(() => expect(folds()).toEqual(['out-out', 'out-in', 'in-out', 'out-in']));
+  });
+
+  it.each(['bellows', 'split', 'slot', 'plain'] as const)(
+    'opens, moves with the arrows and passes axe as %s',
+    async (variant) => {
+      const { container } = render(
+        <Accordion variant={variant} defaultValue="a">
+          <Accordion.Item value="a">
+            <Accordion.Trigger>First</Accordion.Trigger>
+            <Accordion.Content>First answer</Accordion.Content>
+          </Accordion.Item>
+          <Accordion.Item value="b">
+            <Accordion.Trigger>Second</Accordion.Trigger>
+            <Accordion.Content>Second answer</Accordion.Content>
+          </Accordion.Item>
+        </Accordion>,
+      );
+      expect(screen.getByText('First answer')).toBeInTheDocument();
+      screen.getByRole('button', { name: 'First' }).focus();
+      await userEvent.keyboard('{ArrowDown}{Enter}');
+      expect(screen.getByRole('button', { name: 'Second' })).toHaveFocus();
+      expect(screen.getByText('Second answer')).toBeInTheDocument();
+      expect(screen.queryByText('First answer')).not.toBeInTheDocument();
+      await expectNoAxeViolations(container);
+    },
+  );
+
   it('has no axe violations open or closed', async () => {
     const { container } = renderSingle();
     await expectNoAxeViolations(container);

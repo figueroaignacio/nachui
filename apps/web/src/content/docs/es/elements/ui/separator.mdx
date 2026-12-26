@@ -24,6 +24,12 @@ import { Separator } from '@/components/separator';
 <Separator />
 ```
 
+## Forma
+
+El filete inglés de los libros: grueso en el medio y en punta hacia los extremos. Con un texto, las puntas se abren desde la palabra. En vertical funciona igual.
+
+Para el aspecto anterior, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Con label
@@ -32,12 +38,19 @@ Separador con texto centrado.
 
 <ComponentPreview component="separator" demo="with-label" />
 
+### Plain
+
+Una línea pareja de 1px. Usala en listas densas y barras de herramientas.
+
+<ComponentPreview component="separator" demo="plain" />
+
 ## Referencia de API
 
 ### Separator
 
 | Prop          | Tipo                           | Por defecto    | Descripción                                                                                               |
 | ------------- | ------------------------------ | -------------- | --------------------------------------------------------------------------------------------------------- |
+| `variant`     | `'swelled' \| 'plain'`         | `'swelled'`    | Forma del componente                                                                                      |
 | `orientation` | `"horizontal"` \| `"vertical"` | `"horizontal"` | La dirección del separador                                                                                |
 | `decorative`  | `boolean`                      | `true`         | Si es `true`, usa `role="none"` para accesibilidad                                                        |
 | `label`       | `string`                       | -              | Texto opcional mostrado dentro del separador. Con `decorative` en `false` también es su nombre accesible. |

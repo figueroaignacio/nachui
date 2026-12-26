@@ -22,7 +22,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
   const label = user.name ?? user.login;
 
   return (
-    <DropdownMenu>
+    <DropdownMenu variant="plain">
       <DropdownMenu.Trigger asChild>
         <button
           type="button"

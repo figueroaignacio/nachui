@@ -1,7 +1,7 @@
 'use client';
 
 import { cva, type VariantProps } from 'class-variance-authority';
-import { type HTMLMotionProps, motion, useReducedMotion } from 'motion/react';
+import { type HTMLMotionProps, motion, useReducedMotion, type Variants } from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
 import { getNavigationIndex, isTypeaheadKey, useTypeahead } from '../lib/collection';
@@ -13,7 +13,7 @@ import {
   listboxStill,
   listboxVariants,
 } from '../lib/listbox';
-import { flip, floatingOrigin, springs } from '../lib/motion';
+import { flip, floatingOrigin, springs, still } from '../lib/motion';
 import { useClickOutside, useLayer } from '../lib/overlay';
 import { chain, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
@@ -62,7 +62,10 @@ function ChevronDownIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   );
 }
 
+type SelectVariant = 'window' | 'plain';
+
 interface SelectContextValue {
+  variant: SelectVariant;
   value: string;
   selectValue: (value: string) => void;
   isOpen: boolean;
@@ -92,6 +95,7 @@ interface SelectProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> 
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   disabled?: boolean;
+  variant?: SelectVariant;
   name?: string;
   required?: boolean;
 }
@@ -189,6 +193,7 @@ const SelectRoot = ({
   defaultOpen = false,
   onOpenChange,
   disabled = false,
+  variant = 'window',
   name,
   required,
   className,
@@ -257,6 +262,7 @@ const SelectRoot = ({
 
   const contextValue = React.useMemo(
     () => ({
+      variant,
       value,
       selectValue,
       isOpen,
@@ -273,6 +279,7 @@ const SelectRoot = ({
       layer,
     }),
     [
+      variant,
       value,
       selectValue,
       isOpen,
@@ -408,6 +415,140 @@ const SelectTrigger = ({
   );
 };
 
+const WINDOW_PADDING = 5;
+const WINDOW_REACH = 184;
+const WINDOW_ENOUGH = 160;
+const WINDOW_MAX = 288;
+const VIEWPORT_PADDING = 8;
+const FAR_STEP = 0.06;
+const FAR_LIMIT = 0.72;
+
+const WINDOW_CSS =
+  '@keyframes nachui-select-window{from{clip-path:inset(var(--window-top) 5px var(--window-bottom) 5px round 8px)}to{clip-path:inset(-24px -24px -40px -24px)}}';
+
+const windowVariants: Variants = {
+  open: { opacity: 1, scale: 1, y: 0, visibility: 'visible', transition: still },
+  closed: {
+    opacity: 0,
+    scale: 1,
+    y: 0,
+    transition: { duration: 0.12 },
+    transitionEnd: { visibility: 'hidden' },
+  },
+};
+
+interface WindowPlace {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+  above: number;
+  below: number;
+}
+
+function clampBetween(value: number, min: number, max: number) {
+  return Math.min(Math.max(value, min), Math.max(min, max));
+}
+
+function placeWindow(trigger: HTMLElement, list: HTMLElement, value: string) {
+  const anchor = trigger.getBoundingClientRect();
+  const computed = getComputedStyle(trigger);
+  const width = anchor.width + WINDOW_PADDING * 2;
+
+  list.style.width = `${width}px`;
+  list.style.setProperty('--window-item', `${anchor.height}px`);
+  list.style.setProperty('--window-inset', computed.paddingInlineStart || '12px');
+  list.style.setProperty('--window-text', computed.fontSize || '14px');
+
+  const options = Array.from(list.querySelectorAll<HTMLElement>('[role="option"]'));
+  const chosen = options.findIndex((option) => option.dataset.value === value);
+  options.forEach((option, index) => {
+    const distance = chosen === -1 ? 0 : Math.abs(index - chosen);
+    option.style.setProperty('--far', Math.max(FAR_LIMIT, 1 - distance * FAR_STEP).toFixed(2));
+  });
+
+  const target = options[chosen] ?? getOptions(list)[0];
+  const itemTop = target?.offsetTop ?? WINDOW_PADDING;
+  const itemHeight = target?.offsetHeight ?? anchor.height;
+  const natural = list.scrollHeight;
+  const floor = (document.documentElement.clientHeight || window.innerHeight) - VIEWPORT_PADDING;
+  const ideal = anchor.top + (anchor.height - itemHeight) / 2 - itemTop;
+
+  let top = Math.max(ideal, VIEWPORT_PADDING, anchor.top - WINDOW_REACH);
+  let height = Math.min(ideal + natural, floor, anchor.bottom + WINDOW_REACH) - top;
+  if (height < Math.min(natural, WINDOW_ENOUGH)) {
+    height = Math.min(natural, WINDOW_MAX, floor - VIEWPORT_PADDING);
+    top = clampBetween(ideal, VIEWPORT_PADDING, floor - height);
+  }
+
+  const listWidth = list.offsetWidth || width;
+  const aligned =
+    computed.direction === 'rtl'
+      ? anchor.right + WINDOW_PADDING - listWidth
+      : anchor.left - WINDOW_PADDING;
+  const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+
+  list.style.maxHeight = `${height}px`;
+  list.scrollTo?.({ top: top - ideal, behavior: 'instant' });
+
+  const place: WindowPlace = {
+    top,
+    left: clampBetween(aligned, 2, viewportWidth - listWidth - 2),
+    width,
+    height,
+    above: clampBetween(anchor.top - top, 0, height),
+    below: clampBetween(top + height - anchor.bottom, 0, height),
+  };
+  return { place, anchorTop: anchor.top };
+}
+
+function useWindowPlace(
+  open: boolean,
+  triggerRef: React.RefObject<HTMLElement | null>,
+  listRef: React.RefObject<HTMLElement | null>,
+  value: string,
+  itemCount: number,
+) {
+  const [place, setPlace] = React.useState<WindowPlace | null>(null);
+
+  React.useLayoutEffect(() => {
+    const trigger = triggerRef.current;
+    const list = listRef.current;
+    if (!open || !trigger || !list) return;
+    let anchorTop = 0;
+    let frame = 0;
+
+    const settle = () => {
+      const next = placeWindow(trigger, list, value);
+      anchorTop = next.anchorTop;
+      setPlace(next.place);
+    };
+    const follow = () => {
+      frame = 0;
+      const top = trigger.getBoundingClientRect().top;
+      const moved = top - anchorTop;
+      if (moved === 0) return;
+      anchorTop = top;
+      setPlace((current) => (current ? { ...current, top: current.top + moved } : current));
+    };
+    const handleScroll = (event: Event) => {
+      if (event.target === list) return;
+      if (!frame) frame = requestAnimationFrame(follow);
+    };
+
+    settle();
+    window.addEventListener('scroll', handleScroll, { capture: true, passive: true });
+    window.addEventListener('resize', settle);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', handleScroll, { capture: true });
+      window.removeEventListener('resize', settle);
+    };
+  }, [open, triggerRef, listRef, value, itemCount]);
+
+  return place;
+}
+
 const SelectContent = ({
   children,
   className,
@@ -419,6 +560,8 @@ const SelectContent = ({
   ...props
 }: SelectContentProps) => {
   const {
+    variant,
+    value,
     isOpen,
     closeMenu,
     selectValue,
@@ -435,7 +578,7 @@ const SelectContent = ({
   const [triggerWidth, setTriggerWidth] = React.useState<number>();
   const [name, setName] = React.useState<ListboxName>({ 'aria-labelledby': triggerId });
   const { style: floatingStyle, side } = useFloating({
-    open: isOpen,
+    open: isOpen && variant === 'plain',
     anchorRef: triggerRef,
     floatingRef: listRef,
     side: 'bottom',
@@ -443,6 +586,17 @@ const SelectContent = ({
     sideOffset,
   });
   const position = side === 'top' ? 'top' : 'bottom';
+  const windowed = variant === 'window';
+  const place = useWindowPlace(isOpen && windowed, triggerRef, listRef, value, labels.size);
+  const windowStyle = {
+    position: 'fixed',
+    top: place?.top ?? 0,
+    left: place?.left ?? 0,
+    width: place?.width,
+    maxHeight: place?.height,
+    '--window-top': `${place?.above ?? 0}px`,
+    '--window-bottom': `${place?.below ?? 0}px`,
+  } as React.CSSProperties;
 
   const closeWithoutFocus = React.useCallback(
     () => closeMenu({ restoreFocus: false }),
@@ -513,8 +667,14 @@ const SelectContent = ({
 
   return (
     <FloatingPortal>
+      {windowed && (
+        <style href="nachui-select" precedence="default">
+          {WINDOW_CSS}
+        </style>
+      )}
       <motion.div
         data-slot="select-content"
+        data-variant={variant}
         ref={setList}
         id={contentId}
         role="listbox"
@@ -523,19 +683,31 @@ const SelectContent = ({
         tabIndex={-1}
         onKeyDown={handleKeyDown}
         onClick={chain(onClick, handleClick)}
-        variants={shouldReduceMotion ? listboxStill : listboxVariants[position]}
+        variants={
+          shouldReduceMotion ? listboxStill : windowed ? windowVariants : listboxVariants[position]
+        }
         initial={false}
         animate={isOpen ? 'open' : 'closed'}
-        style={{
-          ...style,
-          ...floatingStyle,
-          visibility: undefined,
-          width: triggerWidth,
-          ...LISTBOX_STYLE,
-        }}
+        style={
+          windowed
+            ? { ...style, ...windowStyle }
+            : {
+                ...style,
+                ...floatingStyle,
+                visibility: undefined,
+                width: triggerWidth,
+                ...LISTBOX_STYLE,
+              }
+        }
         className={cn(
-          'bg-popover text-popover-foreground z-500 max-h-[min(18rem,var(--available-height,18rem))] overflow-y-auto overscroll-contain rounded-md p-1 shadow-md outline-none',
-          floatingOrigin[position],
+          'bg-popover text-popover-foreground z-500 overflow-y-auto overscroll-contain shadow-md outline-none',
+          windowed
+            ? '[scrollbar-width:none] rounded-xl p-[5px] [&::-webkit-scrollbar]:hidden'
+            : 'max-h-[min(18rem,var(--available-height,18rem))] rounded-md p-1',
+          windowed &&
+            isOpen &&
+            'motion-safe:animate-[nachui-select-window_0.26s_cubic-bezier(0.2,0.9,0.3,1)]',
+          !windowed && floatingOrigin[position],
           !isOpen && 'pointer-events-none',
           className,
         )}
@@ -557,7 +729,8 @@ const SelectItem = ({
   ref,
   ...props
 }: SelectItemProps) => {
-  const { value: selectedValue, registerItem } = useSelectContext();
+  const { value: selectedValue, registerItem, variant } = useSelectContext();
+  const windowed = variant === 'window';
   const itemRef = React.useRef<HTMLDivElement>(null);
   const setItem = useComposedRef<HTMLDivElement>(itemRef, ref);
   const isSelected = selectedValue === value;
@@ -580,8 +753,10 @@ const SelectItem = ({
       data-selected={isSelected}
       tabIndex={-1}
       className={cn(
-        'relative flex cursor-pointer items-center gap-2 rounded-sm py-1.5 ps-2 pe-8 text-sm outline-none select-none',
-        'transition-colors duration-150',
+        'relative flex cursor-pointer items-center gap-2 py-1.5 outline-none select-none',
+        windowed
+          ? 'min-h-(--window-item,2.25rem) rounded-md ps-(--window-inset,0.75rem) pe-[calc(var(--window-inset,0.75rem)+1.5rem)] text-[length:var(--window-text,0.875rem)] opacity-[var(--far,1)] transition-[color,background-color,opacity] duration-150 hover:opacity-100 focus:opacity-100 data-[selected=true]:font-medium data-[selected=true]:shadow-[0_0_0_2px_var(--primary)]'
+          : 'rounded-sm ps-2 pe-8 text-sm transition-colors duration-150',
         'hover:bg-hover focus:bg-hover',
         disabled && 'pointer-events-none opacity-50',
         className,
@@ -590,7 +765,13 @@ const SelectItem = ({
     >
       <span className="flex-1 truncate">{children}</span>
       {isSelected && (
-        <span className="absolute end-2 flex items-center" aria-hidden="true">
+        <span
+          className={cn(
+            'absolute flex items-center',
+            windowed ? 'end-(--window-inset,0.75rem)' : 'end-2',
+          )}
+          aria-hidden="true"
+        >
           <CheckIcon size={16} className="size-4" />
         </span>
       )}
@@ -623,6 +804,7 @@ const SelectGroup = ({ className, ...props }: SelectGroupProps) => {
 };
 
 const SelectLabel = ({ className, ...props }: SelectLabelProps) => {
+  const { variant } = useSelectContext();
   const group = React.use(SelectGroupContext);
   const registerLabel = group?.registerLabel;
 
@@ -633,7 +815,11 @@ const SelectLabel = ({ className, ...props }: SelectLabelProps) => {
       data-slot="select-label"
       id={group?.labelId}
       role="presentation"
-      className={cn('text-muted-foreground px-2 py-1.5 text-xs font-medium', className)}
+      className={cn(
+        'text-muted-foreground py-1.5 text-xs font-medium',
+        variant === 'window' ? 'px-(--window-inset,0.75rem)' : 'px-2',
+        className,
+      )}
       {...props}
     />
   );
@@ -669,4 +855,5 @@ export type {
   SelectProps,
   SelectSeparatorProps,
   SelectTriggerProps,
+  SelectVariant,
 };

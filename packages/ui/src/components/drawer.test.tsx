@@ -43,9 +43,12 @@ describe('Drawer', () => {
   });
 });
 
-function Example(props: Partial<React.ComponentProps<typeof Drawer.Content>>) {
+function Example({
+  variant,
+  ...props
+}: Partial<React.ComponentProps<typeof Drawer.Content>> & { variant?: 'tab' | 'plain' }) {
   return (
-    <Drawer>
+    <Drawer variant={variant}>
       <Drawer.Trigger>Share</Drawer.Trigger>
       <Drawer.Content {...props}>
         <Drawer.Title>Share link</Drawer.Title>
@@ -113,7 +116,7 @@ describe('Drawer safe areas', () => {
     ['right', 'bottom-[max(0.75rem,env(safe-area-inset-bottom))]'],
   ] as const)('keeps the %s drawer clear of the device insets', async (side, inset) => {
     const user = userEvent.setup();
-    render(<Example side={side} />);
+    render(<Example variant="plain" side={side} />);
     await user.click(screen.getByRole('button', { name: 'Share' }));
 
     const dialog = await screen.findByRole('dialog', { name: 'Share link' });
@@ -126,7 +129,7 @@ describe('Drawer safe areas', () => {
 describe('Drawer on a phone', () => {
   it('switches between its two heights from the handle, out of the Tab order', async () => {
     const user = userEvent.setup();
-    render(<Example handleLabel="Cambiar altura" />);
+    render(<Example variant="plain" handleLabel="Cambiar altura" />);
     await user.click(screen.getByRole('button', { name: 'Share' }));
 
     const dialog = await screen.findByRole('dialog', { name: 'Share link' });
@@ -242,5 +245,28 @@ describe('Drawer on a phone', () => {
     await scrollTo(600);
     expect(topShadow).toHaveClass('opacity-100');
     expect(footerShadow).toHaveClass('opacity-0');
+  });
+
+  it('closes from the pull tab, which is the close button', async () => {
+    const user = userEvent.setup();
+    render(<Example side="right" closeLabel="Cerrar" />);
+    await user.click(screen.getByRole('button', { name: 'Share' }));
+    await screen.findByRole('dialog');
+    const tab = screen.getByRole('button', { name: 'Cerrar' });
+    expect(tab).toHaveAttribute('data-slot', 'drawer-tab');
+    await user.click(tab);
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('turns the tab into the height handle without a close button', async () => {
+    const user = userEvent.setup();
+    render(<Example showClose={false} />);
+    await user.click(screen.getByRole('button', { name: 'Share' }));
+    const dialog = await screen.findByRole('dialog');
+    const handle = screen.getByRole('button', { name: 'Expand drawer' });
+    expect(handle).toHaveAttribute('tabindex', '-1');
+    await user.click(handle);
+    expect(handle).toHaveAttribute('aria-expanded', 'true');
+    expect(dialog.className).toMatch(/(^|\s)h-\[calc\(100dvh/);
   });
 });

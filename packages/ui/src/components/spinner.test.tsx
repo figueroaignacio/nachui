@@ -56,8 +56,18 @@ describe('Spinner', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Saving');
   });
 
-  it('slows down instead of stopping when motion is reduced', () => {
-    render(<Spinner />);
+  it('folds paper by default and slows it down when motion is reduced', () => {
+    const { container } = render(<Spinner />);
+    const status = screen.getByRole('status');
+    expect(status).toHaveAttribute('data-shape', 'paper');
+    expect(status).not.toHaveClass('animate-spin');
+    const folds = container.querySelectorAll('[data-slot="spinner-paper"] > span > span');
+    expect(folds).toHaveLength(4);
+    folds.forEach((fold) => expect(fold).toHaveClass('motion-reduce:[animation-duration:6s]'));
+  });
+
+  it('slows the plain spinner down instead of stopping when motion is reduced', () => {
+    render(<Spinner shape="plain" />);
     expect(screen.getByRole('status')).toHaveClass(
       'animate-spin',
       'motion-reduce:[animation-duration:2.5s]',

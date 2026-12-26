@@ -8,7 +8,7 @@ date: 2026-11-09
 locale: es
 ---
 
-El color en NachUI es casi todo neutro. Los dos modos se arman con neutros cálidos de croma muy bajo, escalonados para que las superficies se apilen con claridad: una página color crudo con islas más claras y tarjetas casi blancas en modo claro, una página carbón en modo oscuro. Los únicos tonos de verdad son los colores de feedback y una paleta de sintaxis discreta.
+El color en NachUI es casi todo neutro. El modo claro se arma con neutros cálidos de croma muy bajo y el oscuro con un carbón sin tinte, escalonados para que las superficies se apilen con claridad: una página color crudo con islas más claras y tarjetas casi blancas en modo claro, una página carbón en modo oscuro. Los únicos tonos de verdad son los colores de feedback y la paleta de sintaxis.
 
 Todos los valores de abajo se leen directo de los archivos del tema `nachui`, `light.tokens.json` y `dark.tokens.json`, así que esta página no puede desfasarse de lo que usan los componentes.
 
@@ -30,7 +30,7 @@ Algunos tokens no tienen utilidad de Tailwind a propósito. `--grid-color` solo 
 
 ## Cómo funcionan los grupos
 
-**Surface** es el orden de apilado de la interfaz. Las superficies se aclaran a medida que suben en los dos modos. En oscuro son background 14%, surface muted 18.5%, card 23%, popover 27%. Por eso todo lo flotante usa `bg-popover` y nunca `bg-background`: en una página oscura, un menú con `bg-background` no tiene borde visible.
+**Surface** es el orden de apilado de la interfaz. Las superficies se aclaran a medida que suben en los dos modos. En oscuro son background 14.5%, surface muted 19%, card 23.5%, popover 27.5%. Por eso todo lo flotante usa `bg-popover` y nunca `bg-background`: en una página oscura, un menú con `bg-background` no tiene borde visible.
 
 **Interactive** cubre los rellenos de los controles. `primary` rellena los botones principales y los controles marcados, carbón en modo claro y crudo en modo oscuro, `secondary` es el relleno suave de los botones secundarios, y `muted` rellena zonas inertes como los skeletons. `hover` y `selected` son translúcidos, así el cambio se siente igual sobre cualquier superficie: `selected` es casi el doble de fuerte. `accent` es el relleno sólido para una zona seleccionada que no puede ser translúcida. `muted-foreground` es para leyendas y placeholders, y `muted-strong` es el color de cuerpo más suave para textos largos.
 
@@ -38,7 +38,7 @@ Algunos tokens no tienen utilidad de Tailwind a propósito. `--grid-color` solo 
 
 **Feedback** tiene cuatro tonos, cada uno con cinco tokens. Más sobre eso abajo.
 
-**Code** pinta la superficie del bloque de código y sus tokens de sintaxis, con tonos tierra de croma bajo que acompañan a los neutros.
+**Code** pinta la superficie del bloque de código y sus tokens de sintaxis, con un tono para cada rol: violeta para palabras clave, azul para componentes, ámbar para funciones y props, verde para textos y coral para números.
 
 ## La convención de foreground
 

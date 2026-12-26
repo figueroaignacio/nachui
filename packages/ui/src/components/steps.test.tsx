@@ -30,7 +30,7 @@ describe('Steps classes', () => {
       </Steps>,
     );
     const classes = (container.firstElementChild as HTMLElement).className.split(/\s+/);
-    expect(classes).not.toContain('[&>h4]:step');
-    expect(classes).toContain('[&>h4]:before:content-[counter(step)]');
+    expect(classes).not.toContain('[&>:is(h3,h4)]:step');
+    expect(classes).toContain('[&>:is(h3,h4)]:before:content-[counter(step)]');
   });
 });

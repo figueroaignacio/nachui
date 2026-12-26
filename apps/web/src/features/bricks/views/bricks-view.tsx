@@ -25,6 +25,7 @@ export function BricksView() {
             <Stack className="justify-between p-5">
               <Stack gap="4">
                 <IconTile
+                  shape="plain"
                   size="lg"
                   className="bg-surface-muted rounded-md text-lg font-bold shadow-sm"
                 >
@@ -32,6 +33,7 @@ export function BricksView() {
                 </IconTile>
                 <div>
                   <Typography
+                    as="h2"
                     variant="h3"
                     className="text-foreground text-lg font-semibold tracking-tight"
                   >

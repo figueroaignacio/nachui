@@ -27,6 +27,19 @@ export const docsRow = cn(
 
 const ROW_SIZE = { desk: 'h-8 text-sm', touch: 'h-11 text-base' };
 
+const FOLDER_TAB =
+  "relative w-[calc(100%+0.75rem+1px)] rounded-e-none border border-e-0 border-(--docs-line) bg-(--docs-sheet) ps-[calc(0.75rem-1px)] pe-[calc(1.5rem+1px)] [--tab-curve:transparent_6.75px,var(--docs-line)_7.25px_7.75px,var(--docs-sheet)_8.25px] before:pointer-events-none before:absolute before:end-px before:bottom-full before:size-2 before:bg-[radial-gradient(circle_at_0_0,var(--tab-curve))] before:content-[''] after:pointer-events-none after:absolute after:end-px after:top-full after:size-2 after:bg-[radial-gradient(circle_at_0_100%,var(--tab-curve))] after:content-[''] rtl:before:-scale-x-100 rtl:after:-scale-x-100";
+
+const SHAPE = {
+  desk: {
+    nav: '-me-[calc(0.75rem+1px)] -mt-2',
+    gutter: 'pe-[calc(0.75rem+1px)] pt-2',
+    pages: '-mt-1',
+    active: FOLDER_TAB,
+  },
+  touch: { nav: '', gutter: '', pages: '', active: 'bg-selected' },
+};
+
 const list = 'hide-scrollbar overflow-y-auto overscroll-contain scroll-auto pb-10';
 
 const pane =
@@ -119,6 +132,8 @@ export function DocsNav({ size = 'desk', extraLinks = [], onNavigate, className 
   };
 
   const row = cn(docsRow, ROW_SIZE[size]);
+  const shape = SHAPE[size];
+  const scroller = cn(list, shape.gutter);
   const follow = (href: string) => () => {
     if (href === pathname) setQuery('');
     onNavigate?.();
@@ -131,6 +146,7 @@ export function DocsNav({ size = 'desk', extraLinks = [], onNavigate, className 
       isActive={item.href === pathname}
       onClick={follow(item.href)}
       className={row}
+      activeClassName={shape.active}
     />
   );
   const renderGroup = (entry: DocsGroup) => (
@@ -193,7 +209,10 @@ export function DocsNav({ size = 'desk', extraLinks = [], onNavigate, className 
         )}
       </div>
 
-      <nav aria-label={tHeader('docs')} className="relative min-h-0 flex-1 overflow-clip">
+      <nav
+        aria-label={tHeader('docs')}
+        className={cn('relative min-h-0 flex-1 overflow-clip', shape.nav)}
+      >
         <div
           data-slides={view.slides}
           className={cn(
@@ -204,7 +223,7 @@ export function DocsNav({ size = 'desk', extraLinks = [], onNavigate, className 
           )}
         >
           <div inert={view.isOpen} className={pane}>
-            <ScrollFade ref={rootRef} axis="y" data-docs-list className={cn(list, 'h-full')}>
+            <ScrollFade ref={rootRef} axis="y" data-docs-list className={cn(scroller, 'h-full')}>
               <ul>
                 {[...tree.links, ...extraLinks].map((item) => (
                   <li key={item.href}>{renderLink(item)}</li>
@@ -216,29 +235,31 @@ export function DocsNav({ size = 'desk', extraLinks = [], onNavigate, className 
           </div>
 
           <div inert={!view.isOpen} className={cn(pane, 'flex flex-col gap-1')}>
-            <button
-              ref={backRef}
-              type="button"
-              onClick={() => slideTo({ group: view.group, isOpen: false })}
-              className={cn(
-                row,
-                'text-foreground hover:bg-hover shrink-0 cursor-pointer gap-2 ps-2 font-semibold',
-              )}
-            >
-              <ChevronLeftIcon
-                size={16}
-                aria-hidden="true"
-                className="text-muted-foreground shrink-0 rtl:-scale-x-100"
-              />
-              <span className="min-w-0 flex-1 truncate">{group?.title}</span>
-              <span className="sr-only">{t('sidebar.back')}</span>
-            </button>
+            <div className={cn('shrink-0', shape.gutter)}>
+              <button
+                ref={backRef}
+                type="button"
+                onClick={() => slideTo({ group: view.group, isOpen: false })}
+                className={cn(
+                  row,
+                  'text-foreground hover:bg-hover cursor-pointer gap-2 ps-2 font-semibold',
+                )}
+              >
+                <ChevronLeftIcon
+                  size={16}
+                  aria-hidden="true"
+                  className="text-muted-foreground shrink-0 rtl:-scale-x-100"
+                />
+                <span className="min-w-0 flex-1 truncate">{group?.title}</span>
+                <span className="sr-only">{t('sidebar.back')}</span>
+              </button>
+            </div>
             <ScrollFade
               key={view.group}
               ref={pagesRef}
               axis="y"
               data-docs-list
-              className={cn(list, 'flex-1')}
+              className={cn(scroller, shape.pages, 'flex-1')}
             >
               <ul aria-label={group?.title}>
                 {group?.items.map((item) => (
@@ -250,7 +271,7 @@ export function DocsNav({ size = 'desk', extraLinks = [], onNavigate, className 
         </div>
 
         {isSearching && (
-          <ScrollFade ref={resultsRef} axis="y" className={cn(list, 'absolute inset-0')}>
+          <ScrollFade ref={resultsRef} axis="y" className={cn(scroller, 'absolute inset-0')}>
             <ul aria-label={tSearch('results')}>
               {results.map((item) => (
                 <li key={item.href}>{renderLink(item, item.category)}</li>
@@ -272,9 +293,17 @@ interface DocsNavLinkProps {
   isActive: boolean;
   onClick: () => void;
   className: string;
+  activeClassName: string;
 }
 
-function DocsNavLink({ item, detail, isActive, onClick, className }: DocsNavLinkProps) {
+function DocsNavLink({
+  item,
+  detail,
+  isActive,
+  onClick,
+  className,
+  activeClassName,
+}: DocsNavLinkProps) {
   const tBadges = useTranslations('docs.badges');
 
   return (
@@ -287,7 +316,7 @@ function DocsNavLink({ item, detail, isActive, onClick, className }: DocsNavLink
       className={cn(
         className,
         isActive
-          ? 'bg-selected text-accent-foreground'
+          ? ['text-accent-foreground', activeClassName]
           : 'text-muted-foreground hover:text-foreground hover:bg-hover',
       )}
     >

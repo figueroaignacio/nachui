@@ -7,9 +7,11 @@ import {
   type HTMLMotionProps,
   motion,
   type PanInfo,
+  type TargetAndTransition,
   useDragControls,
   useMotionValue,
   useReducedMotion,
+  type Variants,
 } from 'motion/react';
 import * as React from 'react';
 import { createPortal } from 'react-dom';
@@ -69,7 +71,12 @@ function subscribeIndent(listener: () => void) {
 const getIndent = () => indentedDrawers > 0;
 const getServerIndent = () => false;
 
+type DrawerVariant = 'tab' | 'plain';
+
+type DrawerSide = 'bottom' | 'top' | 'left' | 'right';
+
 type DrawerContextValue = {
+  variant: DrawerVariant;
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
   id: string;
@@ -96,6 +103,7 @@ function useDrawerContext() {
 
 interface DrawerProps {
   children: React.ReactNode;
+  variant?: DrawerVariant;
   defaultOpen?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -109,6 +117,7 @@ type DrawerFooterProps = React.ComponentProps<'div'>;
 
 const DrawerRoot = ({
   children,
+  variant = 'tab',
   defaultOpen = false,
   open: controlledOpen,
   onOpenChange,
@@ -128,8 +137,17 @@ const DrawerRoot = ({
   }, [open]);
 
   const value = React.useMemo<DrawerContextValue>(
-    () => ({ open, setOpen, id, hasTitle, setHasTitle, hasDescription, setHasDescription }),
-    [open, setOpen, id, hasTitle, hasDescription],
+    () => ({
+      variant,
+      open,
+      setOpen,
+      id,
+      hasTitle,
+      setHasTitle,
+      hasDescription,
+      setHasDescription,
+    }),
+    [variant, open, setOpen, id, hasTitle, hasDescription],
   );
 
   return <DrawerContext value={value}>{children}</DrawerContext>;
@@ -171,6 +189,11 @@ const expandedSize = {
   top: 'h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top))-max(0.75rem,env(safe-area-inset-bottom)))]',
 } as const;
 
+const TAB_EXPANDED =
+  'h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top),env(safe-area-inset-bottom))-2.25rem)]';
+
+const PULL_OPEN = 40;
+
 const dragElastic = {
   bottom: { top: GESTURE_RESIST, bottom: 1 },
   top: { top: 1, bottom: GESTURE_RESIST },
@@ -179,26 +202,137 @@ const dragElastic = {
 } as const;
 
 const drawerVariants = cva(
-  'fixed z-500 flex flex-col overflow-hidden bg-popover text-popover-foreground shadow-lg rounded-2xl',
+  'fixed z-500 flex flex-col bg-popover text-popover-foreground shadow-lg',
   {
     variants: {
-      side: {
-        bottom:
+      variant: {
+        tab: 'before:absolute before:-z-1 before:bg-popover before:content-[""]',
+        plain: 'overflow-hidden rounded-2xl',
+      },
+      side: { bottom: '', top: '', left: '', right: '' },
+    },
+    compoundVariants: [
+      {
+        variant: 'plain',
+        side: 'bottom',
+        className:
           'bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-[max(0.75rem,env(safe-area-inset-left))] right-[max(0.75rem,env(safe-area-inset-right))] max-h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top))-max(0.75rem,env(safe-area-inset-bottom)))]',
-        top: 'top-[max(0.75rem,env(safe-area-inset-top))] left-[max(0.75rem,env(safe-area-inset-left))] right-[max(0.75rem,env(safe-area-inset-right))] max-h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top))-max(0.75rem,env(safe-area-inset-bottom)))]',
-        left: 'left-[max(0.75rem,env(safe-area-inset-left))] top-[max(0.75rem,env(safe-area-inset-top))] bottom-[max(0.75rem,env(safe-area-inset-bottom))] w-[85vw] sm:w-96',
-        right:
+      },
+      {
+        variant: 'plain',
+        side: 'top',
+        className:
+          'top-[max(0.75rem,env(safe-area-inset-top))] left-[max(0.75rem,env(safe-area-inset-left))] right-[max(0.75rem,env(safe-area-inset-right))] max-h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top))-max(0.75rem,env(safe-area-inset-bottom)))]',
+      },
+      {
+        variant: 'plain',
+        side: 'left',
+        className:
+          'left-[max(0.75rem,env(safe-area-inset-left))] top-[max(0.75rem,env(safe-area-inset-top))] bottom-[max(0.75rem,env(safe-area-inset-bottom))] w-[85vw] sm:w-96',
+      },
+      {
+        variant: 'plain',
+        side: 'right',
+        className:
           'right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.75rem,env(safe-area-inset-top))] bottom-[max(0.75rem,env(safe-area-inset-bottom))] w-[85vw] sm:w-96',
       },
-    },
-    defaultVariants: {
-      side: 'bottom',
-    },
+      {
+        variant: 'tab',
+        side: 'bottom',
+        className:
+          'bottom-0 left-[max(0.75rem,env(safe-area-inset-left))] right-[max(0.75rem,env(safe-area-inset-right))] max-h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top))-2.25rem)] rounded-t-2xl pb-[env(safe-area-inset-bottom)] before:inset-x-0 before:top-full before:h-20',
+      },
+      {
+        variant: 'tab',
+        side: 'top',
+        className:
+          'top-0 left-[max(0.75rem,env(safe-area-inset-left))] right-[max(0.75rem,env(safe-area-inset-right))] max-h-[calc(100dvh-max(0.75rem,env(safe-area-inset-bottom))-2.25rem)] rounded-b-2xl pt-[env(safe-area-inset-top)] before:inset-x-0 before:bottom-full before:h-20',
+      },
+      {
+        variant: 'tab',
+        side: 'left',
+        className:
+          'inset-y-0 left-0 w-[min(85vw,calc(100vw-3.5rem))] rounded-r-2xl pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] before:inset-y-0 before:right-full before:w-20 sm:w-96',
+      },
+      {
+        variant: 'tab',
+        side: 'right',
+        className:
+          'inset-y-0 right-0 w-[min(85vw,calc(100vw-3.5rem))] rounded-l-2xl pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] before:inset-y-0 before:left-full before:w-20 sm:w-96',
+      },
+    ],
+    defaultVariants: { variant: 'tab', side: 'bottom' },
   },
 );
 
+const TAB_TRAVEL = '135%';
+
+const tabSlide = (axis: 'x' | 'y', direction: 1 | -1): Variants => {
+  const away = `${direction < 0 ? '-' : ''}${TAB_TRAVEL}`;
+  const offscreen: TargetAndTransition = axis === 'x' ? { x: away } : { y: away };
+  return {
+    hidden: offscreen,
+    visible: { x: 0, y: 0, transition: springs.gentle },
+    exit: { ...offscreen, transition: { duration: 0.22, ease: 'easeIn' } },
+  };
+};
+
+const tabSlideVariants: Record<DrawerSide, Variants> = {
+  bottom: tabSlide('y', 1),
+  top: tabSlide('y', -1),
+  left: tabSlide('x', -1),
+  right: tabSlide('x', 1),
+};
+
+const TAB_PATH =
+  'M0 37V36A14 14 0 0 0 14 22V16A16 16 0 0 1 30 0H102A16 16 0 0 1 118 16V22A14 14 0 0 0 132 36V37Z';
+
+const tabPlacement: Record<DrawerSide, { button: string; svg: string }> = {
+  bottom: { button: 'inset-x-0 bottom-full mx-auto h-9 w-33 cursor-grab', svg: '' },
+  top: { button: 'inset-x-0 top-full mx-auto h-9 w-33 cursor-grab', svg: 'rotate-180' },
+  right: { button: 'inset-y-0 right-full my-auto h-33 w-9 cursor-grab', svg: '-rotate-90' },
+  left: { button: 'inset-y-0 left-full my-auto h-33 w-9 cursor-grab', svg: 'rotate-90' },
+};
+
+function PullTab({
+  side,
+  className,
+  ...props
+}: { side: DrawerSide } & React.ComponentProps<'button'>) {
+  const place = tabPlacement[side];
+  return (
+    <button
+      type="button"
+      data-slot="drawer-tab"
+      className={cn(
+        'group/tab text-muted-foreground hover:text-foreground absolute z-30 flex touch-none items-center justify-center outline-none select-none active:cursor-grabbing',
+        place.button,
+        className,
+      )}
+      {...props}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 132 36"
+        className={cn('h-9 w-33 shrink-0 overflow-visible transition-colors', place.svg)}
+      >
+        <path d={TAB_PATH} className="fill-popover" />
+        <path
+          d="M30 5H102A11 11 0 0 1 113 16V28A4 4 0 0 1 109 32H23A4 4 0 0 1 19 28V16A11 11 0 0 1 30 5Z"
+          className="stroke-ring fill-none stroke-2 opacity-0 group-focus-visible/tab:opacity-100"
+        />
+        {[50, 58, 66, 74, 82].map((x) => (
+          <circle key={x} cx={x} cy="18" r="2" fill="currentColor" />
+        ))}
+      </svg>
+    </button>
+  );
+}
+
 interface DrawerContentProps
-  extends Omit<HTMLMotionProps<'div'>, 'children'>, VariantProps<typeof drawerVariants> {
+  extends
+    Omit<HTMLMotionProps<'div'>, 'children'>,
+    Pick<VariantProps<typeof drawerVariants>, 'side'> {
   children: React.ReactNode;
   showDragHandle?: boolean;
   showClose?: boolean;
@@ -217,7 +351,8 @@ const DrawerContent = ({
   ref,
   ...props
 }: DrawerContentProps) => {
-  const { open, setOpen, id, hasTitle, hasDescription } = useDrawerContext();
+  const { variant, open, setOpen, id, hasTitle, hasDescription } = useDrawerContext();
+  const tabbed = variant === 'tab';
   const mounted = useIsClient();
   const contentRef = React.useRef<HTMLDivElement>(null);
   const setContent = useComposedRef<HTMLDivElement>(contentRef, ref);
@@ -303,9 +438,12 @@ const DrawerContent = ({
       setOpen(false);
       return;
     }
+    if (tabbed && isVertical && offset < -PULL_OPEN) setExpanded(true);
     if (isVertical) animate(dragY, 0, springs.snappy);
     if (isHorizontal) animate(dragX, 0, springs.snappy);
   };
+
+  const hasTab = tabbed && (showClose || (showDragHandle && isVertical));
 
   if (!mounted) return null;
 
@@ -316,6 +454,8 @@ const DrawerContent = ({
           <DrawerOverlay />
           <motion.div
             data-slot="drawer-content"
+            data-variant={variant}
+            data-side={placement}
             ref={setContent}
             role="dialog"
             aria-modal="true"
@@ -337,26 +477,46 @@ const DrawerContent = ({
               ...DRAWER_CONTENT_STYLE,
             }}
             variants={
-              shouldReduceMotion ? reveal : slideVariants[side as keyof typeof slideVariants]
+              shouldReduceMotion ? reveal : (tabbed ? tabSlideVariants : slideVariants)[placement]
             }
             initial="hidden"
             animate="visible"
             exit="exit"
             className={cn(
-              drawerVariants({ side }),
+              drawerVariants({ variant, side }),
               className,
-              expanded && isVertical && expandedSize[placement as keyof typeof expandedSize],
+              expanded &&
+                isVertical &&
+                (tabbed ? TAB_EXPANDED : expandedSize[placement as keyof typeof expandedSize]),
             )}
             {...props}
           >
+            {hasTab && (
+              <PullTab
+                side={placement}
+                aria-label={showClose ? closeLabel : handleLabel}
+                aria-expanded={showClose ? undefined : expanded}
+                tabIndex={showClose ? undefined : -1}
+                onPointerDown={startDrag}
+                onClick={() => {
+                  if (dragged.current) {
+                    dragged.current = false;
+                    return;
+                  }
+                  if (showClose) setOpen(false);
+                  else setExpanded((current) => !current);
+                }}
+              />
+            )}
             <div
               className={cn(
                 'relative z-20 h-7 shrink-0 touch-none select-none',
+                tabbed && 'h-5',
                 isVertical && 'mx-auto w-full max-w-lg',
               )}
               onPointerDown={startDrag}
             >
-              {showClose && (
+              {!tabbed && showClose && (
                 <motion.button
                   type="button"
                   whileTap={shouldReduceMotion ? undefined : CLOSE_BUTTON_TAP}
@@ -367,7 +527,7 @@ const DrawerContent = ({
                   <XIcon size={16} />
                 </motion.button>
               )}
-              {showDragHandle && isVertical && (
+              {!tabbed && showDragHandle && isVertical && (
                 <button
                   type="button"
                   aria-label={handleLabel}
@@ -386,7 +546,12 @@ const DrawerContent = ({
                 </button>
               )}
             </div>
-            <div className="relative flex min-h-0 flex-1 flex-col">
+            <div
+              className={cn(
+                'relative flex min-h-0 flex-1 flex-col',
+                tabbed && 'overflow-hidden rounded-[inherit]',
+              )}
+            >
               <div
                 ref={trackBody}
                 data-drawer-body
@@ -490,9 +655,17 @@ const DrawerIndent = ({ children, className, ref, ...props }: React.ComponentPro
   );
 };
 
-const DrawerHeader = ({ className, ...props }: DrawerHeaderProps) => (
-  <div data-slot="drawer-header" className={cn('mb-4 pe-10', className)} {...props} />
-);
+const DrawerHeader = ({ className, ...props }: DrawerHeaderProps) => {
+  const { variant } = useDrawerContext();
+
+  return (
+    <div
+      data-slot="drawer-header"
+      className={cn('mb-4', variant === 'plain' && 'pe-10', className)}
+      {...props}
+    />
+  );
+};
 
 const DrawerTitle = ({ className, children, ...props }: DrawerTitleProps) => {
   const { id, setHasTitle } = useDrawerContext();
@@ -554,4 +727,5 @@ export type {
   DrawerHeaderProps,
   DrawerProps,
   DrawerTitleProps,
+  DrawerVariant,
 };

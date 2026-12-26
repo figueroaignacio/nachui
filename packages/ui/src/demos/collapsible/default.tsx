@@ -11,20 +11,13 @@ const advanced = [
 
 export function Default() {
   return (
-    <div className="bg-card w-full max-w-lg space-y-4 rounded-lg p-4 shadow-sm">
-      <div>
-        <p className="text-sm font-medium">Build settings</p>
-        <p className="text-muted-foreground text-xs">
-          Framework preset detected: Vite. These values are used on every deployment.
-        </p>
-      </div>
-
+    <div className="w-full max-w-lg">
       <Collapsible>
         <Collapsible.Trigger>
           <span className="text-sm font-medium">Advanced options</span>
         </Collapsible.Trigger>
         <Collapsible.Content>
-          <dl className="divide-border divide-y pt-3">
+          <dl className="divide-border divide-y">
             {advanced.map((setting) => (
               <div key={setting.label} className="flex items-center justify-between gap-3 py-2">
                 <dt className="text-muted-foreground text-xs">{setting.label}</dt>

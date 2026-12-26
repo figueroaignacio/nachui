@@ -1,9 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import React from 'react';
+import { CardSeam } from '../lib/card-seam';
 import { cn } from '../lib/cn';
 
 const cardVariants = cva(
-  'rounded-lg transition-colors duration-150 h-full flex flex-col justify-between',
+  'group/card rounded-lg transition-colors duration-150 h-full flex flex-col justify-between',
   {
     variants: {
       variant: {
@@ -12,9 +13,22 @@ const cardVariants = cva(
         secondary: 'bg-secondary text-card-foreground shadow-xs',
         ghost: 'bg-transparent text-card-foreground border-0',
       },
+      shape: {
+        ticket: '',
+        plain: '',
+      },
     },
+    compoundVariants: [
+      {
+        shape: 'ticket',
+        variant: ['default', 'outline', 'secondary'],
+        className:
+          '[--card-edge:color-mix(in_oklab,var(--foreground)_18%,var(--card))] data-seam:[filter:drop-shadow(0_0_0.6px_var(--card-edge))_drop-shadow(0_0_0.6px_var(--card-edge))_drop-shadow(0_2px_3px_rgb(0_0_0/0.08))] data-seam:relative data-seam:isolate data-seam:bg-clip-text data-seam:shadow-none data-seam:before:pointer-events-none data-seam:before:absolute data-seam:before:inset-0 data-seam:before:-z-1 data-seam:before:rounded-[inherit] data-seam:before:bg-inherit data-seam:before:bg-clip-border data-seam:before:[mask:radial-gradient(circle_at_0_var(--card-seam),transparent_7.5px,black_8px)_0_0/51%_100%_no-repeat,radial-gradient(circle_at_100%_var(--card-seam),transparent_7.5px,black_8px)_100%_0/51%_100%_no-repeat]',
+      },
+    ],
     defaultVariants: {
       variant: 'default',
+      shape: 'ticket',
     },
   },
 );
@@ -46,24 +60,27 @@ const cardContentVariants = cva('flex-1', {
   },
 });
 
-const cardFooterVariants = cva('flex items-center', {
-  variants: {
-    align: {
-      start: 'justify-start',
-      center: 'justify-center',
-      end: 'justify-end',
-      between: 'justify-between',
+const cardFooterVariants = cva(
+  'flex items-center group-data-[shape=ticket]/card:relative group-data-[shape=ticket]/card:before:absolute group-data-[shape=ticket]/card:before:inset-x-3.5 group-data-[shape=ticket]/card:before:-top-px group-data-[shape=ticket]/card:before:h-0.5 group-data-[shape=ticket]/card:before:bg-[repeating-linear-gradient(90deg,var(--border-interactive)_0_6px,transparent_6px_12px)]',
+  {
+    variants: {
+      align: {
+        start: 'justify-start',
+        center: 'justify-center',
+        end: 'justify-end',
+        between: 'justify-between',
+      },
+      compact: {
+        true: 'p-4 pt-0 first:pt-4 group-data-[shape=ticket]/card:pt-4',
+        false: 'p-6 pt-0 first:pt-6 group-data-[shape=ticket]/card:py-5',
+      },
     },
-    compact: {
-      true: 'p-4 pt-0 first:pt-4',
-      false: 'p-6 pt-0 first:pt-6',
+    defaultVariants: {
+      align: 'start',
+      compact: false,
     },
   },
-  defaultVariants: {
-    align: 'start',
-    compact: false,
-  },
-});
+);
 
 interface CardProps extends React.ComponentProps<'div'>, VariantProps<typeof cardVariants> {
   as?: React.ElementType;
@@ -87,6 +104,7 @@ interface CardFooterProps
 const CardRoot = ({
   className,
   variant = 'default',
+  shape = 'ticket',
   as: Component = 'div',
   children,
   ref,
@@ -95,8 +113,9 @@ const CardRoot = ({
   return (
     <Component
       data-slot="card"
+      data-shape={variant === 'ghost' ? 'plain' : shape}
       ref={ref}
-      className={cn(cardVariants({ variant }), className)}
+      className={cn(cardVariants({ variant, shape }), className)}
       {...props}
     >
       {children}
@@ -173,6 +192,7 @@ const CardFooter = ({ className, align, compact, children, ref, ...props }: Card
       {...props}
     >
       {children}
+      <CardSeam />
     </div>
   );
 };

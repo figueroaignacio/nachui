@@ -1,6 +1,6 @@
 'use client';
 
-import { type HTMLMotionProps, motion, useReducedMotion } from 'motion/react';
+import { type HTMLMotionProps, motion, useReducedMotion, type Variants } from 'motion/react';
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../lib/cn';
@@ -89,7 +89,10 @@ type ComboboxFilter = (itemText: string, query: string) => boolean;
 
 type ComboboxCreateHandler = (query: string) => string | void;
 
+type ComboboxVariant = 'ticket' | 'plain';
+
 interface ComboboxBaseProps {
+  variant?: ComboboxVariant;
   children: React.ReactNode;
   inputValue?: string;
   defaultInputValue?: string;
@@ -164,6 +167,7 @@ interface Registry {
 }
 
 interface ComboboxContextValue {
+  variant: ComboboxVariant;
   multiple: boolean;
   disabled: boolean;
   openOnFocus: boolean;
@@ -215,6 +219,21 @@ const CREATE_KEY = '\u0000create';
 const EMPTY: string[] = [];
 
 const ICON_STYLE = { willChange: 'transform' } as const;
+
+const TEETH = {
+  bottom:
+    '[mask:linear-gradient(black_0_0)_0_0/100%_calc(100%-7px)_no-repeat,conic-gradient(from_-45deg_at_50%_100%,black_90deg,transparent_0)_0_100%/14px_7.5px_repeat-x]',
+  top: '[mask:linear-gradient(black_0_0)_0_100%/100%_calc(100%-7px)_no-repeat,conic-gradient(from_135deg_at_50%_0,black_90deg,transparent_0)_0_0/14px_7.5px_repeat-x]',
+} as const;
+
+const paperFrom = (y: string): Variants => ({
+  open: { y: 0, transition: { duration: 0.34, ease: [0.2, 0.8, 0.3, 1] } },
+  closed: { y, transition: { duration: 0.16, ease: 'easeIn' } },
+});
+
+const paper = { bottom: paperFrom('-101%'), top: paperFrom('101%') };
+
+const printer: Variants = { open: {}, closed: {} };
 
 const ITEM_CLASS =
   'relative flex cursor-pointer items-center gap-2 rounded-sm py-1.5 ps-2 text-sm outline-none select-none transition-colors duration-150 data-highlighted:bg-hover';
@@ -307,6 +326,7 @@ function toList(value: string | string[]): string[] {
 const ComboboxRoot = (props: ComboboxProps) => {
   const {
     children,
+    variant = 'ticket',
     inputValue: controlledInputValue,
     defaultInputValue,
     onInputValueChange,
@@ -704,6 +724,7 @@ const ComboboxRoot = (props: ComboboxProps) => {
 
   const contextValue = React.useMemo<ComboboxContextValue>(
     () => ({
+      variant,
       multiple,
       disabled,
       openOnFocus,
@@ -744,6 +765,7 @@ const ComboboxRoot = (props: ComboboxProps) => {
       onInputClick,
     }),
     [
+      variant,
       multiple,
       disabled,
       openOnFocus,
@@ -1006,12 +1028,13 @@ const ComboboxClear = ({
 const ComboboxContent = ({
   children,
   className,
-  sideOffset = 4,
+  sideOffset,
   style,
   ref,
   ...props
 }: ComboboxContentProps) => {
   const {
+    variant,
     expanded,
     closeList,
     multiple,
@@ -1026,6 +1049,7 @@ const ComboboxContent = ({
     setActiveKey,
     activate,
   } = useComboboxContext();
+  const ticket = variant === 'ticket';
   const shouldReduceMotion = useReducedMotion();
   const setList = useComposedRef<HTMLDivElement>(listRef, ref);
   const [name, setName] = React.useState<ListboxName>({ 'aria-labelledby': inputId });
@@ -1040,7 +1064,7 @@ const ComboboxContent = ({
     floatingRef: listRef,
     side: 'bottom',
     align: 'start',
-    sideOffset,
+    sideOffset: sideOffset ?? (ticket ? 0 : 4),
   });
   const position = side === 'top' ? 'top' : 'bottom';
   const anchorSeenRef = React.useRef(false);
@@ -1089,6 +1113,34 @@ const ComboboxContent = ({
     };
   }, [listRef, expanded, setActiveKey, activate]);
 
+  const body = (
+    <>
+      {loading && (
+        <div
+          data-slot="combobox-loading"
+          className="text-muted-foreground flex items-center gap-2 px-2 py-1.5 text-sm"
+        >
+          <LoaderIcon
+            size={16}
+            className="size-4 animate-spin motion-reduce:[animation-duration:2.5s]"
+          />
+          {loadingLabel}
+        </div>
+      )}
+      <div ref={setEmptySlot} />
+      <div
+        id={listId}
+        role="listbox"
+        {...name}
+        aria-multiselectable={multiple || undefined}
+        data-slot="combobox-list"
+        className="flex flex-col outline-none"
+      >
+        <ComboboxSlotContext value={emptySlot}>{children}</ComboboxSlotContext>
+      </div>
+    </>
+  );
+
   return (
     <FloatingPortal>
       <motion.div
@@ -1097,42 +1149,60 @@ const ComboboxContent = ({
         data-slot="combobox-content"
         data-state={expanded ? 'open' : 'closed'}
         data-side={position}
-        variants={shouldReduceMotion ? listboxStill : listboxVariants[position]}
+        data-variant={variant}
+        variants={ticket ? printer : shouldReduceMotion ? listboxStill : listboxVariants[position]}
         initial={false}
         animate={expanded ? 'open' : 'closed'}
         style={{ ...style, ...floatingStyle, visibility: undefined, ...LISTBOX_STYLE }}
         className={cn(
-          'bg-popover text-popover-foreground z-500 max-h-[min(18rem,var(--available-height,18rem))] w-(--anchor-width) overflow-y-auto overscroll-contain rounded-md p-1 shadow-md outline-none',
-          floatingOrigin[position],
+          'text-popover-foreground z-500 max-h-[min(18rem,var(--available-height,18rem))] w-(--anchor-width) outline-none',
+          ticket
+            ? cn(
+                'flex flex-col',
+                !expanded && 'invisible motion-safe:[transition:visibility_0s_160ms]',
+              )
+            : 'bg-popover overflow-y-auto overscroll-contain rounded-md p-1 shadow-md',
+          !ticket && floatingOrigin[position],
           !expanded && 'pointer-events-none',
           className,
         )}
         inert={!expanded}
         {...props}
       >
-        {loading && (
-          <div
-            data-slot="combobox-loading"
-            className="text-muted-foreground flex items-center gap-2 px-2 py-1.5 text-sm"
-          >
-            <LoaderIcon
-              size={16}
-              className="size-4 animate-spin motion-reduce:[animation-duration:2.5s]"
+        {ticket ? (
+          <>
+            <span
+              aria-hidden="true"
+              data-slot="combobox-slot"
+              className={cn(
+                'bg-primary mx-3 h-1.5 shrink-0',
+                position === 'top' ? 'order-last rounded-t-full' : 'rounded-b-full',
+              )}
             />
-            {loadingLabel}
-          </div>
+            <div
+              className={cn(
+                'mx-5 flex min-h-0 flex-col [filter:drop-shadow(0_0_0.6px_var(--paper-edge))_drop-shadow(0_0_0.6px_var(--paper-edge))_drop-shadow(0_2px_3px_rgb(0_0_0/0.08))] [--paper-edge:color-mix(in_oklab,var(--foreground)_18%,var(--card))]',
+                position === 'top'
+                  ? '-mb-0.5 [clip-path:inset(-12px_-12px_0_-12px)]'
+                  : '-mt-0.5 [clip-path:inset(0_-12px_-12px_-12px)]',
+              )}
+            >
+              <motion.div
+                data-slot="combobox-paper"
+                variants={shouldReduceMotion ? undefined : paper[position]}
+                className={cn(
+                  'bg-popover min-h-0 [scrollbar-width:thin] overflow-y-auto overscroll-contain',
+                  position === 'top' ? 'pt-4 pb-2.5' : 'pt-2.5 pb-4',
+                  TEETH[position],
+                )}
+              >
+                {body}
+              </motion.div>
+            </div>
+          </>
+        ) : (
+          body
         )}
-        <div ref={setEmptySlot} />
-        <div
-          id={listId}
-          role="listbox"
-          {...name}
-          aria-multiselectable={multiple || undefined}
-          data-slot="combobox-list"
-          className="flex flex-col outline-none"
-        >
-          <ComboboxSlotContext value={emptySlot}>{children}</ComboboxSlotContext>
-        </div>
       </motion.div>
     </FloatingPortal>
   );
@@ -1147,8 +1217,16 @@ const ComboboxItem = ({
   ref,
   ...props
 }: ComboboxItemProps) => {
-  const { selectedValues, registry, matches, query, highlightedKey, optionId, registerItem } =
-    useComboboxContext();
+  const {
+    variant,
+    selectedValues,
+    registry,
+    matches,
+    query,
+    highlightedKey,
+    optionId,
+    registerItem,
+  } = useComboboxContext();
   const group = React.use(ComboboxGroupContext);
   const registerGroupValue = group?.registerValue;
   const itemRef = React.useRef<HTMLDivElement>(null);
@@ -1184,6 +1262,7 @@ const ComboboxItem = ({
       className={cn(
         ITEM_CLASS,
         'pe-8',
+        variant === 'ticket' && 'rounded-none ps-4 pointer-coarse:py-2.5',
         disabled && 'pointer-events-none opacity-50',
         !visible && 'hidden',
         className,

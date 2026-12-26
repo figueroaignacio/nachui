@@ -2,14 +2,7 @@ import { ArrowUpRightIcon } from '@nachui/ui/icons/arrow-up-right';
 import { cn } from '@nachui/ui/lib/cn';
 
 export const tileClassName =
-  'group/tile hover:ring-border-interactive focus-visible:ring-ring focus-visible:ring-offset-page flex flex-col rounded-lg p-1.5 transition-shadow hover:ring-[1.5px] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none';
-
-export type TileGround = 'page' | 'island';
-
-export const tileGroundClassName: Record<TileGround, string> = {
-  page: 'bg-island shadow-xs',
-  island: 'bg-page',
-};
+  'group/tile bg-island shadow-xs hover:ring-border-interactive focus-visible:ring-ring focus-visible:ring-offset-page flex flex-col rounded-lg p-1.5 transition-shadow hover:ring-[1.5px] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none';
 
 export const tileStageClassName = 'relative min-h-0 flex-1 overflow-hidden rounded-md';
 

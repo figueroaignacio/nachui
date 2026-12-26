@@ -4,7 +4,7 @@ import { Kbd, KbdGroup } from './kbd';
 
 describe('Kbd', () => {
   it('renders correctly with default styles', () => {
-    render(<Kbd>Ctrl</Kbd>);
+    render(<Kbd shape="plain">Ctrl</Kbd>);
     const element = screen.getByText('Ctrl');
     expect(element).toBeInTheDocument();
     expect(element.tagName).toBe('KBD');
@@ -17,17 +17,29 @@ describe('Kbd', () => {
   });
 
   it('renders different sizes correctly', () => {
-    const { rerender } = render(<Kbd size="sm">K</Kbd>);
+    const { rerender } = render(
+      <Kbd shape="plain" size="sm">
+        K
+      </Kbd>,
+    );
     let element = screen.getByText('K');
     expect(element).toHaveClass('h-5', 'px-1.5', 'text-[11px]');
 
-    rerender(<Kbd size="lg">K</Kbd>);
+    rerender(
+      <Kbd shape="plain" size="lg">
+        K
+      </Kbd>,
+    );
     element = screen.getByText('K');
     expect(element).toHaveClass('h-8', 'px-2.5', 'text-[13px]');
   });
 
   it('renders outline variant correctly', () => {
-    render(<Kbd variant="outline">Alt</Kbd>);
+    render(
+      <Kbd shape="plain" variant="outline">
+        Alt
+      </Kbd>,
+    );
     const element = screen.getByText('Alt');
     expect(element).toHaveClass('bg-card', 'text-foreground');
   });
@@ -40,6 +52,18 @@ describe('Kbd', () => {
     );
     const element = screen.getByTestId('test-kbd');
     expect(element).toHaveClass('custom-class');
+  });
+
+  it('is a keycap that sinks when pressed', () => {
+    const { rerender } = render(<Kbd>K</Kbd>);
+    const key = () => screen.getByText('K');
+    expect(key()).toHaveAttribute('data-shape', 'cap');
+    expect(key()).toHaveClass('h-6', 'bg-(--cap-side)');
+    expect(key()).not.toHaveAttribute('data-pressed');
+    rerender(<Kbd pressed>K</Kbd>);
+    expect(key()).toHaveAttribute('data-pressed');
+    rerender(<Kbd shape="plain">K</Kbd>);
+    expect(key()).not.toHaveClass('bg-(--cap-side)');
   });
 });
 

@@ -20,7 +20,7 @@ describe('Separator', () => {
   it('renders vertical orientation', () => {
     const { container } = render(<Separator orientation="vertical" />);
     const separator = container.firstChild as HTMLElement;
-    expect(separator.className).toContain('w-px');
+    expect(separator.className).toContain('w-1');
   });
 
   it('renders with label', () => {
@@ -43,5 +43,16 @@ describe('Separator', () => {
   it('leaves a decorative label as plain text', () => {
     const { container } = render(<Separator label="OR" />);
     expect(container.firstChild).not.toHaveAttribute('aria-label');
+  });
+
+  it('is a swelled rule by default and keeps the plain hairline', () => {
+    const { container, rerender } = render(<Separator />);
+    expect(container.firstChild).toHaveAttribute('data-variant', 'swelled');
+    expect(container.firstChild).toHaveClass('h-1');
+    rerender(<Separator variant="plain" />);
+    expect(container.firstChild).toHaveClass('h-px', 'bg-border');
+    expect((container.firstChild as HTMLElement).className).not.toContain('clip-path');
+    rerender(<Separator variant="plain" orientation="vertical" />);
+    expect(container.firstChild).toHaveClass('w-px', 'h-full');
   });
 });

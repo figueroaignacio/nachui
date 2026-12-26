@@ -32,6 +32,14 @@ import { Kbd, KbdGroup } from '@/components/kbd';
 </KbdGroup>
 ```
 
+## Shape
+
+A keycap seen from above: a wide skirt and a raised face. It sinks while the button, link or menu item around it is pressed.
+
+To sink it from your own shortcut handler, pass `pressed`.
+
+For a flat chip, pass `shape="plain"`.
+
 ## Examples
 
 ### Sizes
@@ -52,6 +60,12 @@ Use the `<KbdGroup>` component to wrap multiple `<Kbd>` tags or group logically 
 
 <ComponentPreview component="kbd" demo="with-group" />
 
+### Plain
+
+A flat chip.
+
+<ComponentPreview component="kbd" demo="plain" />
+
 ## API reference
 
 ### Kbd
@@ -60,6 +74,8 @@ Additional HTML properties like `className` are spread directly to the `<kbd>` e
 
 | Prop        | Type                        | Default     | Description                                      |
 | ----------- | --------------------------- | ----------- | ------------------------------------------------ |
+| `shape`     | `'cap' \| 'plain'`          | `'cap'`     | Shape of the component                           |
+| `pressed`   | `boolean`                   | `false`     | Sinks the key, in `cap`                          |
 | `size`      | `'default' \| 'sm' \| 'lg'` | `'default'` | Adjusts the interactive component's dimensions   |
 | `variant`   | `'default' \| 'outline'`    | `'default'` | Visual style of the element                      |
 | `abbrTitle` | `string`                    | -           | Adds a title attribute, useful for abbreviations |

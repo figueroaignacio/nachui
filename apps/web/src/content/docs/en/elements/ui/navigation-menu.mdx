@@ -52,8 +52,7 @@ and router links live side by side with dropdown items. Only one `Item` is
 open at a time: opening another one closes the first. Items open on click,
 never on hover, so panels only show up when the reader asks for them, and they
 close on `Escape`, on an outside click, when focus tabs out of the item, or
-after following a link. The panel carries a small caret pointing back at the
-trigger that opened it.
+after following a link.
 
 ## Router links
 
@@ -73,6 +72,14 @@ still closes after navigating:
 </NavigationMenu.Link>
 ```
 
+## Shape
+
+One line runs under the menu. When you open an item, the line parts, goes down and draws the panel without a break.
+
+The panel uses `bg-background` so the line reads as the only edge. On a card, pass `className="bg-card"` to `NavigationMenu.Content`. The line is as wide as the `<nav>`, so space on the page goes around it, not on it. If the panel is wider than the menu, it closes its own corner.
+
+For a floating panel with a caret, pass `variant="plain"`.
+
 ## Examples
 
 ### With badges
@@ -82,15 +89,22 @@ Rows accept a `badge` slot next to the title, and anything else you drop into
 
 <ComponentPreview component="navigation-menu" demo="badges" />
 
+### Plain
+
+A floating panel with a caret and boxed icons.
+
+<ComponentPreview component="navigation-menu" demo="plain" />
+
 ## API reference
 
 ### NavigationMenu
 
 Renders a `<nav>` element. Accepts every `HTMLElement` attribute.
 
-| Prop        | Type     | Default | Description            |
-| ----------- | -------- | ------- | ---------------------- |
-| `className` | `string` | -       | Additional CSS classes |
+| Prop        | Type                 | Default   | Description                                         |
+| ----------- | -------------------- | --------- | --------------------------------------------------- |
+| `variant`   | `'trace' \| 'plain'` | `'trace'` | Panel drawn by the line under the menu, or floating |
+| `className` | `string`             | -         | Additional CSS classes                              |
 
 ### NavigationMenu.Item
 
@@ -118,12 +132,12 @@ The floating panel, anchored below the item and animated on open/close.
 
 ### NavigationMenu.Link
 
-| Prop          | Type              | Default | Description                                  |
-| ------------- | ----------------- | ------- | -------------------------------------------- |
-| `title`       | `string`          | -       | Row title (required)                         |
-| `description` | `string`          | -       | Muted single-line description                |
-| `icon`        | `React.ReactNode` | -       | Rendered inside the leading icon box         |
-| `badge`       | `React.ReactNode` | -       | Rendered next to the title                   |
-| `asChild`     | `boolean`         | `false` | Inject the row into a child routing `<Link>` |
-| `href`        | `string`          | -       | Anchor target when not using `asChild`       |
-| `className`   | `string`          | -       | Additional CSS classes                       |
+| Prop          | Type              | Default | Description                                         |
+| ------------- | ----------------- | ------- | --------------------------------------------------- |
+| `title`       | `string`          | -       | Row title (required)                                |
+| `description` | `string`          | -       | Muted description. In `plain` it is cut to one line |
+| `icon`        | `React.ReactNode` | -       | Rendered before the title                           |
+| `badge`       | `React.ReactNode` | -       | Rendered next to the title                          |
+| `asChild`     | `boolean`         | `false` | Inject the row into a child routing `<Link>`        |
+| `href`        | `string`          | -       | Anchor target when not using `asChild`              |
+| `className`   | `string`          | -       | Additional CSS classes                              |

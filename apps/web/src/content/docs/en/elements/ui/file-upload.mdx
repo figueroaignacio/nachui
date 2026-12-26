@@ -49,6 +49,14 @@ FileUpload
 └── FileUpload.Clear
 ```
 
+## Shape
+
+The dropzone is a slot. It swallows a sheet when a file arrives, and the file comes out below in the list. An icon placed directly inside `Dropzone` is printed on the sheet.
+
+The list hangs from the dropzone when it comes right after it. For a grid or a separate list, pass `attached={false}` to `FileUpload.List`.
+
+For a dashed area, pass `variant="plain"`. It suits small dropzones, like an avatar.
+
 ## Examples
 
 ### Multiple with limits
@@ -80,6 +88,12 @@ Pass a render function to `List` and compose the item parts around your own uplo
 The same parts arranged as a grid of thumbnails, with the remove button revealed on hover.
 
 <ComponentPreview component="file-upload" demo="images" />
+
+### Plain
+
+A dashed area with separate rows.
+
+<ComponentPreview component="file-upload" demo="plain" />
 
 ## Hook
 
@@ -116,6 +130,7 @@ const { files, errors, isDragging, openFileDialog, getInputProps, getDropzonePro
 
 | Prop             | Type                                 | Default              | Description                                                                                    |
 | ---------------- | ------------------------------------ | -------------------- | ---------------------------------------------------------------------------------------------- |
+| `variant`        | `'slot' \| 'plain'`                  | `'slot'`             | Shape of the component                                                                         |
 | `accept`         | `string`                             | -                    | Accepted types, as the native `accept` attribute                                               |
 | `multiple`       | `boolean`                            | `false`              | Keep adding files instead of replacing                                                         |
 | `maxFiles`       | `number`                             | `Infinity`           | Maximum number of files when `multiple`                                                        |
@@ -133,6 +148,7 @@ const { files, errors, isDragging, openFileDialog, getInputProps, getDropzonePro
 
 | Prop        | Type                                                | Default | Description                                               |
 | ----------- | --------------------------------------------------- | ------- | --------------------------------------------------------- |
+| `attached`  | `boolean`                                           | `true`  | Hangs the list from the dropzone above it, in `slot`      |
 | `children`  | `ReactNode \| (file: FileWithPreview) => ReactNode` | -       | Custom rows. With no children each file renders an `Item` |
 | `className` | `string`                                            | -       | Additional CSS classes                                    |
 

@@ -26,6 +26,25 @@ function sanitize(raw: string, pattern: InputOTPPattern) {
     .join('');
 }
 
+type InputOTPVariant = 'lock' | 'plain';
+
+const DIGITS = '0123456789';
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const ROW = 36;
+
+function wheelFor(pattern: InputOTPPattern, char: string) {
+  const letters = char && char === char.toLowerCase() ? LETTERS.toLowerCase() : LETTERS;
+  const faces = Array.from(DIGITS + letters).filter((face) => allows(pattern, face));
+  if (char && !faces.includes(char)) faces.push(char);
+  return faces;
+}
+
+const LOCK =
+  "[--lock-edge:color-mix(in_oklab,var(--foreground)_16%,var(--secondary))] [--lock-mark:var(--foreground)] from-card to-secondary gap-1 rounded-2xl bg-linear-to-b px-3.5 py-3 shadow-[0_0_0_1px_var(--lock-edge),0_3px_0_var(--lock-edge),0_12px_18px_-8px_rgb(0_0_0/0.16)] dark:[--lock-edge:color-mix(in_oklab,var(--foreground)_22%,var(--card))] data-[complete]:[--lock-mark:var(--success-text)] data-[invalid]:[--lock-edge:var(--destructive-text)] data-[invalid]:[--lock-mark:var(--destructive-text)] before:absolute before:start-1 before:top-1/2 before:-translate-y-1/2 before:border-y-[5px] before:border-s-[6px] before:border-y-transparent before:border-s-(--lock-mark) before:content-[''] after:absolute after:end-1 after:top-1/2 after:-translate-y-1/2 after:border-y-[5px] after:border-e-[6px] after:border-y-transparent after:border-e-(--lock-mark) after:content-['']";
+
+const WHEEL =
+  "bg-card h-24 w-10 overflow-hidden rounded-[7px] shadow-[0_0_0_1px_var(--lock-edge)] inset-shadow-none max-[360px]:w-9 after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:bg-[linear-gradient(color-mix(in_oklab,var(--card)_52%,transparent)_31%,transparent_33%_67%,color-mix(in_oklab,var(--card)_52%,transparent)_69%),linear-gradient(color-mix(in_oklab,var(--foreground)_24%,transparent),transparent_32%_68%,color-mix(in_oklab,var(--foreground)_24%,transparent))] after:content-[''] dark:after:bg-[linear-gradient(var(--background),color-mix(in_oklab,var(--card)_52%,transparent)_31%,transparent_33%_67%,color-mix(in_oklab,var(--card)_52%,transparent)_69%,var(--background))]";
+
 type Selection = { start: number; end: number };
 
 type InputOTPContextValue = {
@@ -33,6 +52,8 @@ type InputOTPContextValue = {
   selection: Selection | null;
   invalid: boolean;
   disabled: boolean;
+  variant: InputOTPVariant;
+  pattern: InputOTPPattern;
 };
 
 const InputOTPContext = React.createContext<InputOTPContextValue | null>(null);
@@ -50,6 +71,7 @@ interface InputOTPProps extends Omit<
   'onChange' | 'defaultValue' | 'children' | 'id' | 'autoFocus'
 > {
   length?: number;
+  variant?: InputOTPVariant;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -67,6 +89,7 @@ interface InputOTPProps extends Omit<
 
 const InputOTPRoot = ({
   length = 6,
+  variant = 'lock',
   value: valueProp,
   defaultValue = '',
   onValueChange,
@@ -244,8 +267,8 @@ const InputOTPRoot = ({
   );
 
   const context = React.useMemo<InputOTPContextValue>(
-    () => ({ chars, selection, invalid, disabled }),
-    [chars, selection, invalid, disabled],
+    () => ({ chars, selection, invalid, disabled, variant, pattern }),
+    [chars, selection, invalid, disabled, variant, pattern],
   );
 
   return (
@@ -254,11 +277,13 @@ const InputOTPRoot = ({
         ref={rootRef}
         dir={dir}
         data-slot="input-otp"
+        data-variant={variant}
         data-disabled={disabled ? '' : undefined}
         data-invalid={invalid ? '' : undefined}
         data-complete={value.length === length ? '' : undefined}
         className={cn(
           'relative flex w-fit items-center gap-2 data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+          variant === 'lock' && LOCK,
           className,
         )}
         {...props}
@@ -311,20 +336,57 @@ InputOTPRoot.displayName = 'InputOTP';
 
 type InputOTPGroupProps = React.ComponentProps<'div'> & {};
 
-const InputOTPGroup = ({ className, ...props }: InputOTPGroupProps) => (
-  <div
-    data-slot="input-otp-group"
-    className={cn('flex items-center gap-2', className)}
-    {...props}
-  />
-);
+const InputOTPGroup = ({ className, ...props }: InputOTPGroupProps) => {
+  const { variant } = useInputOTPContext();
+  return (
+    <div
+      data-slot="input-otp-group"
+      className={cn('flex items-center gap-2', variant === 'lock' && 'gap-[3px]', className)}
+      {...props}
+    />
+  );
+};
 
 type InputOTPSlotProps = React.ComponentProps<'div'> & {
   index: number;
 };
 
+const InputOTPWheel = ({ char, caret }: { char: string; caret: boolean }) => {
+  const { pattern } = useInputOTPContext();
+  const faces = React.useMemo(() => wheelFor(pattern, char), [pattern, char]);
+  const row = char ? faces.indexOf(char) + 1 : 0;
+  const rows = ['', ...faces, faces[0] ?? ''];
+
+  return (
+    <span
+      data-slot="input-otp-wheel"
+      style={{ transform: `translateY(${-row * ROW}px)` }}
+      className="absolute inset-x-0 top-[calc(50%-18px)] flex flex-col font-semibold transition-transform duration-500 ease-[cubic-bezier(0.3,1.25,0.5,1)] motion-reduce:transition-none"
+    >
+      {rows.map((face, index) => (
+        <span
+          key={index}
+          data-face={index === row ? undefined : face || '·'}
+          className="grid h-9 shrink-0 place-items-center data-[face]:before:content-[attr(data-face)]"
+        >
+          {index === row &&
+            (char || (
+              <span
+                className={
+                  caret
+                    ? 'bg-foreground h-6 w-px animate-pulse motion-reduce:animate-none'
+                    : 'bg-muted-foreground size-1 rounded-full'
+                }
+              />
+            ))}
+        </span>
+      ))}
+    </span>
+  );
+};
+
 const InputOTPSlot = ({ index, className, ...props }: InputOTPSlotProps) => {
-  const { chars, selection, invalid, disabled } = useInputOTPContext();
+  const { chars, selection, invalid, disabled, variant } = useInputOTPContext();
   const char = chars[index] ?? '';
   const collapsed = selection !== null && selection.start === selection.end;
   const active =
@@ -342,30 +404,44 @@ const InputOTPSlot = ({ index, className, ...props }: InputOTPSlotProps) => {
       data-state={active ? 'active' : 'inactive'}
       className={cn(
         'bg-field text-foreground inset-shadow-field relative flex h-12 w-11 items-center justify-center rounded-md font-mono text-xl tabular-nums transition-shadow duration-150',
+        variant === 'lock' && WHEEL,
         active && 'ring-ring ring-2',
-        invalid && 'ring-destructive ring-2',
+        invalid && (variant === 'plain' || active) && 'ring-destructive ring-2',
         className,
       )}
       {...props}
     >
-      {char}
-      {active && collapsed && !char ? (
-        <span className="bg-foreground h-6 w-px animate-pulse motion-reduce:animate-none" />
-      ) : null}
+      {variant === 'lock' ? (
+        <InputOTPWheel char={char} caret={active && collapsed} />
+      ) : (
+        <>
+          {char}
+          {active && collapsed && !char ? (
+            <span className="bg-foreground h-6 w-px animate-pulse motion-reduce:animate-none" />
+          ) : null}
+        </>
+      )}
     </div>
   );
 };
 
 type InputOTPSeparatorProps = React.ComponentProps<'div'> & {};
 
-const InputOTPSeparator = ({ className, ...props }: InputOTPSeparatorProps) => (
-  <div
-    role="separator"
-    data-slot="input-otp-separator"
-    className={cn('bg-border-interactive h-px w-3 shrink-0', className)}
-    {...props}
-  />
-);
+const InputOTPSeparator = ({ className, ...props }: InputOTPSeparatorProps) => {
+  const { variant } = useInputOTPContext();
+  return (
+    <div
+      role="separator"
+      data-slot="input-otp-separator"
+      className={cn(
+        'bg-border-interactive h-px w-3 shrink-0',
+        variant === 'lock' && 'w-0.5 bg-transparent',
+        className,
+      )}
+      {...props}
+    />
+  );
+};
 
 const InputOTP = Object.assign(InputOTPRoot, {
   Group: InputOTPGroup,
@@ -380,4 +456,5 @@ export type {
   InputOTPProps,
   InputOTPSeparatorProps,
   InputOTPSlotProps,
+  InputOTPVariant,
 };

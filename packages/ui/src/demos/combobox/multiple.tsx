@@ -40,7 +40,7 @@ export function Multiple() {
       <Field.Label>Topics</Field.Label>
       <Combobox multiple value={value} onValueChange={setValue}>
         <Field.Control>
-          <Combobox.Input id="repo-topics" placeholder="Add topics" />
+          <Combobox.Input placeholder="Add topics" />
         </Field.Control>
         <Combobox.Content>
           <Combobox.Empty>No topics match.</Combobox.Empty>

@@ -54,4 +54,61 @@ describe('Dialog in a real browser', () => {
     expect(getComputedStyle(document.body).overflow).not.toBe('hidden');
     expect(document.documentElement.dataset.scrollLocked).toBeUndefined();
   });
+
+  it('keeps the pocket on the bottom edge while a long form scrolls behind it', async () => {
+    const screen = await render(
+      <Dialog defaultOpen>
+        <Dialog.Content>
+          <Dialog.Title>Long</Dialog.Title>
+          <form className="p-2">
+            <div style={{ height: 1600 }}>Body</div>
+            <Dialog.Footer>
+              <button type="button">Send</button>
+            </Dialog.Footer>
+          </form>
+        </Dialog.Content>
+      </Dialog>,
+    );
+    const content = screen.getByRole('dialog').element() as HTMLElement;
+    const footer = content.querySelector<HTMLElement>('[data-slot="dialog-footer"]')!;
+    const edge = () => {
+      const pad = parseFloat(footer.style.getPropertyValue('--pocket-bottom'));
+      return Math.abs(
+        footer.getBoundingClientRect().bottom + pad - content.getBoundingClientRect().bottom,
+      );
+    };
+    await expect.poll(edge, { timeout: 3000 }).toBeLessThan(0.5);
+    expect(content.getBoundingClientRect().height).toBeCloseTo(content.offsetHeight, 0);
+    expect(content.scrollHeight).toBeGreaterThan(content.clientHeight);
+    expect(edge()).toBeLessThan(1.5);
+    content.scrollTop = 300;
+    expect(edge()).toBeLessThan(1.5);
+    content.scrollTop = content.scrollHeight;
+    expect(edge()).toBeLessThan(1.5);
+  });
+
+  it('lifts the sheet out of the pocket without moving the pocket', async () => {
+    const screen = await render(
+      <Dialog>
+        <Dialog.Trigger>Open</Dialog.Trigger>
+        <Dialog.Content>
+          <Dialog.Title>Invite</Dialog.Title>
+          <div style={{ height: 240 }}>Body</div>
+          <Dialog.Footer>
+            <button type="button">Send</button>
+          </Dialog.Footer>
+        </Dialog.Content>
+      </Dialog>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }));
+    const title = screen.getByRole('heading', { name: 'Invite' }).element();
+    const send = screen.getByRole('button', { name: 'Send' }).element();
+    const from = {
+      title: title.getBoundingClientRect().top,
+      send: send.getBoundingClientRect().top,
+    };
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    expect(from.title - title.getBoundingClientRect().top).toBeGreaterThan(60);
+    expect(Math.abs(from.send - send.getBoundingClientRect().top)).toBeLessThan(24);
+  });
 });

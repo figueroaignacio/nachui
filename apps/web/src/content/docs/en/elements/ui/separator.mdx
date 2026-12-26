@@ -24,6 +24,12 @@ import { Separator } from '@/components/separator';
 <Separator />
 ```
 
+## Shape
+
+The swelled rule of old books: thick in the middle and pointed at both ends. With a label, the points open outwards from the word. It works the same standing up.
+
+For the previous look, pass `variant="plain"`.
+
 ## Examples
 
 ### With label
@@ -32,12 +38,19 @@ Separator with centered inline text.
 
 <ComponentPreview component="separator" demo="with-label" />
 
+### Plain
+
+A hairline of even width. Use it for dense lists and toolbars.
+
+<ComponentPreview component="separator" demo="plain" />
+
 ## API reference
 
 ### Separator
 
 | Prop          | Type                           | Default        | Description                                                                                                     |
 | ------------- | ------------------------------ | -------------- | --------------------------------------------------------------------------------------------------------------- |
+| `variant`     | `'swelled' \| 'plain'`         | `'swelled'`    | Shape of the component                                                                                          |
 | `orientation` | `"horizontal"` \| `"vertical"` | `"horizontal"` | The direction of the separator                                                                                  |
 | `decorative`  | `boolean`                      | `true`         | If `true`, uses `role="none"` for accessibility                                                                 |
 | `label`       | `string`                       | -              | Optional text displayed within the separator. When `decorative` is `false` it also becomes the accessible name. |

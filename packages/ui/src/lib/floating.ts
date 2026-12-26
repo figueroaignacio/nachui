@@ -20,6 +20,7 @@ interface UseFloatingOptions {
   sideOffset?: number;
   alignOffset?: number;
   padding?: number;
+  enough?: number;
 }
 
 interface FloatingPosition {
@@ -31,9 +32,12 @@ interface FloatingPosition {
 }
 
 interface MeasuredPosition extends FloatingPosition {
+  anchorLeft: number;
   anchorWidth: number;
   anchorHeight: number;
   anchorHidden: boolean;
+  floatingWidth: number;
+  floatingHeight: number;
 }
 
 export function isAnchorHidden(
@@ -77,7 +81,11 @@ export function computeFloatingPosition(
     sideOffset = 8,
     alignOffset = 0,
     padding = 8,
-  }: Pick<UseFloatingOptions, 'side' | 'align' | 'sideOffset' | 'alignOffset' | 'padding'> = {},
+    enough = Number.POSITIVE_INFINITY,
+  }: Pick<
+    UseFloatingOptions,
+    'side' | 'align' | 'sideOffset' | 'alignOffset' | 'padding' | 'enough'
+  > = {},
 ): FloatingPosition {
   const space: Record<FloatingSide, number> = {
     top: anchor.top - sideOffset - padding,
@@ -86,7 +94,7 @@ export function computeFloatingPosition(
     right: viewport.width - anchor.right - sideOffset - padding,
   };
   const vertical = side === 'top' || side === 'bottom';
-  const needed = vertical ? floating.height : floating.width;
+  const needed = Math.min(vertical ? floating.height : floating.width, enough);
   const opposite = OPPOSITE[side];
   const resolved = space[side] < needed && space[opposite] > space[side] ? opposite : side;
 
@@ -137,6 +145,7 @@ export function useFloating({
   sideOffset = 8,
   alignOffset = 0,
   padding = 8,
+  enough,
 }: UseFloatingOptions) {
   const [position, setPosition] = React.useState<MeasuredPosition | null>(null);
   const pointX = point?.x;
@@ -162,11 +171,14 @@ export function useFloating({
           anchor,
           { width: floating.offsetWidth, height: floating.offsetHeight },
           viewport,
-          { side, align, sideOffset, alignOffset, padding },
+          { side, align, sideOffset, alignOffset, padding, enough },
         ),
+        anchorLeft: Math.round(anchor.left),
         anchorWidth: Math.round(anchor.width),
         anchorHeight: Math.round(anchor.height),
         anchorHidden: isAnchorHidden(anchor, viewport),
+        floatingWidth: floating.offsetWidth,
+        floatingHeight: floating.offsetHeight,
       };
       setPosition((previous) =>
         previous &&
@@ -175,9 +187,12 @@ export function useFloating({
         previous.side === next.side &&
         previous.availableHeight === next.availableHeight &&
         previous.availableWidth === next.availableWidth &&
+        previous.anchorLeft === next.anchorLeft &&
         previous.anchorWidth === next.anchorWidth &&
         previous.anchorHeight === next.anchorHeight &&
-        previous.anchorHidden === next.anchorHidden
+        previous.anchorHidden === next.anchorHidden &&
+        previous.floatingWidth === next.floatingWidth &&
+        previous.floatingHeight === next.floatingHeight
           ? previous
           : next,
       );
@@ -201,7 +216,19 @@ export function useFloating({
       window.removeEventListener('resize', schedule);
       observer?.disconnect();
     };
-  }, [open, anchorRef, floatingRef, pointX, pointY, side, align, sideOffset, alignOffset, padding]);
+  }, [
+    open,
+    anchorRef,
+    floatingRef,
+    pointX,
+    pointY,
+    side,
+    align,
+    sideOffset,
+    alignOffset,
+    padding,
+    enough,
+  ]);
 
   const style = React.useMemo(
     () =>
@@ -222,7 +249,10 @@ export function useFloating({
     style,
     side: position?.side ?? side,
     anchorHidden: position?.anchorHidden ?? false,
+    anchorLeft: position?.anchorLeft ?? 0,
     anchorWidth: position?.anchorWidth,
+    floatingWidth: position?.floatingWidth ?? 0,
+    floatingHeight: position?.floatingHeight ?? 0,
   };
 }
 

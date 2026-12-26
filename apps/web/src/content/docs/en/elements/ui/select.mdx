@@ -44,6 +44,14 @@ Select
 
 The trigger shows the label of the selected item on its own. Pass children to the trigger only when you want to render something else in its place.
 
+## Shape
+
+The list runs behind the field and the field is its window: the chosen option opens exactly over the trigger, in a frame, and the rest fade a little with distance. With no value, the first option takes that place.
+
+Long lists open scrolled to the right spot. When the trigger is too close to the edge of the screen, the list shifts to stay whole.
+
+For the previous look, pass `variant="plain"`.
+
 ## Examples
 
 ### Grouped items
@@ -51,6 +59,12 @@ The trigger shows the label of the selected item on its own. Pass children to th
 Wrap related items in `Select.Group` and give each group a `Select.Label`.
 
 <ComponentPreview component="select" demo="grouped-items" />
+
+### Plain
+
+A list that opens under the trigger, or above it when there is no room.
+
+<ComponentPreview component="select" demo="plain" />
 
 ## Keyboard
 
@@ -70,18 +84,19 @@ Wrap related items in `Select.Group` and give each group a `Select.Label`.
 
 ### Select
 
-| Prop            | Type                      | Default | Description                                            |
-| --------------- | ------------------------- | ------- | ------------------------------------------------------ |
-| `value`         | `string`                  | -       | Controlled value                                       |
-| `defaultValue`  | `string`                  | `''`    | Initial value when uncontrolled                        |
-| `onValueChange` | `(value: string) => void` | -       | Called when the selected value changes                 |
-| `open`          | `boolean`                 | -       | Controlled open state                                  |
-| `defaultOpen`   | `boolean`                 | `false` | Initial open state when uncontrolled                   |
-| `onOpenChange`  | `(open: boolean) => void` | -       | Called when the open state changes                     |
-| `disabled`      | `boolean`                 | `false` | Disables the trigger                                   |
-| `name`          | `string`                  | -       | Renders a hidden input so the value submits with forms |
-| `required`      | `boolean`                 | -       | Blocks form submission until a value is picked         |
-| `className`     | `string`                  | -       | Additional CSS classes                                 |
+| Prop            | Type                      | Default    | Description                                            |
+| --------------- | ------------------------- | ---------- | ------------------------------------------------------ |
+| `variant`       | `'window' \| 'plain'`     | `'window'` | Shape of the component                                 |
+| `value`         | `string`                  | -          | Controlled value                                       |
+| `defaultValue`  | `string`                  | `''`       | Initial value when uncontrolled                        |
+| `onValueChange` | `(value: string) => void` | -          | Called when the selected value changes                 |
+| `open`          | `boolean`                 | -          | Controlled open state                                  |
+| `defaultOpen`   | `boolean`                 | `false`    | Initial open state when uncontrolled                   |
+| `onOpenChange`  | `(open: boolean) => void` | -          | Called when the open state changes                     |
+| `disabled`      | `boolean`                 | `false`    | Disables the trigger                                   |
+| `name`          | `string`                  | -          | Renders a hidden input so the value submits with forms |
+| `required`      | `boolean`                 | -          | Blocks form submission until a value is picked         |
+| `className`     | `string`                  | -          | Additional CSS classes                                 |
 
 ### Select.Trigger
 
@@ -96,10 +111,10 @@ Accepts every `button` attribute, so `id` and `aria-label` work as usual. Name t
 
 ### Select.Content
 
-| Prop         | Type     | Default | Description                          |
-| ------------ | -------- | ------- | ------------------------------------ |
-| `sideOffset` | `number` | `4`     | Gap between the trigger and the list |
-| `className`  | `string` | -       | Additional CSS classes               |
+| Prop         | Type     | Default | Description                                      |
+| ------------ | -------- | ------- | ------------------------------------------------ |
+| `sideOffset` | `number` | `4`     | Gap between the trigger and the list, in `plain` |
+| `className`  | `string` | -       | Additional CSS classes                           |
 
 ### Select.Item
 

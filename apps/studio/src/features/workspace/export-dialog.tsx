@@ -251,7 +251,7 @@ export function ExportDialog({
             Version {version} · {count(paths.length, 'file', 'files')} of yours
           </Dialog.Description>
         </Dialog.Header>
-        <Tabs defaultValue={defaultTab} size="sm" className="min-w-0">
+        <Tabs variant="segmented" defaultValue={defaultTab} size="sm" className="min-w-0">
           <Tabs.List className="w-full">
             <Tabs.Trigger value="cli">CLI</Tabs.Trigger>
             <Tabs.Trigger value="files">Files</Tabs.Trigger>

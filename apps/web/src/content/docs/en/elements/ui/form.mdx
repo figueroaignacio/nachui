@@ -70,6 +70,14 @@ The built-in messages are in English. To translate them, pass `getValidationMess
 <Form getValidationMessage={(el) => el.validationMessage}>{/* ... */}</Form>
 ```
 
+## Shape
+
+The form is a sheet, and each invalid field gets a flag that sticks out of its edge. Press a flag to go to the field. It comes off once the field is fixed. The summary lists the names of the fields, since each message is already next to its control.
+
+Flags are a shortcut for the pointer: keyboards and screen readers use the summary links. Pass `flagLabel` to translate the word on them.
+
+For a form with no surface and no flags, pass `variant="plain"`. Use it inside a `Card` or a `Dialog`, which already have their own.
+
 ## Examples
 
 ### Server errors
@@ -99,6 +107,12 @@ Controls that keep their value in a hidden input, like `Select`, take the `name`
 
 With only `onSubmit`, the form prevents the browser navigation for you and calls `onSubmit(data, event)`. If it returns a promise, `Form.Submit` stays busy until it settles.
 
+### Plain
+
+No surface and no flags. The summary lists the full messages.
+
+<ComponentPreview component="form" demo="plain" />
+
 ## Keyboard
 
 | Key     | Action                                               |
@@ -122,6 +136,8 @@ Accepts every `form` attribute.
 
 | Prop                   | Type                                        | Default      | Description                                                           |
 | ---------------------- | ------------------------------------------- | ------------ | --------------------------------------------------------------------- |
+| `variant`              | `'flags' \| 'plain'`                        | `'flags'`    | Shape of the component                                                |
+| `flagLabel`            | `string`                                    | `'Fix'`      | Word on each flag                                                     |
 | `schema`               | `{ safeParse(data) }`                       | -            | Schema checked on submit, for example a zod object                    |
 | `action`               | `string \| (formData: FormData) => void`    | -            | Form action. It only runs when validation passes                      |
 | `onSubmit`             | `(data, event) => void \| Promise<unknown>` | -            | Called with the data when validation passes                           |

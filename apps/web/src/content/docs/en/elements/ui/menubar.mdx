@@ -57,7 +57,15 @@ Menubar
         └── Menubar.Separator
 ```
 
-The menus look and behave like `DropdownMenu`: same surface, same items, same animation. Once a menu is open, moving the pointer over another trigger opens that one without a click, the way desktop menu bars work.
+The items are the ones of `DropdownMenu`. Once a menu is open, moving the pointer over another trigger opens that one without a click, the way desktop menu bars work.
+
+## Shape
+
+The bar and the menu are one piece: the panel rolls down from the bar, takes its width up to 320px, and stays put while you move between menus. Only its content changes.
+
+A submenu unfolds in place, under its trigger, so nothing opens to the side on a phone. It opens with a click, not on hover, and a second click folds it back.
+
+For a floating panel per menu, with submenus to the side, pass `variant="plain"`.
 
 ## Examples
 
@@ -73,6 +81,12 @@ const [open, setOpen] = React.useState('');
   <Menubar.Menu value="edit">...</Menubar.Menu>
 </Menubar>;
 ```
+
+### Plain
+
+Each menu floats under its trigger and submenus open to the side, on hover.
+
+<ComponentPreview component="menubar" demo="plain" />
 
 ## Keyboard
 
@@ -106,14 +120,15 @@ In right-to-left layouts, `ArrowLeft` and `ArrowRight` swap.
 
 Accepts every `div` attribute.
 
-| Prop            | Type                      | Default | Description                                           |
-| --------------- | ------------------------- | ------- | ----------------------------------------------------- |
-| `value`         | `string`                  | -       | Controlled open menu. An empty string closes them all |
-| `defaultValue`  | `string`                  | `''`    | Menu open on first render when uncontrolled           |
-| `onValueChange` | `(value: string) => void` | -       | Called when a menu opens or every menu closes         |
-| `dir`           | `'ltr' \| 'rtl'`          | -       | Reading direction for arrow keys and submenus         |
-| `loop`          | `boolean`                 | `true`  | Wrap around from the last trigger to the first        |
-| `className`     | `string`                  | -       | Additional CSS classes                                |
+| Prop            | Type                      | Default   | Description                                           |
+| --------------- | ------------------------- | --------- | ----------------------------------------------------- |
+| `variant`       | `'blind' \| 'plain'`      | `'blind'` | One piece with the bar, or a floating panel per menu  |
+| `value`         | `string`                  | -         | Controlled open menu. An empty string closes them all |
+| `defaultValue`  | `string`                  | `''`      | Menu open on first render when uncontrolled           |
+| `onValueChange` | `(value: string) => void` | -         | Called when a menu opens or every menu closes         |
+| `dir`           | `'ltr' \| 'rtl'`          | -         | Reading direction for arrow keys and submenus         |
+| `loop`          | `boolean`                 | `true`    | Wrap around from the last trigger to the first        |
+| `className`     | `string`                  | -         | Additional CSS classes                                |
 
 ### Menubar.Menu
 
@@ -132,11 +147,11 @@ Accepts every `button` attribute.
 
 ### Menubar.Content
 
-| Prop         | Type                           | Default   | Description                          |
-| ------------ | ------------------------------ | --------- | ------------------------------------ |
-| `align`      | `'start' \| 'center' \| 'end'` | `'start'` | Alignment against the trigger        |
-| `sideOffset` | `number`                       | `6`       | Gap between the trigger and the menu |
-| `className`  | `string`                       | -         | Additional CSS classes               |
+| Prop         | Type                           | Default   | Description                                           |
+| ------------ | ------------------------------ | --------- | ----------------------------------------------------- |
+| `align`      | `'start' \| 'center' \| 'end'` | `'start'` | Alignment against the trigger                         |
+| `sideOffset` | `number`                       | `6`       | Only in `plain`. Gap between the trigger and the menu |
+| `className`  | `string`                       | -         | Additional CSS classes                                |
 
 ### Menubar.Item
 
@@ -183,13 +198,13 @@ Accepts every `div` attribute, so give it an `aria-label` when it has no visible
 
 ### Menubar.Sub, Menubar.SubTrigger, Menubar.SubContent
 
-`Menubar.Sub` wraps a nested menu. It opens on hover, on click and with `ArrowRight`, and only one submenu per level stays open.
+`Menubar.Sub` wraps a nested menu. It opens with a click and with `ArrowRight`, and only one submenu per level stays open. In `plain` it also opens on hover.
 
-| Prop         | Type      | Default | Description                                                |
-| ------------ | --------- | ------- | ---------------------------------------------------------- |
-| `disabled`   | `boolean` | `false` | `SubTrigger` only. Skips it and keeps the submenu closed   |
-| `sideOffset` | `number`  | `6`     | `SubContent` only. Gap between the submenu and its trigger |
-| `className`  | `string`  | -       | Additional CSS classes                                     |
+| Prop         | Type      | Default | Description                                                            |
+| ------------ | --------- | ------- | ---------------------------------------------------------------------- |
+| `disabled`   | `boolean` | `false` | `SubTrigger` only. Skips it and keeps the submenu closed               |
+| `sideOffset` | `number`  | `6`     | `SubContent` only, in `plain`. Gap between the submenu and its trigger |
+| `className`  | `string`  | -       | Additional CSS classes                                                 |
 
 ### Menubar.Group, Menubar.Label, Menubar.Separator, Menubar.Shortcut
 

@@ -1,8 +1,10 @@
 'use client';
 
+import { animate, useReducedMotion } from 'motion/react';
 import * as React from 'react';
 import { describeAccept, formatBytes, matchesAccept } from '../lib/accept';
 import { cn } from '../lib/cn';
+import { useComposedRef } from '../lib/slot';
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number | string;
@@ -428,6 +430,9 @@ function moveFocusFromClear(control: HTMLElement) {
   if (root && holdsFocus(control)) focusFallback(root);
 }
 
+type FileUploadVariant = 'slot' | 'plain';
+
+const FileUploadVariantContext = React.createContext<FileUploadVariant>('slot');
 const FileUploadContext = React.createContext<UseFileUploadReturn | null>(null);
 const FileUploadItemContext = React.createContext<FileWithPreview | null>(null);
 
@@ -445,11 +450,13 @@ function useFileUploadItemContext(): FileWithPreview {
 
 interface FileUploadProps
   extends UseFileUploadOptions, Omit<React.ComponentProps<'div'>, 'onError'> {
+  variant?: FileUploadVariant;
   name?: string;
   getStatusLabel?: (count: number) => string;
 }
 
 const FileUploadRoot = ({
+  variant = 'slot',
   accept,
   multiple,
   maxFiles,
@@ -484,27 +491,30 @@ const FileUploadRoot = ({
   }
 
   return (
-    <FileUploadContext value={upload}>
-      <div
-        ref={ref}
-        data-slot="file-upload"
-        data-disabled={disabled ? '' : undefined}
-        className={cn('flex w-full flex-col gap-3', className)}
-        {...props}
-      >
-        <input
-          {...upload.getInputProps()}
-          name={name}
-          tabIndex={-1}
-          aria-hidden="true"
-          className="sr-only"
-        />
-        <span role="status" aria-live="polite" className="sr-only">
-          {announced.message}
-        </span>
-        {children}
-      </div>
-    </FileUploadContext>
+    <FileUploadVariantContext value={variant}>
+      <FileUploadContext value={upload}>
+        <div
+          ref={ref}
+          data-slot="file-upload"
+          data-variant={variant}
+          data-disabled={disabled ? '' : undefined}
+          className={cn('flex w-full flex-col gap-3', className)}
+          {...props}
+        >
+          <input
+            {...upload.getInputProps()}
+            name={name}
+            tabIndex={-1}
+            aria-hidden="true"
+            className="sr-only"
+          />
+          <span role="status" aria-live="polite" className="sr-only">
+            {announced.message}
+          </span>
+          {children}
+        </div>
+      </FileUploadContext>
+    </FileUploadVariantContext>
   );
 };
 
@@ -512,18 +522,68 @@ FileUploadRoot.displayName = 'FileUpload';
 
 type FileUploadDropzoneProps = React.ComponentProps<'div'>;
 
+const SLOT =
+  'group/slot relative isolate z-1 justify-start gap-1 rounded-2xl border-0 px-5 pt-6 pb-5 shadow-[0_0_0_1px_var(--slot-edge),0_5px_0_var(--slot-edge),0_16px_22px_-10px_rgb(0_0_0/0.2)] [--slot-edge:color-mix(in_oklab,var(--foreground)_15%,var(--secondary))] [--slot-feed:0px] [--slot-fill:var(--card)] bg-(--slot-fill) hover:bg-none data-[disabled]:opacity-100 data-[disabled]:*:opacity-50 [&>:not([data-slot=file-upload-slot])]:relative [&>:not([data-slot=file-upload-slot])]:z-2 [&>svg:not([data-slot=file-upload-slot])]:absolute [&>svg:not([data-slot=file-upload-slot])]:top-[54px] [&>svg:not([data-slot=file-upload-slot])]:z-0 [&>svg:not([data-slot=file-upload-slot])]:size-5 [&>svg:not([data-slot=file-upload-slot])]:translate-y-(--slot-feed) [&>svg:not([data-slot=file-upload-slot])]:opacity-(--slot-ink,1)';
+
+function Slot() {
+  return (
+    <span
+      aria-hidden="true"
+      data-slot="file-upload-slot"
+      className="mb-4 block h-[70px] w-full shrink-0"
+    >
+      <span className="bg-background absolute inset-x-0 top-10 -z-1 mx-auto h-[86px] w-[84px] translate-y-(--slot-feed) rounded-sm rounded-se-2xl opacity-(--slot-ink,1) shadow-[inset_0_0_0_1px_var(--slot-edge)]" />
+      <span className="absolute inset-x-0 top-[88px] bottom-0 z-1 rounded-b-2xl bg-(--slot-fill)" />
+      <span className="absolute inset-x-0 top-[82px] z-1 mx-auto h-3 w-[min(280px,80%)] rounded-full bg-[color-mix(in_oklab,var(--foreground)_78%,var(--card))] transition-[scale] duration-200 group-hover/slot:scale-y-140 group-data-[dragging]/slot:scale-x-105 group-data-[dragging]/slot:scale-y-170 motion-reduce:transition-none" />
+    </span>
+  );
+}
+
+function useFeed(files: FileWithPreview[], enabled: boolean) {
+  const nodeRef = React.useRef<HTMLDivElement>(null);
+  const knownRef = React.useRef(files);
+  const reduced = useReducedMotion();
+
+  React.useEffect(() => {
+    const known = new Set(knownRef.current.map((file) => file.id));
+    knownRef.current = files;
+    const node = nodeRef.current;
+    if (!node || !enabled || reduced || files.every((file) => known.has(file.id))) return;
+
+    const controls = animate(0, 2, {
+      duration: 0.7,
+      ease: 'easeInOut',
+      onUpdate: (step) => {
+        const entering = step > 1;
+        node.style.setProperty('--slot-feed', `${entering ? (step - 2) * 26 : step * 52}px`);
+        node.style.setProperty('--slot-ink', `${entering ? step - 1 : 1}`);
+      },
+    });
+    return () => {
+      controls.stop();
+      node.style.removeProperty('--slot-feed');
+      node.style.removeProperty('--slot-ink');
+    };
+  }, [files, enabled, reduced]);
+
+  return nodeRef;
+}
+
 const FileUploadDropzone = ({
   className,
   onClick,
   onKeyDown,
+  children,
   ref,
   ...props
 }: FileUploadDropzoneProps) => {
-  const { disabled, isDragging, openFileDialog, getDropzoneProps } = useFileUploadContext();
+  const slot = React.use(FileUploadVariantContext) === 'slot';
+  const { files, disabled, isDragging, openFileDialog, getDropzoneProps } = useFileUploadContext();
+  const setRefs = useComposedRef<HTMLDivElement>(useFeed(files, slot), ref);
 
   return (
     <div
-      ref={ref}
+      ref={setRefs}
       role="button"
       tabIndex={disabled ? -1 : 0}
       aria-disabled={disabled || undefined}
@@ -535,6 +595,7 @@ const FileUploadDropzone = ({
         'hover:bg-hover-layer focus-visible:ring-ring ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2',
         'data-[dragging]:ring-primary data-[dragging]:bg-primary/5 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[dragging]:ring-2',
         '[&_svg]:size-6',
+        slot && SLOT,
         className,
       )}
       onClick={(event) => {
@@ -551,7 +612,10 @@ const FileUploadDropzone = ({
       }}
       {...getDropzoneProps()}
       {...props}
-    />
+    >
+      {slot && <Slot />}
+      {children}
+    </div>
   );
 };
 
@@ -586,10 +650,21 @@ const FileUploadTrigger = ({
 };
 
 interface FileUploadListProps extends Omit<React.ComponentProps<'ul'>, 'children'> {
+  attached?: boolean;
   children?: React.ReactNode | ((file: FileWithPreview) => React.ReactNode);
 }
 
-const FileUploadList = ({ className, children, ref, ...props }: FileUploadListProps) => {
+const ATTACHED =
+  '[[data-slot=file-upload-dropzone]+&]:mx-4 [[data-slot=file-upload-dropzone]+&]:-mt-3 [[data-slot=file-upload-dropzone]+&]:gap-0 [[data-slot=file-upload-dropzone]+&]:*:data-[slot=file-upload-item]:rounded-none [[data-slot=file-upload-dropzone]+&]:*:data-[slot=file-upload-item]:shadow-[0_0_0_1px_color-mix(in_oklab,var(--foreground)_15%,var(--secondary)),0_2px_4px_rgb(0_0_0/0.08)] [[data-slot=file-upload-dropzone]+&]:*:data-[slot=file-upload-item]:transition-[translate] [[data-slot=file-upload-dropzone]+&]:*:data-[slot=file-upload-item]:duration-350 [[data-slot=file-upload-dropzone]+&]:*:data-[slot=file-upload-item]:ease-out [[data-slot=file-upload-dropzone]+&]:*:data-[slot=file-upload-item]:motion-reduce:transition-none starting:[[data-slot=file-upload-dropzone]+&]:*:data-[slot=file-upload-item]:-translate-y-full [[data-slot=file-upload-dropzone]+&]:*:first:pt-5 [[data-slot=file-upload-dropzone]+&]:*:data-[slot=file-upload-item]:last:rounded-b-xl';
+
+const FileUploadList = ({
+  attached = true,
+  className,
+  children,
+  ref,
+  ...props
+}: FileUploadListProps) => {
+  const slot = React.use(FileUploadVariantContext) === 'slot';
   const { files } = useFileUploadContext();
 
   if (files.length === 0) return null;
@@ -607,7 +682,11 @@ const FileUploadList = ({ className, children, ref, ...props }: FileUploadListPr
     <ul
       ref={ref}
       data-slot="file-upload-list"
-      className={cn('m-0 flex list-none flex-col gap-2 p-0', className)}
+      className={cn(
+        'm-0 flex list-none flex-col gap-2 p-0',
+        slot && attached && ATTACHED,
+        className,
+      )}
       {...props}
     >
       {content}
@@ -807,6 +886,7 @@ export type {
   FileUploadListProps,
   FileUploadProps,
   FileUploadTriggerProps,
+  FileUploadVariant,
   FileWithPreview,
   UseFileUploadOptions,
   UseFileUploadReturn,

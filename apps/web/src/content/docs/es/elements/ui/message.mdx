@@ -51,6 +51,14 @@ Message.Group
         └── Message.Footer
 ```
 
+## Forma
+
+El avatar va encastrado en la esquina de abajo de la última burbuja, que se recorta para hacerle lugar. El recorte sigue el tamaño del `Avatar` y la burbuja pierde la colita.
+
+Pasa cuando el contenido termina en un `Bubble` o un `Bubble.Group`, con o sin pie. Con cualquier otra cosa, el avatar queda al costado del contenido.
+
+Para el avatar al lado de la burbuja, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Agrupado
@@ -59,18 +67,25 @@ Envolvé los mensajes consecutivos del mismo remitente en `Message.Group` y apil
 
 <ComponentPreview component="message" demo="grouped" />
 
+### Plain
+
+El avatar y la burbuja, uno al lado del otro. Combinalo con `shape="plain"` en la burbuja para un look liso.
+
+<ComponentPreview component="message" demo="plain" />
+
 ## Referencia de API
 
 ### Message
 
-| Prop        | Type               | Default   | Description                                     |
-| ----------- | ------------------ | --------- | ----------------------------------------------- |
-| `align`     | `'start' \| 'end'` | `'start'` | Lado de la conversación; `end` invierte la fila |
-| `className` | `string`           | -         | Clases CSS adicionales                          |
+| Prop        | Type                 | Default   | Description                                     |
+| ----------- | -------------------- | --------- | ----------------------------------------------- |
+| `variant`   | `'inset' \| 'plain'` | `'inset'` | Avatar encastrado en la burbuja, o al lado      |
+| `align`     | `'start' \| 'end'`   | `'start'` | Lado de la conversación; `end` invierte la fila |
+| `className` | `string`             | -         | Clases CSS adicionales                          |
 
 ### Message.Avatar
 
-Ancla su hijo a la parte inferior de la fila. Acepta `className`.
+Va en la esquina de la última burbuja, o abajo en la fila con `plain`. Acepta `className`.
 
 ### Message.Content
 

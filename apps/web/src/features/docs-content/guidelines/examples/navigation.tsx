@@ -35,7 +35,7 @@ export function DropdownForActions() {
         <p className="truncate text-sm font-medium">acme-web</p>
         <p className="text-muted-foreground truncate text-xs">{t.meta}</p>
       </div>
-      <DropdownMenu>
+      <DropdownMenu variant="plain">
         <DropdownMenu.Trigger asChild>
           <Button variant="ghost" size="icon" aria-label={t.trigger}>
             <MoreHorizontalIcon size={18} aria-hidden="true" />
@@ -105,7 +105,7 @@ export function TabsForViews() {
   });
 
   return (
-    <Tabs defaultValue="overview" size="sm" className="w-80 max-w-full">
+    <Tabs defaultValue="overview" orientation="horizontal" size="sm" className="w-80 max-w-full">
       <Tabs.List>
         <Tabs.Trigger value="overview">{t.overview}</Tabs.Trigger>
         <Tabs.Trigger value="logs">{t.logs}</Tabs.Trigger>
@@ -147,7 +147,7 @@ export function TabsForSiteSections() {
   });
 
   return (
-    <Tabs defaultValue="home" size="sm" className="w-80 max-w-full">
+    <Tabs defaultValue="home" orientation="horizontal" size="sm" className="w-80 max-w-full">
       <Tabs.List>
         {t.sections.map((section) => (
           <Tabs.Trigger key={section.value} value={section.value}>

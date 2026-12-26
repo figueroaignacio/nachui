@@ -7,7 +7,7 @@ interface TableProps extends React.ComponentProps<'table'> {
 
 const TableRoot = ({ className, label, ref, ...props }: TableProps) => (
   <div
-    role={label ? 'region' : undefined}
+    role={label ? 'group' : undefined}
     aria-label={label}
     tabIndex={label ? 0 : undefined}
     data-slot="table-container"

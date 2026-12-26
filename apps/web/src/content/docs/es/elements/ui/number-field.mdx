@@ -42,6 +42,12 @@ NumberField
 
 `NumberField.Group` solo dibuja la caja alrededor de las partes. Sacalo, o cambiá de lugar los botones, cuando tu diseño necesite otra cosa.
 
+## Forma
+
+Una tecla larga que se inclina hacia el lado que apretás, con el número en un hueco en el medio. En reposo queda derecha. Con movimiento reducido no se inclina.
+
+Para una caja lisa con los botones separados por líneas, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Moneda
@@ -55,6 +61,12 @@ Pasá cualquier opción de `Intl.NumberFormat` en `format`. El campo muestra el 
 Con `style: 'percent'` el valor es una fracción, así que `0.15` se lee como 15%. Escribir `20` significa 20% y deja el valor en `0.2`. Este demo además activa `allowWheel`.
 
 <ComponentPreview component="number-field" demo="percent" />
+
+### Plain
+
+Una caja lisa, con una línea entre el número y cada botón.
+
+<ComponentPreview component="number-field" demo="plain" />
 
 ## Escritura y formato
 
@@ -84,7 +96,7 @@ Los botones quedan fuera del orden de tabulación: todo lo que hacen está en la
 - Nombralo con un `<label htmlFor>` que apunte al `id`, o con `aria-label` o `aria-labelledby` en la raíz. Todo eso termina en el input.
 - Los botones se llaman "Increase" y "Decrease". Pasales `aria-label` para decir más, como "Agregar un asiento".
 - En un límite, el botón correspondiente se deshabilita en lugar de desaparecer, así el diseño no salta.
-- `aria-invalid` en la raíz pone el borde en rojo. Apuntá `aria-describedby` al mensaje de error.
+- `aria-invalid` en la raíz dibuja un anillo rojo alrededor del número. Apuntá `aria-describedby` al mensaje de error.
 
 ## Referencia de API
 
@@ -94,6 +106,7 @@ Los botones quedan fuera del orden de tabulación: todo lo que hacen está en la
 
 | Prop            | Tipo                              | Por defecto | Descripción                                                      |
 | --------------- | --------------------------------- | ----------- | ---------------------------------------------------------------- |
+| `variant`       | `'rocker' \| 'plain'`             | `'rocker'`  | Una tecla que se inclina, o una caja lisa                        |
 | `value`         | `number \| null`                  | -           | Valor controlado. `null` significa vacío                         |
 | `defaultValue`  | `number \| null`                  | `null`      | Valor inicial cuando no es controlado                            |
 | `onValueChange` | `(value: number \| null) => void` | -           | Se llama después de un paso o al confirmar el texto escrito      |

@@ -1,9 +1,6 @@
 {
   "notFound": {
-    "title": "Página no encontrada",
     "metaTitle": "Página no encontrada",
-    "description": "Se movió o la dirección tiene un error. Empezá desde la introducción de los docs o volvé al inicio.",
-    "goHome": "Ir al inicio",
     "goDocs": "Ir a la introducción"
   },
   "navigation": [
@@ -177,189 +174,261 @@
         {
           "title": "Accordion",
           "href": "/docs/elements/ui/accordion",
-          "description": "Secciones apiladas que el lector abre y cierra, para preguntas frecuentes y ajustes largos."
+          "description": "Secciones apiladas que el lector abre y cierra, para preguntas frecuentes y ajustes largos.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Alert Dialog",
           "href": "/docs/elements/ui/alert-dialog",
-          "description": "Pregunta antes de algo destructivo. Cancelar recibe el foco primero y las acciones async esperan."
+          "description": "Pregunta antes de algo destructivo. Cancelar recibe el foco primero y las acciones async esperan.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Attachment",
           "href": "/docs/elements/ui/attachment",
-          "description": "Muestra archivos como filas, tarjetas o chips con preview, tamaño, acciones y progreso de subida."
+          "description": "Muestra archivos como filas, tarjetas o chips con preview, tamaño, acciones y progreso de subida.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Avatar",
           "href": "/docs/elements/ui/avatar",
-          "description": "La foto de una persona, con sus iniciales cuando falta la foto."
+          "description": "La foto de una persona, con sus iniciales cuando falta la foto.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Badge",
           "href": "/docs/elements/ui/badge",
-          "description": "Una etiqueta corta para un estado, una cantidad o una categoría."
+          "description": "Una etiqueta corta para un estado, una cantidad o una categoría.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Banner",
           "href": "/docs/elements/ui/banner",
-          "description": "Un mensaje a lo ancho de la página para novedades, una caída o una acción pendiente."
+          "description": "Un mensaje a lo ancho de la página para novedades, una caída o una acción pendiente.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Breadcrumb",
           "href": "/docs/elements/ui/breadcrumb",
-          "description": "El camino desde el inicio del sitio hasta la página actual, como enlaces."
+          "description": "El camino desde el inicio del sitio hasta la página actual, como enlaces.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Bubble",
           "href": "/docs/elements/ui/bubble",
-          "description": "La superficie del mensaje en interfaces de chat, con variantes y reacciones."
+          "description": "La superficie del mensaje en interfaces de chat, con variantes y reacciones.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Button",
           "href": "/docs/elements/ui/button",
-          "description": "Inicia una acción. Seis variantes según la importancia y un estado de carga."
+          "description": "Inicia una acción. Seis variantes según la importancia y un estado de carga.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Calendar",
           "href": "/docs/elements/ui/calendar",
-          "description": "Una grilla mensual para elegir un día o un rango, con soporte completo de teclado."
+          "description": "Una grilla mensual para elegir un día o un rango, con soporte completo de teclado.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Callout",
           "href": "/docs/elements/ui/callout",
-          "description": "Una nota dentro de la página para consejos, advertencias y el contexto que el lector necesita."
+          "description": "Una nota dentro de la página para consejos, advertencias y el contexto que el lector necesita.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Card",
           "href": "/docs/elements/ui/card",
-          "description": "Una superficie que agrupa un solo tema: encabezado, contenido y pie."
+          "description": "Una superficie que agrupa un solo tema: encabezado, contenido y pie.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Checkbox",
           "href": "/docs/elements/ui/checkbox",
-          "description": "Prendé o apagá una opción, o elegí varias de una lista. Tiene un estado indeterminado para grupos."
+          "description": "Prendé o apagá una opción, o elegí varias de una lista. Tiene un estado indeterminado para grupos.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Collapsible",
           "href": "/docs/elements/ui/collapsible",
-          "description": "Una sección que el lector muestra u oculta, como los detalles debajo de un resumen."
+          "description": "Una sección que el lector muestra u oculta, como los detalles debajo de un resumen.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Combobox",
           "href": "/docs/elements/ui/combobox",
-          "description": "Campo de texto con lista filtrada. Selección simple o múltiple, creable y asíncrona."
+          "description": "Campo de texto con lista filtrada. Selección simple o múltiple, creable y asíncrona.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Command",
           "href": "/docs/elements/ui/command",
-          "description": "Un comando de terminal con un botón para copiarlo."
+          "description": "Un comando de terminal con un botón para copiarlo.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Context Menu",
           "href": "/docs/elements/ui/context-menu",
-          "description": "Un menú de clic derecho con acciones, atajos y navegación por teclado."
+          "description": "Un menú de clic derecho con acciones, atajos y navegación por teclado.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Date Picker",
           "href": "/docs/elements/ui/date-picker",
-          "description": "Un campo de formulario que abre un calendario en un popover, para un día o un rango."
+          "description": "Un campo de formulario que abre un calendario en un popover, para un día o un rango.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Dialog",
           "href": "/docs/elements/ui/dialog",
-          "description": "Una ventana sobre la página para una tarea que el lector termina o cancela."
+          "description": "Una ventana sobre la página para una tarea que el lector termina o cancela.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Dock",
           "href": "/docs/elements/ui/dock",
-          "description": "Una barra flotante de acciones con íconos, tooltips, magnificación y ocultado automático."
+          "description": "Una barra flotante de acciones con íconos, tooltips, magnificación y ocultado automático.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Drawer",
           "href": "/docs/elements/ui/drawer",
-          "badge": "updated",
           "description": "Un panel que entra desde un borde y se cierra arrastrándolo. Pensado para pantallas táctiles.",
-          "since": "2026-12-11"
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Dropdown Menu",
           "href": "/docs/elements/ui/dropdown-menu",
-          "description": "Una lista de acciones que se abre desde un botón."
+          "description": "Una lista de acciones que se abre desde un botón.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Empty",
           "href": "/docs/elements/ui/empty",
-          "description": "Estados vacíos con medios, texto y un siguiente paso claro."
+          "description": "Estados vacíos con medios, texto y un siguiente paso claro.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Field",
           "href": "/docs/elements/ui/field",
-          "description": "Label, control, texto de ayuda y errores compuestos en un campo de formulario accesible."
+          "description": "Label, control, texto de ayuda y errores compuestos en un campo de formulario accesible.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "File Upload",
           "href": "/docs/elements/ui/file-upload",
-          "description": "Arrastrá y soltá o buscá archivos, con validación, previews y un hook para interfaces propias."
+          "description": "Arrastrá y soltá o buscá archivos, con validación, previews y un hook para interfaces propias.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Form",
           "href": "/docs/elements/ui/form",
-          "description": "Estado de formulario sobre Field con validación nativa y zod, resumen de errores y errores del servidor."
+          "description": "Estado de formulario sobre Field con validación nativa y zod, resumen de errores y errores del servidor.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Frame",
           "href": "/docs/elements/ui/frame",
-          "description": "Un contenedor estructurado que anida paneles, como una card dentro de una card."
+          "description": "Un contenedor estructurado que anida paneles, como una card dentro de una card.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Hover Card",
           "href": "/docs/elements/ui/hover-card",
-          "description": "Vista previa enriquecida que se abre al pasar el cursor o enfocar un enlace o disparador."
+          "description": "Vista previa enriquecida que se abre al pasar el cursor o enfocar un enlace o disparador.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Icon Tile",
           "href": "/docs/elements/ui/icon-tile",
-          "description": "Una superficie cuadrada y consistente para un ícono, iniciales o una etiqueta corta."
+          "description": "Una superficie cuadrada y consistente para un ícono, iniciales o una etiqueta corta.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Input",
           "href": "/docs/elements/ui/input",
-          "description": "Un campo de texto con label, mensaje de error, íconos y tres tamaños."
+          "description": "Un campo de texto con label, mensaje de error, íconos y tres tamaños.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Input OTP",
           "href": "/docs/elements/ui/input-otp",
-          "description": "Campo para códigos de un solo uso, una casilla por carácter, con autocompletado de SMS y pegado."
+          "description": "Campo para códigos de un solo uso, una casilla por carácter, con autocompletado de SMS y pegado.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Kbd",
           "href": "/docs/elements/ui/kbd",
-          "description": "Una tecla o un atajo, escrito como lo muestra el teclado."
+          "description": "Una tecla o un atajo, escrito como lo muestra el teclado.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Label",
           "href": "/docs/elements/ui/label",
-          "description": "Nombra un campo, con marca de obligatorio, una indicación de opcional y una descripción."
+          "description": "Nombra un campo, con marca de obligatorio, una indicación de opcional y una descripción.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Menubar",
           "href": "/docs/elements/ui/menubar",
-          "description": "Una fila de menús como la de una app de escritorio, con un solo tab stop y teclado completo."
+          "description": "Una fila de menús como la de una app de escritorio, con un solo tab stop y teclado completo.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Message",
           "href": "/docs/elements/ui/message",
-          "description": "Layout de fila de conversación con avatar, cabecera, pie y alineación."
+          "description": "Layout de fila de conversación con avatar, cabecera, pie y alineación.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Navigation Menu",
           "href": "/docs/elements/ui/navigation-menu",
-          "description": "Una barra de navegación horizontal cuyos enlaces se abren en paneles."
+          "description": "Una barra de navegación horizontal cuyos enlaces se abren en paneles.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Number Field",
           "href": "/docs/elements/ui/number-field",
-          "description": "Escribí un número o movelo de a pasos. Formato según el idioma, límites y soporte para formularios."
+          "description": "Escribí un número o movelo de a pasos. Formato según el idioma, límites y soporte para formularios.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Pagination",
@@ -369,12 +438,16 @@
         {
           "title": "Popover",
           "href": "/docs/elements/ui/popover",
-          "description": "Un panel flotante con contenido interactivo que se abre desde un disparador."
+          "description": "Un panel flotante con contenido interactivo que se abre desde un disparador.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Progress",
           "href": "/docs/elements/ui/progress",
-          "description": "Cuánto de una tarea está hecho, como una barra."
+          "description": "Cuánto de una tarea está hecho, como una barra.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Radio",
@@ -396,59 +469,77 @@
           "href": "/docs/elements/ui/scroll-area",
           "description": "Una región con scroll y una barra propia acorde al tema.",
           "badge": "updated",
-          "since": "2026-12-11"
+          "since": "2026-12-26"
         },
         {
           "title": "Select",
           "href": "/docs/elements/ui/select",
-          "description": "Elegí una opción de una lista que se abre desde un campo."
+          "description": "Elegí una opción de una lista que se abre desde un campo.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Separator",
           "href": "/docs/elements/ui/separator",
-          "description": "Una línea entre grupos de contenido, con una etiqueta opcional."
+          "description": "Una línea entre grupos de contenido, con una etiqueta opcional.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Sheet",
           "href": "/docs/elements/ui/sheet",
-          "description": "Un panel fijado a un borde de la pantalla, para filtros, detalles y formularios."
+          "description": "Un panel fijado a un borde de la pantalla, para filtros, detalles y formularios.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Sidebar",
           "href": "/docs/elements/ui/sidebar",
-          "description": "Navegación lateral que se oculta o queda como riel de íconos y en mobile se abre como sheet."
+          "description": "Navegación lateral que se oculta o queda como riel de íconos y en mobile se abre como sheet.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Skeleton",
           "href": "/docs/elements/ui/skeleton",
-          "description": "La forma del contenido que todavía está cargando, para que la página no salte."
+          "description": "La forma del contenido que todavía está cargando, para que la página no salte.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Slider",
           "href": "/docs/elements/ui/slider",
-          "description": "Elegí un valor o un rango arrastrando. Funciona con puntero, teclado y formularios."
+          "description": "Elegí un valor o un rango arrastrando. Funciona con puntero, teclado y formularios.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Spinner",
           "href": "/docs/elements/ui/spinner",
-          "description": "Muestra que algo está cargando cuando no se conoce su forma."
+          "description": "Muestra que algo está cargando cuando no se conoce su forma.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Sprite",
           "href": "/docs/elements/ui/sprite",
-          "description": "Un personaje pixel armado con partes intercambiables, que camina, se sienta y programa."
+          "description": "Un personaje pixel armado con partes intercambiables, que camina, se sienta y programa.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Swipe Item",
           "href": "/docs/elements/ui/swipe-item",
-          "badge": "new",
+          "badge": "updated",
           "description": "Una fila que se desliza con el dedo para archivar o eliminar, con la misma acción en un botón visible.",
-          "since": "2026-12-11"
+          "since": "2026-12-26"
         },
         {
           "title": "Switch",
           "href": "/docs/elements/ui/switch",
-          "description": "Prendé o apagá un ajuste. El cambio se aplica en el momento."
+          "description": "Prendé o apagá un ajuste. El cambio se aplica en el momento.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Table",
@@ -462,7 +553,7 @@
           "href": "/docs/elements/ui/tabs",
           "description": "Cambiá entre vistas del mismo tema sin salir de la página.",
           "badge": "updated",
-          "since": "2026-12-11"
+          "since": "2026-12-26"
         },
         {
           "title": "Textarea",
@@ -724,9 +815,7 @@
   },
   "renderError": "Esta página no cargó. Recargala o leela en Markdown.",
   "preview": {
-    "loadError": "No se pudo cargar este demo",
-    "missingTitle": "Demo no registrado",
-    "missingDescription": "No hay un demo \"{demo}\" para {component} en el registro de demos."
+    "loadError": "No se pudo cargar este demo"
   },
   "stage": {
     "label": "Demo de {title}",

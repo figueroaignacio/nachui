@@ -55,6 +55,14 @@ Field.Set
 
 `Group` spaces fields in a form. `Set` and `Legend` wrap related controls in a real `fieldset`. `Content` keeps a label and its description together when the control sits next to them.
 
+## Shape
+
+The control sits on a tray. The label is a tab above it, and the help and the errors are the lip below, which grows when an error arrives.
+
+The tray is for vertical fields whose control is a box: `Input`, `Textarea`, `Select`, `Combobox`, `NumberField` and `DatePicker`. Rows, sliders, radios and checkboxes stay as plain text. To put your own control on a tray, add `className="[--tray:1]"` to `Field`.
+
+For loose text around the control, pass `variant="plain"`.
+
 ## Examples
 
 ### Horizontal
@@ -79,6 +87,12 @@ Pass `invalid` to the root and the errors to `Error`. Strings, objects with a `m
 
 `orientation="responsive"` is vertical by default and becomes horizontal when the enclosing `Field.Group` is at least `28rem` wide. It uses a container query, so it follows the form, not the viewport.
 
+### Plain
+
+Loose text above and below the control.
+
+<ComponentPreview component="field" demo="plain" />
+
 ## Hook
 
 ```tsx
@@ -98,6 +112,7 @@ function ColorPicker() {
 
 | Prop          | Type                                             | Default      | Description                                   |
 | ------------- | ------------------------------------------------ | ------------ | --------------------------------------------- |
+| `variant`     | `'tray' \| 'plain'`                              | `'tray'`     | Shape of the component                        |
 | `orientation` | `"vertical"` \| `"horizontal"` \| `"responsive"` | `"vertical"` | Layout of the parts                           |
 | `invalid`     | `boolean`                                        | `false`      | Marks the field and its control invalid       |
 | `disabled`    | `boolean`                                        | `false`      | Dims the field and disables the control       |

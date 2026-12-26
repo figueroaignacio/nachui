@@ -137,4 +137,20 @@ describe('Dock', () => {
       'max-w-[calc(100vw-2rem)]',
     );
   });
+
+  it('draws one wave behind the items, and none when plain', () => {
+    const dock = (variant?: 'plain') => (
+      <Dock floating={false} label="Bar" variant={variant}>
+        <Dock.Item label="Home" active>
+          <svg />
+        </Dock.Item>
+      </Dock>
+    );
+    const { rerender } = render(dock());
+    const wave = () => document.querySelectorAll('[data-slot="dock-wave"]');
+    expect(wave()).toHaveLength(1);
+    expect(wave()[0]).toHaveAttribute('aria-hidden', 'true');
+    rerender(dock('plain'));
+    expect(wave()).toHaveLength(0);
+  });
 });

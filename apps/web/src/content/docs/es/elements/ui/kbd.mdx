@@ -32,6 +32,14 @@ import { Kbd, KbdGroup } from '@/components/kbd';
 </KbdGroup>
 ```
 
+## Forma
+
+Una tecla vista desde arriba: la base ancha y la cara levantada. Baja mientras apretás el botón, el enlace o el ítem de menú que la contiene.
+
+Para bajarla desde tu propio atajo, pasá `pressed`.
+
+Para una etiqueta lisa, pasá `shape="plain"`.
+
 ## Ejemplos
 
 ### Tamaños
@@ -52,6 +60,12 @@ Usá el componente `<KbdGroup>` para envolver múltiples etiquetas `<Kbd>` o agr
 
 <ComponentPreview component="kbd" demo="with-group" />
 
+### Plain
+
+Una etiqueta lisa.
+
+<ComponentPreview component="kbd" demo="plain" />
+
 ## Referencia de API
 
 ### Kbd
@@ -60,6 +74,8 @@ Las propiedades adicionales como `className` u otras de HTML se extienden direct
 
 | Prop        | Tipo                        | Por defecto | Descripción                                               |
 | ----------- | --------------------------- | ----------- | --------------------------------------------------------- |
+| `shape`     | `'cap' \| 'plain'`          | `'cap'`     | Forma del componente                                      |
+| `pressed`   | `boolean`                   | `false`     | Baja la tecla, en `cap`                                   |
 | `size`      | `'default' \| 'sm' \| 'lg'` | `'default'` | Ajusta las dimensiones del componente interactivo         |
 | `variant`   | `'default' \| 'outline'`    | `'default'` | Estilo visual del elemento                                |
 | `abbrTitle` | `string`                    | -           | Añade un atributo title al elemento, útil en abreviaturas |

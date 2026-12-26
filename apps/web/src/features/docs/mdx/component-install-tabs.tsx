@@ -17,19 +17,25 @@ export function ComponentInstallTabs({ component, dependencies }: ComponentInsta
     <Steps>
       {dependencies ? (
         <>
-          <Typography variant="h4">{t('dependencies')}</Typography>
+          <Typography as="h3" variant="h4">
+            {t('dependencies')}
+          </Typography>
           <PackageManagerTabs command={dependencies} />
-          <Typography variant="h4">{t('copyCode')}</Typography>
-          <ComponentSource component={component} />
-          <Typography variant="h4">{t('updatePaths')}</Typography>
-        </>
-      ) : (
-        <>
-          <Typography variant="h4" className="text-sm">
+          <Typography as="h3" variant="h4">
             {t('copyCode')}
           </Typography>
           <ComponentSource component={component} />
-          <Typography variant="h4" className="text-sm">
+          <Typography as="h3" variant="h4">
+            {t('updatePaths')}
+          </Typography>
+        </>
+      ) : (
+        <>
+          <Typography as="h3" variant="h4" className="text-sm">
+            {t('copyCode')}
+          </Typography>
+          <ComponentSource component={component} />
+          <Typography as="h3" variant="h4" className="text-sm">
             {t('updatePaths')}
           </Typography>
         </>

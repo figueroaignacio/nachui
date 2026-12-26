@@ -1,8 +1,10 @@
 import { cn } from '@nachui/ui/lib/cn';
-import { Highlight } from 'prism-react-renderer';
+import { Highlight, type PrismTheme } from 'prism-react-renderer';
 import * as React from 'react';
 
-import { codeTheme } from './code-theme';
+import { codeTokenStyle } from './code-theme';
+
+const PLAIN_THEME: PrismTheme = { plain: { color: 'var(--code-plain)' }, styles: [] };
 
 interface InlineCodeProps extends React.HTMLAttributes<HTMLElement> {
   language?: string;
@@ -23,8 +25,8 @@ export function InlineCode({ className, children, language = 'tsx', ...props }: 
   const content = extractText(children).trim();
 
   return (
-    <Highlight code={content} language={language} theme={codeTheme}>
-      {({ style, tokens, getTokenProps }) => (
+    <Highlight code={content} language={language} theme={PLAIN_THEME}>
+      {({ style, tokens }) => (
         <code
           className={cn(
             'bg-muted/60 text-foreground rounded-lg px-[.35rem] py-[.15rem] font-mono text-[0.875em] [overflow-wrap:anywhere]',
@@ -37,11 +39,11 @@ export function InlineCode({ className, children, language = 'tsx', ...props }: 
           }}
           {...props}
         >
-          {tokens[0].map((token, i) => {
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
-            const { key: _key, ...tokenProps } = getTokenProps({ token });
-            return <span key={i} {...tokenProps} />;
-          })}
+          {tokens[0]?.map((token, i) => (
+            <span key={i} style={codeTokenStyle(token.types)}>
+              {token.content}
+            </span>
+          ))}
         </code>
       )}
     </Highlight>

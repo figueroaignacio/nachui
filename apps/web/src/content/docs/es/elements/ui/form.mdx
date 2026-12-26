@@ -70,6 +70,14 @@ Los mensajes incluidos están en inglés. Para traducirlos, pasá `getValidation
 <Form getValidationMessage={(el) => el.validationMessage}>{/* ... */}</Form>
 ```
 
+## Forma
+
+El formulario es una hoja, y a cada campo con error le sale un señalador por el borde. Tocalo para ir al campo. Se despega cuando lo corregís. El resumen lista los nombres de los campos, porque cada mensaje ya está al lado de su control.
+
+Los señaladores son un atajo para el puntero: el teclado y los lectores de pantalla usan los enlaces del resumen. Pasá `flagLabel` para traducir la palabra que llevan.
+
+Para un formulario sin fondo ni señaladores, pasá `variant="plain"`. Usalo dentro de un `Card` o un `Dialog`, que ya tienen el suyo.
+
 ## Ejemplos
 
 ### Errores del servidor
@@ -99,6 +107,12 @@ Los controles que guardan su valor en un input oculto, como `Select`, reciben el
 
 Con solo `onSubmit`, el form evita la navegación del navegador por vos y llama a `onSubmit(data, event)`. Si devuelve una promesa, `Form.Submit` queda ocupado hasta que termine.
 
+### Plain
+
+Sin fondo ni señaladores. El resumen lista los mensajes completos.
+
+<ComponentPreview component="form" demo="plain" />
+
 ## Teclado
 
 | Tecla   | Acción                                                      |
@@ -122,6 +136,8 @@ Acepta todos los atributos de `form`.
 
 | Prop                   | Tipo                                        | Por defecto  | Descripción                                                                 |
 | ---------------------- | ------------------------------------------- | ------------ | --------------------------------------------------------------------------- |
+| `variant`              | `'flags' \| 'plain'`                        | `'flags'`    | Forma del componente                                                        |
+| `flagLabel`            | `string`                                    | `'Fix'`      | Palabra de cada señalador                                                   |
 | `schema`               | `{ safeParse(data) }`                       | -            | Schema que se valida al enviar, por ejemplo un objeto de zod                |
 | `action`               | `string \| (formData: FormData) => void`    | -            | Action del form. Solo corre si la validación pasa                           |
 | `onSubmit`             | `(data, event) => void \| Promise<unknown>` | -            | Se llama con los datos cuando la validación pasa                            |

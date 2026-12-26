@@ -34,10 +34,8 @@ export function Default() {
     <Accordion type="single" className="w-full max-w-lg" defaultValue="seats">
       {faq.map((item) => (
         <Accordion.Item key={item.value} value={item.value}>
-          <Accordion.Trigger value={item.value}>{item.question}</Accordion.Trigger>
-          <Accordion.Content value={item.value} className="text-muted-foreground text-sm">
-            {item.answer}
-          </Accordion.Content>
+          <Accordion.Trigger>{item.question}</Accordion.Trigger>
+          <Accordion.Content>{item.answer}</Accordion.Content>
         </Accordion.Item>
       ))}
     </Accordion>

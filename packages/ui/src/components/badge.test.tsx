@@ -43,4 +43,12 @@ describe('Badge', () => {
     const badge = screen.getByTestId('badge');
     expect(badge).toHaveClass('text-foreground');
   });
+
+  it('is a tag by default and a rectangle when plain', () => {
+    const { rerender } = render(<Badge>Pro</Badge>);
+    expect(screen.getByText('Pro')).toHaveClass('bg-clip-text');
+    rerender(<Badge shape="plain">Pro</Badge>);
+    expect(screen.getByText('Pro')).toHaveClass('rounded-sm');
+    expect(screen.getByText('Pro')).not.toHaveClass('bg-clip-text');
+  });
 });

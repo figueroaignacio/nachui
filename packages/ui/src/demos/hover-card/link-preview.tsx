@@ -15,15 +15,12 @@ export function LinkPreview() {
             v2.24.0 release
           </a>
         </HoverCard.Trigger>
-        <HoverCard.Content side="top" align="start" className="w-64 p-0">
-          <div className="bg-muted h-24 rounded-t-md" />
-          <div className="flex flex-col gap-1 p-3">
-            <p className="text-sm font-medium">Release v2.24.0</p>
-            <p className="text-muted-foreground text-xs">
-              Connection pooling for the EU region, new webhook retries, and 14 fixes.
-            </p>
-            <p className="text-muted-foreground text-xs">github.com/northwind/api</p>
-          </div>
+        <HoverCard.Content side="top" align="start">
+          <p className="font-medium">Release v2.24.0</p>
+          <p className="text-muted-foreground mt-1 leading-relaxed">
+            Connection pooling for the EU region, new webhook retries, and 14 fixes.
+          </p>
+          <p className="text-muted-foreground mt-3 text-xs">github.com/northwind/api</p>
         </HoverCard.Content>
       </HoverCard>{' '}
       rolled out to the EU region, and was resolved by rolling back the pooling change.

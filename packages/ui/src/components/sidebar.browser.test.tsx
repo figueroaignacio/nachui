@@ -93,7 +93,7 @@ describe('Sidebar in a real browser', () => {
     expect(rect('[data-slot="sidebar-inset"]').width).toBe(frame.width - 56);
     const projects = screen.getByRole('link', { name: 'Projects' });
     const item = projects.element().getBoundingClientRect();
-    expect(item.width).toBe(32);
+    expect(item.width).toBe(44);
 
     await userEvent.hover(projects);
     const tooltip = screen.getByRole('tooltip');
@@ -129,5 +129,32 @@ describe('Sidebar in a real browser', () => {
     await userEvent.keyboard('{Escape}');
     await expect.element(dialog).not.toBeInTheDocument();
     await page.viewport(1024, 768);
+  });
+
+  it.each(['ltr', 'rtl'] as const)('joins the active item with the page in %s', async (dir) => {
+    await render(<Shell dir={dir} />);
+    await settle(100);
+    const bar = rect('[data-slot="sidebar-inner"]');
+    const active = rect('[data-active]');
+    const page = rect('[data-testid="inset"]');
+    if (dir === 'ltr') {
+      expect(active.right).toBeCloseTo(bar.right, 0);
+      expect(page.left).toBeCloseTo(active.right, 0);
+    } else {
+      expect(active.left).toBeCloseTo(bar.left, 0);
+      expect(page.right).toBeCloseTo(active.left, 0);
+    }
+  });
+
+  it('keeps the icons centered in the rail', async () => {
+    await render(<Shell collapsible="icon" defaultOpen={false} />);
+    await settle(100);
+    const bar = rect('[data-slot="sidebar-inner"]');
+    const center = bar.left + bar.width / 2;
+    document.querySelectorAll('[data-slot="sidebar-menu-button"] svg').forEach((icon) => {
+      const box = icon.getBoundingClientRect();
+      expect(box.left + box.width / 2).toBeCloseTo(center, 0);
+    });
+    expect(rect('[data-active]').right).toBeCloseTo(bar.right, 0);
   });
 });

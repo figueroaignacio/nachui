@@ -3,6 +3,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { cn } from '../lib/cn';
+import { useComposedRef } from '../lib/slot';
 import { Label } from './label';
 
 const inputVariants = cva(
@@ -21,6 +22,87 @@ const inputVariants = cva(
   },
 );
 
+type InputVariant = 'ink' | 'plain';
+
+const WRITTEN = new Set(['text', 'email', 'url', 'tel', 'search', 'password', 'number']);
+
+let brush: OffscreenCanvasRenderingContext2D | null | undefined;
+
+function measureText(input: HTMLInputElement, style: CSSStyleDeclaration) {
+  if (brush === undefined) {
+    brush =
+      typeof OffscreenCanvas === 'undefined' ? null : new OffscreenCanvas(1, 1).getContext('2d');
+  }
+  if (!brush) return 0;
+  const text = input.type === 'password' ? '•'.repeat(input.value.length) : input.value;
+  brush.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  return brush.measureText(text).width + (parseFloat(style.letterSpacing) || 0) * text.length;
+}
+
+function InputInk({ inputRef }: { inputRef: React.RefObject<HTMLInputElement | null> }) {
+  const id = React.useId();
+  const trackRef = React.useRef<HTMLSpanElement>(null);
+  const lineRef = React.useRef<HTMLSpanElement>(null);
+
+  const draw = React.useCallback(() => {
+    const input = inputRef.current;
+    const track = trackRef.current;
+    const line = lineRef.current;
+    if (!input || !track || !line) return;
+    const shown =
+      input.ownerDocument.activeElement === input || input.getAttribute('aria-invalid') === 'true';
+    if (!shown) return;
+    const style = getComputedStyle(input);
+    track.style.direction = style.direction;
+    track.style.left = style.paddingLeft;
+    track.style.right = style.paddingRight;
+    line.style.width = `${measureText(input, style)}px`;
+    line.style.marginInline =
+      style.textAlign === 'center' ? 'auto' : style.textAlign === 'end' ? 'auto 0' : '0';
+  }, [inputRef]);
+
+  React.useLayoutEffect(draw);
+
+  React.useEffect(() => {
+    const input = inputRef.current;
+    if (!input) return;
+    input.addEventListener('input', draw);
+    input.addEventListener('focus', draw);
+    return () => {
+      input.removeEventListener('input', draw);
+      input.removeEventListener('focus', draw);
+    };
+  }, [draw, inputRef]);
+
+  return (
+    <span
+      ref={trackRef}
+      aria-hidden="true"
+      data-slot="input-ink"
+      className="group/ink [input[aria-invalid=true]~&]:text-destructive-text pointer-events-none absolute bottom-1 flex h-[3px] items-end overflow-hidden opacity-0 transition-opacity duration-150 motion-reduce:transition-none [input:focus~&]:opacity-100 [input[aria-invalid=true]~&]:opacity-100"
+    >
+      <span
+        ref={lineRef}
+        className="relative h-full max-w-full overflow-hidden transition-[width] duration-150 ease-out motion-reduce:transition-none"
+      >
+        <span className="absolute inset-x-0 bottom-0 h-[1.5px] rounded-full bg-current [input[aria-invalid=true]~*_&]:hidden" />
+        <svg
+          width="100%"
+          height="3"
+          className="absolute inset-0 hidden [input[aria-invalid=true]~*_&]:block"
+        >
+          <defs>
+            <pattern id={id} width="6" height="3" patternUnits="userSpaceOnUse">
+              <path d="M0 1.5Q1.5 0 3 1.5T6 1.5" fill="none" stroke="currentColor" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="3" fill={`url(#${id})`} />
+        </svg>
+      </span>
+    </span>
+  );
+}
+
 type InputSize = VariantProps<typeof inputVariants>['size'];
 
 interface InputProps extends Omit<React.ComponentProps<'input'>, 'size'> {
@@ -28,6 +110,7 @@ interface InputProps extends Omit<React.ComponentProps<'input'>, 'size'> {
   error?: string;
   description?: string;
   size?: InputSize;
+  variant?: InputVariant;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
 }
@@ -67,6 +150,7 @@ const InputRoot = ({
   error,
   description,
   size,
+  variant = 'ink',
   leftIcon,
   rightIcon,
   id,
@@ -75,6 +159,8 @@ const InputRoot = ({
   ...props
 }: InputProps) => {
   const generatedId = React.useId();
+  const inputRef = React.useRef<HTMLInputElement>(null);
+  const setInput = useComposedRef<HTMLInputElement>(inputRef, ref);
   const inputId = id ?? generatedId;
   const errorId = `${inputId}-input-error`;
   const descriptionId = `${inputId}-input-description`;
@@ -91,17 +177,18 @@ const InputRoot = ({
           {label}
         </Label>
       )}
-      <div className="relative">
+      <div data-slot="input-control" className="relative">
         {leftIcon && (
           <span className="text-muted-foreground pointer-events-none absolute start-3 top-1/2 -translate-y-1/2">
             {leftIcon}
           </span>
         )}
         <input
-          ref={ref}
+          ref={setInput}
           id={inputId}
           type={type}
           data-slot="input"
+          data-variant={variant}
           className={cn(
             inputVariants({ size }),
             error && 'ring-destructive ring-2',
@@ -113,6 +200,7 @@ const InputRoot = ({
           aria-describedby={describedBy}
           {...props}
         />
+        {variant === 'ink' && WRITTEN.has(type ?? 'text') && <InputInk inputRef={inputRef} />}
         {rightIcon && (
           <span className="text-muted-foreground pointer-events-none absolute end-3 top-1/2 -translate-y-1/2">
             {rightIcon}
@@ -135,4 +223,4 @@ const Input = Object.assign(InputRoot, {
 });
 
 export { Input, inputVariants };
-export type { InputProps };
+export type { InputProps, InputVariant };

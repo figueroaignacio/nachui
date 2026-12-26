@@ -13,7 +13,11 @@ function SkeletonItem({ width, subitems }: { width: number; subitems?: number[] 
   return (
     <li>
       <div className="flex items-center gap-2.5 px-2 py-2">
-        <Skeleton className="bg-secondary rounded-full" style={{ height: 9, width }} />
+        <Skeleton
+          variant="plain"
+          className="bg-secondary rounded-full"
+          style={{ height: 9, width }}
+        />
       </div>
       {subitems && (
         <ul className="m-0 ml-3 list-none">
@@ -21,6 +25,7 @@ function SkeletonItem({ width, subitems }: { width: number; subitems?: number[] 
             <li key={i}>
               <div className="flex items-center gap-2.5 px-2 py-2">
                 <Skeleton
+                  variant="plain"
                   className="bg-secondary rounded-full"
                   style={{ height: 8, width: subWidth }}
                 />
@@ -36,7 +41,7 @@ function SkeletonItem({ width, subitems }: { width: number; subitems?: number[] 
 function TocSkeleton() {
   return (
     <div className="sticky top-[calc(var(--site-header-height)+2.5rem)] h-[calc(100vh-var(--site-header-height)-4.5rem)] transition-[top] duration-300 motion-reduce:transition-none">
-      <Skeleton className="bg-secondary mx-2 mb-3 h-2 w-14 rounded-full" />
+      <Skeleton variant="plain" className="bg-secondary mx-2 mb-3 h-2 w-14 rounded-full" />
       <ul className="m-0 list-none">
         <SkeletonItem width={88} />
         <SkeletonItem width={72} subitems={[96, 80]} />
@@ -100,7 +105,7 @@ export function Toc({ toc, footer }: TocPanelProps) {
 
       {footer && (
         <div className="mt-5">
-          <Separator className="bg-border/40 mx-2 mb-4 w-auto" />
+          <Separator variant="plain" className="bg-border/40 mx-2 mb-4 w-auto" />
           {footer}
         </div>
       )}

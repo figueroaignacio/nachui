@@ -38,6 +38,22 @@ import { Sprite } from '@/components/sprite';
 <Sprite seed="nachui" />
 ```
 
+## Shape
+
+A die-cut sticker: a white border around the drawing and a slight tilt that depends on the seed. It lifts under the pointer. The border grows with `size`, from 1px to 4px.
+
+`spriteToSvg` always returns the drawing on its own, with no border.
+
+For the previous look, pass `variant="plain"`.
+
+## Examples
+
+### Plain
+
+The drawing on its own, straight and with no border.
+
+<ComponentPreview component="sprite" demo="plain" />
+
 ## Seeds
 
 Any string builds a sprite, and the same string always builds the same one, so
@@ -83,11 +99,12 @@ still pose. The rule ships inside `SPRITE_CSS`, so standalone SVGs follow it too
 
 ## API reference
 
-| Prop         | Type                                   | Default  | Description                                                                            |
-| ------------ | -------------------------------------- | -------- | -------------------------------------------------------------------------------------- |
-| `seed`       | `string`                               | `nachui` | Any string. The same string builds the same sprite.                                    |
-| `parts`      | `Partial<SpriteParts>`                 | -        | Overrides the seed, slot by slot.                                                      |
-| `state`      | `bust \| idle \| walk \| work \| loop` | `idle`   | What it is doing.                                                                      |
-| `size`       | `number`                               | `48`     | Width in pixels; height follows the grid.                                              |
-| `label`      | `string`                               | -        | Turns the sprite into a named image. Without it the SVG is hidden from assistive tech. |
-| `withStyles` | `boolean`                              | `false`  | Adds `SPRITE_CSS` to the page. It is added once, however many sprites ask for it.      |
+| Prop         | Type                                   | Default     | Description                                                                            |
+| ------------ | -------------------------------------- | ----------- | -------------------------------------------------------------------------------------- |
+| `variant`    | `'sticker' \| 'plain'`                 | `'sticker'` | Shape of the component                                                                 |
+| `seed`       | `string`                               | `nachui`    | Any string. The same string builds the same sprite.                                    |
+| `parts`      | `Partial<SpriteParts>`                 | -           | Overrides the seed, slot by slot.                                                      |
+| `state`      | `bust \| idle \| walk \| work \| loop` | `idle`      | What it is doing.                                                                      |
+| `size`       | `number`                               | `48`        | Width in pixels; height follows the grid.                                              |
+| `label`      | `string`                               | -           | Turns the sprite into a named image. Without it the SVG is hidden from assistive tech. |
+| `withStyles` | `boolean`                              | `false`     | Adds `SPRITE_CSS` to the page. It is added once, however many sprites ask for it.      |

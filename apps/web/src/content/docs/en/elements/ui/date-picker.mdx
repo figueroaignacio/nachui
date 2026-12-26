@@ -47,6 +47,12 @@ DatePicker (data-slot="date-picker")
         └── date-picker-clear
 ```
 
+## Shape
+
+The calendar hangs from the field by its rings, and the small leaf in the field shows the picked day. When there is no room below, it opens above.
+
+For a floating panel and a calendar icon, pass `variant="plain"`.
+
 ## Examples
 
 ### Range
@@ -67,6 +73,12 @@ A preset value can be a function. It runs when the preset is clicked, so relativ
 ```
 
 The range text uses `' - '` between the two dates. Change it with `rangeSeparator`, for example `rangeSeparator=" to "`.
+
+### Plain
+
+A floating panel and a calendar icon.
+
+<ComponentPreview component="date-picker" demo="plain" />
 
 ## Forms
 
@@ -105,6 +117,7 @@ Also takes these [Calendar](/docs/elements/ui/calendar) props and passes them th
 
 | Prop                | Type                                            | Default                   | Description                                                 |
 | ------------------- | ----------------------------------------------- | ------------------------- | ----------------------------------------------------------- |
+| `variant`           | `'hanging' \| 'plain'`                          | `'hanging'`               | Shape of the component                                      |
 | `mode`              | `'single' \| 'range'`                           | `'single'`                | Pick one day or a range                                     |
 | `value`             | `PlainDate \| null` or `{ start, end } \| null` | -                         | Controlled value                                            |
 | `defaultValue`      | `PlainDate \| null` or `{ start, end } \| null` | `null`                    | Initial value when uncontrolled                             |

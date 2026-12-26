@@ -104,4 +104,13 @@ describe('Command', () => {
     const { container } = render(<Command command="pnpm dev" />);
     await expectNoAxeViolations(container);
   });
+
+  it('puts the prefix in a prompt by default and fills the line when copied', () => {
+    const { container, rerender } = render(<Command command="ls" />);
+    const root = container.querySelector('[data-slot="command"]');
+    expect(root).toHaveAttribute('data-variant', 'prompt');
+    expect(container.querySelector('[data-slot="command-wash"]')).toHaveClass('-translate-x-full');
+    rerender(<Command variant="plain" command="ls" />);
+    expect(container.querySelector('[data-slot="command-wash"]')).toBeNull();
+  });
 });

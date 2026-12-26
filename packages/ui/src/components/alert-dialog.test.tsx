@@ -261,4 +261,45 @@ describe('AlertDialog', () => {
     expect(String(error.mock.calls[0]?.[0])).toContain('AlertDialog.Title');
     expect(String(error.mock.calls[1]?.[0])).toContain('AlertDialog.Description');
   });
+
+  it('splits the footer from the message by default', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    const dialog = await open(user);
+    const message = dialog.querySelector('[data-slot="alert-dialog-message"]');
+    const answers = dialog.querySelector('[data-slot="alert-dialog-answers"]');
+    expect(message).toContainElement(screen.getByRole('heading', { name: 'Delete project?' }));
+    expect(message).not.toContainElement(screen.getByRole('button', { name: 'Cancel' }));
+    expect(answers).toContainElement(screen.getByRole('button', { name: 'Cancel' }));
+    expect(answers).toContainElement(screen.getByRole('button', { name: 'Delete' }));
+  });
+
+  it('keeps one surface and the same behaviour as plain', async () => {
+    const user = userEvent.setup();
+    render(<Example rootProps={{ variant: 'plain' }} />);
+    const dialog = await open(user);
+    expect(dialog.querySelector('[data-slot="alert-dialog-message"]')).toBeNull();
+    await expectNoAxeViolations(document.body);
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument());
+  });
+
+  it('leaves a footer inside a form in the message', () => {
+    render(
+      <AlertDialog defaultOpen>
+        <AlertDialog.Content>
+          <form>
+            <AlertDialog.Title>Leave?</AlertDialog.Title>
+            <AlertDialog.Description>You can come back.</AlertDialog.Description>
+            <AlertDialog.Footer>
+              <AlertDialog.Cancel>Stay</AlertDialog.Cancel>
+            </AlertDialog.Footer>
+          </form>
+        </AlertDialog.Content>
+      </AlertDialog>,
+    );
+    const message = document.querySelector('[data-slot="alert-dialog-message"]');
+    expect(message).toContainElement(screen.getByRole('button', { name: 'Stay' }));
+    expect(document.querySelector('[data-slot="alert-dialog-answers"]')).toBeNull();
+  });
 });

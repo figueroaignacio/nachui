@@ -42,7 +42,10 @@ const ITEM_SELECTOR = ['menuitem', 'menuitemcheckbox', 'menuitemradio']
 
 export function getMenuItems(container: HTMLElement | null): HTMLElement[] {
   if (!container) return [];
-  return Array.from(container.querySelectorAll<HTMLElement>(ITEM_SELECTOR));
+  const menu = container.closest('[role="menu"]');
+  return Array.from(container.querySelectorAll<HTMLElement>(ITEM_SELECTOR)).filter(
+    (item) => item.closest('[role="menu"]') === menu,
+  );
 }
 
 export function focusMenuEdge(

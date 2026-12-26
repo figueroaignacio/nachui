@@ -28,7 +28,7 @@ import { ScrollArea } from '@/components/scroll-area';
 
 La raíz envuelve tu contenido en un viewport que hace scroll nativo con la barra del navegador oculta, y dibuja su propio pulgar encima. Rueda, touch, teclado y arrastre siguen funcionando porque el viewport es un elemento normal con overflow. El pulgar se arrastra con el puntero y la pista salta al hacer click. El viewport recibe foco con `Tab`, así que las flechas lo desplazan aunque adentro no haya nada enfocable. Si le pasás `label` se vuelve una `region` con nombre.
 
-El borde que todavía tiene contenido se desvanece, y el fade se va cuando llegás a ese extremo, así que una lista se lee como scrolleable aunque la barra esté oculta. Sigue la dirección de escritura y no se aplica con `orientation="both"`. Apagalo con `fade={false}`.
+Los bordes que todavía tienen contenido muestran un rollo, así que una lista se lee como scrolleable aunque la barra esté oculta.
 
 Scroll vertical. Con `type="hover"` (el valor por defecto) la barra aparece mientras el puntero está sobre el área o el contenido se desplaza.
 
@@ -40,6 +40,14 @@ ScrollArea
 ```
 
 La raíz renderiza una `Bar` por cada dirección de `orientation`. Agregá una `Bar` propia con `forceMount` cuando necesites una que nunca se oculte.
+
+## Forma
+
+Una hoja que se enrolla en las dos puntas. Cuanto más contenido queda oculto de un lado, más grueso es el rollo, y se va cuando llegás a ese extremo. Con `orientation="horizontal"` los rollos van a los costados, y con `"both"` quedan arriba y abajo.
+
+Los rollos sobresalen 7px de la caja y usan el color `card`, así que dejá ese espacio alrededor y dale al área una superficie `bg-card`.
+
+Para el aspecto anterior, pasá `variant="plain"`.
 
 ## Ejemplos
 
@@ -55,19 +63,26 @@ La raíz renderiza una `Bar` por cada dirección de `orientation`. Agregá una `
 
 <ComponentPreview component="scroll-area" demo="both" />
 
+### Plain
+
+Los bordes que todavía tienen contenido se desvanecen en vez de enrollarse, y nada sobresale de la caja. El fade sigue la dirección de escritura y no se aplica con `orientation="both"`. Apagalo con `fade={false}`.
+
+<ComponentPreview component="scroll-area" demo="plain" />
+
 ## Referencia de API
 
 ### ScrollArea
 
 | Prop                | Tipo                                              | Por defecto  | Descripción                                                  |
 | ------------------- | ------------------------------------------------- | ------------ | ------------------------------------------------------------ |
+| `variant`           | `'roll' \| 'plain'`                               | `'roll'`     | Forma del componente                                         |
 | `orientation`       | `"vertical"` \| `"horizontal"` \| `"both"`        | `"vertical"` | Qué direcciones hacen scroll                                 |
 | `type`              | `"auto"` \| `"always"` \| `"hover"` \| `"scroll"` | `"hover"`    | Cuándo se ve la barra. Todas requieren overflow              |
 | `scrollHideDelay`   | `number`                                          | `600`        | Milisegundos antes de ocultar la barra tras el scroll        |
 | `viewportRef`       | `React.Ref<HTMLDivElement>`                       | -            | Ref al elemento que hace scroll, para `scrollTo` y similares |
 | `viewportClassName` | `string`                                          | -            | Clases para el viewport                                      |
 | `label`             | `string`                                          | -            | Le da nombre al viewport y `role="region"`                   |
-| `fade`              | `boolean`                                         | `true`       | Desvanece los bordes que tienen más contenido                |
+| `fade`              | `boolean`                                         | `true`       | Desvanece los bordes que tienen más contenido, en `plain`    |
 | `className`         | `string`                                          | -            | Clases para la raíz. Dale una altura o un ancho              |
 
 ### ScrollArea.Bar

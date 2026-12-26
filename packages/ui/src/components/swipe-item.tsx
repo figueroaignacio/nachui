@@ -9,6 +9,7 @@ import { resolveDirection, useDirection, type Direction } from '../lib/direction
 import { useSwipe, type SwipeSign } from '../lib/gesture';
 
 type SwipeItemSide = 'start' | 'end';
+type SwipeItemVariant = 'peel' | 'plain';
 
 interface SwipeItemActionRecord {
   run: React.RefObject<() => void>;
@@ -16,6 +17,7 @@ interface SwipeItemActionRecord {
 
 interface SwipeItemContextValue {
   side: SwipeItemSide | null;
+  variant: SwipeItemVariant;
   progress: number;
   register: (side: SwipeItemSide, action: SwipeItemActionRecord) => () => void;
   swipe: ReturnType<typeof useSwipe>;
@@ -39,11 +41,13 @@ const SETTLE_FALLBACK_MS = 400;
 
 interface SwipeItemProps extends React.ComponentProps<'div'> {
   disabled?: boolean;
+  variant?: SwipeItemVariant;
   dir?: Direction;
 }
 
 function SwipeItemRoot({
   disabled,
+  variant = 'peel',
   dir: dirProp,
   className,
   children,
@@ -119,11 +123,12 @@ function SwipeItemRoot({
   const progress = width > 0 ? Math.abs(offset) / (width * SHARE) : 0;
 
   return (
-    <SwipeItemContext value={{ side, progress, register, swipe, onTransitionEnd }}>
+    <SwipeItemContext value={{ side, variant, progress, register, swipe, onTransitionEnd }}>
       <div
         ref={rootRef}
         dir={dirProp}
         data-slot="swipe-item"
+        data-variant={variant}
         data-state={swipe.swiping ? 'swiping' : side ? 'settling' : 'idle'}
         data-disabled={disabled ? '' : undefined}
         className={cn('relative isolate overflow-hidden', className)}
@@ -210,6 +215,44 @@ function SwipeItemAction({
   );
 }
 
+const CURL_MAX = 34;
+const CURL_RATIO = 0.42;
+
+function curlStyle(offset: number): React.CSSProperties {
+  const peeled = Math.abs(offset);
+  const edge = Math.max(0, peeled - 1);
+  return {
+    width: Math.min(CURL_MAX, peeled * CURL_RATIO),
+    transform: `translateX(${offset > 0 ? edge : -edge}px)`,
+    ...(offset > 0 ? { left: 0 } : { right: 0 }),
+  };
+}
+
+const CURL_TRANSITION =
+  'ease-snappy transition-[transform,width] duration-360 motion-reduce:transition-none';
+
+function SwipeItemCurl({ offset, swiping }: { offset: number; swiping: boolean }) {
+  const [towards, setTowards] = React.useState<1 | -1>(-1);
+  const next = offset === 0 ? towards : offset > 0 ? 1 : -1;
+  if (next !== towards) setTowards(next);
+
+  return (
+    <span
+      aria-hidden="true"
+      data-slot="swipe-item-curl"
+      data-peeled={offset !== 0 ? '' : undefined}
+      style={curlStyle(offset === 0 ? next * 0.001 : offset)}
+      className={cn(
+        'pointer-events-none absolute inset-y-0 [--curl-dark:color-mix(in_oklab,var(--foreground)_28%,var(--card))] [--curl-dim:color-mix(in_oklab,var(--foreground)_12%,var(--card))]',
+        next > 0
+          ? 'bg-[linear-gradient(270deg,var(--curl-dark),var(--card)_45%,var(--curl-dim))] shadow-[-4px_0_8px_rgb(0_0_0/0.25)]'
+          : 'bg-[linear-gradient(90deg,var(--curl-dark),var(--card)_45%,var(--curl-dim))] shadow-[4px_0_8px_rgb(0_0_0/0.25)]',
+        !swiping && CURL_TRANSITION,
+      )}
+    />
+  );
+}
+
 type SwipeItemContentProps = React.ComponentProps<'div'>;
 
 function SwipeItemContent({
@@ -223,19 +266,24 @@ function SwipeItemContent({
   onTransitionEnd,
   ...props
 }: SwipeItemContentProps) {
-  const { swipe, onTransitionEnd: settle } = useSwipeItem('SwipeItem.Content');
+  const { swipe, variant, onTransitionEnd: settle } = useSwipeItem('SwipeItem.Content');
   const { handlers, offset, swiping } = swipe;
+  const peel = variant === 'peel';
+  const place: React.CSSProperties = peel
+    ? { clipPath: `inset(0px ${Math.max(0, -offset)}px 0px ${Math.max(0, offset)}px)` }
+    : { transform: offset ? `translateX(${offset}px)` : undefined };
 
-  return (
+  const content = (
     <div
       data-slot="swipe-item-content"
       className={cn(
         'bg-card relative touch-pan-y',
-        !swiping && 'ease-snappy transition-transform duration-360 motion-reduce:transition-none',
-        offset !== 0 && 'shadow-md',
+        !swiping && 'ease-snappy duration-360 motion-reduce:transition-none',
+        !swiping && (peel ? 'transition-[clip-path]' : 'transition-transform'),
+        !peel && offset !== 0 && 'shadow-md',
         className,
       )}
-      style={{ ...style, transform: offset ? `translateX(${offset}px)` : undefined }}
+      style={{ ...style, ...place }}
       onPointerDown={(event) => {
         onPointerDown?.(event);
         handlers.onPointerDown(event);
@@ -263,6 +311,15 @@ function SwipeItemContent({
       {...props}
     />
   );
+
+  if (!peel) return content;
+
+  return (
+    <>
+      {content}
+      <SwipeItemCurl offset={offset} swiping={swiping} />
+    </>
+  );
 }
 
 SwipeItemRoot.displayName = 'SwipeItem';
@@ -273,4 +330,10 @@ const SwipeItem = Object.assign(SwipeItemRoot, {
 });
 
 export { SwipeItem, swipeItemActionVariants };
-export type { SwipeItemActionProps, SwipeItemContentProps, SwipeItemProps, SwipeItemSide };
+export type {
+  SwipeItemActionProps,
+  SwipeItemContentProps,
+  SwipeItemProps,
+  SwipeItemSide,
+  SwipeItemVariant,
+};

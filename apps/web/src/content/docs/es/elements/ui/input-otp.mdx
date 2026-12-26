@@ -53,6 +53,14 @@ Sin children renderiza `length` casillas en un solo grupo. Pasá grupos y separa
 
 Debajo de las casillas hay un único `<input>` real que guarda el código entero. Las casillas solo lo dibujan. Por eso el código de un SMS aparece como sugerencia del teclado en iOS y Android, pegar un código completo llena todas las casillas, y los gestores de contraseñas y lectores de pantalla lo tratan como cualquier campo de texto.
 
+## Forma
+
+Las casillas son las ruedas de un candado. Cada una gira hasta el carácter que escribís y deja ver el anterior y el siguiente. Las dos marcas de los costados se ponen verdes cuando el código está completo y rojas cuando no es válido.
+
+Las ruedas llevan los caracteres que acepta `pattern`, así que un código alfanumérico también gira entre letras.
+
+Para cajas separadas, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Alfanumérico
@@ -62,6 +70,12 @@ Con `pattern="alphanumeric"` también acepta letras y el teclado del celular pas
 <ComponentPreview component="input-otp" demo="alphanumeric" />
 
 `pattern` también acepta una `RegExp`, que se prueba contra cada carácter: `/^[A-F0-9]$/` acepta solo códigos hexadecimales.
+
+### Plain
+
+Una caja por carácter.
+
+<ComponentPreview component="input-otp" demo="plain" />
 
 ## Teclado
 
@@ -80,7 +94,7 @@ Hacer clic en una casilla mueve el cursor ahí, y lo que escribas reemplaza ese 
 - Nombralo como cualquier input: un `<label htmlFor>` que apunte al `id`, `aria-label` o `aria-labelledby`. Todo eso va al input real.
 - Las casillas están ocultas para las tecnologías de asistencia, así que los lectores de pantalla anuncian un solo campo de texto con su valor.
 - El input tiene `autocomplete="one-time-code"` e `inputmode="numeric"` para dígitos.
-- `aria-invalid` pone en rojo el borde de las casillas. Apuntá `aria-describedby` al mensaje de error.
+- `aria-invalid` pone en rojo el borde del candado, o el de cada casilla en `plain`. Apuntá `aria-describedby` al mensaje de error.
 
 ## Referencia de API
 
@@ -90,6 +104,7 @@ Hacer clic en una casilla mueve el cursor ahí, y lo que escribas reemplaza ese 
 
 | Prop             | Tipo                                   | Por defecto | Descripción                                        |
 | ---------------- | -------------------------------------- | ----------- | -------------------------------------------------- |
+| `variant`        | `'lock' \| 'plain'`                    | `'lock'`    | Forma del componente                               |
 | `length`         | `number`                               | `6`         | Cantidad de caracteres del código                  |
 | `value`          | `string`                               | -           | Valor controlado                                   |
 | `defaultValue`   | `string`                               | `''`        | Valor inicial sin controlar                        |

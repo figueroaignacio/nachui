@@ -31,7 +31,7 @@ import { Tabs } from '@/components/tabs';
 </Tabs>
 ```
 
-When the triggers do not fit, the edge with more tabs fades out until you reach it.
+In the other variants, when the triggers do not fit, the edge with more tabs fades out until you reach it.
 
 ## Composition
 
@@ -42,42 +42,84 @@ Tabs
 └── Tabs.Content
 ```
 
+## Folders
+
+Tabs are folders by default: the open one joins its sheet. `Tabs.Content` is the sheet, so put your content straight in it, without a Card.
+
+`orientation` decides where the folders go and what happens when they do not fit:
+
+- `vertical`, the default: at the side, for many sections or long names. When the component is narrower than 576px, each folder takes the full width and opens in place, like a drawer.
+- `horizontal`: a row on top, at any width. The folders that do not fit pile up at the edges, and the open one never leaves the view. Swipe the row, or press the edge of a pile, to bring them back.
+
+Three CSS variables change its look from `className`:
+
+| Variable         | Default                                       | What it paints                |
+| ---------------- | --------------------------------------------- | ----------------------------- |
+| `--folder-sheet` | `--card`                                      | The open folder and its sheet |
+| `--folder-rest`  | `--secondary`, `--surface-muted` in dark mode | The closed folders            |
+| `--folder-edge`  | 13% of `--foreground` over `--folder-rest`    | The line around every folder  |
+
+To change the width of the side tabs, pass `className="@xl/tabs:w-64"` to `Tabs.List`.
+
 ## Examples
 
-### Vertical
+### Horizontal
+
+<ComponentPreview component="tabs" demo="horizontal" />
+
+### Many folders
+
+<ComponentPreview component="tabs" demo="many" />
+
+### In a card
+
+Give the sheet the tone of the page, so it does not read as a card inside a card.
+
+<ComponentPreview component="tabs" demo="in-card" />
+
+### Segmented
+
+`variant="segmented"` is a compact switch for two to four short names.
+
+<ComponentPreview component="tabs" demo="segmented" />
+
+### Segmented vertical
 
 <ComponentPreview component="tabs" demo="vertical" />
 
 ## API reference
 
+Set `variant` on `Tabs`. In folders, `Tabs.List` and `Tabs.Trigger` follow the root and their own `variant` has no effect.
+
 ### Tabs
 
-| Prop            | Type                                               | Default     | Description               |
-| --------------- | -------------------------------------------------- | ----------- | ------------------------- |
-| `defaultValue`  | `string`                                           | -           | Default active tab        |
-| `value`         | `string`                                           | -           | Controlled active tab     |
-| `onValueChange` | `(value: string) => void`                          | -           | Callback when tab changes |
-| `variant`       | `'default' \| 'outline' \| 'underline' \| 'ghost'` | `'default'` | Visual style              |
-| `size`          | `'default' \| 'sm' \| 'lg'`                        | `'default'` | Tab size                  |
-| `className`     | `string`                                           | -           | Additional CSS classes    |
+| Prop            | Type                                                             | Default                                             | Description                                              |
+| --------------- | ---------------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------- |
+| `defaultValue`  | `string`                                                         | -                                                   | Default active tab                                       |
+| `value`         | `string`                                                         | -                                                   | Controlled active tab                                    |
+| `onValueChange` | `(value: string) => void`                                        | -                                                   | Callback when tab changes                                |
+| `variant`       | `'folder' \| 'segmented' \| 'outline' \| 'underline' \| 'ghost'` | `'folder'`                                          | Visual style                                             |
+| `size`          | `'default' \| 'sm' \| 'lg'`                                      | `'default'`                                         | Tab size                                                 |
+| `orientation`   | `'horizontal' \| 'vertical'`                                     | `'vertical'` in folders, `'horizontal'` in the rest | Where folders go, and which arrow keys move between tabs |
+| `className`     | `string`                                                         | -                                                   | Additional CSS classes                                   |
 
 ### Tabs.List
 
-| Prop          | Type                                               | Default        | Description                                                        |
-| ------------- | -------------------------------------------------- | -------------- | ------------------------------------------------------------------ |
-| `variant`     | `'default' \| 'outline' \| 'underline' \| 'ghost'` | Inherits       | Override variant                                                   |
-| `size`        | `'default' \| 'sm' \| 'lg'`                        | Inherits       | Override size                                                      |
-| `orientation` | `'horizontal' \| 'vertical'`                       | `'horizontal'` | Which arrow keys move between tabs: left and right, or up and down |
-| `className`   | `string`                                           | -              | Additional CSS classes                                             |
+| Prop          | Type                                                 | Default  | Description                                                        |
+| ------------- | ---------------------------------------------------- | -------- | ------------------------------------------------------------------ |
+| `variant`     | `'segmented' \| 'outline' \| 'underline' \| 'ghost'` | Inherits | Override variant                                                   |
+| `size`        | `'default' \| 'sm' \| 'lg'`                          | Inherits | Override size                                                      |
+| `orientation` | `'horizontal' \| 'vertical'`                         | Inherits | Which arrow keys move between tabs: left and right, or up and down |
+| `className`   | `string`                                             | -        | Additional CSS classes                                             |
 
 ### Tabs.Trigger
 
-| Prop        | Type                                               | Default  | Description            |
-| ----------- | -------------------------------------------------- | -------- | ---------------------- |
-| `value`     | `string`                                           | -        | Unique tab identifier  |
-| `variant`   | `'default' \| 'outline' \| 'underline' \| 'ghost'` | Inherits | Override variant       |
-| `size`      | `'default' \| 'sm' \| 'lg'`                        | Inherits | Override size          |
-| `className` | `string`                                           | -        | Additional CSS classes |
+| Prop        | Type                                                 | Default  | Description            |
+| ----------- | ---------------------------------------------------- | -------- | ---------------------- |
+| `value`     | `string`                                             | -        | Unique tab identifier  |
+| `variant`   | `'segmented' \| 'outline' \| 'underline' \| 'ghost'` | Inherits | Override variant       |
+| `size`      | `'default' \| 'sm' \| 'lg'`                          | Inherits | Override size          |
+| `className` | `string`                                             | -        | Additional CSS classes |
 
 ### Tabs.Content
 

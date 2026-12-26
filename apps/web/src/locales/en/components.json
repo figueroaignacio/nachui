@@ -27,10 +27,12 @@
     "region": "Table, scrollable"
   },
   "codeblockWrapper": {
-    "expand": "Show all code",
+    "expand": "{count, plural, one {Show # line} other {Show all # lines}}",
     "collapse": "Show less",
     "region": "Code block, scrollable",
+    "regionOf": "{title}, scrollable code",
     "copy": "Copy code",
+    "copyShort": "Copy",
     "copied": "Copied",
     "copyCommand": "Copy command",
     "copyHint": "Copy to clipboard",

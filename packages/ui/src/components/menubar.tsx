@@ -1,6 +1,12 @@
 'use client';
 
-import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 'motion/react';
+import {
+  AnimatePresence,
+  type HTMLMotionProps,
+  motion,
+  useReducedMotion,
+  type Variants,
+} from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
 import { getNavigationIndex, useTypeahead } from '../lib/collection';
@@ -92,6 +98,9 @@ function ChevronRightIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
 type MenubarItemRole = 'menuitem' | 'menuitemcheckbox' | 'menuitemradio';
 
 interface MenubarContextValue {
+  variant: MenubarVariant;
+  setSeam: React.Dispatch<React.SetStateAction<MenubarSeam | null>>;
+  panelHeightRef: React.RefObject<number>;
   value: string;
   dir: Direction;
   tabStop: string;
@@ -134,7 +143,10 @@ interface MenubarRadioGroupContextValue {
   setValue: (value: string) => void;
 }
 
+type MenubarVariant = 'blind' | 'plain';
+
 interface MenubarProps extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'dir'> {
+  variant?: MenubarVariant;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -212,10 +224,125 @@ interface MenubarSurfaceProps extends MenubarPanelProps {
   contentRef: React.RefObject<HTMLDivElement | null>;
   focusEdgeRef: React.RefObject<MenuEdge>;
   outsideRef?: React.RefObject<HTMLElement | null>;
+  blind?: PanelBox;
   onOutside?: () => void;
   onEscape: () => void;
   onTab: () => void;
   onHorizontal: (key: string, forward: boolean) => void;
+}
+
+const BLEED = 48;
+const PANEL_MIN = 192;
+const PANEL_MAX = 320;
+
+const ease = [0.2, 0.9, 0.3, 1] as const;
+
+const rolled = (side: FloatingSide, hidden: string) =>
+  side === 'top'
+    ? `inset(${hidden} -${BLEED}px -${BLEED}px -${BLEED}px)`
+    : `inset(-${BLEED}px -${BLEED}px ${hidden} -${BLEED}px)`;
+
+const blindVariants = (side: FloatingSide): Variants => ({
+  visible: { clipPath: rolled(side, `-${BLEED}px`) },
+  exit: (moving: boolean) =>
+    moving
+      ? { opacity: 0, transition: { duration: 0 } }
+      : { clipPath: rolled(side, '100%'), transition: { duration: 0.16, ease } },
+});
+
+const unfold: Variants = {
+  hidden: { height: 0 },
+  visible: { height: 'auto', transition: { duration: 0.2, ease } },
+  exit: { height: 0, transition: { duration: 0.14, ease } },
+};
+
+interface MenubarSeam {
+  side: 'top' | 'bottom';
+  left: boolean;
+  right: boolean;
+}
+
+const SEAM_CORNERS = {
+  top: { left: '[border-top-left-radius:0]', right: '[border-top-right-radius:0]' },
+  bottom: { left: '[border-bottom-left-radius:0]', right: '[border-bottom-right-radius:0]' },
+};
+
+const seamCorners = (
+  edge: 'top' | 'bottom',
+  { left, right }: Pick<MenubarSeam, 'left' | 'right'>,
+) => cn(left && SEAM_CORNERS[edge].left, right && SEAM_CORNERS[edge].right);
+
+const EDGE_SNAP = 12;
+
+interface PanelBox {
+  shift: number;
+  gap: number;
+  width: number;
+  offset: number;
+  barWidth: number;
+}
+
+function usePanelBox(
+  open: boolean,
+  triggerRef: React.RefObject<HTMLElement | null>,
+  align: FloatingAlign,
+) {
+  const [box, setBox] = React.useState<PanelBox>({
+    shift: 0,
+    gap: 0,
+    width: PANEL_MIN,
+    offset: 0,
+    barWidth: 0,
+  });
+
+  React.useLayoutEffect(() => {
+    const trigger = triggerRef.current;
+    const bar = trigger?.closest<HTMLElement>('[data-slot="menubar"]');
+    if (!open || !bar || !trigger) return;
+
+    const measure = () => {
+      const barRect = bar.getBoundingClientRect();
+      const rect = trigger.getBoundingClientRect();
+      const barWidth = Math.round(barRect.width);
+      const width = Math.max(PANEL_MIN, Math.min(barWidth, PANEL_MAX));
+      const start = rect.left - barRect.left;
+      const wanted =
+        align === 'start'
+          ? start
+          : align === 'end'
+            ? start + rect.width - width
+            : start + (rect.width - width) / 2;
+      const last = barWidth - width;
+      const offset =
+        last < 0
+          ? getComputedStyle(bar).direction === 'rtl'
+            ? last
+            : 0
+          : wanted < EDGE_SNAP
+            ? 0
+            : wanted > last - EDGE_SNAP
+              ? last
+              : Math.round(wanted);
+      const shift = Math.round(barRect.left + offset) - Math.round(rect.left);
+      const gap = Math.round(barRect.bottom - rect.bottom);
+      setBox((current) =>
+        current.shift === shift &&
+        current.gap === gap &&
+        current.width === width &&
+        current.offset === offset &&
+        current.barWidth === barWidth
+          ? current
+          : { shift, gap, width, offset, barWidth },
+      );
+    };
+
+    measure();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
+    observer?.observe(bar);
+    return () => observer?.disconnect();
+  }, [open, triggerRef, align]);
+
+  return box;
 }
 
 const MenubarContext = React.createContext<MenubarContextValue | null>(null);
@@ -253,6 +380,7 @@ function getTriggers(root: HTMLElement | null): HTMLButtonElement[] {
 }
 
 const MenubarRoot = ({
+  variant = 'blind',
   value: valueProp,
   defaultValue = '',
   onValueChange,
@@ -271,6 +399,8 @@ const MenubarRoot = ({
   const explicitDir = useDirection(dirProp);
   const rootRef = React.useRef<HTMLDivElement | null>(null);
   const focusEdgeRef = React.useRef<MenuEdge>('first');
+  const panelHeightRef = React.useRef(0);
+  const [seam, setSeam] = React.useState<MenubarSeam | null>(null);
   const [tabStop, setTabStop] = React.useState('');
   const [dir, setDir] = React.useState<Direction>(explicitDir ?? 'ltr');
 
@@ -283,6 +413,10 @@ const MenubarRoot = ({
     if (triggers.some((trigger) => trigger.dataset.value === tabStop)) return;
     setTabStop(triggers[0]?.dataset.value ?? '');
   }, [children, tabStop]);
+
+  React.useLayoutEffect(() => {
+    if (value === '') panelHeightRef.current = 0;
+  }, [value]);
 
   const setRootRef = useComposedRef<HTMLDivElement>(rootRef, ref);
 
@@ -332,6 +466,9 @@ const MenubarRoot = ({
 
   const contextValue = React.useMemo(
     () => ({
+      variant,
+      setSeam,
+      panelHeightRef,
       value,
       dir,
       tabStop,
@@ -342,8 +479,10 @@ const MenubarRoot = ({
       focusEdgeRef,
       rootRef,
     }),
-    [value, dir, tabStop, openMenu, closeMenu, moveMenu],
+    [variant, value, dir, tabStop, openMenu, closeMenu, moveMenu],
   );
+
+  const joined = variant === 'blind' && value !== '' ? seam : null;
 
   return (
     <MenubarContext value={contextValue}>
@@ -352,7 +491,14 @@ const MenubarRoot = ({
         role="menubar"
         dir={dirProp}
         data-slot="menubar"
-        className={cn('bg-card flex items-center gap-1 rounded-md p-1 shadow-sm', className)}
+        data-variant={variant}
+        data-side={joined ? joined.side : undefined}
+        className={cn(
+          'group/menubar bg-card flex items-center gap-1 p-1 shadow-sm',
+          variant === 'blind' ? 'rounded-lg' : 'rounded-md',
+          joined && seamCorners(joined.side === 'bottom' ? 'bottom' : 'top', joined),
+          className,
+        )}
         {...props}
       >
         {children}
@@ -466,7 +612,10 @@ const MenubarTrigger = ({
       data-disabled={disabled || undefined}
       className={cn(
         'text-foreground flex items-center rounded-sm px-3 py-1.5 text-sm font-medium outline-none select-none',
-        'hover:bg-hover data-[state=open]:bg-hover transition-colors duration-150',
+        'hover:bg-hover transition-colors duration-150',
+        root.variant === 'blind'
+          ? 'data-[state=open]:after:bg-foreground relative after:absolute after:inset-x-3 after:-bottom-1 after:h-0.5 after:rounded-full group-data-[side=top]/menubar:after:-top-1 group-data-[side=top]/menubar:after:bottom-auto'
+          : 'data-[state=open]:bg-hover',
         'ring-offset-background focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2',
         'disabled:pointer-events-none disabled:opacity-50',
         className,
@@ -491,60 +640,31 @@ const MenubarLevel = ({ children }: { children: React.ReactNode }) => {
   return <MenubarLevelContext value={contextValue}>{children}</MenubarLevelContext>;
 };
 
-const MenubarSurface = ({
-  children,
-  className,
-  open,
-  id,
-  labelledBy,
-  slot,
-  dir,
-  side,
-  align,
-  sideOffset,
-  alignOffset,
-  anchorRef,
+interface SurfaceKeys {
+  contentRef: React.RefObject<HTMLDivElement | null>;
+  dir: Direction;
+  onKeyDownCapture?: React.KeyboardEventHandler<HTMLDivElement>;
+  onEscape: () => void;
+  onTab: () => void;
+  onHorizontal: (key: string, forward: boolean) => void;
+}
+
+function useSurfaceKeys({
   contentRef,
-  focusEdgeRef,
-  outsideRef,
-  onOutside,
+  dir,
+  onKeyDownCapture,
   onEscape,
   onTab,
   onHorizontal,
-  style,
-  onKeyDownCapture,
-  ref,
-  ...props
-}: MenubarSurfaceProps) => {
-  const setContent = useComposedRef<HTMLDivElement>(contentRef, ref);
-  const layer = useLayer(open, false, contentRef);
+}: SurfaceKeys) {
   const typeahead = useTypeahead();
-  const shouldReduceMotion = useReducedMotion();
-  const { style: floatingStyle, side: resolvedSide } = useFloating({
-    open,
-    anchorRef,
-    floatingRef: contentRef,
-    side,
-    align,
-    sideOffset,
-    alignOffset,
-  });
 
-  useClickOutside(contentRef, outsideRef, onOutside, open, layer.isInsideUpperLayer);
-
-  React.useEffect(() => {
-    if (!open) return;
-    const frame = requestAnimationFrame(() => {
-      focusMenuEdge(contentRef.current, focusEdgeRef.current);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [open, contentRef, focusEdgeRef]);
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+  return (e: React.KeyboardEvent<HTMLDivElement>) => {
     onKeyDownCapture?.(e);
     if (e.defaultPrevented) return;
     const container = contentRef.current;
-    if (!container || !container.contains(e.target as Node)) return;
+    if (!container || !(e.target instanceof Element)) return;
+    if (e.target.closest('[role="menu"]') !== container) return;
 
     if (e.key === 'Escape') {
       e.preventDefault();
@@ -573,11 +693,103 @@ const MenubarSurface = ({
 
     moveMenuFocus(e, container, typeahead);
   };
+}
+
+function useFocusEdge(
+  open: boolean,
+  contentRef: React.RefObject<HTMLDivElement | null>,
+  focusEdgeRef: React.RefObject<MenuEdge>,
+) {
+  React.useEffect(() => {
+    if (!open) return;
+    const frame = requestAnimationFrame(() => {
+      focusMenuEdge(contentRef.current, focusEdgeRef.current);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open, contentRef, focusEdgeRef]);
+}
+
+const MenubarSurface = ({
+  children,
+  className,
+  open,
+  id,
+  labelledBy,
+  slot,
+  dir,
+  side,
+  align,
+  sideOffset,
+  alignOffset,
+  anchorRef,
+  contentRef,
+  focusEdgeRef,
+  outsideRef,
+  blind,
+  onOutside,
+  onEscape,
+  onTab,
+  onHorizontal,
+  style,
+  onKeyDownCapture,
+  ref,
+  ...props
+}: MenubarSurfaceProps) => {
+  const setContent = useComposedRef<HTMLDivElement>(contentRef, ref);
+  const layer = useLayer(open, false, contentRef);
+  const { value, setSeam, panelHeightRef } = useMenubarContext();
+  const shouldReduceMotion = useReducedMotion();
+  const { style: floatingStyle, side: resolvedSide } = useFloating({
+    open,
+    anchorRef,
+    floatingRef: contentRef,
+    side,
+    align,
+    sideOffset,
+    alignOffset,
+    padding: blind ? 0 : undefined,
+    enough: blind ? 240 : undefined,
+  });
+  const joinedSide = resolvedSide === 'top' ? 'top' : 'bottom';
+  const isBlind = blind !== undefined;
+  const coversLeft = blind ? blind.offset <= 0 : false;
+  const coversRight = blind ? blind.offset + blind.width >= blind.barWidth : false;
+
+  React.useLayoutEffect(() => {
+    if (open && isBlind) setSeam({ side: joinedSide, left: coversLeft, right: coversRight });
+  }, [open, isBlind, setSeam, joinedSide, coversLeft, coversRight]);
+
+  React.useLayoutEffect(() => {
+    const panel = contentRef.current;
+    if (!open || !isBlind || !panel) return;
+    const height = panel.offsetHeight;
+    const hidden = height - panelHeightRef.current;
+    panelHeightRef.current = height;
+    if (shouldReduceMotion || hidden <= 0 || typeof panel.animate !== 'function') return;
+    const animation = panel.animate(
+      { clipPath: [rolled(joinedSide, `${hidden}px`), rolled(joinedSide, `-${BLEED}px`)] },
+      { duration: 240, easing: `cubic-bezier(${ease.join()})` },
+    );
+    return () => animation.cancel();
+  }, [open, isBlind, joinedSide, contentRef, panelHeightRef, shouldReduceMotion]);
+
+  useClickOutside(contentRef, outsideRef, onOutside, open, layer.isInsideUpperLayer);
+
+  useFocusEdge(open, contentRef, focusEdgeRef);
+
+  const handleKeyDown = useSurfaceKeys({
+    contentRef,
+    dir,
+    onKeyDownCapture,
+    onEscape,
+    onTab,
+    onHorizontal,
+  });
 
   return (
     <MenubarSurfaceContext value={open}>
       <FloatingPortal>
-        <AnimatePresence>
+        <AnimatePresence custom={value !== ''}>
           {open && (
             <motion.div
               ref={setContent}
@@ -590,17 +802,36 @@ const MenubarSurface = ({
               data-state="open"
               data-side={resolvedSide}
               onKeyDownCapture={handleKeyDown}
-              variants={shouldReduceMotion ? reveal : floatingVariants[resolvedSide]}
-              initial="hidden"
+              custom={value !== ''}
+              variants={
+                shouldReduceMotion
+                  ? reveal
+                  : blind
+                    ? blindVariants(joinedSide)
+                    : floatingVariants[resolvedSide]
+              }
+              initial={blind ? 'visible' : 'hidden'}
               animate="visible"
               exit="exit"
               style={{
                 ...style,
                 ...floatingStyle,
                 ...(open ? null : { visibility: undefined }),
-                ...MENU_STYLE,
+                ...(blind ? { '--panel-width': `${blind.width}px` } : MENU_STYLE),
               }}
-              className={cn(MENU_CONTENT, menuOrigin[resolvedSide][align], className)}
+              className={cn(
+                MENU_CONTENT,
+                blind
+                  ? [
+                      'w-(--panel-width) min-w-0 rounded-lg',
+                      seamCorners(joinedSide === 'bottom' ? 'top' : 'bottom', {
+                        left: blind.offset >= 0,
+                        right: blind.offset + blind.width <= blind.barWidth,
+                      }),
+                    ]
+                  : menuOrigin[resolvedSide][align],
+                className,
+              )}
               {...props}
             >
               <MenubarLevel>
@@ -621,6 +852,9 @@ const MenubarContent = ({ align = 'start', sideOffset = 6, ...props }: MenubarCo
   const physicalAlign: FloatingAlign =
     align === 'center' ? 'center' : (align === 'start') === !rtl ? 'start' : 'end';
 
+  const blind = root.variant === 'blind';
+  const box = usePanelBox(blind && menu.open, menu.triggerRef, physicalAlign);
+
   const { closeMenu } = root;
   const dismiss = React.useCallback(() => closeMenu({ restoreFocus: false }), [closeMenu]);
 
@@ -632,9 +866,10 @@ const MenubarContent = ({ align = 'start', sideOffset = 6, ...props }: MenubarCo
       slot="menubar-content"
       dir={root.dir}
       side="bottom"
-      align={physicalAlign}
-      sideOffset={sideOffset}
-      alignOffset={0}
+      align={blind ? 'start' : physicalAlign}
+      sideOffset={blind ? box.gap : sideOffset}
+      alignOffset={blind ? box.shift : 0}
+      blind={blind ? box : undefined}
       anchorRef={menu.triggerRef}
       contentRef={menu.contentRef}
       focusEdgeRef={root.focusEdgeRef}
@@ -677,7 +912,7 @@ const MenubarItemBase = ({
   closeOnSelect = role === 'menuitem',
   ...props
 }: MenubarItemBaseProps) => {
-  const { closeMenu } = useMenubarContext();
+  const { variant: barVariant, closeMenu } = useMenubarContext();
   const level = React.use(MenubarLevelContext);
   const checkable = role !== 'menuitem';
 
@@ -691,7 +926,7 @@ const MenubarItemBase = ({
 
   const handlers = menuItemHandlers(
     { onKeyDown, onPointerMove, onPointerLeave },
-    { disabled, onHover: () => level?.setActiveSub(null) },
+    { disabled, onHover: () => barVariant === 'plain' && level?.setActiveSub(null) },
   );
 
   return (
@@ -870,14 +1105,16 @@ const MenubarSubTrigger = ({
   ...props
 }: MenubarSubTriggerProps) => {
   const root = useMenubarContext();
-  const { open, openSub, triggerRef, triggerId, contentId } = useMenubarSubContext();
+  const { open, openSub, closeSub, triggerRef, triggerId, contentId } = useMenubarSubContext();
+  const blind = root.variant === 'blind';
   const setTrigger = useComposedRef<HTMLDivElement>(triggerRef, ref);
   const forwardKey = root.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
 
   const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (disabled) return;
     event.stopPropagation();
-    openSub(event.detail === 0 ? 'first' : 'none');
+    if (blind && open && event.detail !== 0) closeSub();
+    else openSub(event.detail === 0 ? 'first' : 'none');
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
@@ -889,7 +1126,7 @@ const MenubarSubTrigger = ({
 
   const handlers = menuItemHandlers(
     { onKeyDown: chain(onKeyDown, handleKeyDown), onPointerMove, onPointerLeave },
-    { disabled, onHover: () => !open && openSub('none') },
+    { disabled, onHover: () => !blind && !open && openSub('none') },
   );
 
   return (
@@ -915,9 +1152,71 @@ const MenubarSubTrigger = ({
       {children}
       <ChevronRightIcon
         size={14}
-        className="text-muted-foreground ms-auto size-3.5 rtl:rotate-180"
+        className={cn(
+          'text-muted-foreground ms-auto size-3.5',
+          blind
+            ? 'rotate-90 transition-[rotate] duration-200 in-aria-expanded:-rotate-90 motion-reduce:transition-none'
+            : 'rtl:rotate-180',
+        )}
       />
     </div>
+  );
+};
+
+const MenubarFold = ({
+  children,
+  className,
+  onKeyDownCapture,
+  ref,
+  ...props
+}: MenubarPanelProps) => {
+  const root = useMenubarContext();
+  const menu = useMenubarMenuContext();
+  const sub = useMenubarSubContext();
+  const shouldReduceMotion = useReducedMotion();
+  const setContent = useComposedRef<HTMLDivElement>(sub.contentRef, ref);
+
+  const handleKeyDown = useSurfaceKeys({
+    contentRef: sub.contentRef,
+    dir: root.dir,
+    onKeyDownCapture,
+    onEscape: () => sub.closeSub(),
+    onTab: () => root.closeMenu(),
+    onHorizontal: (key, forward) => {
+      if (forward) root.moveMenu(menu.value, key, true);
+      else sub.closeSub();
+    },
+  });
+
+  useFocusEdge(sub.open, sub.contentRef, sub.focusEdgeRef);
+
+  return (
+    <MenubarSurfaceContext value={sub.open}>
+      <AnimatePresence initial={false}>
+        {sub.open && (
+          <motion.div
+            ref={setContent}
+            id={sub.contentId}
+            role="menu"
+            tabIndex={-1}
+            aria-labelledby={sub.triggerId}
+            data-slot="menubar-sub-content"
+            data-state="open"
+            onKeyDownCapture={handleKeyDown}
+            variants={shouldReduceMotion ? reveal : unfold}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className={cn('overflow-hidden outline-none', className)}
+            {...props}
+          >
+            <MenubarLevel>
+              <div className="ms-3 flex flex-col gap-0.5 border-s ps-1">{children}</div>
+            </MenubarLevel>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </MenubarSurfaceContext>
   );
 };
 
@@ -925,6 +1224,8 @@ const MenubarSubContent = ({ sideOffset = 6, ...props }: MenubarSubContentProps)
   const root = useMenubarContext();
   const menu = useMenubarMenuContext();
   const sub = useMenubarSubContext();
+
+  if (root.variant === 'blind') return <MenubarFold {...props} />;
 
   return (
     <MenubarSurface
@@ -1015,4 +1316,5 @@ export type {
   MenubarSubProps,
   MenubarSubTriggerProps,
   MenubarTriggerProps,
+  MenubarVariant,
 };

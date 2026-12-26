@@ -80,10 +80,6 @@
     "searchPlaceholder": "Buscar componentes, docs e íconos",
     "tabs": [
       {
-        "title": "Componentes",
-        "href": "/components"
-      },
-      {
         "title": "Docs",
         "href": "/docs"
       }

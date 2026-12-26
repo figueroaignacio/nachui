@@ -12,12 +12,12 @@ const regions = [
 
 export function Horizontal() {
   return (
-    <ScrollArea orientation="horizontal" className="w-full max-w-lg">
-      <div className="flex gap-3 p-1 pb-3">
+    <ScrollArea orientation="horizontal" className="bg-card w-full max-w-lg rounded-lg shadow-sm">
+      <div className="flex gap-3 p-4">
         {regions.map((region) => (
           <div
             key={region.code}
-            className="bg-card flex w-36 shrink-0 flex-col gap-1 rounded-lg p-3 shadow-sm"
+            className="bg-surface-muted flex w-36 shrink-0 flex-col gap-1 rounded-md p-3"
           >
             <span className="text-sm font-medium">{region.city}</span>
             <span className="text-muted-foreground font-mono text-xs">{region.code}</span>

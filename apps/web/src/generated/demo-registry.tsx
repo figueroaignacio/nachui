@@ -5,6 +5,9 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     collapsed: () => import('@nachui/ui/demos/accordion/collapsed').then((m) => m.Collapsed),
     default: () => import('@nachui/ui/demos/accordion/default').then((m) => m.Default),
     multiple: () => import('@nachui/ui/demos/accordion/multiple').then((m) => m.Multiple),
+    plain: () => import('@nachui/ui/demos/accordion/plain').then((m) => m.Plain),
+    slot: () => import('@nachui/ui/demos/accordion/slot').then((m) => m.Slot),
+    split: () => import('@nachui/ui/demos/accordion/split').then((m) => m.Split),
   },
   actions: {
     branches: () => import('@nachui/ui/demos/actions/branches').then((m) => m.Branches),
@@ -14,6 +17,8 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   'alert-dialog': {
     async: () => import('@nachui/ui/demos/alert-dialog/async').then((m) => m.Async),
     default: () => import('@nachui/ui/demos/alert-dialog/default').then((m) => m.Default),
+    details: () => import('@nachui/ui/demos/alert-dialog/details').then((m) => m.Details),
+    plain: () => import('@nachui/ui/demos/alert-dialog/plain').then((m) => m.Plain),
   },
   'aspect-ratio': {
     default: () => import('@nachui/ui/demos/aspect-ratio/default').then((m) => m.Default),
@@ -23,6 +28,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     cards: () => import('@nachui/ui/demos/attachment/cards').then((m) => m.Cards),
     chips: () => import('@nachui/ui/demos/attachment/chips').then((m) => m.Chips),
     default: () => import('@nachui/ui/demos/attachment/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/attachment/plain').then((m) => m.Plain),
     uploading: () => import('@nachui/ui/demos/attachment/uploading').then((m) => m.Uploading),
   },
   attachments: {
@@ -32,13 +38,16 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   avatar: {
     'avatar-group': () => import('@nachui/ui/demos/avatar/avatar-group').then((m) => m.AvatarGroup),
     default: () => import('@nachui/ui/demos/avatar/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/avatar/plain').then((m) => m.Plain),
     sizes: () => import('@nachui/ui/demos/avatar/sizes').then((m) => m.Sizes),
+    status: () => import('@nachui/ui/demos/avatar/status').then((m) => m.Status),
     'with-fallback': () => import('@nachui/ui/demos/avatar/with-fallback').then((m) => m.WithFallback),
   },
   badge: {
     default: () => import('@nachui/ui/demos/badge/default').then((m) => m.Default),
     destructive: () => import('@nachui/ui/demos/badge/destructive').then((m) => m.Destructive),
     outline: () => import('@nachui/ui/demos/badge/outline').then((m) => m.Outline),
+    plain: () => import('@nachui/ui/demos/badge/plain').then((m) => m.Plain),
     secondary: () => import('@nachui/ui/demos/badge/secondary').then((m) => m.Secondary),
     'with-icon': () => import('@nachui/ui/demos/badge/with-icon').then((m) => m.WithIcon),
   },
@@ -47,6 +56,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     destructive: () => import('@nachui/ui/demos/banner/destructive').then((m) => m.Destructive),
     dismissible: () => import('@nachui/ui/demos/banner/dismissible').then((m) => m.Dismissible),
     info: () => import('@nachui/ui/demos/banner/info').then((m) => m.Info),
+    plain: () => import('@nachui/ui/demos/banner/plain').then((m) => m.Plain),
     success: () => import('@nachui/ui/demos/banner/success').then((m) => m.Success),
     variants: () => import('@nachui/ui/demos/banner/variants').then((m) => m.Variants),
     warning: () => import('@nachui/ui/demos/banner/warning').then((m) => m.Warning),
@@ -55,9 +65,12 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     collapsed: () => import('@nachui/ui/demos/breadcrumb/collapsed').then((m) => m.Collapsed),
     'custom-separator': () => import('@nachui/ui/demos/breadcrumb/custom-separator').then((m) => m.CustomSeparator),
     default: () => import('@nachui/ui/demos/breadcrumb/default').then((m) => m.Default),
+    folded: () => import('@nachui/ui/demos/breadcrumb/folded').then((m) => m.Folded),
+    plain: () => import('@nachui/ui/demos/breadcrumb/plain').then((m) => m.Plain),
   },
   bubble: {
     default: () => import('@nachui/ui/demos/bubble/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/bubble/plain').then((m) => m.Plain),
     variants: () => import('@nachui/ui/demos/bubble/variants').then((m) => m.Variants),
   },
   button: {
@@ -66,6 +79,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     ghost: () => import('@nachui/ui/demos/button/ghost').then((m) => m.Ghost),
     link: () => import('@nachui/ui/demos/button/link').then((m) => m.Link),
     outline: () => import('@nachui/ui/demos/button/outline').then((m) => m.Outline),
+    plain: () => import('@nachui/ui/demos/button/plain').then((m) => m.Plain),
     secondary: () => import('@nachui/ui/demos/button/secondary').then((m) => m.Secondary),
     sizes: () => import('@nachui/ui/demos/button/sizes').then((m) => m.Sizes),
     variants: () => import('@nachui/ui/demos/button/variants').then((m) => m.Variants),
@@ -73,12 +87,14 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   calendar: {
     default: () => import('@nachui/ui/demos/calendar/default').then((m) => m.Default),
     'disabled-dates': () => import('@nachui/ui/demos/calendar/disabled-dates').then((m) => m.DisabledDates),
+    plain: () => import('@nachui/ui/demos/calendar/plain').then((m) => m.Plain),
     range: () => import('@nachui/ui/demos/calendar/range').then((m) => m.Range),
   },
   callout: {
     default: () => import('@nachui/ui/demos/callout/default').then((m) => m.Default),
     destructive: () => import('@nachui/ui/demos/callout/destructive').then((m) => m.Destructive),
     info: () => import('@nachui/ui/demos/callout/info').then((m) => m.Info),
+    plain: () => import('@nachui/ui/demos/callout/plain').then((m) => m.Plain),
     success: () => import('@nachui/ui/demos/callout/success').then((m) => m.Success),
     variants: () => import('@nachui/ui/demos/callout/variants').then((m) => m.Variants),
     warning: () => import('@nachui/ui/demos/callout/warning').then((m) => m.Warning),
@@ -87,6 +103,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     compact: () => import('@nachui/ui/demos/card/compact').then((m) => m.Compact),
     default: () => import('@nachui/ui/demos/card/default').then((m) => m.Default),
     ghost: () => import('@nachui/ui/demos/card/ghost').then((m) => m.Ghost),
+    plain: () => import('@nachui/ui/demos/card/plain').then((m) => m.Plain),
     secondary: () => import('@nachui/ui/demos/card/secondary').then((m) => m.Secondary),
   },
   center: {
@@ -99,6 +116,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   checkbox: {
     default: () => import('@nachui/ui/demos/checkbox/default').then((m) => m.Default),
     disabled: () => import('@nachui/ui/demos/checkbox/disabled').then((m) => m.Disabled),
+    plain: () => import('@nachui/ui/demos/checkbox/plain').then((m) => m.Plain),
     'with-label': () => import('@nachui/ui/demos/checkbox/with-label').then((m) => m.WithLabel),
   },
   checkpoint: {
@@ -111,6 +129,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   collapsible: {
     card: () => import('@nachui/ui/demos/collapsible/card').then((m) => m.Card),
     default: () => import('@nachui/ui/demos/collapsible/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/collapsible/plain').then((m) => m.Plain),
     secondary: () => import('@nachui/ui/demos/collapsible/secondary').then((m) => m.Secondary),
   },
   combobox: {
@@ -118,9 +137,11 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     creatable: () => import('@nachui/ui/demos/combobox/creatable').then((m) => m.Creatable),
     default: () => import('@nachui/ui/demos/combobox/default').then((m) => m.Default),
     multiple: () => import('@nachui/ui/demos/combobox/multiple').then((m) => m.Multiple),
+    plain: () => import('@nachui/ui/demos/combobox/plain').then((m) => m.Plain),
   },
   command: {
     default: () => import('@nachui/ui/demos/command/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/command/plain').then((m) => m.Plain),
   },
   confirmation: {
     async: () => import('@nachui/ui/demos/confirmation/async').then((m) => m.Async),
@@ -134,6 +155,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   'context-menu': {
     default: () => import('@nachui/ui/demos/context-menu/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/context-menu/plain').then((m) => m.Plain),
   },
   conversation: {
     default: () => import('@nachui/ui/demos/conversation/default').then((m) => m.Default),
@@ -141,33 +163,40 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   'date-picker': {
     default: () => import('@nachui/ui/demos/date-picker/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/date-picker/plain').then((m) => m.Plain),
     range: () => import('@nachui/ui/demos/date-picker/range').then((m) => m.Range),
   },
   dialog: {
     default: () => import('@nachui/ui/demos/dialog/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/dialog/plain').then((m) => m.Plain),
   },
   dock: {
     default: () => import('@nachui/ui/demos/dock/default').then((m) => m.Default),
     links: () => import('@nachui/ui/demos/dock/links').then((m) => m.Links),
+    plain: () => import('@nachui/ui/demos/dock/plain').then((m) => m.Plain),
   },
   drawer: {
     default: () => import('@nachui/ui/demos/drawer/default').then((m) => m.Default),
     form: () => import('@nachui/ui/demos/drawer/form').then((m) => m.Form),
+    plain: () => import('@nachui/ui/demos/drawer/plain').then((m) => m.Plain),
     positions: () => import('@nachui/ui/demos/drawer/positions').then((m) => m.Positions),
   },
   'dropdown-menu': {
     checkboxes: () => import('@nachui/ui/demos/dropdown-menu/checkboxes').then((m) => m.Checkboxes),
     default: () => import('@nachui/ui/demos/dropdown-menu/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/dropdown-menu/plain').then((m) => m.Plain),
     'radio-group': () => import('@nachui/ui/demos/dropdown-menu/radio-group').then((m) => m.RadioGroup),
   },
   empty: {
     default: () => import('@nachui/ui/demos/empty/default').then((m) => m.Default),
     outline: () => import('@nachui/ui/demos/empty/outline').then((m) => m.Outline),
+    plain: () => import('@nachui/ui/demos/empty/plain').then((m) => m.Plain),
   },
   field: {
     default: () => import('@nachui/ui/demos/field/default').then((m) => m.Default),
     fieldset: () => import('@nachui/ui/demos/field/fieldset').then((m) => m.Fieldset),
     horizontal: () => import('@nachui/ui/demos/field/horizontal').then((m) => m.Horizontal),
+    plain: () => import('@nachui/ui/demos/field/plain').then((m) => m.Plain),
     'with-error': () => import('@nachui/ui/demos/field/with-error').then((m) => m.WithError),
   },
   'file-tree': {
@@ -179,6 +208,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     default: () => import('@nachui/ui/demos/file-upload/default').then((m) => m.Default),
     images: () => import('@nachui/ui/demos/file-upload/images').then((m) => m.Images),
     multiple: () => import('@nachui/ui/demos/file-upload/multiple').then((m) => m.Multiple),
+    plain: () => import('@nachui/ui/demos/file-upload/plain').then((m) => m.Plain),
     'upload-progress': () => import('@nachui/ui/demos/file-upload/upload-progress').then((m) => m.UploadProgress),
   },
   flex: {
@@ -186,11 +216,13 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   form: {
     default: () => import('@nachui/ui/demos/form/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/form/plain').then((m) => m.Plain),
     'server-errors': () => import('@nachui/ui/demos/form/server-errors').then((m) => m.ServerErrors),
   },
   frame: {
     default: () => import('@nachui/ui/demos/frame/default').then((m) => m.Default),
     nested: () => import('@nachui/ui/demos/frame/nested').then((m) => m.Nested),
+    plain: () => import('@nachui/ui/demos/frame/plain').then((m) => m.Plain),
     stacked: () => import('@nachui/ui/demos/frame/stacked').then((m) => m.Stacked),
   },
   grid: {
@@ -202,6 +234,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   'icon-tile': {
     default: () => import('@nachui/ui/demos/icon-tile/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/icon-tile/plain').then((m) => m.Plain),
     radius: () => import('@nachui/ui/demos/icon-tile/radius').then((m) => m.Radius),
     sizes: () => import('@nachui/ui/demos/icon-tile/sizes').then((m) => m.Sizes),
     text: () => import('@nachui/ui/demos/icon-tile/text').then((m) => m.Text),
@@ -214,6 +247,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   input: {
     default: () => import('@nachui/ui/demos/input/default').then((m) => m.Default),
     disabled: () => import('@nachui/ui/demos/input/disabled').then((m) => m.Disabled),
+    plain: () => import('@nachui/ui/demos/input/plain').then((m) => m.Plain),
     sizes: () => import('@nachui/ui/demos/input/sizes').then((m) => m.Sizes),
     'with-error': () => import('@nachui/ui/demos/input/with-error').then((m) => m.WithError),
     'with-icon': () => import('@nachui/ui/demos/input/with-icon').then((m) => m.WithIcon),
@@ -222,23 +256,28 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   'input-otp': {
     alphanumeric: () => import('@nachui/ui/demos/input-otp/alphanumeric').then((m) => m.Alphanumeric),
     default: () => import('@nachui/ui/demos/input-otp/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/input-otp/plain').then((m) => m.Plain),
   },
   kbd: {
     default: () => import('@nachui/ui/demos/kbd/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/kbd/plain').then((m) => m.Plain),
     sizes: () => import('@nachui/ui/demos/kbd/sizes').then((m) => m.Sizes),
     variants: () => import('@nachui/ui/demos/kbd/variants').then((m) => m.Variants),
     'with-group': () => import('@nachui/ui/demos/kbd/with-group').then((m) => m.WithGroup),
   },
   label: {
     default: () => import('@nachui/ui/demos/label/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/label/plain').then((m) => m.Plain),
     required: () => import('@nachui/ui/demos/label/required').then((m) => m.Required),
   },
   menubar: {
     default: () => import('@nachui/ui/demos/menubar/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/menubar/plain').then((m) => m.Plain),
   },
   message: {
     default: () => import('@nachui/ui/demos/message/default').then((m) => m.Default),
     grouped: () => import('@nachui/ui/demos/message/grouped').then((m) => m.Grouped),
+    plain: () => import('@nachui/ui/demos/message/plain').then((m) => m.Plain),
   },
   'model-selector': {
     default: () => import('@nachui/ui/demos/model-selector/default').then((m) => m.Default),
@@ -247,11 +286,13 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   'navigation-menu': {
     badges: () => import('@nachui/ui/demos/navigation-menu/badges').then((m) => m.Badges),
     default: () => import('@nachui/ui/demos/navigation-menu/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/navigation-menu/plain').then((m) => m.Plain),
   },
   'number-field': {
     currency: () => import('@nachui/ui/demos/number-field/currency').then((m) => m.Currency),
     default: () => import('@nachui/ui/demos/number-field/default').then((m) => m.Default),
     percent: () => import('@nachui/ui/demos/number-field/percent').then((m) => m.Percent),
+    plain: () => import('@nachui/ui/demos/number-field/plain').then((m) => m.Plain),
   },
   pagination: {
     compact: () => import('@nachui/ui/demos/pagination/compact').then((m) => m.Compact),
@@ -264,10 +305,12 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   popover: {
     default: () => import('@nachui/ui/demos/popover/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/popover/plain').then((m) => m.Plain),
   },
   progress: {
     default: () => import('@nachui/ui/demos/progress/default').then((m) => m.Default),
     indeterminate: () => import('@nachui/ui/demos/progress/indeterminate').then((m) => m.Indeterminate),
+    plain: () => import('@nachui/ui/demos/progress/plain').then((m) => m.Plain),
     'with-value': () => import('@nachui/ui/demos/progress/with-value').then((m) => m.WithValue),
   },
   'prompt-input': {
@@ -307,6 +350,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     both: () => import('@nachui/ui/demos/scroll-area/both').then((m) => m.Both),
     default: () => import('@nachui/ui/demos/scroll-area/default').then((m) => m.Default),
     horizontal: () => import('@nachui/ui/demos/scroll-area/horizontal').then((m) => m.Horizontal),
+    plain: () => import('@nachui/ui/demos/scroll-area/plain').then((m) => m.Plain),
   },
   section: {
     backgrounds: () => import('@nachui/ui/demos/section/backgrounds').then((m) => m.Backgrounds),
@@ -316,13 +360,16 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   select: {
     default: () => import('@nachui/ui/demos/select/default').then((m) => m.Default),
     'grouped-items': () => import('@nachui/ui/demos/select/grouped-items').then((m) => m.GroupedItems),
+    plain: () => import('@nachui/ui/demos/select/plain').then((m) => m.Plain),
   },
   separator: {
     default: () => import('@nachui/ui/demos/separator/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/separator/plain').then((m) => m.Plain),
     'with-label': () => import('@nachui/ui/demos/separator/with-label').then((m) => m.WithLabel),
   },
   sheet: {
     default: () => import('@nachui/ui/demos/sheet/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/sheet/plain').then((m) => m.Plain),
     sides: () => import('@nachui/ui/demos/sheet/sides').then((m) => m.Sides),
     sizes: () => import('@nachui/ui/demos/sheet/sizes').then((m) => m.Sizes),
   },
@@ -333,13 +380,16 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   sidebar: {
     default: () => import('@nachui/ui/demos/sidebar/default').then((m) => m.Default),
     icon: () => import('@nachui/ui/demos/sidebar/icon').then((m) => m.Icon),
+    plain: () => import('@nachui/ui/demos/sidebar/plain').then((m) => m.Plain),
   },
   skeleton: {
     card: () => import('@nachui/ui/demos/skeleton/card').then((m) => m.Card),
     default: () => import('@nachui/ui/demos/skeleton/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/skeleton/plain').then((m) => m.Plain),
   },
   slider: {
     default: () => import('@nachui/ui/demos/slider/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/slider/plain').then((m) => m.Plain),
     range: () => import('@nachui/ui/demos/slider/range').then((m) => m.Range),
     vertical: () => import('@nachui/ui/demos/slider/vertical').then((m) => m.Vertical),
   },
@@ -353,6 +403,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   spinner: {
     default: () => import('@nachui/ui/demos/spinner/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/spinner/plain').then((m) => m.Plain),
     sizes: () => import('@nachui/ui/demos/spinner/sizes').then((m) => m.Sizes),
     variants: () => import('@nachui/ui/demos/spinner/variants').then((m) => m.Variants),
   },
@@ -364,6 +415,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   sprite: {
     default: () => import('@nachui/ui/demos/sprite/default').then((m) => m.Default),
     parts: () => import('@nachui/ui/demos/sprite/parts').then((m) => m.Parts),
+    plain: () => import('@nachui/ui/demos/sprite/plain').then((m) => m.Plain),
     seeds: () => import('@nachui/ui/demos/sprite/seeds').then((m) => m.Seeds),
     states: () => import('@nachui/ui/demos/sprite/states').then((m) => m.States),
   },
@@ -383,10 +435,12 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   'swipe-item': {
     default: () => import('@nachui/ui/demos/swipe-item/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/swipe-item/plain').then((m) => m.Plain),
   },
   switch: {
     default: () => import('@nachui/ui/demos/switch/default').then((m) => m.Default),
     disabled: () => import('@nachui/ui/demos/switch/disabled').then((m) => m.Disabled),
+    plain: () => import('@nachui/ui/demos/switch/plain').then((m) => m.Plain),
     'with-label': () => import('@nachui/ui/demos/switch/with-label').then((m) => m.WithLabel),
   },
   table: {
@@ -397,6 +451,10 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   tabs: {
     default: () => import('@nachui/ui/demos/tabs/default').then((m) => m.Default),
+    horizontal: () => import('@nachui/ui/demos/tabs/horizontal').then((m) => m.Horizontal),
+    'in-card': () => import('@nachui/ui/demos/tabs/in-card').then((m) => m.InCard),
+    many: () => import('@nachui/ui/demos/tabs/many').then((m) => m.Many),
+    segmented: () => import('@nachui/ui/demos/tabs/segmented').then((m) => m.Segmented),
     vertical: () => import('@nachui/ui/demos/tabs/vertical').then((m) => m.Vertical),
   },
   task: {

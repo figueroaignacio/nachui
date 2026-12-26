@@ -98,7 +98,7 @@ export function WorkspaceHeader({
       )}
       <ProjectName key={name} name={name} onRename={onRename} />
       {version > 0 ? (
-        <DropdownMenu>
+        <DropdownMenu variant="plain">
           <DropdownMenu.Trigger asChild>
             <Button
               variant="outline"

@@ -43,7 +43,7 @@ describe('Callout', () => {
 
   it('lets content inherit the tinted variant color at full opacity', () => {
     render(
-      <Callout variant="warning">
+      <Callout shape="plain" variant="warning">
         <Callout.Content>Heads up.</Callout.Content>
       </Callout>,
     );
@@ -75,5 +75,17 @@ describe('Callout', () => {
       </Callout>,
     );
     await expectNoAxeViolations(container);
+  });
+
+  it('hangs a ribbon with an icon in every variant, and none when plain', () => {
+    const { container, rerender } = render(<Callout>Note</Callout>);
+    const ribbon = () => container.querySelector('[data-slot="callout-ribbon"]');
+    expect(ribbon()).toHaveAttribute('aria-hidden', 'true');
+    expect(ribbon()?.querySelector('svg')).not.toBeNull();
+    rerender(<Callout icon={<i data-testid="own" />}>Note</Callout>);
+    expect(ribbon()).toContainElement(screen.getByTestId('own'));
+    rerender(<Callout shape="plain">Note</Callout>);
+    expect(ribbon()).toBeNull();
+    expect(container.querySelector('svg')).toBeNull();
   });
 });

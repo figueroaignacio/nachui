@@ -163,9 +163,8 @@ export function BrickCodeViewer({ files }: BrickCodeViewerProps) {
       <div className="relative flex-1 overflow-hidden">
         <CodeBlock
           code={activeFileContent}
-          language="tsx"
-          showLineNumbers
-          className="mt-0 h-full rounded-none border-0"
+          title={activeFile.split('/').pop()}
+          className="h-full rounded-none"
         />
       </div>
     </div>

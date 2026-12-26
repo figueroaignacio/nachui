@@ -220,4 +220,27 @@ describe('NavigationMenu shared open state', () => {
     await user.click(screen.getByRole('button', { name: 'Products' }));
     await expectNoAxeViolations(container);
   });
+
+  it('draws a line by default and keeps the plain panel', async () => {
+    const user = userEvent.setup();
+    const menu = (variant?: 'trace' | 'plain') => (
+      <NavigationMenu variant={variant}>
+        <NavigationMenu.Item>
+          <NavigationMenu.Trigger>Products</NavigationMenu.Trigger>
+          <NavigationMenu.Content>
+            <NavigationMenu.Link href="/a" title="Analytics" />
+          </NavigationMenu.Content>
+        </NavigationMenu.Item>
+      </NavigationMenu>
+    );
+    const { container, rerender } = render(menu());
+    await user.click(screen.getByRole('button', { name: 'Products' }));
+    const trace = () => container.querySelector('[data-slot="navigation-menu-trace"]');
+    expect(trace()).toHaveAttribute('aria-hidden', 'true');
+    rerender(menu('plain'));
+    expect(trace()).toBeNull();
+    expect(container.querySelector('[data-slot="navigation-menu-content"]')).toHaveClass(
+      'shadow-md',
+    );
+  });
 });

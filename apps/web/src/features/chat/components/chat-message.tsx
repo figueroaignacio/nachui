@@ -53,7 +53,7 @@ export function ChatMessage({ message, isStreaming, isActive, onRegenerate }: Ch
         {isExplanation ? (
           <ChatExplanationRequest componentName={componentName} href={explainHref} />
         ) : (
-          <Bubble variant="muted" align="end" className="max-w-[85%] rounded-2xl rounded-br-md">
+          <Bubble variant="muted" align="end" className="max-w-[85%]">
             <Bubble.Content className="py-2.5">{message.content}</Bubble.Content>
           </Bubble>
         )}

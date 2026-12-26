@@ -46,6 +46,12 @@ DropdownMenu
     └── DropdownMenu.Separator
 ```
 
+## Shape
+
+While it is open, the button and the menu are one piece. The button takes the color of the menu, whatever its own variant is.
+
+For a menu that floats apart from the button, pass `variant="plain"`. It suits icon buttons and split buttons.
+
 ## Examples
 
 ### Checkboxes
@@ -56,25 +62,32 @@ DropdownMenu
 
 <ComponentPreview component="dropdown-menu" demo="radio-group" />
 
+### Plain
+
+A menu that floats apart from the button.
+
+<ComponentPreview component="dropdown-menu" demo="plain" />
+
 ## API reference
 
 `DropdownMenu.Trigger` takes `asChild` and every `button` prop. `DropdownMenu.Label` takes every `div` prop. If your own handler calls `preventDefault()`, the menu leaves that event alone.
 
 ### DropdownMenu
 
-| Prop           | Type                      | Default | Description                      |
-| -------------- | ------------------------- | ------- | -------------------------------- |
-| `defaultOpen`  | `boolean`                 | `false` | Initial open state               |
-| `onOpenChange` | `(open: boolean) => void` | -       | Callback when open state changes |
-| `className`    | `string`                  | -       | Additional CSS classes           |
+| Prop           | Type                      | Default    | Description                      |
+| -------------- | ------------------------- | ---------- | -------------------------------- |
+| `variant`      | `'joined' \| 'plain'`     | `'joined'` | Shape of the component           |
+| `defaultOpen`  | `boolean`                 | `false`    | Initial open state               |
+| `onOpenChange` | `(open: boolean) => void` | -          | Callback when open state changes |
+| `className`    | `string`                  | -          | Additional CSS classes           |
 
 ### DropdownMenu.Content
 
-| Prop         | Type                           | Default   | Description            |
-| ------------ | ------------------------------ | --------- | ---------------------- |
-| `align`      | `'start' \| 'center' \| 'end'` | `'start'` | Horizontal alignment   |
-| `sideOffset` | `number`                       | `6`       | Distance from trigger  |
-| `className`  | `string`                       | -         | Additional CSS classes |
+| Prop         | Type                           | Default   | Description                                |
+| ------------ | ------------------------------ | --------- | ------------------------------------------ |
+| `align`      | `'start' \| 'center' \| 'end'` | `'start'` | Horizontal alignment                       |
+| `sideOffset` | `number`                       | `6`       | Distance from the trigger, only in `plain` |
+| `className`  | `string`                       | -         | Additional CSS classes                     |
 
 ### DropdownMenu.Item
 

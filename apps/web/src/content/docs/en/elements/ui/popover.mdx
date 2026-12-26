@@ -44,6 +44,20 @@ Popover
     └── Popover.Close
 ```
 
+## Shape
+
+The panel unfolds like a sheet of paper folded in two, and a soft crease stays across the middle. When it opens above the trigger it unfolds upwards. With reduced motion it only fades in.
+
+For the previous look, pass `variant="plain"`.
+
+## Examples
+
+### Plain
+
+A panel that grows out of the trigger, with no crease.
+
+<ComponentPreview component="popover" demo="plain" />
+
 ## API reference
 
 `Popover.Close` takes `asChild`.
@@ -66,6 +80,7 @@ Popover
 
 | Prop         | Type                                           | Default    | Description                                                                  |
 | ------------ | ---------------------------------------------- | ---------- | ---------------------------------------------------------------------------- |
+| `variant`    | `'fold' \| 'plain'`                            | `'fold'`   | Shape of the component                                                       |
 | `side`       | `"top"` \| `"bottom"` \| `"left"` \| `"right"` | `"bottom"` | Placement relative to trigger                                                |
 | `sideOffset` | `number`                                       | `4`        | Offset from the trigger                                                      |
 | `showClose`  | `boolean`                                      | `false`    | Shows a close button                                                         |

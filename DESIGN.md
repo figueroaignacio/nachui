@@ -5,8 +5,8 @@
 NachUI is a **quiet, warm minimalist** system built from four neutral families: ivory, sand, taupe and charcoal. Ivory carries the light page, charcoal the ink, the main action and the dark page, sand the secondary fills, taupe the lines and the secondary text. There is no accent hue, and hierarchy comes from contrast, type and spacing.
 
 - **Warm ivory** in light mode: an ivory page, lighter ivory islands on it and near-white warm cards on the islands. Every light neutral shares hue 82, so two surfaces that touch never look like two palettes. Ivory stays at 0.013 chroma or less and sand never passes 0.0175, so the page reads warm and never yellow
-- **Carbon** in dark mode: near-black with a trace of warmth (hue 70, chroma 0.004 on every surface), stepped so islands, cards and popovers stack clearly on a near-black page
-- **Carbon and ivory primary**: a carbon fill with ivory text in light mode, an ivory fill with carbon text in dark mode. Links, active items and the focus ring take the same family (`ring`), so the only hues left are the feedback colors and a quiet syntax palette. Unchecked checkboxes and radios take `border-interactive`, not `primary`
+- **Carbon** in dark mode: a neutral near-black with no tint (chroma 0 on every surface), stepped so islands, cards and popovers stack clearly on the page. The warmth comes from the ivory text and controls on top
+- **Carbon and ivory primary**: a carbon fill with ivory text in light mode, an ivory fill with carbon text in dark mode. Links, active items and the focus ring take the same family (`ring`), so the only hues left are the feedback colors and the syntax palette. Unchecked checkboxes and radios take `border-interactive`, not `primary`
 - **Precise corners** (base 0.5rem): controls are gently rounded, never pills, and surfaces step up one size at a time, with a small fixed scale described in section 4
 - **Relief on every edge**: raised surfaces carry a thin light just inside their edge, sunk ones an inner shadow, so nothing reads as a flat cutout (section 4)
 - **Soft, tokenized elevation** in both modes. Shadows are gentle in light mode and deeper in dark mode, where they do more of the work of separating surfaces
@@ -27,35 +27,35 @@ The `nachui` theme draws every neutral from four OKLCH scales in `packages/ui/to
 | **Ivory** 25 to 600     | 82  | 99.8% to 87.5% | 0.002 to 0.013   | The ground of light mode and the text of dark mode                          |
 | **Sand** 50 to 600      | 82  | 93.6% to 79.9% | 0.0115 to 0.0175 | Secondary controls and skeletons in light mode, the focus ring in dark mode |
 | **Taupe** 50 to 900     | 82  | 87.5% to 34%   | 0.009 to 0.014   | Lines, control outlines and secondary text in both modes                    |
-| **Charcoal** 400 to 950 | 70  | 40.5% to 14%   | 0.004            | The ground of dark mode, the ink and main action of light mode              |
+| **Charcoal** 400 to 950 | 0   | 41% to 14.5%   | 0                | The ground of dark mode, the ink and main action of light mode              |
 
 A semantic token names its step in `$extensions["tech.nachui.primitive"]` and the token build copies the value, so changing a step moves every token that uses it. Primitives are not CSS variables: components read semantic tokens only. The feedback and syntax hues are not neutrals, so they keep their own values in the mode files.
 
 ### Surfaces
 
-| Token             | Light Mode                     | Dark Mode                    | Role                                                                 |
-| ----------------- | ------------------------------ | ---------------------------- | -------------------------------------------------------------------- |
-| **Background**    | `oklch(95.4% 0.0095 82)`       | `oklch(14% 0.004 70)`        | Page canvas                                                          |
-| **Foreground**    | `oklch(20.9% 0.004 70)`        | `oklch(94% 0.0105 82)`       | Primary text, headings                                               |
-| **Card**          | `oklch(99.4% 0.003 82)`        | `oklch(23% 0.004 70)`        | Primary containers, one step above an island                         |
-| **Popover**       | `oklch(99.8% 0.002 82)`        | `oklch(27% 0.004 70)`        | Every floating surface: menus, popovers, toasts                      |
-| **Surface Muted** | `oklch(97.6% 0.007 82)`        | `oklch(18.5% 0.004 70)`      | Islands: preview stages, doc panels, tiles, the `bg-hatch` fill      |
-| **Well**          | `oklch(92.4% 0.012 82)`        | `oklch(15.8% 0.004 70)`      | Sunk tracks: tabs, toggles, sliders, switches and progress           |
-| **Field**         | `oklch(97.6% 0.007 82)`        | `oklch(27% 0.004 70)`        | Fields: one step off the card, lighter than it in dark mode          |
-| **Inverse**       | `oklch(20.9% 0.004 70)`        | `oklch(94% 0.0105 82)`       | High contrast fills that flip with the mode, like the default banner |
-| **Overlay**       | `oklch(20.9% 0.004 70 / 0.42)` | `oklch(14% 0.004 70 / 0.76)` | Backdrop behind dialogs, sheets and drawers                          |
+| Token             | Light Mode                | Dark Mode                 | Role                                                                 |
+| ----------------- | ------------------------- | ------------------------- | -------------------------------------------------------------------- |
+| **Background**    | `oklch(95.4% 0.0095 82)`  | `oklch(14.5% 0 0)`        | Page canvas                                                          |
+| **Foreground**    | `oklch(20.9% 0 0)`        | `oklch(94% 0.0105 82)`    | Primary text, headings                                               |
+| **Card**          | `oklch(99.4% 0.003 82)`   | `oklch(23.5% 0 0)`        | Primary containers, one step above an island                         |
+| **Popover**       | `oklch(99.8% 0.002 82)`   | `oklch(27.5% 0 0)`        | Every floating surface: menus, popovers, toasts                      |
+| **Surface Muted** | `oklch(97.6% 0.007 82)`   | `oklch(19% 0 0)`          | Islands: the sidebar, tiles, the landing, the `bg-hatch` fill        |
+| **Well**          | `oklch(92.4% 0.012 82)`   | `oklch(16.3% 0 0)`        | Sunk tracks: tabs, toggles, sliders, switches and progress           |
+| **Field**         | `oklch(97.6% 0.007 82)`   | `oklch(27.5% 0 0)`        | Fields: one step off the card, lighter than it in dark mode          |
+| **Inverse**       | `oklch(20.9% 0 0)`        | `oklch(94% 0.0105 82)`    | High contrast fills that flip with the mode, like the default banner |
+| **Overlay**       | `oklch(20.9% 0 0 / 0.42)` | `oklch(14.5% 0 0 / 0.76)` | Backdrop behind dialogs, sheets and drawers                          |
 
-Each surface has a matching `*-foreground` token for text on it. Surfaces rise in lightness in both modes: background 95.4%, surface muted 97.6%, card 99.4% and popover 99.8% in light, 14%, 18.5%, 23% and 27% in dark. The site reads as islands floating on the page: an island is `surface-muted` with `shadow-xs` and no border, a card sits one step above it and code (`--code`, 94% light and 15.8% dark) below, so both read on an island in either mode. Two nested surfaces never share a tone: a tile that sits on an island takes `background`. That ordering is why floating surfaces must use `bg-popover` and never `bg-background`: on a dark page a `bg-background` menu has no edge.
+Each surface has a matching `*-foreground` token for text on it. Surfaces rise in lightness in both modes: background 95.4%, surface muted 97.6%, card 99.4% and popover 99.8% in light, 14.5%, 19%, 23.5% and 27.5% in dark. The site has two kinds of surface on the page. An island is `surface-muted` with `shadow-xs` and no border: the docs sidebar, tiles and the landing. A panel keeps the tone of the page and stands out only by its relief, `background` with `shadow-md`: the demo stage, its examples and the docs panels, so the content reads as part of the page and the sidebar steps apart. On desktop the docs have one panel, a frame that stays fixed beside the sidebar while the page scrolls inside it; the demo stage is its first screen. The site's `panel` utility holds both values. A card sits one step above an island. Code (`--code`) is a raised surface: the card tone in light mode (99.4%) and the island tone in dark mode (19%), always with `shadow-xs` so its edge reads on any ground. A 4px track (slider, progress, context meter) is too thin to read as sunk on a dark page, so in dark mode it takes `foreground` at 20% with no relief. Two nested surfaces never share a tone, except a panel and the page: a tile that sits on a panel is an island. That ordering is why floating surfaces must use `bg-popover` and never `bg-background`: on a dark page a `bg-background` menu has no edge.
 
 ### Interactive Colors
 
 | Token                  | Light Mode                   | Dark Mode                    | Role                                                      |
 | ---------------------- | ---------------------------- | ---------------------------- | --------------------------------------------------------- |
-| **Primary**            | `oklch(23% 0.004 70)`        | `oklch(92.4% 0.012 82)`      | Main buttons, checked controls                            |
-| **Primary Foreground** | `oklch(97.6% 0.007 82)`      | `oklch(18.5% 0.004 70)`      | Text on primary                                           |
-| **Secondary**          | `oklch(93.6% 0.0115 82)`     | `oklch(30% 0.004 70)`        | Secondary buttons, chips                                  |
-| **Accent**             | `oklch(90.5% 0.0135 82)`     | `oklch(33% 0.004 70)`        | Solid fill for a selected area that cannot be translucent |
-| **Muted**              | `oklch(93.6% 0.0115 82)`     | `oklch(28.5% 0.004 70)`      | Inert fills: skeletons, tags, table stripes               |
+| **Primary**            | `oklch(23.5% 0 0)`           | `oklch(92.4% 0.012 82)`      | Main buttons, checked controls                            |
+| **Primary Foreground** | `oklch(97.6% 0.007 82)`      | `oklch(19% 0 0)`             | Text on primary                                           |
+| **Secondary**          | `oklch(93.6% 0.0115 82)`     | `oklch(30.5% 0 0)`           | Secondary buttons, chips                                  |
+| **Accent**             | `oklch(90.5% 0.0135 82)`     | `oklch(33.5% 0 0)`           | Solid fill for a selected area that cannot be translucent |
+| **Muted**              | `oklch(93.6% 0.0115 82)`     | `oklch(29% 0 0)`             | Inert fills: skeletons, tags, table stripes               |
 | **Hover**              | `oklch(42% 0.035 76 / 0.07)` | `oklch(92% 0.012 82 / 0.07)` | Veil over whatever is below: hover and menu highlight     |
 | **Selected**           | `oklch(42% 0.035 76 / 0.13)` | `oklch(92% 0.012 82 / 0.12)` | The selected item, a stronger veil of the same tint       |
 | **Muted Foreground**   | `oklch(46% 0.012 82)`        | `oklch(76% 0.0135 82)`       | Captions, placeholders, secondary text                    |
@@ -65,11 +65,11 @@ Each surface has a matching `*-foreground` token for text on it. Surfaces rise i
 
 | Token                  | Light Mode              | Dark Mode                | Role                                                               |
 | ---------------------- | ----------------------- | ------------------------ | ------------------------------------------------------------------ |
-| **Border**             | `oklch(87.5% 0.012 82)` | `oklch(33% 0.004 70)`    | Default stroke on surfaces and dividers                            |
+| **Border**             | `oklch(87.5% 0.012 82)` | `oklch(33.5% 0 0)`       | Default stroke on surfaces and dividers                            |
 | **Border Interactive** | `oklch(58% 0.0135 82)`  | `oklch(58% 0.0135 82)`   | Hover and focus-within stroke on fields, scrollbar thumb           |
-| **Input**              | `oklch(82% 0.0125 82)`  | `oklch(37.4% 0.004 70)`  | Strokes of the few controls that keep one, active tab in dark mode |
+| **Input**              | `oklch(82% 0.0125 82)`  | `oklch(37.9% 0 0)`       | Strokes of the few controls that keep one, active tab in dark mode |
 | **Ring**               | `oklch(34% 0.009 82)`   | `oklch(83.2% 0.0175 82)` | Focus rings                                                        |
-| **Rule**               | `oklch(87.5% 0.012 82)` | `oklch(33% 0.004 70)`    | Editorial hairlines (`section-rule`, `rule-bleed`)                 |
+| **Rule**               | `oklch(87.5% 0.012 82)` | `oklch(33.5% 0 0)`       | Editorial hairlines (`section-rule`, `rule-bleed`)                 |
 
 ### Feedback Colors
 
@@ -90,7 +90,9 @@ The four hues are functional and never decorate. Info is a quiet slate blue, so 
 
 ### Code
 
-`--code` is the code block background (`bg-code`). `--code-plain`, `--code-comment`, `--code-punctuation`, `--code-keyword`, `--code-string`, `--code-function`, `--code-number` and `--code-tag` color syntax tokens in earthy, low chroma tones that sit next to the ivory and the carbon.
+`--code` is the code block background (`bg-code`). `--code-plain`, `--code-comment`, `--code-punctuation`, `--code-keyword`, `--code-string`, `--code-function`, `--code-number` and `--code-tag` color syntax tokens. Each role has its own hue so it can be found at a glance: violet for keywords, blue for components and tags, amber for functions and props, green for strings and coral for numbers. Punctuation, comments and line numbers stay neutral. Every one keeps 4.5:1 on `--code` in both modes.
+
+On the site, a code block has a header with the file name (or the language) and a Copy button, neutral line numbers and 22px lines. A block that can collapse shows 8 whole lines and a button that says how many there are, never a fade over the text. A single line has no header, only the copy button.
 
 ### Theming
 
@@ -167,15 +169,15 @@ What sticks out can be pressed or floats; what is sunk can be filled in. `--elev
 
 The edge light in dark mode is a 1px white line inside the edge: 13.5% at the top, 6.5% at the sides and less at the bottom, with a 3.5% ring outside so it reads as set in. In light mode it is a soft dark edge with a lip underneath. It is an inset shadow: a child with an opaque background that reaches the edge covers it, so card headers use a translucent fill (`bg-well/60`).
 
-| Utility              | Use                                                                                                                            |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `shadow-xs`          | Surfaces that cast nothing: islands, secondary buttons, chips, badges, kbd                                                     |
-| `shadow-sm`          | Cards and other in-flow containers, and inline controls that sit above their track, like the active tab pill                   |
-| `shadow-md`          | Anchored floating surfaces: popover, hover card, dropdown and context menu, select content, navigation menu, toast             |
-| `shadow-lg`          | Modal surfaces: dialog, sheet, drawer                                                                                          |
-| `inset-shadow-xs`    | Solid fills: primary and destructive buttons, default badge, selected day, checked checkbox and radio                          |
-| `inset-shadow-sm`    | Wells, with `bg-well`: tabs and toggle group tracks, slider, switch, progress. Code blocks and terminals use it on `bg-code`   |
-| `inset-shadow-field` | Fields, with `bg-field`: input, textarea, select, combobox, number field, date picker, OTP slots, unchecked checkbox and radio |
+| Utility              | Use                                                                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `shadow-xs`          | Surfaces that cast nothing: islands, code blocks and terminals, secondary buttons, chips, badges, kbd                                                        |
+| `shadow-sm`          | Cards and other in-flow containers, and inline controls that sit above their track, like the active tab pill                                                 |
+| `shadow-md`          | Anchored floating surfaces: popover, hover card, dropdown and context menu, select content, navigation menu, toast. Also the docs panels, on `bg-background` |
+| `shadow-lg`          | Modal surfaces: dialog, sheet, drawer                                                                                                                        |
+| `inset-shadow-xs`    | Solid fills: primary and destructive buttons, default badge, selected day, checked checkbox and radio                                                        |
+| `inset-shadow-sm`    | Wells, with `bg-well`: tabs and toggle group tracks, slider, switch, progress                                                                                |
+| `inset-shadow-field` | Fields, with `bg-field`: input, textarea, select, combobox, number field, date picker, OTP slots, unchecked checkbox and radio                               |
 
 Nothing draws a box with a border. A card or any other in-flow container is `bg-card` with `shadow-sm`, so it floats one step above the island it sits on. A border is only a rule: a divider between rows, the rail of a list, or the dashed outline of a drop target.
 
@@ -274,7 +276,7 @@ A lone button or trigger keeps its own size. The stage centers a demo at the hei
 
 ### Dark Mode Strategy
 
-- Both modes share the warm neutral hue; the two are tuned separately rather than inverted
+- Light mode is warm and dark mode is neutral; the two are tuned separately rather than inverted
 - Surfaces get lighter as they rise (background, surface muted, card, popover), so depth reads even without shadows
 - Shadows are stronger in dark mode and are still used, since a dark surface needs both a lighter fill and a shadow to lift
 - Feedback colors get lighter and slightly less saturated in dark mode to stay readable

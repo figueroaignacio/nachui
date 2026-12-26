@@ -53,10 +53,13 @@ function MinusIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
   );
 }
 
+type NumberFieldVariant = 'rocker' | 'plain';
+
 interface NumberFieldProps extends Omit<
   React.ComponentProps<'div'>,
   'defaultValue' | 'onChange' | 'id'
 > {
+  variant?: NumberFieldVariant;
   value?: number | null;
   defaultValue?: number | null;
   onValueChange?: (value: number | null) => void;
@@ -92,6 +95,7 @@ interface ForwardedAria {
 }
 
 interface NumberFieldContextValue {
+  variant: NumberFieldVariant;
   inputId: string;
   setInputElement: (node: HTMLInputElement | null) => void;
   value: number | null;
@@ -173,6 +177,7 @@ function getIntl(locale: string | string[], format: Intl.NumberFormatOptions | u
 }
 
 function NumberFieldRoot({
+  variant = 'rocker',
   value: valueProp,
   defaultValue,
   onValueChange,
@@ -333,6 +338,7 @@ function NumberFieldRoot({
   const integerOnly = Number.isInteger(step) && (min ?? -1) >= 0 && format?.style !== 'percent';
 
   const context: NumberFieldContextValue = {
+    variant,
     inputId,
     setInputElement: (node) => {
       inputRef.current = node;
@@ -371,6 +377,7 @@ function NumberFieldRoot({
       <div
         ref={setRootRef}
         data-slot="number-field"
+        data-variant={variant}
         data-disabled={disabled ? '' : undefined}
         data-readonly={readOnly ? '' : undefined}
         className={cn('relative flex flex-col gap-1.5', className)}
@@ -389,18 +396,33 @@ function NumberFieldRoot({
 }
 NumberFieldRoot.displayName = 'NumberField';
 
+const PLAIN = cn(
+  'bg-field inset-shadow-field overflow-hidden rounded-md transition-[color,box-shadow]',
+  'hover:bg-hover-layer focus-within:ring-ring focus-within:ring-2',
+  'has-[[aria-invalid=true]]:ring-destructive has-[[aria-invalid=true]]:ring-2',
+);
+
+const ROCKER = cn(
+  'bg-card rounded-lg [--rocker-side:color-mix(in_oklab,var(--foreground)_24%,var(--card))]',
+  'shadow-[0_0_0_1px_var(--rocker-side),0_3px_0_1px_var(--rocker-side)]',
+  'origin-bottom transition-[rotate] duration-200 ease-[cubic-bezier(0.3,1.7,0.5,1)] motion-reduce:transition-none',
+  '[--tilt:1.4deg] rtl:[--tilt:-1.4deg] motion-reduce:[--tilt:0deg]',
+  'has-[[data-slot=number-field-increment]:enabled:active]:rotate-(--tilt) has-[[data-slot=number-field-increment]:enabled:active]:duration-75',
+  'has-[[data-slot=number-field-decrement]:enabled:active]:-rotate-(--tilt) has-[[data-slot=number-field-decrement]:enabled:active]:duration-75',
+);
+
 function NumberFieldGroup({ className, ref, ...props }: NumberFieldGroupProps) {
-  const { disabled } = useNumberFieldContext();
+  const { variant, disabled } = useNumberFieldContext();
 
   return (
     <div
       ref={ref}
       data-slot="number-field-group"
+      data-variant={variant}
       data-disabled={disabled ? '' : undefined}
       className={cn(
-        'text-foreground bg-field inset-shadow-field flex h-9 w-full items-stretch overflow-hidden rounded-md transition-[color,box-shadow]',
-        'hover:bg-hover-layer focus-within:ring-ring focus-within:ring-2',
-        'has-[[aria-invalid=true]]:ring-destructive has-[[aria-invalid=true]]:ring-destructive has-[[aria-invalid=true]]:ring-2',
+        'group/number-field-group text-foreground flex h-9 w-full items-stretch',
+        variant === 'rocker' ? ROCKER : PLAIN,
         'data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
         className,
       )}
@@ -448,6 +470,8 @@ function NumberFieldInput({
       className={cn(
         'placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground w-full min-w-0 flex-1 bg-transparent px-3 text-center text-base tabular-nums outline-none md:text-sm',
         'disabled:cursor-not-allowed',
+        'group-data-[variant=rocker]/number-field-group:bg-field group-data-[variant=rocker]/number-field-group:inset-shadow-field group-data-[variant=rocker]/number-field-group:focus:ring-ring group-data-[variant=rocker]/number-field-group:my-1 group-data-[variant=rocker]/number-field-group:rounded-sm group-data-[variant=rocker]/number-field-group:transition-[box-shadow] group-data-[variant=rocker]/number-field-group:focus:ring-2',
+        'group-data-[variant=rocker]/number-field-group:aria-invalid:ring-destructive group-data-[variant=rocker]/number-field-group:aria-invalid:ring-2',
         className,
       )}
       onChange={(event) => {
@@ -536,6 +560,7 @@ function NumberFieldStepper({
         'text-muted-foreground flex w-9 shrink-0 cursor-pointer items-center justify-center bg-transparent transition-colors outline-none select-none',
         'hover:bg-hover hover:text-foreground disabled:pointer-events-none disabled:opacity-50',
         increment ? 'border-s' : 'border-e',
+        'group-data-[variant=rocker]/number-field-group:text-foreground group-data-[variant=rocker]/number-field-group:relative group-data-[variant=rocker]/number-field-group:rounded-lg group-data-[variant=rocker]/number-field-group:border-0 group-data-[variant=rocker]/number-field-group:before:absolute group-data-[variant=rocker]/number-field-group:before:inset-x-0 group-data-[variant=rocker]/number-field-group:before:-inset-y-1.5',
         className,
       )}
       onPointerDown={(event) => {
@@ -584,4 +609,5 @@ export type {
   NumberFieldGroupProps,
   NumberFieldInputProps,
   NumberFieldProps,
+  NumberFieldVariant,
 };

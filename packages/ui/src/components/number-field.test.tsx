@@ -289,4 +289,21 @@ describe('NumberField', () => {
     );
     await expectNoAxeViolations(container);
   });
+
+  it('is a rocker by default and keeps the plain box', () => {
+    const field = (variant?: 'rocker' | 'plain') => (
+      <NumberField aria-label="Seats" variant={variant}>
+        <NumberField.Group>
+          <NumberField.Input />
+        </NumberField.Group>
+      </NumberField>
+    );
+    const { container, rerender } = render(field());
+    const group = () => container.querySelector('[data-slot="number-field-group"]');
+    expect(group()).toHaveAttribute('data-variant', 'rocker');
+    expect(group()).not.toHaveClass('overflow-hidden');
+    rerender(field('plain'));
+    expect(group()).toHaveAttribute('data-variant', 'plain');
+    expect(group()).toHaveClass('bg-field', 'overflow-hidden');
+  });
 });

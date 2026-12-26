@@ -32,9 +32,6 @@ function findActiveTab(tabs: NavItem[], pathname: string) {
   return best?.href;
 }
 
-const pill =
-  'bg-popover text-popover-foreground pointer-events-auto flex h-12 items-center rounded-full shadow-md';
-
 const roundButton =
   'text-muted-foreground hover:text-foreground hover:bg-hover inline-flex size-11 items-center justify-center rounded-full transition-colors sm:size-9';
 
@@ -64,21 +61,18 @@ export function SiteHeader() {
       <header data-site-header className="site-header pointer-events-none sticky top-0 z-40">
         <div className="page-frame-outer">
           <div className="page-frame">
-            <div className="flex h-(--site-header-height) items-center justify-center">
-              <div className={cn(pill, 'ps-3 pe-1 sm:pe-1.5')}>
-                <Link
-                  href="/"
-                  aria-label={t('header.homeLink')}
-                  className={cn(
-                    'me-1 inline-flex h-11 items-center rounded-full pe-2 sm:me-2',
-                    focusRing,
-                  )}
-                >
-                  <Logo size={24} className="sm:hidden" />
-                  <Logo withText size={20} className="hidden sm:block" />
-                </Link>
+            <div className="site-header-row pointer-events-auto mx-auto flex h-(--site-header-height) w-full max-w-[36rem] items-center justify-between">
+              <Link
+                href="/"
+                aria-label={t('header.homeLink')}
+                className={cn('inline-flex h-11 items-center rounded-md', focusRing)}
+              >
+                <Logo size={26} className="sm:hidden" />
+                <Logo withText size={20} className="hidden sm:block" />
+              </Link>
 
-                <nav aria-label={t('header.sections')} className="flex items-center">
+              <div className="-me-3.5 flex items-center sm:-me-2.5 sm:gap-2">
+                <nav aria-label={t('header.sections')} className="flex items-center sm:gap-1">
                   {tabs.map((tab) => {
                     const active = tab.href === activeTab;
                     return (
@@ -87,11 +81,9 @@ export function SiteHeader() {
                         href={tab.href}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
-                          'flex h-11 items-center rounded-full px-2.5 text-sm whitespace-nowrap transition-colors sm:h-9 sm:px-3.5',
+                          'hover:text-foreground flex h-11 items-center rounded-md px-2 text-sm font-medium whitespace-nowrap transition-colors sm:h-9 sm:px-3',
                           focusRing,
-                          active
-                            ? 'bg-selected text-accent-foreground font-medium'
-                            : 'text-muted-foreground hover:text-foreground hover:bg-hover',
+                          active ? 'text-foreground' : 'text-muted-foreground',
                         )}
                       >
                         {tab.title}
@@ -100,16 +92,18 @@ export function SiteHeader() {
                   })}
                 </nav>
 
-                <a
-                  href={GITHUB_REPO_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={t('header.github')}
-                  className={cn(roundButton, focusRing, 'sm:ms-0.5')}
-                >
-                  <GitHubIcon size={16} />
-                </a>
-                <ThemeToggle className={roundButton} />
+                <div className="flex items-center">
+                  <a
+                    href={GITHUB_REPO_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={t('header.github')}
+                    className={cn(roundButton, focusRing)}
+                  >
+                    <GitHubIcon size={16} />
+                  </a>
+                  <ThemeToggle className={roundButton} />
+                </div>
               </div>
             </div>
           </div>

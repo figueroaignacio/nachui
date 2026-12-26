@@ -31,7 +31,7 @@ import { Frame } from '@/components/frame';
 </Frame>
 ```
 
-El frame es una superficie muted y cada panel es una card apoyada sobre ella, con un radio menor para que las esquinas queden concéntricas. Los paneles aceptan cualquier contenido, incluida una `Card` u otro `Frame`, y así se logra el efecto de card dentro de card.
+Los paneles aceptan cualquier contenido, incluida una `Card` u otro `Frame`.
 
 ## Composición
 
@@ -43,6 +43,12 @@ Frame
 ├── Frame.Panel
 └── Frame.Footer
 ```
+
+## Forma
+
+Cuatro varillas cortadas a 45 grados, con los paneles hundidos entre ellas. `Frame.Header` ensancha la varilla de arriba y `Frame.Footer` la de abajo. `spacing` define el grosor de las varillas.
+
+Para una superficie lisa, pasá `shape="plain"`. `variant="ghost"` no lleva varillas.
 
 ## Ejemplos
 
@@ -58,12 +64,19 @@ Un `Frame` entra dentro del panel de otro. Poné `variant="ghost"` y `spacing="s
 
 <ComponentPreview component="frame" demo="nested" />
 
+### Plain
+
+Una superficie lisa con paneles elevados.
+
+<ComponentPreview component="frame" demo="plain" />
+
 ## Referencia de API
 
 ### Frame
 
 | Prop        | Type                        | Default     | Description                                         |
 | ----------- | --------------------------- | ----------- | --------------------------------------------------- |
+| `shape`     | `'miter' \| 'plain'`        | `'miter'`   | Forma del componente                                |
 | `variant`   | `'default' \| 'ghost'`      | `'default'` | `ghost` quita el borde exterior y el fondo          |
 | `spacing`   | `'sm' \| 'default' \| 'lg'` | `'default'` | Padding del frame y separación entre paneles        |
 | `stacked`   | `boolean`                   | `false`     | Conecta paneles consecutivos con bordes compartidos |

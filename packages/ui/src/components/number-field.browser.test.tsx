@@ -116,13 +116,24 @@ describe('NumberField in a real browser', () => {
     await expect.element(input).toHaveValue('12');
   });
 
-  it('draws the focus ring on the group', async () => {
+  it('draws the focus ring on the number, or on the whole group when plain', async () => {
+    const ring = /0px 0px 0px 2px/;
+    for (const variant of ['rocker', 'plain'] as const) {
+      const screen = await render(<Quantity variant={variant} />);
+      const slot = variant === 'plain' ? 'number-field-group' : 'number-field-input';
+      const target = screen.container.querySelector(`[data-slot="${slot}"]`)!;
+      expect(getComputedStyle(target).boxShadow).not.toMatch(ring);
+      await userEvent.click(screen.getByRole('spinbutton'));
+      await expect.poll(() => getComputedStyle(target).boxShadow).toMatch(ring);
+      await screen.unmount();
+    }
+  });
+
+  it('is level at rest and as tall as the plain one', async () => {
     const screen = await render(<Quantity />);
     const group = screen.container.querySelector('[data-slot="number-field-group"]')!;
-    const ring = /0px 0px 0px 2px/;
-    expect(getComputedStyle(group).boxShadow).not.toMatch(ring);
-    await userEvent.click(screen.getByRole('spinbutton'));
-    await expect.poll(() => getComputedStyle(group).boxShadow).toMatch(ring);
+    expect(group.getBoundingClientRect().height).toBe(36);
+    expect(getComputedStyle(group).rotate).toMatch(/^(none|0deg)$/);
   });
 
   it('lays out the decrement button at the start in rtl', async () => {

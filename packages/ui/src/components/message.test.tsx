@@ -28,7 +28,7 @@ describe('Message', () => {
 
   it('reverses layout when aligned to the end', () => {
     render(
-      <Message align="end" data-testid="message">
+      <Message variant="plain" align="end" data-testid="message">
         Hi
       </Message>,
     );
@@ -45,5 +45,33 @@ describe('Message', () => {
       </Message.Group>,
     );
     expect(screen.getByTestId('group')).toHaveClass('flex-col');
+  });
+
+  it('sets the avatar into the bubble by default, and keeps plain as a row', () => {
+    const { rerender } = render(<Message data-testid="message">Hi</Message>);
+    expect(screen.getByTestId('message')).toHaveAttribute('data-variant', 'inset');
+    expect(screen.getByTestId('message')).toHaveClass('grid');
+    rerender(
+      <Message variant="plain" data-testid="message">
+        Hi
+      </Message>,
+    );
+    expect(screen.getByTestId('message')).toHaveClass('flex', 'items-end');
+  });
+
+  it('keeps the footer out of the body, wherever the rest goes', () => {
+    render(
+      <Message>
+        <Message.Content data-testid="content">
+          <Message.Header>Ana</Message.Header>
+          <p>One</p>
+          <p>Two</p>
+          <Message.Footer>10:24</Message.Footer>
+        </Message.Content>
+      </Message>,
+    );
+    const [body, footer] = Array.from(screen.getByTestId('content').children);
+    expect(body).toHaveTextContent('AnaOneTwo');
+    expect(footer).toHaveTextContent('10:24');
   });
 });

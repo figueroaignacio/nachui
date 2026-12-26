@@ -122,11 +122,7 @@ export function ChatMarkdownContent({ content }: MarkdownContentProps) {
               return '';
             };
             const code = extractCode(child.children).trim();
-            return (
-              <div className="w-full overflow-x-auto">
-                <CodeBlock code={code} language={language} className="min-w-0" />
-              </div>
-            );
+            return <CodeBlock code={code} language={language} />;
           },
           code: ({ children }) => <InlineCode>{children}</InlineCode>,
         }}

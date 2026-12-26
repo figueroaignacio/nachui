@@ -9,6 +9,7 @@ import { assignRef } from '../lib/overlay';
 import { useControllableState } from '../lib/use-controllable-state';
 
 type SliderOrientation = 'horizontal' | 'vertical';
+type SliderVariant = 'wedge' | 'plain';
 
 interface SliderProps extends Omit<
   React.ComponentProps<'div'>,
@@ -24,6 +25,7 @@ interface SliderProps extends Omit<
   largeStep?: number;
   minStepsBetweenThumbs?: number;
   orientation?: SliderOrientation;
+  variant?: SliderVariant;
   dir?: Direction;
   disabled?: boolean;
   inverted?: boolean;
@@ -45,6 +47,7 @@ interface SliderContextValue {
   min: number;
   max: number;
   orientation: SliderOrientation;
+  variant: SliderVariant;
   inverted: boolean;
   disabled: boolean;
   draggingIndex: number | null;
@@ -111,6 +114,7 @@ function SliderRoot({
   largeStep = 10,
   minStepsBetweenThumbs = 0,
   orientation = 'horizontal',
+  variant = 'wedge',
   dir: dirProp,
   disabled = false,
   inverted = false,
@@ -321,6 +325,7 @@ function SliderRoot({
     min,
     max,
     orientation,
+    variant,
     inverted,
     disabled,
     draggingIndex,
@@ -337,13 +342,15 @@ function SliderRoot({
         role={labelled ? 'group' : undefined}
         dir={dir}
         data-slot="slider"
+        data-variant={variant}
         data-orientation={orientation}
         data-disabled={disabled ? '' : undefined}
         data-dragging={draggingIndex !== null ? '' : undefined}
         aria-disabled={disabled || undefined}
         className={cn(
           'relative flex touch-none items-center select-none',
-          horizontal ? 'h-5 w-full' : 'h-40 w-5 flex-col',
+          horizontal ? 'w-full' : 'h-40 flex-col',
+          variant === 'wedge' ? (horizontal ? 'h-9' : 'w-9') : horizontal ? 'h-5' : 'w-5',
           'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
           className,
         )}
@@ -367,8 +374,22 @@ function SliderRoot({
 }
 SliderRoot.displayName = 'Slider';
 
+const WEDGE = {
+  horizontal: {
+    normal:
+      '[clip-path:polygon(0_43%,100%_0,100%_100%,0_57%)] rtl:[clip-path:polygon(0_0,100%_43%,100%_57%,0_100%)]',
+    inverted:
+      '[clip-path:polygon(0_0,100%_43%,100%_57%,0_100%)] rtl:[clip-path:polygon(0_43%,100%_0,100%_100%,0_57%)]',
+  },
+  vertical: {
+    normal: '[clip-path:polygon(0_0,100%_0,57%_100%,43%_100%)]',
+    inverted: '[clip-path:polygon(43%_0,57%_0,100%_100%,0_100%)]',
+  },
+};
+
 function SliderTrack({ className, ref, ...props }: SliderTrackProps) {
-  const { orientation, trackRef } = useSliderContext();
+  const { orientation, variant, inverted, trackRef } = useSliderContext();
+  const horizontal = orientation === 'horizontal';
 
   const setTrackRef = (node: HTMLDivElement | null) => {
     trackRef.current = node;
@@ -381,8 +402,18 @@ function SliderTrack({ className, ref, ...props }: SliderTrackProps) {
       data-slot="slider-track"
       data-orientation={orientation}
       className={cn(
-        'bg-well relative grow overflow-hidden rounded-full inset-shadow-sm',
-        orientation === 'horizontal' ? 'h-1 w-full' : 'h-full w-1',
+        'relative grow overflow-hidden',
+        horizontal ? 'w-full' : 'h-full',
+        variant === 'wedge'
+          ? [
+              'bg-[color-mix(in_oklab,var(--foreground)_18%,var(--secondary))]',
+              horizontal ? 'h-6' : 'w-6',
+              WEDGE[orientation][inverted ? 'inverted' : 'normal'],
+            ]
+          : [
+              'bg-well dark:bg-border rounded-full inset-shadow-sm dark:inset-shadow-none',
+              horizontal ? 'h-1' : 'w-1',
+            ],
         className,
       )}
       {...props}
@@ -391,7 +422,7 @@ function SliderTrack({ className, ref, ...props }: SliderTrackProps) {
 }
 
 function SliderRange({ className, style, ref, ...props }: SliderRangeProps) {
-  const { values, min, max, orientation, inverted } = useSliderContext();
+  const { values, min, max, orientation, variant, inverted } = useSliderContext();
   const offsets = values.map((value) => {
     const percent = toPercent(value, min, max);
     return inverted ? 100 - percent : percent;
@@ -411,7 +442,8 @@ function SliderRange({ className, style, ref, ...props }: SliderRangeProps) {
       data-slot="slider-range"
       data-orientation={orientation}
       className={cn(
-        'bg-primary absolute rounded-full',
+        'bg-primary absolute',
+        variant === 'plain' && 'rounded-full',
         orientation === 'horizontal' ? 'h-full' : 'w-full',
         className,
       )}
@@ -432,7 +464,8 @@ function SliderThumb({
   const context = useSliderContext();
   const contextIndex = React.use(ThumbIndexContext);
   const index = indexProp ?? contextIndex ?? 0;
-  const { values, min, max, orientation, inverted, disabled, draggingIndex, thumbsRef } = context;
+  const { values, min, max, orientation, variant, inverted, disabled, draggingIndex, thumbsRef } =
+    context;
   const value = values[index];
 
   const setThumbRef = (node: HTMLSpanElement | null) => {
@@ -467,8 +500,15 @@ function SliderThumb({
       data-disabled={disabled ? '' : undefined}
       data-dragging={draggingIndex === index ? '' : undefined}
       className={cn(
-        'bg-card border-border-interactive absolute block size-[18px] rounded-full border shadow-sm transition-[border-color,box-shadow] outline-none',
-        'before:absolute before:-inset-[13px] before:rounded-full',
+        'bg-card border-border-interactive absolute block border shadow-sm outline-none before:absolute',
+        variant === 'wedge'
+          ? [
+              'rounded-md transition-[border-color,box-shadow,scale] duration-150 motion-reduce:transition-none',
+              horizontal
+                ? 'h-8 w-3 before:-inset-x-4 before:-inset-y-1.5 data-[dragging]:scale-y-110'
+                : 'h-3 w-8 before:-inset-x-1.5 before:-inset-y-4 data-[dragging]:scale-x-110',
+            ]
+          : 'size-[18px] rounded-full transition-[border-color,box-shadow] before:-inset-[13px] before:rounded-full',
         'hover:border-foreground/40 data-[dragging]:border-foreground/40',
         'focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-offset-2',
         horizontal ? '-translate-x-1/2 rtl:translate-x-1/2' : 'translate-y-1/2',
@@ -497,4 +537,5 @@ export type {
   SliderRangeProps,
   SliderThumbProps,
   SliderTrackProps,
+  SliderVariant,
 };

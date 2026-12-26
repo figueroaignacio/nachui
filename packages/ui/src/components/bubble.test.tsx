@@ -109,4 +109,15 @@ describe('Bubble', () => {
     expect(childClick).toHaveBeenCalledTimes(1);
     expect(slotClick).toHaveBeenCalledTimes(1);
   });
+
+  it('melts by default and can be plain', () => {
+    const { rerender } = render(<Bubble data-testid="bubble">Hi</Bubble>);
+    expect(screen.getByTestId('bubble')).toHaveAttribute('data-shape', 'melt');
+    rerender(
+      <Bubble shape="plain" data-testid="bubble">
+        Hi
+      </Bubble>,
+    );
+    expect(screen.getByTestId('bubble')).toHaveClass('rounded-md');
+  });
 });

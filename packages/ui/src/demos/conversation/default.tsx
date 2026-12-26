@@ -41,7 +41,10 @@ export function Default() {
           {THREAD.slice(0, step).map((message, index) => (
             <Message key={index} align={message.role === 'user' ? 'end' : 'start'}>
               <Message.Content>
-                <Bubble variant={message.role === 'user' ? 'default' : 'muted'}>
+                <Bubble
+                  variant={message.role === 'user' ? 'default' : 'muted'}
+                  align={message.role === 'user' ? 'end' : 'start'}
+                >
                   <Bubble.Content>{message.text}</Bubble.Content>
                 </Bubble>
               </Message.Content>

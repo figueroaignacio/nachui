@@ -79,9 +79,12 @@ const DEFAULT_LABELS: CommandLabels = {
   failed: "Couldn't copy",
 };
 
+export type CommandVariant = 'prompt' | 'plain';
+
 export interface CommandProps extends React.ComponentProps<'div'> {
   command: string;
   prefix?: string;
+  variant?: CommandVariant;
   resetDelay?: number;
   onCopied?: () => void;
   labels?: Partial<CommandLabels>;
@@ -90,6 +93,7 @@ export interface CommandProps extends React.ComponentProps<'div'> {
 export const Command = ({
   command,
   prefix = '$',
+  variant = 'prompt',
   resetDelay = 2000,
   onCopied,
   labels: labelOverrides,
@@ -100,7 +104,18 @@ export const Command = ({
   const labels = { ...DEFAULT_LABELS, ...labelOverrides };
   const { state, copy } = useCopy({ onCopied: () => onCopied?.(), resetAfter: resetDelay });
   const copied = state === 'copied';
+  const prompt = variant === 'prompt';
   const shouldReduceMotion = useReducedMotion();
+  const codeRef = React.useRef<HTMLElement>(null);
+  const [scrollable, setScrollable] = React.useState(false);
+
+  React.useEffect(() => {
+    const code = codeRef.current;
+    if (!code || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => setScrollable(code.scrollWidth > code.clientWidth));
+    observer.observe(code);
+    return () => observer.disconnect();
+  }, [command]);
 
   const handleCopy = () => {
     if (!copied) void copy(command);
@@ -109,18 +124,49 @@ export const Command = ({
   return (
     <div
       data-slot="command"
+      data-variant={variant}
+      data-copied={copied || undefined}
       ref={ref}
       className={cn(
-        'text-foreground bg-muted/30 flex w-full items-center gap-3 rounded-md px-4 py-2.5 font-mono text-sm',
+        'text-foreground flex w-full font-mono text-sm',
+        prompt
+          ? 'bg-card relative isolate items-stretch overflow-hidden rounded-lg shadow-sm'
+          : 'bg-muted/30 items-center gap-3 rounded-md px-4 py-2.5',
         className,
       )}
       {...props}
     >
-      <span className="text-muted-foreground shrink-0 select-none" aria-hidden="true">
+      {prompt && (
+        <span
+          aria-hidden="true"
+          data-slot="command-wash"
+          className={cn(
+            'bg-success-surface absolute inset-0 -z-1 transition-transform duration-450 ease-out motion-reduce:transition-none',
+            !copied && '-translate-x-full rtl:translate-x-full',
+          )}
+        />
+      )}
+      <span
+        className={cn(
+          'shrink-0 select-none',
+          prompt
+            ? 'before:bg-primary text-primary-foreground relative isolate flex min-w-12.5 items-center justify-center ps-4 pe-6.5 font-semibold before:absolute before:inset-0 before:-z-1 before:transition-colors before:duration-300 before:[clip-path:polygon(0_0,calc(100%-12px)_0,100%_50%,calc(100%-12px)_100%,0_100%)] rtl:before:-scale-x-100'
+            : 'text-muted-foreground',
+          prompt && copied && 'text-success-foreground before:bg-success',
+        )}
+        aria-hidden="true"
+      >
         {prefix}
       </span>
 
-      <code className="min-w-0 flex-1 overflow-x-auto text-sm whitespace-nowrap select-all">
+      <code
+        ref={codeRef}
+        {...(scrollable && { tabIndex: 0 })}
+        className={cn(
+          'focus-visible:ring-ring min-w-0 flex-1 overflow-x-auto rounded-sm whitespace-nowrap select-all focus-visible:ring-2 focus-visible:outline-none',
+          prompt ? '[scrollbar-width:none] px-2 py-3 focus-visible:ring-inset' : 'text-sm',
+        )}
+      >
         {command}
       </code>
 
@@ -130,9 +176,15 @@ export const Command = ({
         aria-label={labels.copy}
         title={copied ? labels.copied : labels.copyHint}
         className={cn(
-          'text-muted-foreground hover:text-foreground -m-1.5 shrink-0 rounded p-2 transition-colors',
+          'text-muted-foreground hover:text-foreground shrink-0 transition-colors',
+          prompt
+            ? 'flex items-center rounded-e-lg px-4 focus-visible:ring-inset'
+            : '-m-1.5 rounded p-2',
           'focus-visible:ring-ring ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:outline-none',
-          copied && 'text-success hover:text-success',
+          copied &&
+            (prompt
+              ? 'text-success-text hover:text-success-text'
+              : 'text-success hover:text-success'),
         )}
       >
         <AnimatePresence mode="wait" initial={false}>

@@ -62,6 +62,12 @@ Sheet
 
 They look related and they are, but they answer different questions. [Drawer](/docs/elements/ui/drawer) is the touch one: a floating island with a handle you drag to dismiss, at home on a phone. Sheet is the desktop one: a fixed side panel with no drag, sized in steps, meant for a filter rail, an edit form or a details view. If the content is something you fill in, reach for Sheet. If it is something you flick away, reach for Drawer.
 
+## Shape
+
+A page of a spiral notebook, with holes and rings on the edge that faces the page. The rings stick out 10px and the content leaves 36px for them on that side.
+
+For the previous look, pass `variant="plain"`.
+
 ## Examples
 
 ### Sides
@@ -73,6 +79,12 @@ They look related and they are, but they answer different questions. [Drawer](/d
 `size` is a width on the left and right, and a maximum height on the top and bottom. `full` covers the screen.
 
 <ComponentPreview component="sheet" demo="sizes" />
+
+### Plain
+
+A flat panel with no rings and no extra padding.
+
+<ComponentPreview component="sheet" demo="plain" />
 
 ## API reference
 
@@ -88,10 +100,11 @@ They look related and they are, but they answer different questions. [Drawer](/d
 
 ### Sheet.Content
 
-| Prop         | Type                                     | Default   | Description                               |
-| ------------ | ---------------------------------------- | --------- | ----------------------------------------- |
-| `side`       | `'top' \| 'bottom' \| 'left' \| 'right'` | `'right'` | Edge the sheet is pinned to               |
-| `size`       | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'`    | Width on the sides, height top and bottom |
-| `showClose`  | `boolean`                                | `true`    | Show the corner close button              |
-| `closeLabel` | `string`                                 | `'Close'` | Accessible name of that button            |
-| `className`  | `string`                                 | -         | Additional CSS classes                    |
+| Prop         | Type                                     | Default      | Description                               |
+| ------------ | ---------------------------------------- | ------------ | ----------------------------------------- |
+| `variant`    | `'notebook' \| 'plain'`                  | `'notebook'` | Shape of the component                    |
+| `side`       | `'top' \| 'bottom' \| 'left' \| 'right'` | `'right'`    | Edge the sheet is pinned to               |
+| `size`       | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'`       | Width on the sides, height top and bottom |
+| `showClose`  | `boolean`                                | `true`       | Show the corner close button              |
+| `closeLabel` | `string`                                 | `'Close'`    | Accessible name of that button            |
+| `className`  | `string`                                 | -            | Additional CSS classes                    |

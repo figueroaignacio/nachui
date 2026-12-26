@@ -15,7 +15,7 @@ export function ComponentSourceClient({
   return (
     <div className={className}>
       {code ? (
-        <CodeBlock code={code} language="tsx" collapsible />
+        <CodeBlock code={code} title={filePath?.split('/').pop()} collapsible />
       ) : (
         <Callout variant="destructive">
           <Callout.Title>Unable to read the file</Callout.Title>

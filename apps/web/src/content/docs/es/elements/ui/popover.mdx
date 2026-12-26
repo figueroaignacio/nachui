@@ -44,6 +44,20 @@ Popover
     └── Popover.Close
 ```
 
+## Forma
+
+El panel se despliega como una hoja doblada en dos y queda la marca del doblez en el medio. Cuando abre arriba del trigger, se despliega hacia arriba. Con movimiento reducido solo aparece.
+
+Para el aspecto anterior, pasá `variant="plain"`.
+
+## Ejemplos
+
+### Plain
+
+Un panel que crece desde el trigger, sin la marca del doblez.
+
+<ComponentPreview component="popover" demo="plain" />
+
 ## Referencia de API
 
 `Popover.Close` acepta `asChild`.
@@ -66,6 +80,7 @@ Popover
 
 | Prop         | Tipo                                           | Por defecto | Descripción                                                              |
 | ------------ | ---------------------------------------------- | ----------- | ------------------------------------------------------------------------ |
+| `variant`    | `'fold' \| 'plain'`                            | `'fold'`    | Forma del componente                                                     |
 | `side`       | `"top"` \| `"bottom"` \| `"left"` \| `"right"` | `"bottom"`  | Posición relativa al trigger                                             |
 | `sideOffset` | `number`                                       | `4`         | Distancia desde el trigger                                               |
 | `showClose`  | `boolean`                                      | `false`     | Muestra un botón de cerrar                                               |

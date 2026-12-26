@@ -30,6 +30,7 @@ function UsageCard() {
         </span>
       </div>
       <Progress
+        variant="plain"
         value={usage.used}
         max={usage.limit}
         aria-label={generationsLeft(left)}

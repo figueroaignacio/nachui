@@ -52,6 +52,12 @@ Combobox
 
 Groups with no matching items hide themselves, separators hide while there is a query, and `Combobox.Empty` shows up when nothing matches and there is nothing to create.
 
+## Shape
+
+The list prints out of a slot in the field, like a ticket, and gets shorter as you type. When there is no room below, it prints upwards.
+
+For a floating panel, pass `variant="plain"`.
+
 ## Examples
 
 ### Multiple
@@ -128,6 +134,12 @@ function AirportSearch() {
 
 Labels of selected items are remembered, so a chip or the input keeps showing the right text after that item leaves the results.
 
+### Plain
+
+A floating panel, like Select.
+
+<ComponentPreview component="combobox" demo="plain" />
+
 ## Keyboard
 
 Focus never leaves the input, so these keys work while you type.
@@ -166,6 +178,7 @@ The combobox follows the WAI-ARIA combobox pattern with a listbox popup.
 
 | Prop                 | Type                                                      | Default                             | Description                                                                     |
 | -------------------- | --------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------- |
+| `variant`            | `'ticket' \| 'plain'`                                     | `'ticket'`                          | Printed ticket, or a floating panel                                             |
 | `multiple`           | `boolean`                                                 | `false`                             | Lets the user pick several items. The value becomes a `string[]`                |
 | `value`              | `string \| string[]`                                      | -                                   | Controlled value. A `string[]` when `multiple` is set                           |
 | `defaultValue`       | `string \| string[]`                                      | `''` or `[]`                        | Initial value when uncontrolled                                                 |
@@ -200,10 +213,10 @@ Accepts every `input` attribute, so `id`, `aria-label`, `aria-invalid` and `auto
 
 ### Combobox.Content
 
-| Prop         | Type     | Default | Description                        |
-| ------------ | -------- | ------- | ---------------------------------- |
-| `sideOffset` | `number` | `4`     | Gap between the field and the list |
-| `className`  | `string` | -       | Additional CSS classes             |
+| Prop         | Type     | Default | Description                                        |
+| ------------ | -------- | ------- | -------------------------------------------------- |
+| `sideOffset` | `number` | `0`     | Gap between the field and the list, `4` in `plain` |
+| `className`  | `string` | -       | Additional CSS classes                             |
 
 ### Combobox.Item
 

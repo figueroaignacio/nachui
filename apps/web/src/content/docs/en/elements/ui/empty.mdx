@@ -46,6 +46,12 @@ Empty
 └── Empty.Content
 ```
 
+## Shape
+
+An open box with nothing in it, and `Empty.Media` peeking out. Pass `filled` when the first item arrives: the media drops in and the lid closes.
+
+For copy with no box, pass `shape="plain"`. `variant="outline"` and `variant="card"` are plain too, unless you ask for the box.
+
 ## Examples
 
 ### Outline
@@ -54,12 +60,20 @@ A dashed border frames the empty state, useful inside dense layouts where the bl
 
 <ComponentPreview component="empty" demo="outline" />
 
+### Plain
+
+The copy and the actions, with no box.
+
+<ComponentPreview component="empty" demo="plain" />
+
 ## API reference
 
 ### Empty
 
 | Prop        | Type                               | Default     | Description                                     |
 | ----------- | ---------------------------------- | ----------- | ----------------------------------------------- |
+| `shape`     | `'box' \| 'plain'`                 | `'box'`     | Shape of the component                          |
+| `filled`    | `boolean`                          | `false`     | Drops the media into the box and closes the lid |
 | `variant`   | `'default' \| 'outline' \| 'card'` | `'default'` | Frame around the state: dashed border or a card |
 | `className` | `string`                           | -           | Additional CSS classes                          |
 

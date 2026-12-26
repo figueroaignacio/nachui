@@ -40,6 +40,12 @@ Banner
 └── Banner.Action
 ```
 
+## Forma
+
+Un toldo que cuelga del borde de arriba y se enrolla cuando lo cerrás. Ponelo al principio de la página o de un panel, sin espacio encima. En pantallas angostas la acción pasa debajo del texto.
+
+Para un rectángulo redondeado en medio del contenido, pasale `shape="plain"`.
+
 ## Ejemplos
 
 ### Información
@@ -62,6 +68,12 @@ Banner
 
 <ComponentPreview component="banner" demo="dismissible" />
 
+### Plain
+
+Para un mensaje que no toca el borde de arriba.
+
+<ComponentPreview component="banner" demo="plain" />
+
 ## Referencia de API
 
 `Banner.Content`, `Banner.Title` y `Banner.Description` aceptan `children` y `className`.
@@ -70,6 +82,7 @@ Banner
 
 | Propiedad      | Tipo                                                                     | Por defecto        | Descripción                                                                                                                                |
 | -------------- | ------------------------------------------------------------------------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `shape`        | `"awning"` \| `"plain"`                                                  | `"awning"`         | El contorno del banner                                                                                                                     |
 | `variant`      | `"default"` \| `"info"` \| `"warning"` \| `"destructive"` \| `"success"` | `"default"`        | Controla el estilo visual y los colores de superficie                                                                                      |
 | `icon`         | `React.ReactNode`                                                        | -                  | Icono personalizado que reemplaza el icono de variante                                                                                     |
 | `open`         | `boolean`                                                                | -                  | Visibilidad controlada                                                                                                                     |

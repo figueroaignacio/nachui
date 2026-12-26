@@ -1,5 +1,6 @@
 'use client';
 
+import { AnimatePresence, motion } from 'motion/react';
 import * as React from 'react';
 import { useFormStatus } from 'react-dom';
 import { cn } from '../lib/cn';
@@ -10,6 +11,7 @@ import { Field, type FieldProps, useFieldContext } from './field';
 type FormErrors = Record<string, string[]>;
 type FormErrorsInput = Record<string, string | readonly string[] | null | undefined>;
 type FormValues = Record<string, FormDataEntryValue | FormDataEntryValue[]>;
+type FormVariant = 'flags' | 'plain';
 type FormValidationMode = 'onSubmit' | 'onBlur' | 'onChange';
 
 interface FormSchemaIssue {
@@ -35,6 +37,8 @@ interface FormContextValue {
 }
 
 interface FormInternalValue extends FormContextValue {
+  variant: FormVariant;
+  flagLabel: string;
   showSummary: boolean;
   summary: Array<{ name: string; message: string; id: string | undefined }>;
   register: (name: string, controlId: string) => () => void;
@@ -230,6 +234,8 @@ interface FormProps<T = FormValues> extends Omit<
   React.ComponentProps<'form'>,
   'onSubmit' | 'action'
 > {
+  variant?: FormVariant;
+  flagLabel?: string;
   schema?: FormSchema<T>;
   action?: string | ((formData: FormData) => void | Promise<void>);
   errors?: FormErrorsInput | null;
@@ -239,6 +245,8 @@ interface FormProps<T = FormValues> extends Omit<
 }
 
 function FormRoot<T = FormValues>({
+  variant = 'flags',
+  flagLabel = 'Fix',
   schema,
   action,
   errors: serverErrorsProp,
@@ -507,6 +515,8 @@ function FormRoot<T = FormValues>({
 
   const context = React.useMemo<FormInternalValue>(
     () => ({
+      variant,
+      flagLabel,
       errors,
       submitted,
       submitting,
@@ -518,6 +528,8 @@ function FormRoot<T = FormValues>({
       register,
     }),
     [
+      variant,
+      flagLabel,
       errors,
       submitted,
       submitting,
@@ -537,12 +549,18 @@ function FormRoot<T = FormValues>({
         noValidate
         action={action}
         data-slot="form"
+        data-variant={variant}
         data-submitted={submitted ? '' : undefined}
         onSubmit={handleSubmit}
         onReset={handleReset}
         onBlur={handleBlur}
         onChange={handleChange}
-        className={cn('flex flex-col gap-6', className)}
+        className={cn(
+          'flex flex-col gap-6',
+          variant === 'flags' &&
+            'bg-card text-card-foreground rounded-md rounded-ee-2xl p-6 shadow-md',
+          className,
+        )}
         {...props}
       >
         {children}
@@ -562,6 +580,79 @@ function FormRegistration({ name }: { name: string }) {
   }, [name, controlId, register]);
 
   return null;
+}
+
+const FLAG_OVERHANG = 14;
+const FLAG_REACH = 56;
+
+function flagOffset(flag: HTMLElement) {
+  const field = flag.closest<HTMLElement>('[data-slot="field"]');
+  const form = flag.closest<HTMLElement>('[data-slot="form"]');
+  if (!field || !form) return 0;
+  const rtl = getComputedStyle(form).direction === 'rtl';
+  const edge = (element: Element) => {
+    const box = element.getBoundingClientRect();
+    return rtl ? -box.left : box.right;
+  };
+  const sheet = edge(form);
+  const inset = sheet - edge(field);
+  if (inset < 0 || inset > FLAG_REACH) return 0;
+  const root = form.ownerDocument.documentElement;
+  let room = (rtl ? 0 : root.clientWidth) - sheet;
+  for (let node = form.parentElement; node && node !== root; node = node.parentElement) {
+    if (getComputedStyle(node).overflowX !== 'visible') room = Math.min(room, edge(node) - sheet);
+  }
+  return inset + Math.max(0, Math.min(FLAG_OVERHANG, room));
+}
+
+function FormFlag({ name, compact }: { name: string; compact: boolean }) {
+  const { flagLabel, focusField } = useFormInternal();
+  const ref = React.useRef<HTMLButtonElement>(null);
+  const [offset, setOffset] = React.useState(0);
+
+  React.useLayoutEffect(() => {
+    const form = ref.current?.closest('[data-slot="form"]');
+    if (!form) return;
+    const measure = () => {
+      if (ref.current) setOffset(flagOffset(ref.current));
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(form);
+    return () => observer.disconnect();
+  }, []);
+
+  if (compact && offset === 0) return <span ref={ref} hidden />;
+
+  return (
+    <motion.button
+      ref={ref}
+      type="button"
+      tabIndex={-1}
+      aria-hidden="true"
+      data-slot="form-flag"
+      onClick={() => focusField(name)}
+      initial={{ opacity: 0, scaleX: 0.4 }}
+      animate={{ opacity: 1, scaleX: 1 }}
+      exit={{ opacity: 0, scaleX: 0.4, transition: { duration: 0.12 } }}
+      transition={{ type: 'spring', stiffness: 520, damping: 26 }}
+      style={{ width: compact ? offset - 4 : 'auto', insetInlineEnd: -offset }}
+      className={cn(
+        'absolute z-1 flex h-11 origin-right cursor-pointer items-center drop-shadow-sm select-none rtl:origin-left',
+        compact ? 'inset-y-0 my-auto' : '-top-3',
+      )}
+    >
+      <span
+        className={cn(
+          'bg-destructive text-destructive-foreground flex h-6 w-full items-center text-xs font-semibold whitespace-nowrap [clip-path:polygon(10px_0,100%_0,100%_100%,10px_100%,0_50%)] rtl:[clip-path:polygon(0_0,calc(100%-10px)_0,100%_50%,calc(100%-10px)_100%,0_100%)]',
+          !compact && 'ps-5 pe-6',
+        )}
+      >
+        {!compact && flagLabel}
+      </span>
+    </motion.button>
+  );
 }
 
 type ElementWithProps = React.ReactElement<
@@ -614,8 +705,18 @@ interface FormFieldProps extends FieldProps {
   name: string;
 }
 
-const FormField = ({ name, id, invalid, children, ref, ...props }: FormFieldProps) => {
+const FormField = ({
+  name,
+  id,
+  invalid,
+  orientation = 'vertical',
+  className,
+  children,
+  ref,
+  ...props
+}: FormFieldProps) => {
   const { errors } = useFormField(name);
+  const flags = useFormInternal().variant === 'flags';
   const generatedId = React.useId();
   const fieldId = id ?? generatedId;
   const connected = connectChildren(children, {
@@ -626,12 +727,47 @@ const FormField = ({ name, id, invalid, children, ref, ...props }: FormFieldProp
   });
 
   return (
-    <Field ref={ref} id={fieldId} name={name} invalid={invalid || errors.length > 0} {...props}>
+    <Field
+      ref={ref}
+      id={fieldId}
+      name={name}
+      invalid={invalid || errors.length > 0}
+      orientation={orientation}
+      className={cn(flags && 'relative', className)}
+      {...props}
+    >
       <FormRegistration name={name} />
       {connected}
+      {flags && (
+        <AnimatePresence initial={false}>
+          {errors.length > 0 && (
+            <FormFlag key="flag" name={name} compact={orientation !== 'vertical'} />
+          )}
+        </AnimatePresence>
+      )}
     </Field>
   );
 };
+
+function fieldLabel(id: string | undefined) {
+  const field = id ? document.getElementById(id)?.closest('[data-slot="field"]') : null;
+  const source = field?.querySelector('[data-slot="field-label"]');
+  if (!source || !field?.querySelector('[data-slot="field-error"]')) return '';
+  const label = source.cloneNode(true) as HTMLElement;
+  for (const hidden of Array.from(label.querySelectorAll('[aria-hidden="true"]'))) hidden.remove();
+  return (label.textContent ?? '').trim();
+}
+
+const noSubscription = () => () => {};
+
+function FormSummaryText({ id, message }: { id: string | undefined; message: string }) {
+  const label = React.useSyncExternalStore(
+    noSubscription,
+    () => fieldLabel(id),
+    () => '',
+  );
+  return label || message;
+}
 
 interface FormErrorSummaryProps extends Omit<React.ComponentProps<'div'>, 'title'> {
   title?: React.ReactNode;
@@ -643,7 +779,8 @@ const FormErrorSummary = ({
   ref,
   ...props
 }: FormErrorSummaryProps) => {
-  const { showSummary, summary, focusField } = useFormInternal();
+  const { variant, showSummary, summary, focusField } = useFormInternal();
+  const flags = variant === 'flags';
   const titleId = React.useId();
   if (!showSummary || summary.length === 0) return null;
 
@@ -654,7 +791,8 @@ const FormErrorSummary = ({
       aria-labelledby={titleId}
       data-slot="form-error-summary"
       className={cn(
-        'bg-destructive-surface text-destructive-text rounded-md p-4 text-sm',
+        'text-destructive-text text-sm',
+        !flags && 'bg-destructive-surface rounded-md p-4',
         className,
       )}
       {...props}
@@ -662,7 +800,12 @@ const FormErrorSummary = ({
       <p id={titleId} className="font-medium">
         {title}
       </p>
-      <ul className="ms-4 mt-2 flex list-disc flex-col gap-1">
+      <ul
+        className={cn(
+          'flex',
+          flags ? 'mt-1.5 flex-wrap gap-x-4 gap-y-1.5' : 'ms-4 mt-2 list-disc flex-col gap-1',
+        )}
+      >
         {summary.map((item) =>
           item.name ? (
             <li key={item.name}>
@@ -675,7 +818,7 @@ const FormErrorSummary = ({
                 }}
                 className="focus-visible:ring-ring ring-offset-background rounded-sm underline underline-offset-4 outline-none hover:no-underline focus-visible:ring-2 focus-visible:ring-offset-2"
               >
-                {item.message}
+                {flags ? <FormSummaryText id={item.id} message={item.message} /> : item.message}
               </a>
             </li>
           ) : (
@@ -722,4 +865,5 @@ export type {
   FormSchemaResult,
   FormValidationMode,
   FormValues,
+  FormVariant,
 };

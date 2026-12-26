@@ -46,6 +46,12 @@ Card
 └── Card.Footer
 ```
 
+## Forma
+
+Un boleto. El pie es el talón: una línea de puntos marca por dónde se cortaría, con una muesca de cada lado. Las muescas son transparentes, así que sirven sobre cualquier fondo. Una tarjeta sin pie no tiene talón, y la variante `ghost` tampoco.
+
+Para un pie sin la línea de puntos, pasá `shape="plain"`.
+
 ## Ejemplos
 
 ### Secundaria
@@ -66,18 +72,25 @@ Tarjetas con padding reducido para diseños densos.
 
 <ComponentPreview component="card" demo="compact" />
 
+### Plain
+
+El pie sigue a la tarjeta, sin línea de puntos.
+
+<ComponentPreview component="card" demo="plain" />
+
 ## Referencia de API
 
 `Card.Description` acepta `children` y `className`.
 
 ### Card
 
-| Prop        | Tipo                                      | Default     | Descripción                      |
-| ----------- | ----------------------------------------- | ----------- | -------------------------------- |
-| `variant`   | `"default"` \| `"secondary"` \| `"ghost"` | `"default"` | Variante visual del card         |
-| `as`        | `React.ElementType`                       | `'div'`     | Cambia el elemento raíz del card |
-| `className` | `string`                                  | -           | Clases CSS adicionales           |
-| `children`  | `React.ReactNode`                         | -           | Contenido del card               |
+| Prop        | Tipo                                      | Default     | Descripción                          |
+| ----------- | ----------------------------------------- | ----------- | ------------------------------------ |
+| `shape`     | `'ticket' \| 'plain'`                     | `'ticket'`  | Pie troquelado, o un rectángulo liso |
+| `variant`   | `"default"` \| `"secondary"` \| `"ghost"` | `"default"` | Variante visual del card             |
+| `as`        | `React.ElementType`                       | `'div'`     | Cambia el elemento raíz del card     |
+| `className` | `string`                                  | -           | Clases CSS adicionales               |
+| `children`  | `React.ReactNode`                         | -           | Contenido del card                   |
 
 ### Card.Header
 

@@ -35,7 +35,9 @@ describe('Checkbox', () => {
   });
 
   it('drives both icons from the native state so a click on an indeterminate box updates them', () => {
-    const { container } = render(<Checkbox aria-label="Select all" indeterminate />);
+    const { container } = render(
+      <Checkbox variant="plain" aria-label="Select all" indeterminate />,
+    );
     const checkbox = screen.getByRole('checkbox', { name: 'Select all' }) as HTMLInputElement;
     const [minus, check] = Array.from(container.querySelectorAll('svg'));
 
@@ -62,5 +64,13 @@ describe('Checkbox', () => {
   it('has no axe violations', async () => {
     const { container } = render(<Checkbox aria-label="Accept terms" indeterminate />);
     await expectNoAxeViolations(container);
+  });
+
+  it('draws a tick or a squiggle by default, following the native state', () => {
+    const { container } = render(<Checkbox aria-label="Select all" indeterminate />);
+    expect(screen.getByRole('checkbox')).toHaveAttribute('data-variant', 'pen');
+    const [tick, squiggle] = Array.from(container.querySelectorAll('svg'));
+    expect(tick).toHaveClass('peer-checked:not-peer-indeterminate:opacity-100');
+    expect(squiggle).toHaveClass('peer-indeterminate:opacity-100');
   });
 });

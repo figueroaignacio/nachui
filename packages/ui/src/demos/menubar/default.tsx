@@ -13,7 +13,7 @@ export function Default() {
   const [zoom, setZoom] = React.useState('100%');
 
   return (
-    <Menubar aria-label="Editor">
+    <Menubar aria-label="Editor" className="w-72 justify-between">
       <Menubar.Menu>
         <Menubar.Trigger>File</Menubar.Trigger>
         <Menubar.Content>

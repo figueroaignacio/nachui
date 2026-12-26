@@ -125,7 +125,7 @@ export function DemoStage({
       >
         <section
           aria-label={t('label', { title })}
-          className="bg-island relative flex h-[calc(100svh-1rem)] scroll-mt-(--site-header-height) flex-col rounded-lg shadow-xs lg:h-[calc(100svh-1.25rem)]"
+          className="max-lg:panel relative flex h-[calc(100svh-1rem)] scroll-mt-(--site-header-height) flex-col rounded-lg lg:h-[calc(100svh-1.25rem)]"
         >
           <div className="relative z-20 flex justify-end p-3">
             <Toolbar
@@ -190,16 +190,16 @@ export function DemoStage({
           aria-label={t('code')}
           inert={mode !== 'code'}
           className={cn(
-            'bg-code min-w-0 overflow-hidden rounded-lg lg:h-[calc(100svh-1.25rem)]',
-            mode === 'code' ? 'max-lg:max-h-[70svh]' : 'max-lg:hidden lg:invisible',
+            'min-w-0 lg:h-[calc(100svh-1.25rem)] lg:py-2.5',
+            mode === 'code' ? 'max-lg:h-[70svh] lg:pe-2.5' : 'max-lg:hidden lg:invisible',
           )}
         >
-          <div ref={setCodeOutlet} className="h-full overflow-auto **:max-h-none" />
+          <div ref={setCodeOutlet} className="flex h-full flex-col" />
         </aside>
 
         <div
           id="stage-doc"
-          className="mx-auto w-full max-w-3xl min-w-0 scroll-mt-(--site-header-height) pt-6 lg:col-span-full xl:pt-10"
+          className="mx-auto w-full max-w-3xl min-w-0 scroll-mt-(--site-header-height) pt-6 lg:col-span-full lg:max-w-[53rem] lg:px-10 xl:pt-10"
         >
           {children}
         </div>
@@ -236,7 +236,7 @@ export function StageRow({ demoKey, demo, code, fullCode }: StageRowProps) {
   }
 
   return (
-    <div className="bg-island relative rounded-lg p-1.5 shadow-xs">
+    <div className="panel relative rounded-lg p-1.5">
       <div
         ref={setDemoBox}
         data-no-select
@@ -245,7 +245,7 @@ export function StageRow({ demoKey, demo, code, fullCode }: StageRowProps) {
         {demo}
       </div>
       <PlayButton container={demoBox} className="end-3 top-3" />
-      {code ? <div className="bg-code overflow-hidden rounded-md">{code}</div> : null}
+      {code}
     </div>
   );
 }

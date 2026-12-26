@@ -4,9 +4,26 @@ import * as React from 'react';
 import { cn } from '../lib/cn';
 import { Label } from './label';
 
+type FieldVariant = 'tray' | 'plain';
 type FieldOrientation = 'vertical' | 'horizontal' | 'responsive';
 
+const TRAY =
+  'isolate [--tray-fill:color-mix(in_oklab,var(--foreground)_4%,var(--secondary))] [--tray-edge:color-mix(in_oklab,var(--foreground)_16%,var(--secondary))] data-[invalid]:[--tray-edge:color-mix(in_oklab,var(--destructive-text)_36%,var(--destructive-surface))] data-[invalid]:[--tray-fill:var(--destructive-surface)] has-[>[data-slot=input-wrapper],>[data-slot=textarea-wrapper],>[data-slot=select],>[data-slot=combobox],>[data-slot=number-field],>[data-slot=date-picker]]:[--tray:1] [&>[data-slot=field-description]]:w-auto [&>[data-slot=field-error]]:w-auto [&>[data-slot=field-label]:not(.sr-only)]:w-fit';
+
+const TRAY_PART =
+  'relative -z-1 bg-[color-mix(in_oklab,var(--tray-fill)_calc(var(--tray,0)*100%),transparent)] shadow-[0_0_0_calc(var(--tray,0)*1px)_var(--tray-edge)] px-[calc(var(--tray,0)*12px)]';
+
+const TRAY_TAB =
+  'has-[+[data-slot=field-description]]:[--tray:0] ms-[calc(var(--tray,0)*10px)] mb-[calc(var(--tray,0)*-15px)] pt-[calc(var(--tray,0)*7px)] pb-[calc(var(--tray,0)*14px)] rounded-t-[calc(var(--tray,0)*9px)]';
+
+const TRAY_LIP =
+  '[[data-slot=field-label]+&]:[--tray:0] first:[--tray:0] mx-[calc(var(--tray,0)*10px)] mt-[calc(var(--tray,0)*-17px)] pt-[calc(var(--tray,0)*16px)] pb-[calc(var(--tray,0)*8px)] not-has-[+[data-slot=field-error],+[data-slot=field-description]]:rounded-b-[calc(var(--tray,0)*10px)]';
+
+const TRAY_NEXT_LIP =
+  'has-[+[data-slot=field-error]]:[clip-path:inset(-2px_-2px_0)] has-[+[data-slot=field-description]]:[clip-path:inset(-2px_-2px_0)] [[data-slot=field-description]+&]:[clip-path:inset(0_-2px_-2px)] [[data-slot=field-error]+&]:[clip-path:inset(0_-2px_-2px)] [[data-slot=field-description]+&]:mt-[calc(var(--tray,0)*-9px)] [[data-slot=field-description]+&]:pt-[calc(var(--tray,0)*3px)] [[data-slot=field-error]+&]:mt-[calc(var(--tray,0)*-9px)] [[data-slot=field-error]+&]:pt-[calc(var(--tray,0)*3px)]';
+
 interface FieldContextValue {
+  tray: boolean;
   id: string;
   controlId: string;
   setControlId: (id: string | undefined) => void;
@@ -54,6 +71,7 @@ function useField(): FieldControlProps {
 }
 
 interface FieldProps extends React.ComponentProps<'div'> {
+  variant?: FieldVariant;
   orientation?: FieldOrientation;
   invalid?: boolean;
   disabled?: boolean;
@@ -61,6 +79,7 @@ interface FieldProps extends React.ComponentProps<'div'> {
 }
 
 const FieldRoot = ({
+  variant = 'tray',
   orientation = 'vertical',
   invalid = false,
   disabled = false,
@@ -75,10 +94,12 @@ const FieldRoot = ({
   const [hasDescription, setHasDescription] = React.useState(false);
   const [hasError, setHasError] = React.useState(false);
   const [customControlId, setControlId] = React.useState<string | undefined>(undefined);
+  const tray = variant === 'tray' && orientation === 'vertical';
   const labelled = Boolean(props['aria-label'] || props['aria-labelledby']);
 
   const context = React.useMemo(
     () => ({
+      tray,
       id: fieldId,
       controlId: customControlId ?? fieldId,
       setControlId,
@@ -91,7 +112,7 @@ const FieldRoot = ({
       setHasDescription,
       setHasError,
     }),
-    [fieldId, customControlId, invalid, disabled, hasDescription, hasError],
+    [tray, fieldId, customControlId, invalid, disabled, hasDescription, hasError],
   );
 
   return (
@@ -101,12 +122,14 @@ const FieldRoot = ({
         role={labelled ? 'group' : undefined}
         data-slot="field"
         data-name={name}
+        data-variant={variant}
         data-orientation={orientation}
         data-invalid={invalid ? '' : undefined}
         data-disabled={disabled ? '' : undefined}
         className={cn(
           'group/field data-[invalid]:text-destructive-text flex w-full gap-2',
           orientation === 'vertical' && 'flex-col [&>*]:w-full',
+          tray && TRAY,
           orientation === 'horizontal' &&
             'flex-row items-center [&>[data-slot=field-content]]:flex-1 [&>[data-slot=field-label]]:flex-auto',
           orientation === 'responsive' &&
@@ -149,17 +172,19 @@ const FieldControl = ({ children }: FieldControlSlotProps) => {
   return React.cloneElement(children, injected);
 };
 
-type FieldLabelProps = React.ComponentProps<typeof Label>;
+type FieldLabelProps = Omit<React.ComponentProps<typeof Label>, 'variant'>;
 
 const FieldLabel = ({ className, htmlFor, ...props }: FieldLabelProps) => {
   const field = useFieldContext();
 
   return (
     <Label
+      variant="plain"
       data-slot="field-label"
       htmlFor={htmlFor ?? field?.controlId}
       className={cn(
         'group-data-[invalid]/field:text-destructive-text group-data-[disabled]/field:opacity-50',
+        field?.tray && [TRAY_PART, TRAY_TAB],
         className,
       )}
       {...props}
@@ -183,6 +208,12 @@ const FieldDescription = ({ className, id, ref, ...props }: React.ComponentProps
       data-slot="field-description"
       className={cn(
         'text-muted-foreground [&>a:hover]:text-foreground text-sm leading-normal font-normal group-data-[disabled]/field:opacity-50 [&>a]:underline [&>a]:underline-offset-4',
+        field?.tray && [
+          TRAY_PART,
+          TRAY_LIP,
+          TRAY_NEXT_LIP,
+          'group-data-[invalid]/field:text-[color-mix(in_oklab,var(--destructive-text)_calc(var(--tray,0)*100%),var(--muted-foreground))]',
+        ],
         className,
       )}
       {...props}
@@ -235,7 +266,16 @@ const FieldError = ({ errors, children, className, id, ref, ...props }: FieldErr
       id={id ?? field?.errorId}
       role="alert"
       data-slot="field-error"
-      className={cn('text-destructive-text text-sm font-normal', className)}
+      className={cn(
+        'text-destructive-text text-sm font-normal',
+        field?.tray && [
+          TRAY_PART,
+          TRAY_LIP,
+          TRAY_NEXT_LIP,
+          'transition-[translate,opacity] duration-200 ease-out motion-reduce:transition-none starting:-translate-y-2 starting:opacity-0',
+        ],
+        className,
+      )}
       {...props}
     >
       {content}
@@ -332,6 +372,7 @@ const Field = Object.assign(FieldRoot, {
 export { Field, useField, useFieldContext };
 export type {
   FieldProps,
+  FieldVariant,
   FieldOrientation,
   FieldErrorProps,
   FieldErrorMessage,

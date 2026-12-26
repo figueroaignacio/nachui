@@ -32,8 +32,15 @@ import { Avatar } from '@/components/avatar';
 ```tree
 Avatar
 ├── Avatar.Image
-└── Avatar.Fallback
+├── Avatar.Fallback
+└── Avatar.Status
 ```
+
+## Shape
+
+Avatars make room for what sits next to them. In a group, each one is cut around the next, and `Avatar.Status` gets its own notch. The cut is transparent, so it works on any background.
+
+For avatars separated by a ring of color, pass `variant="plain"` to `Avatar.Group`. The ring uses the page background: on a card, add `className="*:ring-card"`.
 
 ## Examples
 
@@ -55,11 +62,36 @@ Display multiple avatars overlapping using `Avatar.Group`.
 
 <ComponentPreview component="avatar" demo="avatar-group" />
 
+### Status
+
+`Avatar.Status` adds a dot. Its `label` is what screen readers say, and `className` changes the color.
+
+<ComponentPreview component="avatar" demo="status" />
+
+### Plain
+
+Avatars separated by a ring.
+
+<ComponentPreview component="avatar" demo="plain" />
+
 ## API reference
 
 ### Avatar
 
-| Prop        |          Type          | Default | Description            |
-| ----------- | :--------------------: | ------: | ---------------------- |
-| `size`      | `'sm' \| 'md' \| 'lg'` |  `'md'` | Visual size of avatar  |
-| `className` |        `string`        |     `-` | Additional CSS classes |
+| Prop        |          Type          |    Default | Description                                                              |
+| ----------- | :--------------------: | ---------: | ------------------------------------------------------------------------ |
+| `variant`   | `'cutout' \| 'plain'`  | `'cutout'` | How it makes room for its neighbors. Inside a group it follows the group |
+| `size`      | `'sm' \| 'md' \| 'lg'` |     `'md'` | Visual size of avatar                                                    |
+| `className` |        `string`        |        `-` | Additional CSS classes                                                   |
+
+### Avatar.Group
+
+| Prop      | Type                  | Default    | Description                          |
+| --------- | --------------------- | ---------- | ------------------------------------ |
+| `variant` | `'cutout' \| 'plain'` | `'cutout'` | Applied to every avatar in the group |
+
+### Avatar.Status
+
+| Prop    | Type     | Default    | Description              |
+| ------- | -------- | ---------- | ------------------------ |
+| `label` | `string` | `'Online'` | Text screen readers hear |

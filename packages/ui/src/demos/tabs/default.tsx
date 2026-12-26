@@ -1,7 +1,7 @@
 'use client';
 
 import { Badge } from '../../components/badge';
-import { Card } from '../../components/card';
+import { Button } from '../../components/button';
 import { Tabs } from '../../components/tabs';
 
 const summary = [
@@ -11,91 +11,85 @@ const summary = [
   { label: 'Commit', value: '9fk2ax' },
 ];
 
-const buildLog = [
-  '14:02:11  Cloning github.com/acme/storefront-api (branch: main)',
-  '14:02:14  Running "pnpm install --frozen-lockfile"',
-  '14:02:38  Running "pnpm build"',
-  '14:02:52  Uploading build output (218 kB)',
-  '14:02:53  Deployment ready',
+const deployments = [
+  { id: 'dpl_9fk2ax', author: 'Lucia Mendez, 12 minutes ago', status: 'Ready' },
+  { id: 'dpl_7hq1mz', author: 'Tomas Rey, 1 hour ago', status: 'Ready' },
+  { id: 'dpl_4bw8sd', author: 'Tomas Rey, 3 hours ago', status: 'Failed' },
 ];
 
-const envVars = [
-  { key: 'DATABASE_URL', value: 'postgres://••••', scope: 'Production' },
-  { key: 'STRIPE_SECRET_KEY', value: 'sk_live_••••4f2a', scope: 'Production' },
-  { key: 'NEXT_PUBLIC_API_URL', value: 'https://api.acme.dev', scope: 'All' },
+const variables = [
+  { key: 'DATABASE_URL', scope: 'Production' },
+  { key: 'STRIPE_SECRET_KEY', scope: 'Production' },
+  { key: 'NEXT_PUBLIC_API_URL', scope: 'All' },
 ];
 
 export function Default() {
   return (
-    <Tabs defaultValue="overview" variant="default" size="sm" className="w-full max-w-lg">
-      <Tabs.List>
+    <Tabs defaultValue="overview" className="max-w-3xl">
+      <Tabs.List aria-label="storefront-api">
         <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
-        <Tabs.Trigger value="logs">Build log</Tabs.Trigger>
-        <Tabs.Trigger value="env">Environment</Tabs.Trigger>
+        <Tabs.Trigger value="deployments">Deployments</Tabs.Trigger>
+        <Tabs.Trigger value="variables">Environment variables</Tabs.Trigger>
+        <Tabs.Trigger value="domains">Domains</Tabs.Trigger>
       </Tabs.List>
 
       <Tabs.Content value="overview">
-        <Card className="shadow-sm">
-          <Card.Header>
-            <Card.Title className="flex items-center gap-2">
-              storefront-api
-              <Badge variant="success">Ready</Badge>
-            </Card.Title>
-            <Card.Description>
-              Deployment dpl_9fk2ax was promoted to production 12 minutes ago.
-            </Card.Description>
-          </Card.Header>
-          <Card.Content>
-            <dl className="grid grid-cols-2 gap-3 text-sm">
-              {summary.map((item) => (
-                <div key={item.label}>
-                  <dt className="text-muted-foreground text-xs">{item.label}</dt>
-                  <dd className="font-medium">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </Card.Content>
-        </Card>
+        <p className="flex items-center gap-2 font-medium">
+          storefront-api
+          <Badge variant="success">Ready</Badge>
+        </p>
+        <p className="text-muted-foreground mt-1 text-sm">Promoted to production 12 minutes ago.</p>
+        <dl className="mt-5 grid grid-cols-2 gap-4 text-sm">
+          {summary.map((item) => (
+            <div key={item.label}>
+              <dt className="text-muted-foreground text-xs">{item.label}</dt>
+              <dd className="font-medium">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       </Tabs.Content>
 
-      <Tabs.Content value="logs">
-        <Card className="shadow-sm">
-          <Card.Header>
-            <Card.Title>Build log</Card.Title>
-            <Card.Description>Last 5 lines of the production build.</Card.Description>
-          </Card.Header>
-          <Card.Content>
-            <pre className="bg-muted text-muted-foreground overflow-x-auto rounded-md p-3 font-mono text-xs">
-              {buildLog.join('\n')}
-            </pre>
-          </Card.Content>
-        </Card>
+      <Tabs.Content value="deployments">
+        <ul className="divide-border -my-3 divide-y text-sm">
+          {deployments.map((deployment) => (
+            <li key={deployment.id} className="flex items-center justify-between gap-3 py-3">
+              <span className="min-w-0">
+                <span className="block font-mono text-xs font-medium">{deployment.id}</span>
+                <span className="text-muted-foreground text-xs">{deployment.author}</span>
+              </span>
+              <Badge variant={deployment.status === 'Ready' ? 'success' : 'destructive'}>
+                {deployment.status}
+              </Badge>
+            </li>
+          ))}
+        </ul>
       </Tabs.Content>
 
-      <Tabs.Content value="env">
-        <Card className="shadow-sm">
-          <Card.Header>
-            <Card.Title>Environment variables</Card.Title>
-            <Card.Description>
-              Values are encrypted and hidden after you save them.
-            </Card.Description>
-          </Card.Header>
-          <Card.Content>
-            <ul className="divide-border divide-y text-sm">
-              {envVars.map((variable) => (
-                <li key={variable.key} className="flex items-center justify-between gap-3 py-2">
-                  <span className="font-mono text-xs font-medium">{variable.key}</span>
-                  <span className="flex items-center gap-2">
-                    <span className="text-muted-foreground font-mono text-xs">
-                      {variable.value}
-                    </span>
-                    <Badge variant="outline">{variable.scope}</Badge>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Card.Content>
-        </Card>
+      <Tabs.Content value="variables">
+        <ul className="divide-border -my-3 divide-y text-sm">
+          {variables.map((variable) => (
+            <li key={variable.key} className="flex items-center justify-between gap-3 py-3">
+              <span className="min-w-0 font-mono text-xs font-medium break-all">
+                {variable.key}
+              </span>
+              <Badge variant="outline">{variable.scope}</Badge>
+            </li>
+          ))}
+        </ul>
+      </Tabs.Content>
+
+      <Tabs.Content value="domains">
+        <div className="flex flex-col items-center gap-4 py-6 text-center">
+          <div>
+            <p className="font-medium">No domains yet</p>
+            <p className="text-muted-foreground mt-1 text-sm">
+              Add one to publish under your own name.
+            </p>
+          </div>
+          <Button variant="outline" size="sm">
+            Add domain
+          </Button>
+        </div>
       </Tabs.Content>
     </Tabs>
   );

@@ -673,4 +673,16 @@ describe('Combobox', () => {
     type('type');
     await expectNoAxeViolations(document.body);
   });
+
+  it('prints the list on a ticket by default and floats a panel when plain', () => {
+    const { rerender } = render(<Frameworks defaultOpen />);
+    const slot = (name: string) => document.querySelector(`[data-slot="${name}"]`);
+    expect(slot('combobox-paper')).toContainElement(screen.getByRole('listbox', { hidden: true }));
+    expect(slot('combobox-slot')).toHaveAttribute('aria-hidden', 'true');
+    rerender(<Frameworks defaultOpen variant="plain" />);
+    expect(slot('combobox-paper')).toBeNull();
+    expect(slot('combobox-content')).toContainElement(
+      screen.getByRole('listbox', { hidden: true }),
+    );
+  });
 });

@@ -181,7 +181,7 @@ describe('Form', () => {
   });
 
   it('lists every error in the summary with links that focus the field', async () => {
-    render(<Signup schema={schema} />);
+    render(<Signup variant="plain" schema={schema} />);
     expect(screen.queryByRole('alert', { name: 'Check these fields' })).not.toBeInTheDocument();
     await submit();
 
@@ -231,7 +231,7 @@ describe('Form', () => {
 
   it('shows server errors in the field and the summary', async () => {
     function Server({ errors }: { errors?: FormErrorsInput }) {
-      return <Signup errors={errors} />;
+      return <Signup variant="plain" errors={errors} />;
     }
     const { rerender } = render(<Server />);
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
@@ -349,5 +349,56 @@ describe('Form', () => {
     await expectNoAxeViolations(container);
     await submit();
     await expectNoAxeViolations(container);
+  });
+
+  it('flags each invalid field, focuses it, and drops the flag once fixed', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <Form flagLabel="Corregir">
+        <Form.ErrorSummary />
+        <Form.Field name="city">
+          <Field.Label>City</Field.Label>
+          <Field.Control>
+            <Input required />
+          </Field.Control>
+          <Field.Error />
+        </Form.Field>
+        <Form.Submit>Send</Form.Submit>
+      </Form>,
+    );
+    const flag = () => container.querySelector<HTMLElement>('[data-slot="form-flag"]');
+    expect(flag()).toBeNull();
+    const submit = screen.getByRole('button', { name: 'Send' });
+    await user.click(submit);
+    expect(flag()).toHaveTextContent('Corregir');
+    expect(flag()).toHaveAttribute('aria-hidden', 'true');
+    expect(flag()).toHaveAttribute('tabindex', '-1');
+    expect(screen.getByRole('link', { name: 'City' })).toBeInTheDocument();
+    submit.focus();
+    await user.click(flag()!);
+    expect(screen.getByLabelText('City')).toHaveFocus();
+    await user.keyboard('Rosario');
+    await user.tab();
+    await waitFor(() => expect(flag()).toBeNull());
+  });
+
+  it('has no flags or sheet when plain', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <Form variant="plain">
+        <Form.ErrorSummary />
+        <Form.Field name="city">
+          <Field.Label>City</Field.Label>
+          <Field.Control>
+            <Input required />
+          </Field.Control>
+        </Form.Field>
+        <Form.Submit>Send</Form.Submit>
+      </Form>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Send' }));
+    expect(container.querySelector('[data-slot="form-flag"]')).toBeNull();
+    expect(container.querySelector('form')).not.toHaveClass('bg-card');
+    expect(screen.getByRole('link', { name: 'Enter city.' })).toBeInTheDocument();
   });
 });

@@ -21,7 +21,10 @@ describe('names from before the shared vocabulary', () => {
         </Banner>
       </>,
     );
-    expect(screen.getByTestId('callout')).toHaveClass('bg-destructive-surface');
+    expect(screen.getByTestId('callout')).toHaveAttribute('data-variant', 'danger');
+    expect(
+      screen.getByTestId('callout').querySelector('[data-slot="callout-ribbon"] > :last-child'),
+    ).toHaveClass('bg-destructive');
     expect(screen.getByTestId('banner')).toHaveClass('bg-destructive');
   });
 

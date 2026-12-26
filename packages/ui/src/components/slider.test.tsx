@@ -218,4 +218,15 @@ describe('Slider', () => {
     const second = render(<Volume />).container.innerHTML;
     expect(first).toBe(second);
   });
+
+  it('is a wedge by default and keeps the plain track', () => {
+    const { container, rerender } = render(<Volume />);
+    const part = (name: string) => container.querySelector(`[data-slot="${name}"]`)!;
+    expect(part('slider')).toHaveAttribute('data-variant', 'wedge');
+    expect(part('slider-track').className).toContain('clip-path');
+    rerender(<Volume variant="plain" />);
+    expect(part('slider-track')).toHaveClass('h-1', 'rounded-full');
+    expect(part('slider-track').className).not.toContain('clip-path');
+    expect(part('slider-thumb')).toHaveClass('size-[18px]');
+  });
 });

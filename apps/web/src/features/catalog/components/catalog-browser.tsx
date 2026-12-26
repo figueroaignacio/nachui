@@ -107,7 +107,7 @@ export function CatalogBrowser({ groups, iconCount }: CatalogBrowserProps) {
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {group.entries.map((entry) => (
-              <CatalogTile key={entry.href} entry={entry} ground="island" />
+              <CatalogTile key={entry.href} entry={entry} />
             ))}
           </div>
         </section>
@@ -122,7 +122,7 @@ export function CatalogBrowser({ groups, iconCount }: CatalogBrowserProps) {
             {t('filters.icons')}
             <span className="text-brand-text font-mono text-sm tabular-nums">{iconCount}</span>
           </h2>
-          <IconsTile caption={t('iconsCaption')} ground="island" className="mt-4" />
+          <IconsTile caption={t('iconsCaption')} className="mt-4" />
         </section>
       )}
 

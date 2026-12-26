@@ -106,4 +106,14 @@ describe('Input', () => {
       'aria-invalid:focus-visible:ring-destructive',
     );
   });
+
+  it('has ink in text fields only, and none when plain', () => {
+    const { container, rerender } = render(<Input aria-label="City" />);
+    const ink = () => container.querySelector('[data-slot="input-ink"]');
+    expect(ink()).toHaveAttribute('aria-hidden', 'true');
+    rerender(<Input aria-label="City" type="date" />);
+    expect(ink()).toBeNull();
+    rerender(<Input aria-label="City" variant="plain" />);
+    expect(ink()).toBeNull();
+  });
 });

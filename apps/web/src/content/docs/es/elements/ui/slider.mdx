@@ -40,6 +40,12 @@ Slider
 
 El valor siempre es un array, con un número por thumb. Renderizá un `Slider.Thumb` por cada valor: dos valores y dos thumbs arman un rango. Cada thumb toma su índice según el orden, así que dejalos como hijos directos de `Slider`. Si envolvés uno en otro elemento, pasale `index` vos.
 
+## Forma
+
+El track es una cuña, fina en el mínimo y gruesa en el máximo: el tamaño ya dice cuánto. Gira con `orientation`, `inverted` y la dirección del texto. La raíz mide 36px de alto.
+
+Para el aspecto anterior, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Rango
@@ -53,6 +59,12 @@ Dos valores dan dos thumbs. Nunca se cruzan, y `minStepsBetweenThumbs` deja un e
 Usá `orientation="vertical"` y dale una altura a la raíz con `className`. El mínimo queda abajo.
 
 <ComponentPreview component="slider" demo="vertical" />
+
+### Plain
+
+Un track fino y parejo con un thumb redondo. La raíz mide 20px de alto.
+
+<ComponentPreview component="slider" demo="plain" />
 
 ## Cambio y confirmación
 
@@ -99,6 +111,7 @@ En diseños de derecha a izquierda las flechas horizontales se invierten, así q
 
 | Prop                    | Tipo                                       | Por defecto    | Descripción                                                 |
 | ----------------------- | ------------------------------------------ | -------------- | ----------------------------------------------------------- |
+| `variant`               | `'wedge' \| 'plain'`                       | `'wedge'`      | Forma del componente                                        |
 | `value`                 | `number[]`                                 | -              | Valor controlado, un número por thumb                       |
 | `defaultValue`          | `number[]`                                 | `[min]`        | Valor inicial cuando no es controlado                       |
 | `onValueChange`         | `(value: number[]) => void`                | -              | Se llama en cada cambio, también mientras arrastrás         |

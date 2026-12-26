@@ -31,7 +31,7 @@ import { Tabs } from '@/components/tabs';
 </Tabs>
 ```
 
-Cuando los triggers no entran, el borde que tiene más pestañas se desvanece hasta que llegás a él.
+En las otras variantes, cuando los triggers no entran, el borde que tiene más pestañas se desvanece hasta que llegás a él.
 
 ## Composición
 
@@ -42,42 +42,84 @@ Tabs
 └── Tabs.Content
 ```
 
+## Carpetas
+
+Las pestañas son carpetas por defecto: la abierta se une con su hoja. `Tabs.Content` es la hoja, así que poné tu contenido directo ahí, sin una Card.
+
+`orientation` decide dónde van las carpetas y qué pasa cuando no entran:
+
+- `vertical`, el valor por defecto: al costado, para muchas secciones o nombres largos. Cuando el componente mide menos de 576px, cada carpeta ocupa todo el ancho y se abre en su lugar, como en un cajón.
+- `horizontal`: una fila arriba, con cualquier ancho. Las carpetas que no entran se apilan en los bordes y la abierta nunca se va de la vista. Deslizá la fila, o tocá el borde de una pila, para traerlas.
+
+Tres variables CSS cambian su aspecto desde `className`:
+
+| Variable         | Por defecto                                     | Qué pinta                       |
+| ---------------- | ----------------------------------------------- | ------------------------------- |
+| `--folder-sheet` | `--card`                                        | La carpeta abierta y su hoja    |
+| `--folder-rest`  | `--secondary`, `--surface-muted` en modo oscuro | Las carpetas cerradas           |
+| `--folder-edge`  | 13% de `--foreground` sobre `--folder-rest`     | La línea que rodea cada carpeta |
+
+Para cambiar el ancho de las pestañas al costado, pasale `className="@xl/tabs:w-64"` a `Tabs.List`.
+
 ## Ejemplos
 
-### Vertical
+### Horizontal
+
+<ComponentPreview component="tabs" demo="horizontal" />
+
+### Muchas carpetas
+
+<ComponentPreview component="tabs" demo="many" />
+
+### En una card
+
+Dale a la hoja el tono de la página, así no parece una card adentro de otra.
+
+<ComponentPreview component="tabs" demo="in-card" />
+
+### Segmentado
+
+`variant="segmented"` es un selector compacto para dos a cuatro nombres cortos.
+
+<ComponentPreview component="tabs" demo="segmented" />
+
+### Segmentado vertical
 
 <ComponentPreview component="tabs" demo="vertical" />
 
 ## Referencia de API
 
+Poné `variant` en `Tabs`. En carpetas, `Tabs.List` y `Tabs.Trigger` siguen a la raíz y su propio `variant` no tiene efecto.
+
 ### Tabs
 
-| Prop            | Tipo                                               | Por defecto | Descripción                       |
-| --------------- | -------------------------------------------------- | ----------- | --------------------------------- |
-| `defaultValue`  | `string`                                           | -           | Pestaña activa por defecto        |
-| `value`         | `string`                                           | -           | Pestaña activa controlada         |
-| `onValueChange` | `(value: string) => void`                          | -           | Callback cuando cambia la pestaña |
-| `variant`       | `'default' \| 'outline' \| 'underline' \| 'ghost'` | `'default'` | Estilo visual                     |
-| `size`          | `'default' \| 'sm' \| 'lg'`                        | `'default'` | Tamaño de pestaña                 |
-| `className`     | `string`                                           | -           | Clases CSS adicionales            |
+| Prop            | Tipo                                                             | Por defecto                                          | Descripción                                                |
+| --------------- | ---------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------- |
+| `defaultValue`  | `string`                                                         | -                                                    | Pestaña activa por defecto                                 |
+| `value`         | `string`                                                         | -                                                    | Pestaña activa controlada                                  |
+| `onValueChange` | `(value: string) => void`                                        | -                                                    | Callback cuando cambia la pestaña                          |
+| `variant`       | `'folder' \| 'segmented' \| 'outline' \| 'underline' \| 'ghost'` | `'folder'`                                           | Estilo visual                                              |
+| `size`          | `'default' \| 'sm' \| 'lg'`                                      | `'default'`                                          | Tamaño de pestaña                                          |
+| `orientation`   | `'horizontal' \| 'vertical'`                                     | `'vertical'` en carpetas, `'horizontal'` en el resto | Dónde van las carpetas y qué flechas mueven entre pestañas |
+| `className`     | `string`                                                         | -                                                    | Clases CSS adicionales                                     |
 
 ### Tabs.List
 
-| Prop          | Tipo                                               | Por defecto    | Descripción                                                              |
-| ------------- | -------------------------------------------------- | -------------- | ------------------------------------------------------------------------ |
-| `variant`     | `'default' \| 'outline' \| 'underline' \| 'ghost'` | Hereda         | Sobrescribir variante                                                    |
-| `size`        | `'default' \| 'sm' \| 'lg'`                        | Hereda         | Sobrescribir tamaño                                                      |
-| `orientation` | `'horizontal' \| 'vertical'`                       | `'horizontal'` | Qué flechas mueven entre pestañas: izquierda y derecha, o arriba y abajo |
-| `className`   | `string`                                           | -              | Clases CSS adicionales                                                   |
+| Prop          | Tipo                                                 | Por defecto | Descripción                                                              |
+| ------------- | ---------------------------------------------------- | ----------- | ------------------------------------------------------------------------ |
+| `variant`     | `'segmented' \| 'outline' \| 'underline' \| 'ghost'` | Hereda      | Sobrescribir variante                                                    |
+| `size`        | `'default' \| 'sm' \| 'lg'`                          | Hereda      | Sobrescribir tamaño                                                      |
+| `orientation` | `'horizontal' \| 'vertical'`                         | Hereda      | Qué flechas mueven entre pestañas: izquierda y derecha, o arriba y abajo |
+| `className`   | `string`                                             | -           | Clases CSS adicionales                                                   |
 
 ### Tabs.Trigger
 
-| Prop        | Tipo                                               | Por defecto | Descripción                    |
-| ----------- | -------------------------------------------------- | ----------- | ------------------------------ |
-| `value`     | `string`                                           | -           | Identificador único de pestaña |
-| `variant`   | `'default' \| 'outline' \| 'underline' \| 'ghost'` | Hereda      | Sobrescribir variante          |
-| `size`      | `'default' \| 'sm' \| 'lg'`                        | Hereda      | Sobrescribir tamaño            |
-| `className` | `string`                                           | -           | Clases CSS adicionales         |
+| Prop        | Tipo                                                 | Por defecto | Descripción                    |
+| ----------- | ---------------------------------------------------- | ----------- | ------------------------------ |
+| `value`     | `string`                                             | -           | Identificador único de pestaña |
+| `variant`   | `'segmented' \| 'outline' \| 'underline' \| 'ghost'` | Hereda      | Sobrescribir variante          |
+| `size`      | `'default' \| 'sm' \| 'lg'`                          | Hereda      | Sobrescribir tamaño            |
+| `className` | `string`                                             | -           | Clases CSS adicionales         |
 
 ### Tabs.Content
 

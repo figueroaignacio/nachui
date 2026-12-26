@@ -1,7 +1,7 @@
 import { CodeBlock } from '@/components/mdx/codeblock';
-import { DEMO_COMPONENTS } from '@/generated/demo-registry';
 import { Callout } from '@nachui/ui/components/callout';
 import { getTranslations } from 'next-intl/server';
+import { DocDemo } from '../components/doc-demo';
 import { StagePreview } from '../components/demo-stage';
 import { getDemoCode } from '../lib/get-component-code';
 import { ComponentPreviewClient } from './component-preview-client';
@@ -33,36 +33,20 @@ export async function ComponentPreview({
     );
   }
 
-  const loadDemo = DEMO_COMPONENTS[component]?.[demo];
-  const DemoComponent = loadDemo ? await loadDemo() : undefined;
-
-  if (!DemoComponent) {
-    return (
-      <Callout variant="destructive" className="my-4">
-        <Callout.Title>{t('missingTitle')}</Callout.Title>
-        <Callout.Content>{t('missingDescription', { component, demo })}</Callout.Content>
-      </Callout>
-    );
-  }
-
-  const componentPreview = <DemoComponent />;
+  const componentPreview = <DocDemo component={component} demo={demo} />;
+  const title = `${component}-${demo === 'default' ? 'demo' : demo}.tsx`;
 
   return (
     <StagePreview
       demoKey={`${component}/${demo}`}
       demo={componentPreview}
-      code={
-        code ? (
-          <CodeBlock code={code} language="tsx" collapsible className="rounded-none border-0" />
-        ) : null
-      }
-      fullCode={
-        code ? <CodeBlock code={code} language="tsx" className="rounded-none border-0" /> : null
-      }
+      code={code ? <CodeBlock code={code} title={title} collapsible /> : null}
+      fullCode={code ? <CodeBlock code={code} title={title} fill /> : null}
       fallback={
         <ComponentPreviewClient
           componentPreview={componentPreview}
           code={code}
+          title={title}
           description={description}
           className={className}
           align={align}

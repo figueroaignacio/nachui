@@ -19,7 +19,7 @@ export function Branches() {
     <div className="flex w-full max-w-lg flex-col gap-4">
       <Message align="end">
         <Message.Content>
-          <Bubble>
+          <Bubble align="end">
             <Bubble.Content>Where should the open state of the accordion live?</Bubble.Content>
           </Bubble>
           <Message.Footer className="px-0">

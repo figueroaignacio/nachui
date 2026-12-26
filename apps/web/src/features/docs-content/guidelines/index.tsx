@@ -1,54 +1,44 @@
 import { Do, DoDont, Dont, GuidelineExample } from './do-dont';
 import {
+  AlertDialogReversible,
   BannerAppWide,
   BannerLocalTip,
   CalloutInContext,
-  EmptyDeadEnd,
-  EmptyWithNextStep,
-  InlineFieldError,
-  ToastFieldError,
-  UndoOnlyInToast,
-  UndoWithFallback,
-} from './examples/feedback';
-import {
-  FooterCompetingActions,
-  FooterOneAction,
-  FormWithSummary,
-  PlaceholderAsLabel,
-  VisibleLabel,
-} from './examples/forms';
-import {
-  DropdownForActions,
-  DropdownForPages,
-  TabsForSiteSections,
-  TabsForViews,
-} from './examples/navigation';
-import {
-  AlertDialogReversible,
   ConfirmIrreversible,
   DisabledReasonTooltip,
   DisabledReasonVisible,
-  PopoverLongForm,
-  PopoverShortTask,
-} from './examples/overlays';
-import {
-  NumberFieldSeats,
-  RadioPlans,
-  SelectPlans,
-  SliderSeats,
-  SwitchAppliesNow,
-  SwitchWaitsForSave,
-} from './examples/selection';
-import {
+  DropdownForActions,
+  DropdownForPages,
+  EmptyDeadEnd,
+  EmptyWithNextStep,
+  FooterCompetingActions,
+  FooterOneAction,
+  FormWithSummary,
   GenericButtons,
   HardcodedFormat,
   HelpfulError,
+  InlineFieldError,
   IntlFormatted,
+  NumberFieldSeats,
+  PlaceholderAsLabel,
+  PopoverLongForm,
+  PopoverShortTask,
+  RadioPlans,
+  SelectPlans,
+  SliderSeats,
   SpecificButtons,
   StatusColorOnly,
   StatusWithText,
+  SwitchAppliesNow,
+  SwitchWaitsForSave,
+  TabsForSiteSections,
+  TabsForViews,
+  ToastFieldError,
+  UndoOnlyInToast,
+  UndoWithFallback,
   VagueError,
-} from './examples/writing';
+  VisibleLabel,
+} from './examples';
 
 export const guidelinesComponents = {
   Do,

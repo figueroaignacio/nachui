@@ -44,6 +44,14 @@ Select
 
 El trigger muestra solo la etiqueta del elemento seleccionado. Pasale children únicamente cuando quieras renderizar otra cosa en su lugar.
 
+## Forma
+
+La lista corre por detrás del campo y el campo es su ventana: la opción elegida se abre justo encima del trigger, con un marco, y las demás se atenúan un poco con la distancia. Si no hay valor, ese lugar lo toma la primera opción.
+
+Las listas largas se abren ya scrolleadas en el punto justo. Cuando el trigger está muy cerca del borde de la pantalla, la lista se corre para verse entera.
+
+Para el aspecto anterior, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Opciones agrupadas
@@ -51,6 +59,12 @@ El trigger muestra solo la etiqueta del elemento seleccionado. Pasale children �
 Envolvé los elementos relacionados en `Select.Group` y dale a cada grupo un `Select.Label`.
 
 <ComponentPreview component="select" demo="grouped-items" />
+
+### Plain
+
+Una lista que se abre debajo del trigger, o arriba cuando no hay lugar.
+
+<ComponentPreview component="select" demo="plain" />
 
 ## Teclado
 
@@ -72,6 +86,7 @@ Envolvé los elementos relacionados en `Select.Group` y dale a cada grupo un `Se
 
 | Prop            | Tipo                      | Por defecto | Descripción                                                          |
 | --------------- | ------------------------- | ----------- | -------------------------------------------------------------------- |
+| `variant`       | `'window' \| 'plain'`     | `'window'`  | Forma del componente                                                 |
 | `value`         | `string`                  | -           | Valor controlado                                                     |
 | `defaultValue`  | `string`                  | `''`        | Valor inicial cuando no es controlado                                |
 | `onValueChange` | `(value: string) => void` | -           | Se llama cuando cambia el valor seleccionado                         |
@@ -96,10 +111,10 @@ Acepta todos los atributos de `button`, así que `id` y `aria-label` funcionan c
 
 ### Select.Content
 
-| Prop         | Tipo     | Por defecto | Descripción                            |
-| ------------ | -------- | ----------- | -------------------------------------- |
-| `sideOffset` | `number` | `4`         | Separación entre el trigger y la lista |
-| `className`  | `string` | -           | Clases CSS adicionales                 |
+| Prop         | Tipo     | Por defecto | Descripción                                        |
+| ------------ | -------- | ----------- | -------------------------------------------------- |
+| `sideOffset` | `number` | `4`         | Separación entre el trigger y la lista, en `plain` |
+| `className`  | `string` | -           | Clases CSS adicionales                             |
 
 ### Select.Item
 

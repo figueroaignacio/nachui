@@ -38,7 +38,7 @@ describe('Tabs', () => {
 
 function Example({ onValueChange }: { onValueChange?: (value: string) => void }) {
   return (
-    <Tabs defaultValue="account" onValueChange={onValueChange}>
+    <Tabs defaultValue="account" variant="segmented" onValueChange={onValueChange}>
       <Tabs.List>
         <Tabs.Trigger value="account">Account</Tabs.Trigger>
         <Tabs.Trigger value="billing" disabled>
@@ -138,7 +138,7 @@ describe('Tabs accessibility fixes', () => {
   it('navigates with arrows when triggers are wrapped', async () => {
     const user = userEvent.setup();
     render(
-      <Tabs defaultValue="a">
+      <Tabs defaultValue="a" variant="segmented">
         <Tabs.List>
           <span>
             <Tabs.Trigger value="a">A</Tabs.Trigger>
@@ -158,7 +158,7 @@ describe('Tabs accessibility fixes', () => {
   it('only handles the arrow keys of its orientation', async () => {
     const user = userEvent.setup();
     render(
-      <Tabs defaultValue="a">
+      <Tabs defaultValue="a" variant="segmented">
         <Tabs.List orientation="vertical">
           <Tabs.Trigger value="a">A</Tabs.Trigger>
           <Tabs.Trigger value="b">B</Tabs.Trigger>
@@ -272,6 +272,75 @@ describe('Tabs accessibility fixes', () => {
 
   it('has no axe violations', async () => {
     const { container } = render(<Example />);
+    await expectNoAxeViolations(container);
+  });
+});
+
+function Folders({ orientation }: { orientation?: 'horizontal' | 'vertical' }) {
+  return (
+    <Tabs defaultValue="account" orientation={orientation}>
+      <Tabs.List aria-label="Settings">
+        <Tabs.Trigger value="account">Account</Tabs.Trigger>
+        <Tabs.Trigger value="billing" disabled>
+          Billing
+        </Tabs.Trigger>
+        <Tabs.Trigger value="team">Team</Tabs.Trigger>
+      </Tabs.List>
+      <Tabs.Content value="account">Account panel</Tabs.Content>
+      <Tabs.Content value="team">Team panel</Tabs.Content>
+    </Tabs>
+  );
+}
+
+describe('Tabs as folders', () => {
+  it('moves with left and right when horizontal', async () => {
+    const user = userEvent.setup();
+    render(<Folders orientation="horizontal" />);
+    expect(screen.getByRole('tablist')).toHaveAttribute('aria-orientation', 'horizontal');
+    await user.tab();
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('tab', { name: 'Account' })).toHaveFocus();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('tab', { name: 'Team' })).toHaveFocus();
+    expect(screen.getByRole('tabpanel', { name: 'Team' })).toHaveTextContent('Team panel');
+  });
+
+  it('moves with up and down when vertical', async () => {
+    const user = userEvent.setup();
+    render(<Folders />);
+    expect(screen.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical');
+    await user.tab();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('tab', { name: 'Account' })).toHaveFocus();
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('tab', { name: 'Team' })).toHaveFocus();
+  });
+
+  it('treats the default variant as folders', () => {
+    const { container } = render(
+      <Tabs defaultValue="a" variant="default">
+        <Tabs.List variant="default">
+          <Tabs.Trigger value="a">A</Tabs.Trigger>
+        </Tabs.List>
+      </Tabs>,
+    );
+    expect(container.firstElementChild).toHaveAttribute('data-variant', 'folder');
+    expect(screen.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical');
+  });
+
+  it('gives the list the orientation of the root in every variant', () => {
+    render(
+      <Tabs defaultValue="a" variant="segmented" orientation="vertical">
+        <Tabs.List>
+          <Tabs.Trigger value="a">A</Tabs.Trigger>
+        </Tabs.List>
+      </Tabs>,
+    );
+    expect(screen.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical');
+  });
+
+  it.each(['horizontal', 'vertical'] as const)('has no axe violations %s', async (orientation) => {
+    const { container } = render(<Folders orientation={orientation} />);
     await expectNoAxeViolations(container);
   });
 });

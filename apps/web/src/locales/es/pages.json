@@ -1,9 +1,11 @@
 {
   "notFound": {
-    "title": "Página no encontrada",
-    "description": "Se movió o la dirección tiene un error. Volvé atrás o empezá de nuevo desde el inicio.",
+    "title": "Esta página no está en el catálogo",
+    "description": "<path></path> no existe o cambió de lugar.",
     "actionBack": "Volver",
-    "actionHome": "Ir al inicio"
+    "actionHome": "Ir al inicio",
+    "pause": "Pausar",
+    "play": "Reproducir"
   },
   "error": {
     "title": "Esta página no cargó",

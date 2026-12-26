@@ -1,9 +1,6 @@
 {
   "notFound": {
-    "title": "Page not found",
     "metaTitle": "Page not found",
-    "description": "It moved, or the address has a typo. Start from the docs overview, or go home.",
-    "goHome": "Go home",
     "goDocs": "Go to the overview"
   },
   "navigation": [
@@ -177,189 +174,261 @@
         {
           "title": "Accordion",
           "href": "/docs/elements/ui/accordion",
-          "description": "Stacked sections the reader opens and closes, for FAQs and long settings."
+          "description": "Stacked sections the reader opens and closes, for FAQs and long settings.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Alert Dialog",
           "href": "/docs/elements/ui/alert-dialog",
-          "description": "Asks before something destructive. Cancel gets focus first, and async actions wait."
+          "description": "Asks before something destructive. Cancel gets focus first, and async actions wait.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Attachment",
           "href": "/docs/elements/ui/attachment",
-          "description": "Show files as rows, cards or chips with a preview, size, actions and upload progress."
+          "description": "Show files as rows, cards or chips with a preview, size, actions and upload progress.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Avatar",
           "href": "/docs/elements/ui/avatar",
-          "description": "A person's photo, with their initials when the photo is missing."
+          "description": "A person's photo, with their initials when the photo is missing.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Badge",
           "href": "/docs/elements/ui/badge",
-          "description": "A short label for a status, a count or a category."
+          "description": "A short label for a status, a count or a category.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Banner",
           "href": "/docs/elements/ui/banner",
-          "description": "A message across the page for news, an outage or an action that is due."
+          "description": "A message across the page for news, an outage or an action that is due.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Breadcrumb",
           "href": "/docs/elements/ui/breadcrumb",
-          "description": "The path from the top of the site to the current page, as links."
+          "description": "The path from the top of the site to the current page, as links.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Bubble",
           "href": "/docs/elements/ui/bubble",
-          "description": "The message surface for chat interfaces, with variants and reactions."
+          "description": "The message surface for chat interfaces, with variants and reactions.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Button",
           "href": "/docs/elements/ui/button",
-          "description": "Starts an action. Six variants by importance, and a loading state."
+          "description": "Starts an action. Six variants by importance, and a loading state.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Calendar",
           "href": "/docs/elements/ui/calendar",
-          "description": "A month grid for picking a day or a range, with full keyboard support."
+          "description": "A month grid for picking a day or a range, with full keyboard support.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Callout",
           "href": "/docs/elements/ui/callout",
-          "description": "A note inside the page for tips, warnings and context the reader needs."
+          "description": "A note inside the page for tips, warnings and context the reader needs.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Card",
           "href": "/docs/elements/ui/card",
-          "description": "A surface that groups one subject: header, content and footer."
+          "description": "A surface that groups one subject: header, content and footer.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Checkbox",
           "href": "/docs/elements/ui/checkbox",
-          "description": "Turn one option on or off, or pick several from a list. Has an indeterminate state for groups."
+          "description": "Turn one option on or off, or pick several from a list. Has an indeterminate state for groups.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Collapsible",
           "href": "/docs/elements/ui/collapsible",
-          "description": "One section the reader shows or hides, like details under a summary."
+          "description": "One section the reader shows or hides, like details under a summary.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Combobox",
           "href": "/docs/elements/ui/combobox",
-          "description": "Text input with a filtered list. Single or multiple picks, creatable and async."
+          "description": "Text input with a filtered list. Single or multiple picks, creatable and async.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Command",
           "href": "/docs/elements/ui/command",
-          "description": "A shell command with a copy button."
+          "description": "A shell command with a copy button.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Context Menu",
           "href": "/docs/elements/ui/context-menu",
-          "description": "A right-click menu with actions, shortcuts and keyboard navigation."
+          "description": "A right-click menu with actions, shortcuts and keyboard navigation.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Date Picker",
           "href": "/docs/elements/ui/date-picker",
-          "description": "A form field that opens a calendar in a popover, for a day or a range."
+          "description": "A form field that opens a calendar in a popover, for a day or a range.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Dialog",
           "href": "/docs/elements/ui/dialog",
-          "description": "A window over the page for a task the reader finishes or cancels."
+          "description": "A window over the page for a task the reader finishes or cancels.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Dock",
           "href": "/docs/elements/ui/dock",
-          "description": "A floating bar of icon actions with tooltips, magnification and auto hide."
+          "description": "A floating bar of icon actions with tooltips, magnification and auto hide.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Drawer",
           "href": "/docs/elements/ui/drawer",
-          "badge": "updated",
           "description": "A panel that slides in from an edge and closes with a drag. Made for touch screens.",
-          "since": "2026-12-11"
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Dropdown Menu",
           "href": "/docs/elements/ui/dropdown-menu",
-          "description": "A list of actions that opens from a button."
+          "description": "A list of actions that opens from a button.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Empty",
           "href": "/docs/elements/ui/empty",
-          "description": "Empty states with media, copy and a clear next step."
+          "description": "Empty states with media, copy and a clear next step.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Field",
           "href": "/docs/elements/ui/field",
-          "description": "Label, control, helper text and errors composed into one accessible form field."
+          "description": "Label, control, helper text and errors composed into one accessible form field.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "File Upload",
           "href": "/docs/elements/ui/file-upload",
-          "description": "Drag and drop or browse for files, with validation, previews and a hook for custom UIs."
+          "description": "Drag and drop or browse for files, with validation, previews and a hook for custom UIs.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Form",
           "href": "/docs/elements/ui/form",
-          "description": "Form state on top of Field with native and zod validation, an error summary and server errors."
+          "description": "Form state on top of Field with native and zod validation, an error summary and server errors.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Frame",
           "href": "/docs/elements/ui/frame",
-          "description": "A structured container that nests panels, like a card inside a card."
+          "description": "A structured container that nests panels, like a card inside a card.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Hover Card",
           "href": "/docs/elements/ui/hover-card",
-          "description": "Rich preview that opens when a link or trigger is hovered or focused."
+          "description": "Rich preview that opens when a link or trigger is hovered or focused.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Icon Tile",
           "href": "/docs/elements/ui/icon-tile",
-          "description": "A consistent square surface for an icon, initials or a short label."
+          "description": "A consistent square surface for an icon, initials or a short label.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Input",
           "href": "/docs/elements/ui/input",
-          "description": "A text field with a label, an error message, icons and three sizes."
+          "description": "A text field with a label, an error message, icons and three sizes.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Input OTP",
           "href": "/docs/elements/ui/input-otp",
-          "description": "One-time code input with one slot per character, SMS autofill and paste."
+          "description": "One-time code input with one slot per character, SMS autofill and paste.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Kbd",
           "href": "/docs/elements/ui/kbd",
-          "description": "A key or a shortcut, written the way the keyboard shows it."
+          "description": "A key or a shortcut, written the way the keyboard shows it.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Label",
           "href": "/docs/elements/ui/label",
-          "description": "Names a field, with a required mark, an optional hint and a description."
+          "description": "Names a field, with a required mark, an optional hint and a description.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Menubar",
           "href": "/docs/elements/ui/menubar",
-          "description": "A row of menus like the top of a desktop app, with one tab stop and full keyboard support."
+          "description": "A row of menus like the top of a desktop app, with one tab stop and full keyboard support.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Message",
           "href": "/docs/elements/ui/message",
-          "description": "Conversation row layout with avatar, header, footer and alignment."
+          "description": "Conversation row layout with avatar, header, footer and alignment.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Navigation Menu",
           "href": "/docs/elements/ui/navigation-menu",
-          "description": "A horizontal navigation bar whose links open in panels."
+          "description": "A horizontal navigation bar whose links open in panels.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Number Field",
           "href": "/docs/elements/ui/number-field",
-          "description": "Type or step through a number. Locale aware formatting, limits and form support."
+          "description": "Type or step through a number. Locale aware formatting, limits and form support.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Pagination",
@@ -369,12 +438,16 @@
         {
           "title": "Popover",
           "href": "/docs/elements/ui/popover",
-          "description": "A floating panel with interactive content that opens from a trigger."
+          "description": "A floating panel with interactive content that opens from a trigger.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Progress",
           "href": "/docs/elements/ui/progress",
-          "description": "How much of a task is done, as a bar."
+          "description": "How much of a task is done, as a bar.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Radio",
@@ -396,59 +469,77 @@
           "href": "/docs/elements/ui/scroll-area",
           "description": "A scrollable region with a custom, theme-aware scrollbar.",
           "badge": "updated",
-          "since": "2026-12-11"
+          "since": "2026-12-26"
         },
         {
           "title": "Select",
           "href": "/docs/elements/ui/select",
-          "description": "Pick one option from a list that opens from a field."
+          "description": "Pick one option from a list that opens from a field.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Separator",
           "href": "/docs/elements/ui/separator",
-          "description": "A line between groups of content, with an optional label."
+          "description": "A line between groups of content, with an optional label.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Sheet",
           "href": "/docs/elements/ui/sheet",
-          "description": "A panel pinned to one edge of the screen, for filters, details and forms."
+          "description": "A panel pinned to one edge of the screen, for filters, details and forms.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Sidebar",
           "href": "/docs/elements/ui/sidebar",
-          "description": "App shell navigation that collapses offcanvas or to an icon rail and turns into a sheet on mobile."
+          "description": "App shell navigation that collapses offcanvas or to an icon rail and turns into a sheet on mobile.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Skeleton",
           "href": "/docs/elements/ui/skeleton",
-          "description": "The shape of content that is still loading, so the page doesn't jump."
+          "description": "The shape of content that is still loading, so the page doesn't jump.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Slider",
           "href": "/docs/elements/ui/slider",
-          "description": "Pick a value or a range by dragging. Works with pointer, keyboard and forms."
+          "description": "Pick a value or a range by dragging. Works with pointer, keyboard and forms.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Spinner",
           "href": "/docs/elements/ui/spinner",
-          "description": "Shows that something is loading when its shape is unknown."
+          "description": "Shows that something is loading when its shape is unknown.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Sprite",
           "href": "/docs/elements/ui/sprite",
-          "description": "A pixel character built from swappable parts, that walks, sits and works."
+          "description": "A pixel character built from swappable parts, that walks, sits and works.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Swipe Item",
           "href": "/docs/elements/ui/swipe-item",
-          "badge": "new",
+          "badge": "updated",
           "description": "A row a finger swipes to archive or delete, with the same action on a visible button.",
-          "since": "2026-12-11"
+          "since": "2026-12-26"
         },
         {
           "title": "Switch",
           "href": "/docs/elements/ui/switch",
-          "description": "Turn a setting on or off. The change applies right away."
+          "description": "Turn a setting on or off. The change applies right away.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Table",
@@ -462,7 +553,7 @@
           "href": "/docs/elements/ui/tabs",
           "description": "Switch between views of the same subject without leaving the page.",
           "badge": "updated",
-          "since": "2026-12-11"
+          "since": "2026-12-26"
         },
         {
           "title": "Textarea",
@@ -724,9 +815,7 @@
   },
   "renderError": "This page didn't load. Reload it, or read it as Markdown.",
   "preview": {
-    "loadError": "This demo could not load",
-    "missingTitle": "Demo not registered",
-    "missingDescription": "There is no \"{demo}\" demo for {component} in the demo registry."
+    "loadError": "This demo could not load"
   },
   "stage": {
     "label": "{title} demo",

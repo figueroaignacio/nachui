@@ -4,6 +4,7 @@ import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 
 import * as React from 'react';
 import { cn } from '../lib/cn';
 import { useTypeahead } from '../lib/collection';
+import { flattenChildren } from '../lib/flap-order';
 import { FloatingPortal, useFloating } from '../lib/floating';
 import {
   focusMenuEdge,
@@ -22,7 +23,10 @@ import { useLayer } from '../lib/overlay';
 import { chain, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
+type ContextMenuVariant = 'pointer' | 'plain';
+
 interface ContextMenuContextValue {
+  variant: ContextMenuVariant;
   isOpen: boolean;
   point: { x: number; y: number } | null;
   openAt: (x: number, y: number) => void;
@@ -35,6 +39,7 @@ interface ContextMenuContextValue {
 interface ContextMenuProps extends React.ComponentProps<'div'> {
   open?: boolean;
   defaultOpen?: boolean;
+  variant?: ContextMenuVariant;
   onOpenChange?: (open: boolean) => void;
 }
 
@@ -56,6 +61,7 @@ type ContextMenuLabelProps = React.ComponentProps<'div'>;
 type ContextMenuSeparatorProps = React.ComponentProps<'div'>;
 type ContextMenuShortcutProps = React.ComponentProps<'span'>;
 
+const POINTER_OFFSET = 9;
 const LONG_PRESS_MS = 500;
 const LONG_PRESS_TOLERANCE = 10;
 const ContextMenuContext = React.createContext<ContextMenuContextValue | null>(null);
@@ -71,6 +77,7 @@ const ContextMenuRoot = ({
   className,
   open,
   defaultOpen = false,
+  variant = 'pointer',
   onOpenChange,
   ...props
 }: ContextMenuProps) => {
@@ -105,8 +112,8 @@ const ContextMenuRoot = ({
   const contentId = `context-menu-content-${id}`;
 
   const contextValue = React.useMemo(
-    () => ({ isOpen, point, openAt, closeMenu, triggerRef, triggerId, contentId }),
-    [isOpen, point, openAt, closeMenu, triggerId, contentId],
+    () => ({ variant, isOpen, point, openAt, closeMenu, triggerRef, triggerId, contentId }),
+    [variant, isOpen, point, openAt, closeMenu, triggerId, contentId],
   );
 
   return (
@@ -213,6 +220,36 @@ const ContextMenuTrigger = ({
   );
 };
 
+const beakStyle = (side: 'top' | 'bottom', align: 'start' | 'end'): React.CSSProperties => ({
+  [align === 'end' ? 'right' : 'left']: -POINTER_OFFSET,
+  [side === 'top' ? 'bottom' : 'top']: -POINTER_OFFSET,
+  scale: `${align === 'end' ? -1 : 1} ${side === 'top' ? -1 : 1}`,
+});
+
+function splitPieces(children: React.ReactNode) {
+  const groups: Array<{ separator?: React.ReactNode; items: React.ReactNode[] }> = [{ items: [] }];
+  for (const child of flattenChildren(children)) {
+    if (React.isValidElement(child) && child.type === ContextMenuSeparator) {
+      groups.push({ separator: child, items: [] });
+    } else {
+      groups[groups.length - 1]?.items.push(child);
+    }
+  }
+  return groups.map((group, index) => (
+    <React.Fragment key={index}>
+      {group.separator}
+      {group.items.length > 0 && (
+        <div
+          data-slot="context-menu-piece"
+          className="bg-popover flex shrink-0 flex-col gap-0.5 rounded-[5px] p-1"
+        >
+          {group.items}
+        </div>
+      )}
+    </React.Fragment>
+  ));
+}
+
 const ContextMenuContent = ({
   children,
   className,
@@ -222,22 +259,50 @@ const ContextMenuContent = ({
   ref,
   ...props
 }: ContextMenuContentProps) => {
-  const { isOpen, point, closeMenu, triggerRef, contentId, triggerId } = useContextMenuContext();
+  const { variant, isOpen, point, closeMenu, triggerRef, contentId, triggerId } =
+    useContextMenuContext();
+  const pointer = variant === 'pointer';
+  const offset = pointer && point ? POINTER_OFFSET : 0;
+  const [align, setAlign] = React.useState<'start' | 'end'>('start');
   const contentRef = React.useRef<HTMLDivElement>(null);
   const setContent = useComposedRef<HTMLDivElement>(contentRef, ref);
   const layer = useLayer(isOpen, false, contentRef);
   const typeahead = useTypeahead();
   const shouldReduceMotion = useReducedMotion();
-  const { style: floatingStyle, side } = useFloating({
+  const {
+    style: floatingStyle,
+    side,
+    floatingWidth: width,
+    floatingHeight: height,
+  } = useFloating({
     open: isOpen,
     anchorRef: triggerRef,
     floatingRef: contentRef,
     point,
     side: 'bottom',
-    align: 'start',
-    sideOffset: point ? 0 : 4,
+    align,
+    sideOffset: point ? offset : 4,
+    alignOffset: offset,
   });
   const verticalSide = side === 'top' ? 'top' : 'bottom';
+  const aimed =
+    offset > 0 &&
+    point !== null &&
+    floatingStyle.left ===
+      Math.round(align === 'end' ? point.x - width - offset : point.x + offset) &&
+    floatingStyle.top ===
+      Math.round(verticalSide === 'top' ? point.y - height - offset : point.y + offset);
+
+  React.useLayoutEffect(() => {
+    const content = contentRef.current;
+    if (!isOpen || !content || !point || !pointer) {
+      setAlign('start');
+      return;
+    }
+    const room = document.documentElement.clientWidth - point.x;
+    const needed = content.offsetWidth + POINTER_OFFSET * 2;
+    setAlign(room < needed && point.x > room ? 'end' : 'start');
+  }, [isOpen, point, pointer]);
 
   React.useEffect(() => {
     if (!isOpen) return;
@@ -310,10 +375,32 @@ const ContextMenuContent = ({
               ...(isOpen ? null : { visibility: undefined }),
               ...MENU_STYLE,
             }}
-            className={cn(MENU_CONTENT, menuOrigin[verticalSide].start, className)}
+            className={cn(
+              MENU_CONTENT,
+              pointer && 'flex flex-col overflow-visible bg-transparent shadow-none',
+              menuOrigin[verticalSide][align],
+              className,
+            )}
+            data-aimed={aimed || undefined}
             {...props}
           >
-            <div className="flex flex-col gap-0.5 p-1">{children}</div>
+            {pointer ? (
+              <div className="flex min-h-0 flex-col [filter:drop-shadow(0_0_0.6px_var(--menu-edge))_drop-shadow(0_0_0.6px_var(--menu-edge))_drop-shadow(0_2px_3px_rgb(0_0_0/0.08))] [--menu-edge:color-mix(in_oklab,var(--foreground)_18%,var(--card))]">
+                {aimed && (
+                  <span
+                    aria-hidden="true"
+                    data-slot="context-menu-beak"
+                    style={beakStyle(verticalSide, align)}
+                    className="bg-popover absolute size-6.5 [clip-path:polygon(0_0,100%_38%,38%_100%)]"
+                  />
+                )}
+                <div className="flex min-h-0 flex-col overflow-y-auto overscroll-contain rounded-xl">
+                  {splitPieces(children)}
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-0.5 p-1">{children}</div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
@@ -369,15 +456,22 @@ const ContextMenuLabel = ({ className, ...props }: ContextMenuLabelProps) => (
   />
 );
 
-const ContextMenuSeparator = ({ className, ...props }: ContextMenuSeparatorProps) => (
-  <div
-    data-slot="context-menu-separator"
-    role="separator"
-    aria-orientation="horizontal"
-    className={cn(MENU_SEPARATOR, className)}
-    {...props}
-  />
-);
+const ContextMenuSeparator = ({ className, ...props }: ContextMenuSeparatorProps) => {
+  const { variant } = useContextMenuContext();
+  return (
+    <div
+      data-slot="context-menu-separator"
+      role="separator"
+      aria-orientation="horizontal"
+      className={cn(
+        MENU_SEPARATOR,
+        variant === 'pointer' && 'my-0 h-1 shrink-0 bg-transparent',
+        className,
+      )}
+      {...props}
+    />
+  );
+};
 
 const ContextMenuShortcut = ({ className, ...props }: ContextMenuShortcutProps) => (
   <span data-slot="context-menu-shortcut" className={cn(MENU_SHORTCUT, className)} {...props} />
@@ -403,4 +497,5 @@ export type {
   ContextMenuSeparatorProps,
   ContextMenuShortcutProps,
   ContextMenuTriggerProps,
+  ContextMenuVariant,
 };

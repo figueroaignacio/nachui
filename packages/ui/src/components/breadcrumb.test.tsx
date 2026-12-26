@@ -100,4 +100,59 @@ describe('Breadcrumb', () => {
     );
     await expectNoAxeViolations(container);
   });
+
+  it('stacks each level above the next, through fragments', () => {
+    render(
+      <Breadcrumb>
+        <Breadcrumb.List>
+          <>
+            <Breadcrumb.Item data-testid="first">
+              <Breadcrumb.Link href="/">Home</Breadcrumb.Link>
+            </Breadcrumb.Item>
+            <Breadcrumb.Separator />
+          </>
+          <Breadcrumb.Item data-testid="last">
+            <Breadcrumb.Page>Docs</Breadcrumb.Page>
+          </Breadcrumb.Item>
+        </Breadcrumb.List>
+      </Breadcrumb>,
+    );
+    const order = (id: string) =>
+      Number(screen.getByTestId(id).style.getPropertyValue('--flap') || 0);
+    expect(order('first')).toBeGreaterThan(order('last'));
+    expect(order('last')).toBeGreaterThan(0);
+  });
+
+  it('unfolds the hidden levels and moves focus to the first one', async () => {
+    const { container } = render(
+      <Breadcrumb>
+        <Breadcrumb.List>
+          <Breadcrumb.Item>
+            <Breadcrumb.Link href="/">Home</Breadcrumb.Link>
+          </Breadcrumb.Item>
+          <Breadcrumb.Fold label="Show Projects and Deployments">
+            <Breadcrumb.Item>
+              <Breadcrumb.Link href="/projects">Projects</Breadcrumb.Link>
+            </Breadcrumb.Item>
+            <Breadcrumb.Separator />
+            <Breadcrumb.Item>
+              <Breadcrumb.Link href="/deployments">Deployments</Breadcrumb.Link>
+            </Breadcrumb.Item>
+          </Breadcrumb.Fold>
+          <Breadcrumb.Item>
+            <Breadcrumb.Page>Logs</Breadcrumb.Page>
+          </Breadcrumb.Item>
+        </Breadcrumb.List>
+      </Breadcrumb>,
+    );
+    expect(screen.queryByRole('link', { name: 'Projects' })).toBeNull();
+    const fold = screen.getByRole('button', { name: 'Show Projects and Deployments' });
+    expect(fold.querySelectorAll('span')).toHaveLength(2);
+    await expectNoAxeViolations(container);
+
+    await userEvent.click(fold);
+    expect(screen.getByRole('link', { name: 'Projects' })).toHaveFocus();
+    expect(screen.getByRole('link', { name: 'Deployments' })).toBeInTheDocument();
+    await expectNoAxeViolations(container);
+  });
 });

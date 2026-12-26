@@ -35,6 +35,12 @@ Collapsible
 └── Collapsible.Content
 ```
 
+## Shape
+
+A drawer. The trigger is the front and stays in place, and the content slides out from under it. The handle below also opens and closes it with the mouse. The keyboard and screen readers use the trigger alone.
+
+For a line of text with a chevron, pass `shape="plain"`.
+
 ## Examples
 
 ### Secondary
@@ -49,19 +55,26 @@ Collapsible with card styling including border, background, and shadow.
 
 <ComponentPreview component="collapsible" demo="card" />
 
+### Plain
+
+Text with a chevron, inside a card you already have.
+
+<ComponentPreview component="collapsible" demo="plain" />
+
 ## API reference
 
 ### Collapsible
 
-| Prop           | Type                                     | Default     | Description                                |
-| -------------- | ---------------------------------------- | ----------- | ------------------------------------------ |
-| `defaultOpen`  | `boolean`                                | `false`     | Initial open state (uncontrolled mode)     |
-| `open`         | `boolean`                                | -           | Controlled open state                      |
-| `onOpenChange` | `(open: boolean) => void`                | -           | Callback fired when the open state changes |
-| `disabled`     | `boolean`                                | `false`     | Disables interaction                       |
-| `variant`      | `'default'` \| `'secondary'` \| `'card'` | `'default'` | Visual style of the collapsible container  |
-| `className`    | `string`                                 | -           | Additional CSS classes                     |
-| `children`     | `React.ReactNode`                        | -           | Content inside the collapsible             |
+| Prop           | Type                                     | Default     | Description                                  |
+| -------------- | ---------------------------------------- | ----------- | -------------------------------------------- |
+| `shape`        | `'drawer' \| 'plain'`                    | `'drawer'`  | Drawer with a handle, or text with a chevron |
+| `defaultOpen`  | `boolean`                                | `false`     | Initial open state (uncontrolled mode)       |
+| `open`         | `boolean`                                | -           | Controlled open state                        |
+| `onOpenChange` | `(open: boolean) => void`                | -           | Callback fired when the open state changes   |
+| `disabled`     | `boolean`                                | `false`     | Disables interaction                         |
+| `variant`      | `'default'` \| `'secondary'` \| `'card'` | `'default'` | Visual style of the collapsible container    |
+| `className`    | `string`                                 | -           | Additional CSS classes                       |
+| `children`     | `React.ReactNode`                        | -           | Content inside the collapsible               |
 
 ### Collapsible.Trigger
 

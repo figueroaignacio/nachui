@@ -49,6 +49,14 @@ FileUpload
 └── FileUpload.Clear
 ```
 
+## Forma
+
+La zona de carga es una ranura. Se traga una hoja cuando llega un archivo, y el archivo sale abajo en la lista. Un ícono puesto directo dentro de `Dropzone` va impreso en la hoja.
+
+La lista cuelga de la zona de carga cuando viene justo después. Para una grilla o una lista separada, pasá `attached={false}` a `FileUpload.List`.
+
+Para un área punteada, pasá `variant="plain"`. Va bien en zonas chicas, como un avatar.
+
 ## Ejemplos
 
 ### Múltiple con límites
@@ -80,6 +88,12 @@ Pasá una función de render a `List` y componé las partes del item alrededor d
 Las mismas partes acomodadas como una grilla de miniaturas, con el botón de quitar visible al pasar el mouse.
 
 <ComponentPreview component="file-upload" demo="images" />
+
+### Plain
+
+Un área punteada con filas separadas.
+
+<ComponentPreview component="file-upload" demo="plain" />
 
 ## Hook
 
@@ -116,6 +130,7 @@ const { files, errors, isDragging, openFileDialog, getInputProps, getDropzonePro
 
 | Prop             | Type                                 | Default              | Description                                                                                           |
 | ---------------- | ------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------- |
+| `variant`        | `'slot' \| 'plain'`                  | `'slot'`             | Forma del componente                                                                                  |
 | `accept`         | `string`                             | -                    | Tipos aceptados, como el atributo nativo `accept`                                                     |
 | `multiple`       | `boolean`                            | `false`              | Sigue agregando archivos en vez de reemplazar                                                         |
 | `maxFiles`       | `number`                             | `Infinity`           | Cantidad máxima de archivos cuando es `multiple`                                                      |
@@ -133,6 +148,7 @@ const { files, errors, isDragging, openFileDialog, getInputProps, getDropzonePro
 
 | Prop        | Type                                                | Default | Description                                                         |
 | ----------- | --------------------------------------------------- | ------- | ------------------------------------------------------------------- |
+| `attached`  | `boolean`                                           | `true`  | Cuelga la lista de la zona de carga de arriba, en `slot`            |
 | `children`  | `ReactNode \| (file: FileWithPreview) => ReactNode` | -       | Filas personalizadas. Sin children cada archivo renderiza un `Item` |
 | `className` | `string`                                            | -       | Clases CSS adicionales                                              |
 

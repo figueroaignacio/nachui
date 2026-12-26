@@ -12,7 +12,7 @@ import { SITE_URL } from '@/lib/constants';
 import { socialMetadata } from '@/lib/metadata';
 import { SPRITE_CSS } from '@nachui/ui/components/sprite';
 import { SIDEBAR_STATE_SCRIPT } from '@/features/navigation/lib/sidebar-state';
-import { fontCode, fontHeading, fontSans, fontSerif } from '@/lib/font';
+import { fontCode, fontHeading, fontSans } from '@/lib/font';
 import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
@@ -79,7 +79,7 @@ export default async function RootLayout({ children, params }: LocaleLayoutProps
         <style>{SPRITE_CSS}</style>
       </head>
       <body
-        className={`relative ${fontSans.variable} ${fontHeading.variable} ${fontSerif.variable} ${fontCode.variable}`}
+        className={`relative ${fontSans.variable} ${fontHeading.variable} ${fontCode.variable}`}
       >
         <SkipLink />
         <NextIntlClientProvider>

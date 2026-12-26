@@ -48,6 +48,12 @@ Calendar (data-slot="calendar")
 
 Cada botón de día expone su estado con atributos data: `data-selected`, `data-today`, `data-outside`, `data-disabled`, `data-range-start`, `data-range-end` y `data-range-middle`.
 
+## Forma
+
+Un almanaque anillado. Al cambiar de mes se da vuelta la hoja, y los días que elegís quedan en un círculo. Con varios meses, los anillos los recorren a todos. Con movimiento reducido, el mes cambia sin dar vuelta la hoja.
+
+Trae su propio papel y su sombra. Adentro de un popover, o sobre una tarjeta que ya tenés, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Rango
@@ -61,6 +67,12 @@ Con `mode="range"` el primer click marca el inicio y el segundo marca el fin. Si
 Usá `min` y `max` para los límites fijos e `isDateDisabled` para todo lo demás. Los días deshabilitados igual pueden recibir el foco, así quien usa el teclado no pierde su lugar, pero no se pueden elegir.
 
 <ComponentPreview component="calendar" demo="disabled-dates" />
+
+### Plain
+
+Sin papel, para una superficie que ya tenés.
+
+<ComponentPreview component="calendar" demo="plain" />
 
 ## Teclado
 
@@ -92,6 +104,7 @@ También acepta todos los atributos de `div`.
 
 | Prop                 | Tipo                                           | Por defecto        | Descripción                                                   |
 | -------------------- | ---------------------------------------------- | ------------------ | ------------------------------------------------------------- |
+| `variant`            | `'pad' \| 'plain'`                             | `'pad'`            | Papel con anillos, o solo la grilla                           |
 | `mode`               | `'single' \| 'range'`                          | `'single'`         | Elegir un día o un rango                                      |
 | `value`              | `PlainDate \| null` o `{ start, end } \| null` | -                  | Valor controlado, su forma depende de `mode`                  |
 | `defaultValue`       | `PlainDate \| null` o `{ start, end } \| null` | `null`             | Valor inicial cuando no es controlado                         |

@@ -24,6 +24,12 @@ import { Spinner } from '@/components/spinner';
 <Spinner />
 ```
 
+## Shape
+
+A square of paper that folds and unfolds one quarter at a time. With reduced motion it folds more slowly.
+
+For the previous look, pass `shape="plain"`.
+
 ## Examples
 
 ### Sizes
@@ -38,12 +44,19 @@ You can change the color of the spinner using the `variant` prop.
 
 <ComponentPreview component="spinner" demo="variants" />
 
+### Plain
+
+An open ring that turns.
+
+<ComponentPreview component="spinner" demo="plain" />
+
 ## API reference
 
 ### Spinner
 
 | Prop        | Type                                                                                     | Default      | Description                                 |
 | ----------- | ---------------------------------------------------------------------------------------- | ------------ | ------------------------------------------- |
+| `shape`     | `'paper' \| 'plain'`                                                                     | `'paper'`    | Shape of the component                      |
 | `size`      | `'sm' \| 'md' \| 'lg' \| 'xl'`                                                           | `'md'`       | The size of the spinner                     |
 | `variant`   | `'default' \| 'primary' \| 'muted' \| 'success' \| 'destructive' \| 'warning' \| 'info'` | `'default'`  | Visual style                                |
 | `label`     | `string`                                                                                 | `'Loading…'` | Accessible name announced by screen readers |
