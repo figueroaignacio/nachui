@@ -4,7 +4,7 @@
 
 Componentes de React que copiás a tu proyecto y son tuyos. No hay paquete para instalar ni wrapper con el que pelearte: son archivos de código que podés leer y cambiar.
 
-El catálogo tiene cinco partes:
+El catálogo tiene cuatro partes:
 
 - **Elementos UI**: botones, inputs, diálogos, menús, tabs, frames y el resto de lo básico.
 - **Elementos AI**: piezas para interfaces de chat y agentes (prompt input, razonamiento, tool calls, fuentes, ventana de contexto). Reciben los datos por props, así que funcionan con el SDK que uses.
@@ -21,14 +21,18 @@ Storybook, con cada elemento como una historia: **[ignaciofigueroa.me/nachui](ht
 
 ## Cómo usar los componentes
 
-Por ahora el camino recomendado es copiar a mano:
+El camino más rápido es la CLI. Corré `init` una vez y después agregá lo que necesites:
 
-1. Seguí la [guía de instalación](https://nachui.tech/es/docs/installation) una vez. Configura Tailwind, el helper `cn` y los tokens del tema.
-2. Abrí un componente en los docs, copiá su código a tu proyecto y usalo.
+```bash
+npx nachui init
+npx nachui add button
+```
 
-Nada más. Cada archivo depende solo de `clsx`, `tailwind-merge` y, en algunos componentes, de `motion`, `class-variance-authority` o `zod`.
+`init` escribe los tokens del tema, el helper `cn` y `nachui.json`. `add` copia a tu proyecto el código del componente, con los archivos compartidos que importa. Los [docs de la CLI](https://nachui.tech/es/docs/concepts/cli) tienen todos los comandos.
 
-También hay una CLI (`npx nachui add button`), pero la estoy rehaciendo, así que por ahora el camino manual es el más seguro. Sus docs están en [nachui.tech/es/docs/concepts/cli](https://nachui.tech/es/docs/concepts/cli).
+También podés copiar a mano: seguí la [guía de instalación](https://nachui.tech/es/docs/installation) una vez y después tomá el código de cada componente de su página en los docs.
+
+Cada archivo depende solo de `clsx`, `tailwind-merge` y, en algunos componentes, de `motion`, `class-variance-authority` o `zod`.
 
 ## Docs para agentes de IA
 
@@ -47,8 +51,8 @@ Monorepo con pnpm y Turborepo.
 
 | Ruta                         | Filtro                      | Qué es                                                                                    |
 | :--------------------------- | :-------------------------- | :---------------------------------------------------------------------------------------- |
-| `apps/web`                   | `web`                       | El sitio de docs. Next.js 16, next-intl (`en`/`es`), MDX con content-collections.         |
-| `apps/api`                   | `api`                       | Servidor NestJS (puerto 3001). Sirve el registry, los temas y el asistente de chat.       |
+| `apps/web`                   | `@nachui/web`               | El sitio de docs. Next.js 16, next-intl (`en`/`es`), MDX con content-collections.         |
+| `apps/api`                   | `@nachui/api`               | Servidor NestJS (puerto 3001). Sirve el registry, los temas y el asistente de chat.       |
 | `packages/ui`                | `@nachui/ui`                | Los componentes, con sus demos, íconos y tests.                                           |
 | `packages/ai`                | `@nachui/ai`                | El asistente de los docs: Vercel AI SDK + Gemini, prompts y el script de ingesta del RAG. |
 | `packages/db`                | `@nachui/db`                | Schema y migraciones de Drizzle ORM + Postgres.                                           |

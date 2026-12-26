@@ -4,7 +4,7 @@
 
 React components you copy into your project and own. No package to install, no wrapper to fight, just source files you can read and change.
 
-The catalog has five parts:
+The catalog has four parts:
 
 - **UI elements**: buttons, inputs, dialogs, menus, tabs, frames and the rest of the basics.
 - **AI elements**: pieces for chat and agent interfaces (prompt input, reasoning, tool calls, sources, context window). They take data through props, so they work with whatever SDK you use.
@@ -21,14 +21,18 @@ Storybook, with every element as a story: **[ignaciofigueroa.me/nachui](https://
 
 ## Using the components
 
-Right now the recommended path is copying by hand:
+The quickest path is the CLI. Run `init` once, then add what you need:
 
-1. Follow the [installation guide](https://nachui.tech/en/docs/installation) once. It sets up Tailwind, the `cn` helper and the theme tokens.
-2. Open a component in the docs, copy its source into your project and use it.
+```bash
+npx nachui init
+npx nachui add button
+```
 
-That's it. Each file only depends on `clsx`, `tailwind-merge` and, for some components, `motion`, `class-variance-authority` or `zod`.
+`init` writes the theme tokens, the `cn` helper and `nachui.json`. `add` copies the component's source, with the shared files it imports, into your project. The [CLI docs](https://nachui.tech/en/docs/concepts/cli) list every command.
 
-There is also a CLI (`npx nachui add button`), but I'm reworking it, so for now the manual path is the safer bet. Its docs are at [nachui.tech/en/docs/concepts/cli](https://nachui.tech/en/docs/concepts/cli).
+You can also copy by hand: follow the [installation guide](https://nachui.tech/en/docs/installation) once, then take each component's source from its docs page.
+
+Each file only depends on `clsx`, `tailwind-merge` and, for some components, `motion`, `class-variance-authority` or `zod`.
 
 ## Docs for AI agents
 
@@ -47,8 +51,8 @@ pnpm + Turborepo monorepo.
 
 | Path                         | Filter                      | What it is                                                                     |
 | :--------------------------- | :-------------------------- | :----------------------------------------------------------------------------- |
-| `apps/web`                   | `web`                       | The docs site. Next.js 16, next-intl (`en`/`es`), MDX via content-collections. |
-| `apps/api`                   | `api`                       | NestJS server (port 3001). Serves the registry, themes and the chat assistant. |
+| `apps/web`                   | `@nachui/web`               | The docs site. Next.js 16, next-intl (`en`/`es`), MDX via content-collections. |
+| `apps/api`                   | `@nachui/api`               | NestJS server (port 3001). Serves the registry, themes and the chat assistant. |
 | `packages/ui`                | `@nachui/ui`                | The components themselves, plus demos, icons and their tests.                  |
 | `packages/ai`                | `@nachui/ai`                | The docs assistant: Vercel AI SDK + Gemini, prompts and the RAG ingest script. |
 | `packages/db`                | `@nachui/db`                | Drizzle ORM + Postgres schema and migrations.                                  |
