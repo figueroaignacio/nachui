@@ -444,6 +444,7 @@ export const DEMO_REGISTRY = {
   },
   'icon-tile': {
     default: 'packages/ui/src/demos/icon-tile/default.tsx',
+    plain: 'packages/ui/src/demos/icon-tile/plain.tsx',
     radius: 'packages/ui/src/demos/icon-tile/radius.tsx',
     sizes: 'packages/ui/src/demos/icon-tile/sizes.tsx',
     text: 'packages/ui/src/demos/icon-tile/text.tsx',
@@ -456,6 +457,7 @@ export const DEMO_REGISTRY = {
   input: {
     default: 'packages/ui/src/demos/input/default.tsx',
     disabled: 'packages/ui/src/demos/input/disabled.tsx',
+    plain: 'packages/ui/src/demos/input/plain.tsx',
     sizes: 'packages/ui/src/demos/input/sizes.tsx',
     'with-error': 'packages/ui/src/demos/input/with-error.tsx',
     'with-icon': 'packages/ui/src/demos/input/with-icon.tsx',
@@ -464,15 +466,18 @@ export const DEMO_REGISTRY = {
   'input-otp': {
     alphanumeric: 'packages/ui/src/demos/input-otp/alphanumeric.tsx',
     default: 'packages/ui/src/demos/input-otp/default.tsx',
+    plain: 'packages/ui/src/demos/input-otp/plain.tsx',
   },
   kbd: {
     default: 'packages/ui/src/demos/kbd/default.tsx',
+    plain: 'packages/ui/src/demos/kbd/plain.tsx',
     sizes: 'packages/ui/src/demos/kbd/sizes.tsx',
     variants: 'packages/ui/src/demos/kbd/variants.tsx',
     'with-group': 'packages/ui/src/demos/kbd/with-group.tsx',
   },
   label: {
     default: 'packages/ui/src/demos/label/default.tsx',
+    plain: 'packages/ui/src/demos/label/plain.tsx',
     required: 'packages/ui/src/demos/label/required.tsx',
   },
   menubar: {

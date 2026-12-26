@@ -234,6 +234,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   'icon-tile': {
     default: () => import('@nachui/ui/demos/icon-tile/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/icon-tile/plain').then((m) => m.Plain),
     radius: () => import('@nachui/ui/demos/icon-tile/radius').then((m) => m.Radius),
     sizes: () => import('@nachui/ui/demos/icon-tile/sizes').then((m) => m.Sizes),
     text: () => import('@nachui/ui/demos/icon-tile/text').then((m) => m.Text),
@@ -246,6 +247,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   input: {
     default: () => import('@nachui/ui/demos/input/default').then((m) => m.Default),
     disabled: () => import('@nachui/ui/demos/input/disabled').then((m) => m.Disabled),
+    plain: () => import('@nachui/ui/demos/input/plain').then((m) => m.Plain),
     sizes: () => import('@nachui/ui/demos/input/sizes').then((m) => m.Sizes),
     'with-error': () => import('@nachui/ui/demos/input/with-error').then((m) => m.WithError),
     'with-icon': () => import('@nachui/ui/demos/input/with-icon').then((m) => m.WithIcon),
@@ -254,15 +256,18 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   'input-otp': {
     alphanumeric: () => import('@nachui/ui/demos/input-otp/alphanumeric').then((m) => m.Alphanumeric),
     default: () => import('@nachui/ui/demos/input-otp/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/input-otp/plain').then((m) => m.Plain),
   },
   kbd: {
     default: () => import('@nachui/ui/demos/kbd/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/kbd/plain').then((m) => m.Plain),
     sizes: () => import('@nachui/ui/demos/kbd/sizes').then((m) => m.Sizes),
     variants: () => import('@nachui/ui/demos/kbd/variants').then((m) => m.Variants),
     'with-group': () => import('@nachui/ui/demos/kbd/with-group').then((m) => m.WithGroup),
   },
   label: {
     default: () => import('@nachui/ui/demos/label/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/label/plain').then((m) => m.Plain),
     required: () => import('@nachui/ui/demos/label/required').then((m) => m.Required),
   },
   menubar: {
