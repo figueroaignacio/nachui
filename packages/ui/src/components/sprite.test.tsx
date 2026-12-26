@@ -172,4 +172,15 @@ describe('withStyles', () => {
     expect(container.querySelectorAll('style')).toHaveLength(0);
     expect(document.querySelectorAll('style[data-href="nachui-sprite"]')).toHaveLength(1);
   });
+
+  it('is a sticker by default and keeps the plain drawing', () => {
+    const { container, rerender } = render(<Sprite seed="nacho" size={72} />);
+    const svg = () => container.querySelector('svg') as SVGSVGElement;
+    expect(svg().style.getPropertyValue('--sticker')).toBe('3px');
+    rerender(<Sprite seed="nacho" size={20} />);
+    expect(svg().style.getPropertyValue('--sticker')).toBe('1px');
+    rerender(<Sprite seed="nacho" variant="plain" />);
+    expect(svg().style.getPropertyValue('--sticker')).toBe('');
+    expect(svg()).toHaveAttribute('class', 'sprite sprite-idle');
+  });
 });

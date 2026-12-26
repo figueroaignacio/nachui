@@ -937,6 +937,17 @@ export function spriteToSvg({
   );
 }
 
+export type SpriteVariant = 'sticker' | 'plain';
+
+const STICKER =
+  '[--sticker-line:rgb(0_0_0/0.55)] [filter:drop-shadow(var(--sticker)_0_0_var(--sticker-paper))_drop-shadow(calc(var(--sticker)*-1)_0_0_var(--sticker-paper))_drop-shadow(0_var(--sticker)_0_var(--sticker-paper))_drop-shadow(0_calc(var(--sticker)*-1)_0_var(--sticker-paper))_drop-shadow(0_0_0.6px_var(--sticker-line))_drop-shadow(0_var(--sticker)_var(--sticker)_rgb(0_0_0/0.18))] [--sticker-paper:oklch(99%_0.003_82)] transition-[translate,rotate] duration-250 ease-snappy hover:rotate-0 motion-safe:hover:-translate-y-1 motion-reduce:transition-none';
+
+const STICKER_RATIO = 24;
+
+function stickerEdge(size: number) {
+  return Math.min(4, Math.max(1, Math.round(size / STICKER_RATIO)));
+}
+
 interface SpriteProps extends Omit<React.ComponentProps<'svg'>, 'children'> {
   seed?: string;
   parts?: Partial<SpriteParts>;
@@ -944,6 +955,7 @@ interface SpriteProps extends Omit<React.ComponentProps<'svg'>, 'children'> {
   size?: number;
   withStyles?: boolean;
   label?: string;
+  variant?: SpriteVariant;
 }
 
 function Sprite({
@@ -953,13 +965,17 @@ function Sprite({
   size = 48,
   withStyles = false,
   label,
+  variant = 'sticker',
   className,
+  style,
   ref,
   ...props
 }: SpriteProps) {
   const parts = resolveParts(seed, override);
   const safeState = has(VIEW_BOX, state) ? state : 'idle';
   const title = label ? `<title>${escapeXml(label)}</title>` : '';
+  const sticker = variant === 'sticker';
+  const tilt = hash(String(seed)) % 2 === 0 ? '-rotate-3' : 'rotate-2';
   const named = Boolean(label || props['aria-label'] || props['aria-labelledby']);
 
   return (
@@ -980,7 +996,13 @@ function Sprite({
         role={named ? 'img' : undefined}
         aria-label={label || undefined}
         aria-hidden={named ? undefined : true}
-        className={cn('sprite', `sprite-${safeState}`, className)}
+        data-variant={variant}
+        className={cn('sprite', `sprite-${safeState}`, sticker && [STICKER, tilt], className)}
+        style={
+          sticker
+            ? ({ '--sticker': `${stickerEdge(size)}px`, ...style } as React.CSSProperties)
+            : style
+        }
         dangerouslySetInnerHTML={{ __html: title + drawing(parts, safeState) }}
         {...props}
       />
