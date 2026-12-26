@@ -296,4 +296,27 @@ describe('Sidebar', () => {
     const collapsed = render(<Shell collapsible="icon" defaultOpen={false} />);
     await expectNoAxeViolations(collapsed.container);
   });
+
+  it('opens the edge for the active item by default and keeps the plain bar', () => {
+    const bar = (props?: Partial<React.ComponentProps<typeof Sidebar>>) => (
+      <Sidebar.Provider>
+        <Sidebar {...props}>
+          <Sidebar.Menu>
+            <Sidebar.Item href="/projects" active>
+              Projects
+            </Sidebar.Item>
+          </Sidebar.Menu>
+        </Sidebar>
+      </Sidebar.Provider>
+    );
+    const { rerender } = render(bar());
+    const link = () => screen.getByRole('link', { name: 'Projects' });
+    expect(sidebarRoot()).toHaveAttribute('data-shape', 'notch');
+    expect(link()).toHaveClass('rounded-e-none');
+    rerender(bar({ shape: 'plain' }));
+    expect(sidebarRoot()).toHaveAttribute('data-shape', 'plain');
+    expect(link()).toHaveClass('bg-selected', 'rounded-sm');
+    rerender(bar({ variant: 'floating' }));
+    expect(sidebarRoot()).toHaveAttribute('data-shape', 'plain');
+  });
 });

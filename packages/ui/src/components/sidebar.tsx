@@ -39,6 +39,7 @@ function PanelStartIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
 
 type SidebarSide = 'start' | 'end';
 type SidebarVariant = 'sidebar' | 'floating' | 'inset';
+type SidebarShape = 'notch' | 'plain';
 type SidebarCollapsible = 'offcanvas' | 'icon' | 'none';
 type SidebarState = 'expanded' | 'collapsed';
 
@@ -68,6 +69,7 @@ interface SidebarSurfaceValue {
   collapsible: SidebarCollapsible;
   iconOnly: boolean;
   mobile: boolean;
+  notch: boolean;
 }
 
 const SidebarContext = React.createContext<SidebarInternalValue | null>(null);
@@ -77,6 +79,7 @@ const SidebarSurfaceContext = React.createContext<SidebarSurfaceValue>({
   collapsible: 'none',
   iconOnly: false,
   mobile: false,
+  notch: false,
 });
 
 function useSidebarInternal(): SidebarInternalValue {
@@ -264,6 +267,7 @@ const SidebarProvider = ({
 interface SidebarProps extends React.ComponentProps<'div'> {
   side?: SidebarSide;
   variant?: SidebarVariant;
+  shape?: SidebarShape;
   collapsible?: SidebarCollapsible;
   label?: string;
 }
@@ -274,7 +278,10 @@ function iconWidth(variant: SidebarVariant) {
   return 'w-(--sidebar-width-icon)';
 }
 
-function surfaceClasses(variant: SidebarVariant, side: SidebarSide) {
+const NOTCH_BAR = 'bg-[color-mix(in_oklab,var(--foreground)_5%,var(--background))]';
+
+function surfaceClasses(variant: SidebarVariant, side: SidebarSide, notch: boolean) {
+  if (notch) return NOTCH_BAR;
   if (variant === 'floating') return 'rounded-lg shadow-sm';
   if (variant === 'inset') return 'bg-transparent';
   return side === 'start' ? 'border-border border-e' : 'border-border border-s';
@@ -283,6 +290,7 @@ function surfaceClasses(variant: SidebarVariant, side: SidebarSide) {
 const SidebarRoot = ({
   side = 'start',
   variant = 'sidebar',
+  shape = 'notch',
   collapsible = 'offcanvas',
   label = 'Sidebar',
   className,
@@ -296,9 +304,10 @@ const SidebarRoot = ({
   const collapsed = state === 'collapsed';
   const mobile = isMobile && collapsible !== 'none';
   const iconOnly = !mobile && collapsed && collapsible === 'icon';
+  const notch = shape === 'notch' && variant === 'sidebar' && !mobile;
   const surface = React.useMemo(
-    () => ({ side, collapsible, iconOnly, mobile }),
-    [side, collapsible, iconOnly, mobile],
+    () => ({ side, collapsible, iconOnly, mobile, notch }),
+    [side, collapsible, iconOnly, mobile, notch],
   );
 
   if (collapsible === 'none') {
@@ -311,10 +320,11 @@ const SidebarRoot = ({
           data-state="expanded"
           data-collapsible=""
           data-variant={variant}
+          data-shape={notch ? 'notch' : 'plain'}
           data-side={side}
           className={cn(
             'bg-surface-muted text-foreground flex h-full w-(--sidebar-width) shrink-0 flex-col',
-            surfaceClasses(variant, side),
+            surfaceClasses(variant, side, notch),
             className,
           )}
           {...props}
@@ -333,6 +343,7 @@ const SidebarRoot = ({
           <Sheet.Content
             id={mobileId}
             side={physical}
+            variant="plain"
             showClose={false}
             aria-label={label}
             dir={dir}
@@ -364,6 +375,7 @@ const SidebarRoot = ({
         data-state={state}
         data-collapsible={collapsed ? collapsible : ''}
         data-variant={variant}
+        data-shape={notch ? 'notch' : 'plain'}
         data-side={side}
         className={cn(
           'group/sidebar text-foreground relative flex shrink-0',
@@ -392,7 +404,7 @@ const SidebarRoot = ({
             data-slot="sidebar-inner"
             className={cn(
               'bg-surface-muted relative flex size-full min-w-0 flex-col',
-              surfaceClasses(variant, side),
+              surfaceClasses(variant, side, notch),
             )}
           >
             {children}
@@ -406,11 +418,17 @@ SidebarRoot.displayName = 'Sidebar';
 
 type SidebarSectionProps = React.ComponentProps<'div'> & {};
 
+function useGutter() {
+  const { notch, side } = React.use(SidebarSurfaceContext);
+  if (!notch) return '';
+  return side === 'start' ? 'pe-0' : 'ps-0';
+}
+
 const SidebarHeader = ({ className, ref, ...props }: SidebarSectionProps) => (
   <div
     ref={ref}
     data-slot="sidebar-header"
-    className={cn('flex flex-col gap-2 p-2', className)}
+    className={cn('flex flex-col gap-2 p-2', useGutter(), className)}
     {...props}
   />
 );
@@ -419,13 +437,13 @@ const SidebarFooter = ({ className, ref, ...props }: SidebarSectionProps) => (
   <div
     ref={ref}
     data-slot="sidebar-footer"
-    className={cn('mt-auto flex flex-col gap-2 p-2', className)}
+    className={cn('mt-auto flex flex-col gap-2 p-2', useGutter(), className)}
     {...props}
   />
 );
 
 const SidebarContent = ({ className, ref, ...props }: SidebarSectionProps) => {
-  const { iconOnly } = React.use(SidebarSurfaceContext);
+  const { iconOnly, notch } = React.use(SidebarSurfaceContext);
   return (
     <div
       ref={ref}
@@ -433,6 +451,7 @@ const SidebarContent = ({ className, ref, ...props }: SidebarSectionProps) => {
       className={cn(
         'flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto',
         iconOnly && 'overflow-x-hidden',
+        notch && '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         className,
       )}
       {...props}
@@ -456,6 +475,8 @@ const SidebarGroupLabel = ({ className, ref, ...props }: SidebarSectionProps) =>
   );
 };
 
+const NOTCH_REST = 'w-[calc(100%-0.5rem)]';
+
 interface SidebarGroupProps extends React.ComponentProps<'div'> {
   label?: React.ReactNode;
   collapsible?: boolean;
@@ -475,7 +496,8 @@ const SidebarGroup = ({
   ref,
   ...props
 }: SidebarGroupProps) => {
-  const { iconOnly } = React.use(SidebarSurfaceContext);
+  const { iconOnly, notch, side } = React.use(SidebarSurfaceContext);
+  const gutter = useGutter();
   const labelId = React.useId();
 
   if (collapsible && label && !iconOnly) {
@@ -487,12 +509,16 @@ const SidebarGroup = ({
         defaultOpen={defaultOpen}
         onOpenChange={onOpenChange}
         data-slot="sidebar-group"
-        className={cn('flex w-full min-w-0 flex-col p-2', className)}
+        className={cn('flex w-full min-w-0 flex-col p-2', gutter, className)}
         {...props}
       >
         <Collapsible.Trigger
           data-slot="sidebar-group-label"
-          className="text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring h-8 rounded-sm px-2 text-xs font-medium hover:opacity-100 focus-visible:ring-2 focus-visible:ring-offset-0 focus-visible:ring-inset"
+          className={cn(
+            'text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring h-8 rounded-sm px-2 text-xs font-medium hover:opacity-100 focus-visible:ring-2 focus-visible:ring-offset-0 focus-visible:ring-inset',
+            notch && NOTCH_REST,
+            notch && side === 'end' && 'ms-2',
+          )}
         >
           {label}
         </Collapsible.Trigger>
@@ -507,7 +533,7 @@ const SidebarGroup = ({
       role={label ? 'group' : undefined}
       aria-labelledby={label ? labelId : undefined}
       data-slot="sidebar-group"
-      className={cn('flex w-full min-w-0 flex-col p-2', className)}
+      className={cn('flex w-full min-w-0 flex-col p-2', gutter, className)}
       {...props}
     >
       {label ? <SidebarGroupLabel id={labelId}>{label}</SidebarGroupLabel> : null}
@@ -537,6 +563,25 @@ interface SidebarItemProps extends Omit<React.HTMLAttributes<HTMLElement>, 'chil
   ref?: React.Ref<HTMLElement>;
 }
 
+const NOTCH_ACTIVE =
+  "bg-(--sidebar-page) hover:bg-(--sidebar-page) [--sidebar-page:var(--background)] before:pointer-events-none before:absolute before:bottom-full before:size-2 before:content-[''] after:pointer-events-none after:absolute after:top-full after:size-2 after:content-['']";
+
+const NOTCH_CORNERS = {
+  right:
+    'before:bg-[radial-gradient(circle_at_0_0,transparent_7.5px,var(--sidebar-page)_8px)] after:bg-[radial-gradient(circle_at_0_100%,transparent_7.5px,var(--sidebar-page)_8px)]',
+  left: 'before:bg-[radial-gradient(circle_at_100%_0,transparent_7.5px,var(--sidebar-page)_8px)] after:bg-[radial-gradient(circle_at_100%_100%,transparent_7.5px,var(--sidebar-page)_8px)]',
+};
+
+const RAIL_INSET = {
+  start: 'ms-[calc((var(--sidebar-width-icon)-3rem)/2)]',
+  end: 'me-[calc((var(--sidebar-width-icon)-3rem)/2)]',
+};
+
+const NOTCH_SIDE = {
+  start: 'rounded-s-md rounded-e-none before:end-0 after:end-0',
+  end: 'rounded-s-none rounded-e-md before:start-0 after:start-0',
+};
+
 type SlotChild = React.ReactElement<
   Record<string, unknown> & {
     children?: React.ReactNode;
@@ -559,10 +604,11 @@ const SidebarItem = ({
   ref,
   ...props
 }: SidebarItemProps) => {
-  const { iconOnly, mobile, side } = React.use(SidebarSurfaceContext);
+  const { iconOnly, mobile, side, notch } = React.use(SidebarSurfaceContext);
   const { setOpenMobile, dir } = useSidebarInternal();
   const slot = asChild && React.isValidElement(children) ? (children as SlotChild) : null;
   const label = slot ? slot.props.children : children;
+  const towardsRight = (side === 'start') === (dir === 'ltr');
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     slot?.props.onClick?.(event);
@@ -611,6 +657,19 @@ const SidebarItem = ({
       'aria-disabled:pointer-events-none aria-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50',
       active && 'bg-selected text-accent-foreground hover:bg-selected font-medium',
       iconOnly && 'size-8 justify-center gap-0 px-0',
+      notch && !iconOnly && !active && NOTCH_REST,
+      notch && !iconOnly && !active && side === 'end' && 'ms-2',
+      notch && iconOnly && RAIL_INSET[side],
+      notch &&
+        active && [
+          'relative',
+          NOTCH_ACTIVE,
+          NOTCH_SIDE[side],
+          NOTCH_CORNERS[towardsRight ? 'right' : 'left'],
+          iconOnly && 'w-[calc(var(--sidebar-width-icon)/2+1rem)] px-2',
+          iconOnly && (side === 'start' ? 'justify-start' : 'justify-end'),
+          !iconOnly && side === 'end' && 'ps-4',
+        ],
       slot?.props.className,
       className,
     ),
@@ -644,7 +703,6 @@ const SidebarItem = ({
   }
 
   if (iconOnly) {
-    const towardsRight = (side === 'start') === (dir === 'ltr');
     element = (
       <Tooltip>
         <Tooltip.Trigger asChild>{element}</Tooltip.Trigger>
@@ -656,7 +714,12 @@ const SidebarItem = ({
   return (
     <li
       data-slot="sidebar-menu-item"
-      className={cn('relative min-w-0', iconOnly && 'flex justify-center')}
+      className={cn(
+        'relative min-w-0',
+        iconOnly && 'flex',
+        iconOnly && !notch && 'justify-center',
+        iconOnly && notch && side === 'end' && 'justify-end',
+      )}
     >
       {element}
     </li>
@@ -771,6 +834,7 @@ export type {
   SidebarItemProps,
   SidebarProps,
   SidebarProviderProps,
+  SidebarShape,
   SidebarSide,
   SidebarState,
   SidebarVariant,
