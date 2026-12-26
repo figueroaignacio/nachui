@@ -1,18 +1,35 @@
 'use client';
 
-import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 'motion/react';
+import {
+  AnimatePresence,
+  type HTMLMotionProps,
+  motion,
+  useReducedMotion,
+  type Variants,
+} from 'motion/react';
 import * as React from 'react';
 import { cn } from '../lib/cn';
 import { FloatingPortal, useFloating } from '../lib/floating';
-import { floatingOrigin, floatingVariants, reveal } from '../lib/motion';
+import { reveal } from '../lib/motion';
 import { getFocusable, nextFocusableAfter, useLayer } from '../lib/overlay';
 import { mergeSlotProps, type SlotProps, useComposedRef } from '../lib/slot';
 import { useControllableState } from '../lib/use-controllable-state';
 
-const HOVER_CARD_STYLE = { willChange: 'opacity, transform, filter' } as const;
-
 type HoverCardSide = 'top' | 'bottom' | 'left' | 'right';
 type HoverCardAlign = 'start' | 'center' | 'end';
+
+const OFFSETS: Record<HoverCardSide, { x: number; y: number }> = {
+  top: { x: 0, y: 4 },
+  bottom: { x: 0, y: -4 },
+  left: { x: 4, y: 0 },
+  right: { x: -4, y: 0 },
+};
+
+const settle: Variants = {
+  hidden: (side: HoverCardSide) => ({ opacity: 0, ...OFFSETS[side] }),
+  visible: { opacity: 1, x: 0, y: 0, transition: { duration: 0.16, ease: 'easeOut' } },
+  exit: { opacity: 0, transition: { duration: 0.1 } },
+};
 
 interface HoverCardContextValue {
   open: boolean;
@@ -272,7 +289,10 @@ const HoverCardTrigger = ({
     <span
       ref={setTrigger as React.Ref<HTMLSpanElement>}
       tabIndex={0}
-      className={cn('inline-flex cursor-default', className)}
+      className={cn(
+        'decoration-border-interactive data-[state=open]:decoration-foreground inline-flex cursor-default underline decoration-dotted underline-offset-4 data-[state=open]:decoration-solid',
+        className,
+      )}
       {...shared}
       {...handlers}
       {...props}
@@ -292,7 +312,7 @@ interface HoverCardContentProps extends HTMLMotionProps<'div'> {
 const HoverCardPanel = ({
   side: preferredSide = 'bottom',
   align = 'center',
-  sideOffset = 4,
+  sideOffset = 8,
   className,
   children,
   style,
@@ -349,11 +369,12 @@ const HoverCardPanel = ({
       data-slot="hover-card-content"
       data-side={side}
       data-align={align}
-      variants={shouldReduceMotion ? reveal : floatingVariants[side]}
+      custom={side}
+      variants={shouldReduceMotion ? reveal : settle}
       initial="hidden"
       animate="visible"
       exit="exit"
-      style={{ ...HOVER_CARD_STYLE, ...style, ...floating.style }}
+      style={{ ...style, ...floating.style }}
       onPointerEnter={(event) => {
         onPointerEnter?.(event);
         if (event.pointerType !== 'touch') openNow();
@@ -373,8 +394,7 @@ const HoverCardPanel = ({
       }}
       onKeyDown={handleKeyDown}
       className={cn(
-        'bg-popover text-popover-foreground z-500 max-h-(--available-height) w-64 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-md p-4 shadow-md outline-none',
-        floatingOrigin[side],
+        'bg-popover text-popover-foreground z-500 max-h-(--available-height) w-72 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-lg p-4 text-sm shadow-md outline-none',
         className,
       )}
       {...props}
