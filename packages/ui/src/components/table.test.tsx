@@ -63,14 +63,14 @@ describe('Table accessibility', () => {
 
   it('lets keyboard users reach the scroll container', () => {
     renderTable({ label: 'Invoices' });
-    const region = screen.getByRole('region', { name: 'Invoices' });
+    const region = screen.getByRole('group', { name: 'Invoices' });
     expect(region).toHaveAttribute('tabindex', '0');
     expect(region).toContainElement(screen.getByRole('table'));
   });
 
   it('stays out of the tab order when there is no label', () => {
     renderTable();
-    expect(screen.queryByRole('region')).not.toBeInTheDocument();
+    expect(screen.queryByRole('group')).not.toBeInTheDocument();
     expect(screen.getByRole('table').parentElement).not.toHaveAttribute('tabindex');
   });
 

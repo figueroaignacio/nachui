@@ -101,6 +101,16 @@ export const Command = ({
   const { state, copy } = useCopy({ onCopied: () => onCopied?.(), resetAfter: resetDelay });
   const copied = state === 'copied';
   const shouldReduceMotion = useReducedMotion();
+  const codeRef = React.useRef<HTMLElement>(null);
+  const [scrollable, setScrollable] = React.useState(false);
+
+  React.useEffect(() => {
+    const code = codeRef.current;
+    if (!code || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => setScrollable(code.scrollWidth > code.clientWidth));
+    observer.observe(code);
+    return () => observer.disconnect();
+  }, [command]);
 
   const handleCopy = () => {
     if (!copied) void copy(command);
@@ -120,7 +130,11 @@ export const Command = ({
         {prefix}
       </span>
 
-      <code className="min-w-0 flex-1 overflow-x-auto text-sm whitespace-nowrap select-all">
+      <code
+        ref={codeRef}
+        {...(scrollable && { tabIndex: 0 })}
+        className="focus-visible:ring-ring min-w-0 flex-1 overflow-x-auto rounded-sm text-sm whitespace-nowrap select-all focus-visible:ring-2 focus-visible:outline-none"
+      >
         {command}
       </code>
 

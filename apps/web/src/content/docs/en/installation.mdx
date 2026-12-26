@@ -30,7 +30,7 @@ The components only import from `react`, `react-dom`, `motion`, `clsx`, `tailwin
 
 <Steps>
 
-#### Set up your framework with Tailwind CSS v4
+### Set up your framework with Tailwind CSS v4
 
 Pick your framework. If you already have a project with Tailwind CSS v4 running, skip to the next step and note where your main stylesheet is.
 
@@ -154,7 +154,7 @@ The template's stylesheet sets its own colors on `html` and `body`. You will rep
 </TabsContent>
 </SyncedTabs>
 
-#### Install the dependencies
+### Install the dependencies
 
 <PackageManagerTabs command="motion clsx tailwind-merge class-variance-authority" />
 
@@ -167,7 +167,7 @@ These libraries are used for:
 
 Icons need no extra package. The components carry their own SVGs, and the optional [NachUI icon set](/icons) is one file per icon that you copy the same way as a component. Any other icon library works too, since every component takes icons through props.
 
-#### Add the `cn` helper
+### Add the `cn` helper
 
 Inside your source folder, create the helper every component uses to combine classes:
 
@@ -180,7 +180,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 ```
 
-#### Add the motion tokens
+### Add the motion tokens
 
 Next to `cn`, create the file that holds the animation vocabulary. Every component that moves reads its springs and variants from here, so the whole library shares one physical material and you tune it in one place:
 
@@ -349,7 +349,7 @@ export const cascade = {
 
 Three springs cover everything. `snappy` is for hover, press and toggles, `smooth` for panels, menus and collapsibles, and `gentle` for the big surfaces like dialogs. Floating elements open from the side of their trigger and leave faster than they arrived.
 
-#### Add the state, overlay and floating helpers
+### Add the state, overlay and floating helpers
 
 Three more files live in `lib/`, and you only need them once you add a component that imports them:
 
@@ -363,7 +363,7 @@ The components in AI Elements share one more file, [`arrival.ts`](https://github
 
 They also draw their icons from the [NachUI icon set](/docs/elements/icons): a file that imports `../icons/check` needs `check.tsx` in `src/icons/`. Each icon is one small file with no imports besides React. The CLI copies the ones an element uses.
 
-#### Add the theme tokens
+### Add the theme tokens
 
 Replace the contents of your main stylesheet (the one you noted in the first step) with the following. If your file already has its own `@import 'tailwindcss'` line, keep yours and paste everything below it.
 
@@ -651,7 +651,7 @@ Replace the contents of your main stylesheet (the one you noted in the first ste
 
 This is the default theme. Every color is a variable you own, so you can change it later without touching a component. [Theming](/docs/concepts/theming) explains how the tokens work.
 
-#### Organize the folders
+### Organize the folders
 
 Components import each other and the helpers through relative paths, like `../lib/cn` or `../components/button`. If you keep this layout inside your source folder, every file you paste works as-is:
 

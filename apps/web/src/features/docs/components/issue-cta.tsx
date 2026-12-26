@@ -28,6 +28,7 @@ export function IssueCta({ pageTitle, pageUrl }: IssueCtaProps) {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Stack gap="2">
           <Typography
+            as="h2"
             variant="h6"
             className="text-foreground text-md m-0 font-medium tracking-tight"
           >

@@ -30,7 +30,7 @@ Los componentes solo importan de `react`, `react-dom`, `motion`, `clsx`, `tailwi
 
 <Steps>
 
-#### Configurá tu framework con Tailwind CSS v4
+### Configurá tu framework con Tailwind CSS v4
 
 Elegí tu framework. Si ya tenés un proyecto con Tailwind CSS v4 funcionando, pasá al siguiente paso y solo fijate dónde está tu hoja de estilos principal.
 
@@ -154,7 +154,7 @@ La hoja de estilos del template define sus propios colores en `html` y `body`. V
 </TabsContent>
 </SyncedTabs>
 
-#### Instalá las dependencias
+### Instalá las dependencias
 
 <PackageManagerTabs command="motion clsx tailwind-merge class-variance-authority" />
 
@@ -167,7 +167,7 @@ Estas librerías se usan para:
 
 Los iconos no necesitan ningún paquete extra. Los componentes traen sus propios SVG, y el [set de iconos de NachUI](/icons), que es opcional, es un archivo por icono que copiás igual que un componente. También sirve cualquier otra librería de iconos, porque todos los componentes los reciben por props.
 
-#### Agregá el helper `cn`
+### Agregá el helper `cn`
 
 Dentro de tu carpeta de código, creá el helper que usan todos los componentes para combinar clases:
 
@@ -180,7 +180,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 ```
 
-#### Agregá los tokens de movimiento
+### Agregá los tokens de movimiento
 
 Junto a `cn`, creá el archivo que guarda el vocabulario de animación. Cada componente que se mueve lee sus springs y variantes de acá, así toda la librería comparte un mismo material físico y lo ajustás en un solo lugar:
 
@@ -349,7 +349,7 @@ export const cascade = {
 
 Tres springs cubren todo. `snappy` es para hover, press y toggles, `smooth` para paneles, menús y collapsibles, y `gentle` para las superficies grandes como los diálogos. Los elementos flotantes abren desde el lado de su trigger y se van más rápido de lo que llegaron.
 
-#### Agregá los helpers de estado, overlays y posicionamiento
+### Agregá los helpers de estado, overlays y posicionamiento
 
 En `lib/` viven tres archivos más, y solo los necesitás cuando agregás un componente que los importa:
 
@@ -363,7 +363,7 @@ Los componentes de AI Elements comparten un archivo más, [`arrival.ts`](https:/
 
 También toman sus íconos del [set de íconos de NachUI](/docs/elements/icons): un archivo que importa `../icons/check` necesita `check.tsx` en `src/icons/`. Cada ícono es un archivo chico sin más imports que React. El CLI copia los que usa cada elemento.
 
-#### Agregá los tokens del tema
+### Agregá los tokens del tema
 
 Reemplazá el contenido de tu hoja de estilos principal (la que anotaste en el primer paso) por lo siguiente. Si tu archivo ya tiene su propia línea `@import 'tailwindcss'`, conservá la tuya y pegá todo lo demás debajo.
 
@@ -651,7 +651,7 @@ Reemplazá el contenido de tu hoja de estilos principal (la que anotaste en el p
 
 Este es el tema por defecto. Cada color es una variable tuya, así que podés cambiarlo más adelante sin tocar ningún componente. En [Theming](/docs/concepts/theming) se explica cómo funcionan los tokens.
 
-#### Organizá las carpetas
+### Organizá las carpetas
 
 Los componentes se importan entre sí y a los helpers con rutas relativas, como `../lib/cn` o `../components/button`. Si mantenés esta estructura dentro de tu carpeta de código, cada archivo que pegues funciona tal cual:
 

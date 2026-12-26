@@ -74,7 +74,7 @@ export function CodeBlock({
   const highlighted = (
     <ScrollFade
       tabIndex={0}
-      role="region"
+      role="group"
       aria-label={title ? t('regionOf', { title }) : t('region')}
       fadeStart={!showLineNumbers}
       className="hide-scrollbar focus-visible:ring-ring overflow-x-auto focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"

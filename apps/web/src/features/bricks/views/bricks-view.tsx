@@ -32,6 +32,7 @@ export function BricksView() {
                 </IconTile>
                 <div>
                   <Typography
+                    as="h2"
                     variant="h3"
                     className="text-foreground text-lg font-semibold tracking-tight"
                   >
