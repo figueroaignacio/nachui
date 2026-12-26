@@ -16,14 +16,7 @@ import { HomeIcon } from '@nachui/ui/icons/home';
 import { SearchIcon } from '@nachui/ui/icons/search';
 import { SparklesIcon } from '@nachui/ui/icons/sparkles';
 import { cn } from '@nachui/ui/lib/cn';
-import {
-  TileArrow,
-  tileClassName,
-  tileFooterClassName,
-  tileGroundClassName,
-  tileStageClassName,
-  type TileGround,
-} from './tile-parts';
+import { TileArrow, tileClassName, tileFooterClassName, tileStageClassName } from './tile-parts';
 
 const SAMPLE = [
   SparklesIcon,
@@ -47,21 +40,12 @@ const SAMPLE = [
 interface IconsTileProps {
   caption: string;
   limit?: number;
-  ground?: TileGround;
   className?: string;
 }
 
-export function IconsTile({
-  caption,
-  limit = SAMPLE.length,
-  ground = 'page',
-  className,
-}: IconsTileProps) {
+export function IconsTile({ caption, limit = SAMPLE.length, className }: IconsTileProps) {
   return (
-    <Link
-      href="/docs/elements/icons"
-      className={cn(tileClassName, tileGroundClassName[ground], className)}
-    >
+    <Link href="/docs/elements/icons" className={cn(tileClassName, className)}>
       <div
         aria-hidden="true"
         className={cn(

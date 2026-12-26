@@ -114,11 +114,11 @@ export function DocActions({
         <Button
           variant="outline"
           size="sm"
-          className="h-8 gap-2 rounded-s-md border-e-0 px-3 sm:px-4"
+          className="h-8 gap-2 rounded-s-md border-e-0 px-3 max-[24rem]:gap-0 sm:px-4"
           onClick={handleExplain}
           leftIcon={<SparklesIcon size={14} aria-hidden="true" />}
         >
-          <span>{t('explainButton.label')}</span>
+          <span className="max-[24rem]:sr-only">{t('explainButton.label')}</span>
         </Button>
       )}
       <Button

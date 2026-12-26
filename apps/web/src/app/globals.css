@@ -339,6 +339,16 @@ body:has(.landing-stage) .site-header-row {
     padding-inline-end: 0;
   }
 
+  .docs-frame {
+    box-shadow:
+      var(--elevation-md),
+      0 0 0 0.625rem var(--page);
+  }
+
+  [data-docs-grid] :is(h1, h2, h3, h4)[id] {
+    scroll-margin-top: 2.5rem;
+  }
+
   body:has([data-docs-grid]) [data-sidebar-rail] {
     top: 0.625rem;
     height: calc(100vh - 1.25rem);

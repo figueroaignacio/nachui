@@ -10,10 +10,18 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
         columns="1"
         gap="3"
         data-docs-grid
-        className="relative pt-6 pb-32 lg:grid-cols-[19rem_minmax(0,1fr)] lg:pb-36"
+        className="relative pt-6 pb-32 lg:grid-cols-[19rem_minmax(0,1fr)] lg:pb-2.5"
       >
         <Sidebar />
-        {children}
+        <div className="relative min-w-0 lg:min-h-[calc(100svh-1.25rem)] lg:pb-32">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-25 hidden lg:block print:hidden"
+          >
+            <div className="docs-frame sticky top-2.5 h-[calc(100svh-1.25rem)] rounded-lg" />
+          </div>
+          {children}
+        </div>
       </Grid>
       <ChatLauncher />
       <DocsIsland />

@@ -25,7 +25,7 @@ type Heading = { id: string; text: string; level: number };
 const HEADINGS_SELECTOR = '[data-doc-prose] :is(h2, h3)[id]';
 
 const roundButton =
-  'text-muted-foreground hover:text-foreground hover:bg-hover inline-flex size-11 items-center justify-center rounded-full transition-colors';
+  'text-muted-foreground hover:text-foreground hover:bg-hover inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors';
 
 function readHeadings(): Heading[] {
   const seen = new Set<string>();
@@ -79,26 +79,24 @@ export function DocsIsland() {
     <>
       <div
         data-docs-island
-        className="pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex gap-2 lg:hidden"
+        className="pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex justify-center lg:hidden"
       >
-        <button
-          type="button"
-          onClick={toggleMenu}
-          aria-haspopup="dialog"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          className={cn(
-            'bg-inverse text-inverse-foreground pointer-events-auto flex h-13 min-w-0 flex-1 items-center gap-3 rounded-full ps-5 pe-4 text-start shadow-md transition-transform active:scale-[0.97] motion-reduce:transition-none',
-            focusRing,
-          )}
-        >
-          <MenuIcon size={18} aria-hidden="true" className="shrink-0" />
-          <span className="flex min-w-0 flex-col leading-tight">
-            {group && <span className="truncate text-xs opacity-75">{group.title}</span>}
-            <span className="truncate text-sm font-medium">{page?.title ?? tHeader('menu')}</span>
-          </span>
-        </button>
-        <div className="bg-popover text-popover-foreground pointer-events-auto flex h-13 items-center rounded-full px-1 shadow-md">
+        <div className="bg-popover text-popover-foreground pointer-events-auto flex h-12 min-w-0 items-center rounded-full px-0.5 shadow-md">
+          <button
+            type="button"
+            onClick={toggleMenu}
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className={cn(
+              'hover:bg-hover flex h-11 min-w-0 items-center gap-2.5 rounded-full ps-4 pe-3 text-sm font-medium transition-colors',
+              focusRing,
+            )}
+          >
+            <MenuIcon size={18} aria-hidden="true" className="text-muted-foreground shrink-0" />
+            {page && <span className="sr-only">{tHeader('menu')}</span>}
+            <span className="truncate">{page?.title ?? tHeader('menu')}</span>
+          </button>
           {headings.length > 0 && (
             <Button
               variant="ghost"
