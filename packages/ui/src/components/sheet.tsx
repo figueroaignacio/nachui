@@ -35,6 +35,7 @@ function XIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
 }
 
 type SheetSide = 'top' | 'bottom' | 'left' | 'right';
+type SheetVariant = 'notebook' | 'plain';
 type SheetSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
 const SIDE_CLASSES: Record<SheetSide, string> = {
@@ -58,6 +59,34 @@ const CLOSE_RIGHT: Record<SheetSide, string> = {
   left: 'right-4',
   top: 'right-[calc(1rem+env(safe-area-inset-right))]',
   bottom: 'right-[calc(1rem+env(safe-area-inset-right))]',
+};
+
+const NOTEBOOK_PADDING: Record<SheetSide, string> = {
+  right: 'pl-9',
+  left: 'pr-9',
+  top: 'pb-9',
+  bottom: 'pt-9',
+};
+
+const NOTEBOOK_CLOSE: Record<SheetSide, string> = {
+  right: '',
+  left: 'right-13',
+  top: '',
+  bottom: 'top-13',
+};
+
+const SPIRAL_SIDE: Record<SheetSide, string> = {
+  right: 'inset-y-3.5 -left-2.5',
+  left: 'inset-y-3.5 -right-2.5 -scale-x-100',
+  top: 'inset-x-3.5 -bottom-2.5 -scale-y-100',
+  bottom: 'inset-x-3.5 -top-2.5',
+};
+
+const SPIRAL_AXIS = {
+  vertical:
+    'w-11 bg-[image:linear-gradient(transparent_calc(50%-2px),var(--ring-wire)_calc(50%-2px)_calc(50%+2px),transparent_calc(50%+2px)),radial-gradient(circle_at_34px_50%,var(--ring-hole)_4.5px,transparent_5px)] bg-[length:34px_28px,44px_28px] [background-repeat:no-repeat_round]',
+  horizontal:
+    'h-11 bg-[image:linear-gradient(90deg,transparent_calc(50%-2px),var(--ring-wire)_calc(50%-2px)_calc(50%+2px),transparent_calc(50%+2px)),radial-gradient(circle_at_50%_34px,var(--ring-hole)_4.5px,transparent_5px)] bg-[length:28px_34px,28px_44px] [background-repeat:round_no-repeat]',
 };
 
 const HORIZONTAL_SIZE: Record<SheetSize, string> = {
@@ -114,6 +143,7 @@ interface SheetContentProps extends Omit<HTMLMotionProps<'div'>, 'children'> {
   children: React.ReactNode;
   side?: SheetSide;
   size?: SheetSize;
+  variant?: SheetVariant;
   showClose?: boolean;
   closeLabel?: string;
 }
@@ -213,6 +243,7 @@ const SheetContent = ({
   className,
   side = 'right',
   size = 'md',
+  variant = 'notebook',
   showClose = true,
   closeLabel = 'Close',
   ref,
@@ -262,6 +293,7 @@ const SheetContent = ({
   if (!mounted) return null;
 
   const horizontal = side === 'left' || side === 'right';
+  const notebook = variant === 'notebook';
 
   const sheet = (
     <AnimatePresence>
@@ -279,6 +311,7 @@ const SheetContent = ({
             tabIndex={-1}
             data-side={side}
             data-size={size}
+            data-variant={variant}
             variants={shouldReduceMotion ? reveal : slideVariants[side]}
             initial="hidden"
             animate="visible"
@@ -288,10 +321,22 @@ const SheetContent = ({
               'bg-popover text-popover-foreground fixed z-500 flex max-w-full flex-col shadow-lg outline-none',
               SIDE_CLASSES[side],
               horizontal ? HORIZONTAL_SIZE[size] : VERTICAL_SIZE[size],
+              notebook && NOTEBOOK_PADDING[side],
               className,
             )}
             {...props}
           >
+            {notebook && (
+              <span
+                aria-hidden="true"
+                data-slot="sheet-spiral"
+                className={cn(
+                  'pointer-events-none absolute [--ring-hole:color-mix(in_oklab,var(--foreground)_62%,var(--popover))] [--ring-wire:var(--border-interactive)] dark:[--ring-hole:var(--background)]',
+                  SPIRAL_AXIS[horizontal ? 'vertical' : 'horizontal'],
+                  SPIRAL_SIDE[side],
+                )}
+              />
+            )}
             {showClose && (
               <motion.button
                 data-slot="sheet-close"
@@ -304,6 +349,7 @@ const SheetContent = ({
                   'text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring absolute z-10 inline-flex size-8 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none pointer-coarse:size-11',
                   CLOSE_TOP[side],
                   CLOSE_RIGHT[side],
+                  notebook && NOTEBOOK_CLOSE[side],
                 )}
               >
                 <XIcon size={16} />
@@ -438,4 +484,5 @@ export type {
   SheetSize,
   SheetTitleProps,
   SheetTriggerProps,
+  SheetVariant,
 };

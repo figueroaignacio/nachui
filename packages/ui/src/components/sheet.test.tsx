@@ -210,4 +210,33 @@ describe('Sheet asChild and safe areas', () => {
       'top-[calc(1rem+env(safe-area-inset-top))]',
     );
   });
+
+  it('is a notebook page by default and keeps the plain sheet', async () => {
+    const { rerender } = render(
+      <Sheet defaultOpen>
+        <Sheet.Content aria-label="Notes">Notes</Sheet.Content>
+      </Sheet>,
+    );
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog).toHaveClass('pl-9');
+    expect(dialog.querySelector('[data-slot="sheet-spiral"]')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
+    rerender(
+      <Sheet defaultOpen>
+        <Sheet.Content variant="plain" aria-label="Notes">
+          Notes
+        </Sheet.Content>
+      </Sheet>,
+    );
+    expect(screen.getByRole('dialog')).not.toHaveClass('pl-9');
+    expect(document.querySelector('[data-slot="sheet-spiral"]')).toBeNull();
+  });
+
+  it('keeps the close button clear of the rings', async () => {
+    render(<Example side="left" />);
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }));
+    expect(await screen.findByRole('button', { name: 'Close' })).toHaveClass('right-13');
+  });
 });
