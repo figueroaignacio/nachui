@@ -31,7 +31,7 @@ import { Frame } from '@/components/frame';
 </Frame>
 ```
 
-The frame is a muted surface and each panel is a card sitting on it, with a smaller radius so the corners stay concentric. Panels take any content, including a `Card` or another `Frame`, which is how you get the card inside a card look.
+Panels take any content, including a `Card` or another `Frame`.
 
 ## Composition
 
@@ -43,6 +43,12 @@ Frame
 ├── Frame.Panel
 └── Frame.Footer
 ```
+
+## Shape
+
+Four rails cut at 45 degrees, with the panels sunk between them. `Frame.Header` widens the top rail and `Frame.Footer` the bottom one. `spacing` sets how thick the rails are.
+
+For a flat muted surface, pass `shape="plain"`. `variant="ghost"` has no rails.
 
 ## Examples
 
@@ -58,12 +64,19 @@ A `Frame` fits inside a panel of another one. Give the inner one `variant="ghost
 
 <ComponentPreview component="frame" demo="nested" />
 
+### Plain
+
+A flat muted surface with raised panels.
+
+<ComponentPreview component="frame" demo="plain" />
+
 ## API reference
 
 ### Frame
 
 | Prop        | Type                        | Default     | Description                                     |
 | ----------- | --------------------------- | ----------- | ----------------------------------------------- |
+| `shape`     | `'miter' \| 'plain'`        | `'miter'`   | Shape of the component                          |
 | `variant`   | `'default' \| 'ghost'`      | `'default'` | `ghost` drops the outer border and background   |
 | `spacing`   | `'sm' \| 'default' \| 'lg'` | `'default'` | Padding of the frame and gap between panels     |
 | `stacked`   | `boolean`                   | `false`     | Connects consecutive panels with shared borders |

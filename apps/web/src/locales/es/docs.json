@@ -328,27 +328,37 @@
         {
           "title": "Empty",
           "href": "/docs/elements/ui/empty",
-          "description": "Estados vacíos con medios, texto y un siguiente paso claro."
+          "description": "Estados vacíos con medios, texto y un siguiente paso claro.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Field",
           "href": "/docs/elements/ui/field",
-          "description": "Label, control, texto de ayuda y errores compuestos en un campo de formulario accesible."
+          "description": "Label, control, texto de ayuda y errores compuestos en un campo de formulario accesible.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "File Upload",
           "href": "/docs/elements/ui/file-upload",
-          "description": "Arrastrá y soltá o buscá archivos, con validación, previews y un hook para interfaces propias."
+          "description": "Arrastrá y soltá o buscá archivos, con validación, previews y un hook para interfaces propias.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Form",
           "href": "/docs/elements/ui/form",
-          "description": "Estado de formulario sobre Field con validación nativa y zod, resumen de errores y errores del servidor."
+          "description": "Estado de formulario sobre Field con validación nativa y zod, resumen de errores y errores del servidor.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Frame",
           "href": "/docs/elements/ui/frame",
-          "description": "Un contenedor estructurado que anida paneles, como una card dentro de una card."
+          "description": "Un contenedor estructurado que anida paneles, como una card dentro de una card.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Hover Card",

@@ -328,27 +328,37 @@
         {
           "title": "Empty",
           "href": "/docs/elements/ui/empty",
-          "description": "Empty states with media, copy and a clear next step."
+          "description": "Empty states with media, copy and a clear next step.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Field",
           "href": "/docs/elements/ui/field",
-          "description": "Label, control, helper text and errors composed into one accessible form field."
+          "description": "Label, control, helper text and errors composed into one accessible form field.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "File Upload",
           "href": "/docs/elements/ui/file-upload",
-          "description": "Drag and drop or browse for files, with validation, previews and a hook for custom UIs."
+          "description": "Drag and drop or browse for files, with validation, previews and a hook for custom UIs.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Form",
           "href": "/docs/elements/ui/form",
-          "description": "Form state on top of Field with native and zod validation, an error summary and server errors."
+          "description": "Form state on top of Field with native and zod validation, an error summary and server errors.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Frame",
           "href": "/docs/elements/ui/frame",
-          "description": "A structured container that nests panels, like a card inside a card."
+          "description": "A structured container that nests panels, like a card inside a card.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Hover Card",
