@@ -293,29 +293,37 @@
         {
           "title": "Date Picker",
           "href": "/docs/elements/ui/date-picker",
-          "description": "Un campo de formulario que abre un calendario en un popover, para un día o un rango."
+          "description": "Un campo de formulario que abre un calendario en un popover, para un día o un rango.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Dialog",
           "href": "/docs/elements/ui/dialog",
-          "description": "Una ventana sobre la página para una tarea que el lector termina o cancela."
+          "description": "Una ventana sobre la página para una tarea que el lector termina o cancela.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Dock",
           "href": "/docs/elements/ui/dock",
-          "description": "Una barra flotante de acciones con íconos, tooltips, magnificación y ocultado automático."
+          "description": "Una barra flotante de acciones con íconos, tooltips, magnificación y ocultado automático.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Drawer",
           "href": "/docs/elements/ui/drawer",
-          "badge": "updated",
           "description": "Un panel que entra desde un borde y se cierra arrastrándolo. Pensado para pantallas táctiles.",
-          "since": "2026-12-11"
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Dropdown Menu",
           "href": "/docs/elements/ui/dropdown-menu",
-          "description": "Una lista de acciones que se abre desde un botón."
+          "description": "Una lista de acciones que se abre desde un botón.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Empty",

@@ -47,6 +47,12 @@ DatePicker (data-slot="date-picker")
         └── date-picker-clear
 ```
 
+## Forma
+
+El calendario cuelga del campo por sus anillos, y la hojita del campo muestra el día elegido. Si no hay lugar abajo, se abre arriba.
+
+Para un panel flotante y un ícono de calendario, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Rango
@@ -67,6 +73,12 @@ El valor de un preset puede ser una función. Se ejecuta al hacer click en el pr
 ```
 
 El texto del rango usa `' - '` entre las dos fechas. Cambialo con `rangeSeparator`, por ejemplo `rangeSeparator=" al "`.
+
+### Plain
+
+Un panel flotante y un ícono de calendario.
+
+<ComponentPreview component="date-picker" demo="plain" />
 
 ## Formularios
 
@@ -105,6 +117,7 @@ También acepta estas props de [Calendar](/docs/elements/ui/calendar) y se las p
 
 | Prop                | Tipo                                           | Por defecto              | Descripción                                                |
 | ------------------- | ---------------------------------------------- | ------------------------ | ---------------------------------------------------------- |
+| `variant`           | `'hanging' \| 'plain'`                         | `'hanging'`              | Forma del componente                                       |
 | `mode`              | `'single' \| 'range'`                          | `'single'`               | Elegir un día o un rango                                   |
 | `value`             | `PlainDate \| null` o `{ start, end } \| null` | -                        | Valor controlado                                           |
 | `defaultValue`      | `PlainDate \| null` o `{ start, end } \| null` | `null`                   | Valor inicial cuando no es controlado                      |

@@ -53,11 +53,23 @@ Dialog
         └── Dialog.Close
 ```
 
+## Forma
+
+La ventana sale de un bolsillo que guarda `Dialog.Footer`. El contenido largo pasa por detrás, así las acciones quedan a la vista. Sin footer no hay bolsillo, solo la hoja.
+
+Para un solo panel liso, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Confirmar algo que no se puede deshacer
 
 Usá [Alert Dialog](/docs/elements/ui/alert-dialog) para borrar, revocar o sobrescribir. No se cierra con un clic afuera y los lectores de pantalla lo anuncian como una alerta.
+
+### Plain
+
+Un solo panel liso.
+
+<ComponentPreview component="dialog" demo="plain" />
 
 ## Referencia de API
 
@@ -67,6 +79,7 @@ Usá [Alert Dialog](/docs/elements/ui/alert-dialog) para borrar, revocar o sobre
 
 | Prop           | Tipo                      | Por defecto | Descripción                      |
 | -------------- | ------------------------- | ----------- | -------------------------------- |
+| `variant`      | `'pocket' \| 'plain'`     | `'pocket'`  | Forma del componente             |
 | `defaultOpen`  | `boolean`                 | `false`     | Estado abierto inicial           |
 | `open`         | `boolean`                 | -           | Estado abierto controlado        |
 | `onOpenChange` | `(open: boolean) => void` | -           | Callback cuando cambia el estado |

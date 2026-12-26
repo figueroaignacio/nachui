@@ -34,6 +34,12 @@ import { Dock, useDockAutoHide } from '@/components/dock';
 
 Every item takes a `label`. It is the accessible name of the control and the tooltip that appears on hover or focus, so the icon alone never has to explain itself.
 
+## Shape
+
+The bar swells under the pointer and rests on the active item. With `magnify={false}` it stays flat.
+
+For a straight translucent bar, pass `variant="plain"`.
+
 ## Links
 
 Pass `asChild` to turn the item into whatever you render inside it, like a router link. The item keeps its size, tooltip and active state.
@@ -68,19 +74,26 @@ function SiteDock() {
 
 By default the bar is fixed to the bottom center of the viewport. Use `floating={false}` to render it in place, for example inside a toolbar or a demo.
 
+### Plain
+
+A straight translucent bar.
+
+<ComponentPreview component="dock" demo="plain" />
+
 ## API reference
 
 ### Dock
 
-| Prop            | Type      | Default | Description                                               |
-| --------------- | --------- | ------- | --------------------------------------------------------- |
-| `label`         | `string`  | -       | Accessible name of the navigation landmark. Required.     |
-| `hidden`        | `boolean` | `false` | Slides the bar out and disables pointer events            |
-| `floating`      | `boolean` | `true`  | Fixes the bar to the bottom center of the viewport        |
-| `magnify`       | `boolean` | `true`  | Grow items near the pointer                               |
-| `itemSize`      | `number`  | `40`    | Resting size of each item in pixels                       |
-| `magnifiedSize` | `number`  | `60`    | Size of the item right under the pointer                  |
-| `range`         | `number`  | `120`   | Distance in pixels over which the magnification fades out |
+| Prop            | Type                | Default  | Description                                               |
+| --------------- | ------------------- | -------- | --------------------------------------------------------- |
+| `variant`       | `'wave' \| 'plain'` | `'wave'` | Shape of the component                                    |
+| `label`         | `string`            | -        | Accessible name of the navigation landmark. Required.     |
+| `hidden`        | `boolean`           | `false`  | Slides the bar out and disables pointer events            |
+| `floating`      | `boolean`           | `true`   | Fixes the bar to the bottom center of the viewport        |
+| `magnify`       | `boolean`           | `true`   | Grow items near the pointer                               |
+| `itemSize`      | `number`            | `40`     | Resting size of each item in pixels                       |
+| `magnifiedSize` | `number`            | `60`     | Size of the item right under the pointer                  |
+| `range`         | `number`            | `120`    | Distance in pixels over which the magnification fades out |
 
 ### Dock.Item
 

@@ -46,6 +46,12 @@ DropdownMenu
     └── DropdownMenu.Separator
 ```
 
+## Forma
+
+Mientras está abierto, el botón y el menú son una sola pieza. El botón toma el color del menú, sea cual sea su variante.
+
+Para un menú que flota separado del botón, pasá `variant="plain"`. Va bien con botones de ícono y botones partidos.
+
 ## Ejemplos
 
 ### Casillas de verificación
@@ -56,6 +62,12 @@ DropdownMenu
 
 <ComponentPreview component="dropdown-menu" demo="radio-group" />
 
+### Plain
+
+Un menú que flota separado del botón.
+
+<ComponentPreview component="dropdown-menu" demo="plain" />
+
 ## Referencia de API
 
 `DropdownMenu.Trigger` acepta `asChild` y todas las props de `button`. `DropdownMenu.Label` acepta todas las de `div`. Si tu propio handler llama a `preventDefault()`, el menú no toca ese evento.
@@ -64,17 +76,18 @@ DropdownMenu
 
 | Prop           | Tipo                      | Por defecto | Descripción                      |
 | -------------- | ------------------------- | ----------- | -------------------------------- |
+| `variant`      | `'joined' \| 'plain'`     | `'joined'`  | Forma del componente             |
 | `defaultOpen`  | `boolean`                 | `false`     | Estado abierto inicial           |
 | `onOpenChange` | `(open: boolean) => void` | -           | Callback cuando cambia el estado |
 | `className`    | `string`                  | -           | Clases CSS adicionales           |
 
 ### DropdownMenu.Content
 
-| Prop         | Tipo                           | Por defecto | Descripción             |
-| ------------ | ------------------------------ | ----------- | ----------------------- |
-| `align`      | `'start' \| 'center' \| 'end'` | `'start'`   | Alineación horizontal   |
-| `sideOffset` | `number`                       | `6`         | Distancia del activador |
-| `className`  | `string`                       | -           | Clases CSS adicionales  |
+| Prop         | Tipo                           | Por defecto | Descripción                              |
+| ------------ | ------------------------------ | ----------- | ---------------------------------------- |
+| `align`      | `'start' \| 'center' \| 'end'` | `'start'`   | Alineación horizontal                    |
+| `sideOffset` | `number`                       | `6`         | Distancia del activador, solo en `plain` |
+| `className`  | `string`                       | -           | Clases CSS adicionales                   |
 
 ### DropdownMenu.Item
 

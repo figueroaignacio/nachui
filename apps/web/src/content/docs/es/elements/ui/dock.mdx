@@ -34,6 +34,12 @@ import { Dock, useDockAutoHide } from '@/components/dock';
 
 Cada ítem recibe un `label`. Es el nombre accesible del control y el tooltip que aparece al pasar el mouse o al enfocar, así el icono nunca tiene que explicarse solo.
 
+## Forma
+
+La barra se hincha debajo del puntero y descansa en el ítem activo. Con `magnify={false}` queda recta.
+
+Para una barra recta y translúcida, pasá `variant="plain"`.
+
 ## Links
 
 Pasá `asChild` para que el ítem sea lo que renderices adentro, por ejemplo un link del router. Conserva el tamaño, el tooltip y el estado activo.
@@ -68,19 +74,26 @@ function SiteDock() {
 
 Por defecto la barra queda fija abajo y al centro del viewport. Usá `floating={false}` para renderizarla en su lugar, por ejemplo dentro de una toolbar o de una demo.
 
+### Plain
+
+Una barra recta y translúcida.
+
+<ComponentPreview component="dock" demo="plain" />
+
 ## Referencia de API
 
 ### Dock
 
-| Prop            | Type      | Default | Descripción                                                  |
-| --------------- | --------- | ------- | ------------------------------------------------------------ |
-| `label`         | `string`  | -       | Nombre accesible del landmark de navegación. Obligatorio.    |
-| `hidden`        | `boolean` | `false` | Desliza la barra fuera de la vista y desactiva el puntero    |
-| `floating`      | `boolean` | `true`  | Fija la barra abajo y al centro del viewport                 |
-| `magnify`       | `boolean` | `true`  | Agranda los ítems cerca del puntero                          |
-| `itemSize`      | `number`  | `40`    | Tamaño en reposo de cada ítem, en píxeles                    |
-| `magnifiedSize` | `number`  | `60`    | Tamaño del ítem justo debajo del puntero                     |
-| `range`         | `number`  | `120`   | Distancia en píxeles en la que la magnificación se desvanece |
+| Prop            | Type                | Default  | Descripción                                                  |
+| --------------- | ------------------- | -------- | ------------------------------------------------------------ |
+| `variant`       | `'wave' \| 'plain'` | `'wave'` | Forma del componente                                         |
+| `label`         | `string`            | -        | Nombre accesible del landmark de navegación. Obligatorio.    |
+| `hidden`        | `boolean`           | `false`  | Desliza la barra fuera de la vista y desactiva el puntero    |
+| `floating`      | `boolean`           | `true`   | Fija la barra abajo y al centro del viewport                 |
+| `magnify`       | `boolean`           | `true`   | Agranda los ítems cerca del puntero                          |
+| `itemSize`      | `number`            | `40`     | Tamaño en reposo de cada ítem, en píxeles                    |
+| `magnifiedSize` | `number`            | `60`     | Tamaño del ítem justo debajo del puntero                     |
+| `range`         | `number`            | `120`    | Distancia en píxeles en la que la magnificación se desvanece |
 
 ### Dock.Item
 

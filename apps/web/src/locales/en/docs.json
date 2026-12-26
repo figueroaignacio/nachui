@@ -293,29 +293,37 @@
         {
           "title": "Date Picker",
           "href": "/docs/elements/ui/date-picker",
-          "description": "A form field that opens a calendar in a popover, for a day or a range."
+          "description": "A form field that opens a calendar in a popover, for a day or a range.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Dialog",
           "href": "/docs/elements/ui/dialog",
-          "description": "A window over the page for a task the reader finishes or cancels."
+          "description": "A window over the page for a task the reader finishes or cancels.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Dock",
           "href": "/docs/elements/ui/dock",
-          "description": "A floating bar of icon actions with tooltips, magnification and auto hide."
+          "description": "A floating bar of icon actions with tooltips, magnification and auto hide.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Drawer",
           "href": "/docs/elements/ui/drawer",
-          "badge": "updated",
           "description": "A panel that slides in from an edge and closes with a drag. Made for touch screens.",
-          "since": "2026-12-11"
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Dropdown Menu",
           "href": "/docs/elements/ui/dropdown-menu",
-          "description": "A list of actions that opens from a button."
+          "description": "A list of actions that opens from a button.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Empty",
