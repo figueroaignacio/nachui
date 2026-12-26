@@ -47,7 +47,7 @@ export function SkillsList() {
                 copied: tCode('copied'),
                 failed: tCode('copyFailed'),
               }}
-              className="text-muted-strong mt-3 px-3 py-2 text-xs"
+              className="mt-3 text-xs"
             />
           </div>
         );
