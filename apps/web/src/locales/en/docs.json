@@ -459,7 +459,7 @@
           "href": "/docs/elements/ui/tabs",
           "description": "Switch between views of the same subject without leaving the page.",
           "badge": "updated",
-          "since": "2026-12-11"
+          "since": "2026-12-26"
         },
         {
           "title": "Textarea",

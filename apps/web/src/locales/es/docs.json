@@ -459,7 +459,7 @@
           "href": "/docs/elements/ui/tabs",
           "description": "Cambiá entre vistas del mismo tema sin salir de la página.",
           "badge": "updated",
-          "since": "2026-12-11"
+          "since": "2026-12-26"
         },
         {
           "title": "Textarea",
