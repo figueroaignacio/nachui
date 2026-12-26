@@ -29,22 +29,24 @@ const resources = [
 
 export function Badges() {
   return (
-    <NavigationMenu className="min-h-64 items-start">
-      <NavigationMenu.Item>
-        <NavigationMenu.Trigger className="text-sm">Resources</NavigationMenu.Trigger>
-        <NavigationMenu.Content>
-          {resources.map((resource) => (
-            <NavigationMenu.Link
-              key={resource.title}
-              href="#"
-              title={resource.title}
-              description={resource.description}
-              badge={<Badge variant={resource.badge.variant}>{resource.badge.label}</Badge>}
-              icon={<resource.icon size={16} />}
-            />
-          ))}
-        </NavigationMenu.Content>
-      </NavigationMenu.Item>
-    </NavigationMenu>
+    <div className="min-h-72 w-full max-w-lg">
+      <NavigationMenu className="px-4">
+        <NavigationMenu.Item>
+          <NavigationMenu.Trigger className="text-sm">Resources</NavigationMenu.Trigger>
+          <NavigationMenu.Content>
+            {resources.map((resource) => (
+              <NavigationMenu.Link
+                key={resource.title}
+                href="#"
+                title={resource.title}
+                description={resource.description}
+                badge={<Badge variant={resource.badge.variant}>{resource.badge.label}</Badge>}
+                icon={<resource.icon size={16} />}
+              />
+            ))}
+          </NavigationMenu.Content>
+        </NavigationMenu.Item>
+      </NavigationMenu>
+    </div>
   );
 }
