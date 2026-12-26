@@ -9,7 +9,7 @@ type ModelSelectorProps = React.ComponentProps<typeof Select>;
 type ModelSelectorTriggerProps = React.ComponentProps<typeof Select.Trigger>;
 
 const ModelSelectorRoot = ({ className, ...props }: ModelSelectorProps) => (
-  <Select className={cn('w-auto', className)} {...props} />
+  <Select variant="plain" className={cn('w-auto', className)} {...props} />
 );
 
 ModelSelectorRoot.displayName = 'ModelSelector';
