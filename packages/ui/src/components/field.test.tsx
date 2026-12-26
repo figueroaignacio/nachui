@@ -134,4 +134,21 @@ describe('Field', () => {
     expect(label).toHaveClass('group-data-[disabled]/field:opacity-50');
     await expectNoAxeViolations(container);
   });
+
+  it('sits on a tray only when it is vertical and not plain', () => {
+    const field = (props: Partial<React.ComponentProps<typeof Field>>) => (
+      <Field {...props}>
+        <Field.Label>Name</Field.Label>
+        <Field.Description>Help</Field.Description>
+      </Field>
+    );
+    const { container, rerender } = render(field({}));
+    const root = () => container.querySelector('[data-slot="field"]')!;
+    expect(root().className).toContain('--tray-fill');
+    rerender(field({ orientation: 'horizontal' }));
+    expect(root().className).not.toContain('--tray-fill');
+    expect(screen.getByText('Help').className).not.toContain('--tray');
+    rerender(field({ variant: 'plain' }));
+    expect(root().className).not.toContain('--tray-fill');
+  });
 });
