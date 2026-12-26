@@ -66,6 +66,14 @@ Sidebar.Provider
 
 Por defecto el provider es `min-h-svh`, así que llena la pantalla. Para meterlo en una caja de alto fijo, pasale `className="h-full min-h-0"` como hacen los demos.
 
+## Forma
+
+El ítem activo abre el borde de la barra y se une con la página. Su color es el fondo de la página, así que dejá `bg-background` al lado, o definí `--sidebar-page` en el ítem cuando la página tenga otro color.
+
+La muesca necesita una página pegada a la barra, por eso `floating`, `inset` y el sheet en mobile usan siempre la forma lisa.
+
+Para el aspecto anterior, pasá `shape="plain"`.
+
 ## Ejemplos
 
 ### Riel de íconos
@@ -118,6 +126,12 @@ El provider define `--sidebar-width` (16rem) y `--sidebar-width-icon` (3.5rem). 
 <Sidebar.Provider style={{ '--sidebar-width': '18rem' } as React.CSSProperties}>
 ```
 
+### Plain
+
+El ítem activo es una fila rellena dentro de la barra, y un borde separa la barra de la página.
+
+<ComponentPreview component="sidebar" demo="plain" />
+
 ## Teclado
 
 | Tecla                 | Acción                                                               |
@@ -157,6 +171,7 @@ El provider define `--sidebar-width` (16rem) y `--sidebar-width-icon` (3.5rem). 
 
 | Prop          | Tipo                                 | Por defecto   | Descripción                                                |
 | ------------- | ------------------------------------ | ------------- | ---------------------------------------------------------- |
+| `shape`       | `'notch' \| 'plain'`                 | `'notch'`     | Forma del componente                                       |
 | `side`        | `'start' \| 'end'`                   | `'start'`     | Lado lógico, se invierte en idiomas de derecha a izquierda |
 | `variant`     | `'sidebar' \| 'floating' \| 'inset'` | `'sidebar'`   | Estilo visual                                              |
 | `collapsible` | `'offcanvas' \| 'icon' \| 'none'`    | `'offcanvas'` | Cómo colapsa el sidebar                                    |

@@ -66,6 +66,14 @@ Sidebar.Provider
 
 The provider is `min-h-svh` by default, so it fills the screen. To embed it in a fixed height box, pass `className="h-full min-h-0"` like the demos do.
 
+## Shape
+
+The active item opens the edge of the bar and joins the page. Its color is the page background, so keep `bg-background` next to it, or set `--sidebar-page` on the item when the page has another color.
+
+The notch needs a page right next to the bar, so `floating`, `inset` and the mobile sheet always use the plain shape.
+
+For the previous look, pass `shape="plain"`.
+
 ## Examples
 
 ### Icon rail
@@ -118,6 +126,12 @@ The provider sets `--sidebar-width` (16rem) and `--sidebar-width-icon` (3.5rem).
 <Sidebar.Provider style={{ '--sidebar-width': '18rem' } as React.CSSProperties}>
 ```
 
+### Plain
+
+The active item is a filled row inside the bar, and a border separates the bar from the page.
+
+<ComponentPreview component="sidebar" demo="plain" />
+
 ## Keyboard
 
 | Key                   | Action                                                           |
@@ -157,6 +171,7 @@ The provider sets `--sidebar-width` (16rem) and `--sidebar-width-icon` (3.5rem).
 
 | Prop          | Type                                 | Default       | Description                                |
 | ------------- | ------------------------------------ | ------------- | ------------------------------------------ |
+| `shape`       | `'notch' \| 'plain'`                 | `'notch'`     | Shape of the component                     |
 | `side`        | `'start' \| 'end'`                   | `'start'`     | Logical side, so it flips in right to left |
 | `variant`     | `'sidebar' \| 'floating' \| 'inset'` | `'sidebar'`   | Visual style                               |
 | `collapsible` | `'offcanvas' \| 'icon' \| 'none'`    | `'offcanvas'` | How the sidebar collapses                  |

@@ -39,6 +39,20 @@ SwipeItem
 
 Each side holds one action. Leave a side out and the row resists when someone swipes toward it.
 
+## Shape
+
+The row does not slide. It peels off like a label from the edge you pull, and the action shows underneath.
+
+For the previous look, pass `variant="plain"`.
+
+## Examples
+
+### Plain
+
+The whole row slides and uncovers the action.
+
+<ComponentPreview component="swipe-item" demo="plain" />
+
 ## How the gesture behaves
 
 - **Only a finger or a pen swipes.** A mouse never drags the row, so text inside stays selectable and a click is a click.
@@ -71,11 +85,12 @@ The row has no keyboard gesture: the buttons inside `SwipeItem.Content` are the 
 
 ### SwipeItem
 
-| Prop        | Type             | Default | Description                                               |
-| ----------- | ---------------- | ------- | --------------------------------------------------------- |
-| `disabled`  | `boolean`        | `false` | Turns the gesture off. The buttons in the row still work  |
-| `dir`       | `'ltr' \| 'rtl'` | -       | Direction. By default it is read from the page            |
-| `className` | `string`         | -       | Additional CSS classes, usually the radius and the shadow |
+| Prop        | Type                | Default  | Description                                               |
+| ----------- | ------------------- | -------- | --------------------------------------------------------- |
+| `variant`   | `'peel' \| 'plain'` | `'peel'` | Shape of the component                                    |
+| `disabled`  | `boolean`           | `false`  | Turns the gesture off. The buttons in the row still work  |
+| `dir`       | `'ltr' \| 'rtl'`    | -        | Direction. By default it is read from the page            |
+| `className` | `string`            | -        | Additional CSS classes, usually the radius and the shadow |
 
 ### SwipeItem.Action
 
@@ -90,7 +105,7 @@ The row has no keyboard gesture: the buttons inside `SwipeItem.Content` are the 
 
 ### SwipeItem.Content
 
-The part that moves. It takes any `div` prop and needs its own background, which defaults to `bg-card`.
+The part that peels off, or slides in `plain`. It takes any `div` prop and needs its own background, which defaults to `bg-card`.
 
 | Prop        | Type        | Default | Description               |
 | ----------- | ----------- | ------- | ------------------------- |

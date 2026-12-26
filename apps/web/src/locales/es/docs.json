@@ -438,12 +438,16 @@
         {
           "title": "Popover",
           "href": "/docs/elements/ui/popover",
-          "description": "Un panel flotante con contenido interactivo que se abre desde un disparador."
+          "description": "Un panel flotante con contenido interactivo que se abre desde un disparador.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Progress",
           "href": "/docs/elements/ui/progress",
-          "description": "Cuánto de una tarea está hecho, como una barra."
+          "description": "Cuánto de una tarea está hecho, como una barra.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Radio",
@@ -465,59 +469,77 @@
           "href": "/docs/elements/ui/scroll-area",
           "description": "Una región con scroll y una barra propia acorde al tema.",
           "badge": "updated",
-          "since": "2026-12-11"
+          "since": "2026-12-26"
         },
         {
           "title": "Select",
           "href": "/docs/elements/ui/select",
-          "description": "Elegí una opción de una lista que se abre desde un campo."
+          "description": "Elegí una opción de una lista que se abre desde un campo.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Separator",
           "href": "/docs/elements/ui/separator",
-          "description": "Una línea entre grupos de contenido, con una etiqueta opcional."
+          "description": "Una línea entre grupos de contenido, con una etiqueta opcional.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Sheet",
           "href": "/docs/elements/ui/sheet",
-          "description": "Un panel fijado a un borde de la pantalla, para filtros, detalles y formularios."
+          "description": "Un panel fijado a un borde de la pantalla, para filtros, detalles y formularios.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Sidebar",
           "href": "/docs/elements/ui/sidebar",
-          "description": "Navegación lateral que se oculta o queda como riel de íconos y en mobile se abre como sheet."
+          "description": "Navegación lateral que se oculta o queda como riel de íconos y en mobile se abre como sheet.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Skeleton",
           "href": "/docs/elements/ui/skeleton",
-          "description": "La forma del contenido que todavía está cargando, para que la página no salte."
+          "description": "La forma del contenido que todavía está cargando, para que la página no salte.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Slider",
           "href": "/docs/elements/ui/slider",
-          "description": "Elegí un valor o un rango arrastrando. Funciona con puntero, teclado y formularios."
+          "description": "Elegí un valor o un rango arrastrando. Funciona con puntero, teclado y formularios.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Spinner",
           "href": "/docs/elements/ui/spinner",
-          "description": "Muestra que algo está cargando cuando no se conoce su forma."
+          "description": "Muestra que algo está cargando cuando no se conoce su forma.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Sprite",
           "href": "/docs/elements/ui/sprite",
-          "description": "Un personaje pixel armado con partes intercambiables, que camina, se sienta y programa."
+          "description": "Un personaje pixel armado con partes intercambiables, que camina, se sienta y programa.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Swipe Item",
           "href": "/docs/elements/ui/swipe-item",
-          "badge": "new",
+          "badge": "updated",
           "description": "Una fila que se desliza con el dedo para archivar o eliminar, con la misma acción en un botón visible.",
-          "since": "2026-12-11"
+          "since": "2026-12-26"
         },
         {
           "title": "Switch",
           "href": "/docs/elements/ui/switch",
-          "description": "Prendé o apagá un ajuste. El cambio se aplica en el momento."
+          "description": "Prendé o apagá un ajuste. El cambio se aplica en el momento.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Table",

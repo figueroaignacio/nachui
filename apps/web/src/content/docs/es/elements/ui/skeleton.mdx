@@ -24,6 +24,12 @@ import { Skeleton } from '@/components/skeleton';
 <Skeleton className="h-4 w-[200px]" />
 ```
 
+## Forma
+
+Huecos calados en la superficie, con la forma de lo que viene, y una luz que les pasa por encima. Con movimiento reducido la luz se queda quieta.
+
+Para el aspecto anterior, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Card
@@ -32,10 +38,17 @@ Un skeleton de card completo para estados de carga.
 
 <ComponentPreview component="skeleton" demo="card" />
 
+### Plain
+
+Un bloque liso que late.
+
+<ComponentPreview component="skeleton" demo="plain" />
+
 ## Referencia de API
 
 ### Skeleton
 
-| Prop        | Tipo     | Por defecto | Descripción                                                       |
-| ----------- | -------- | ----------- | ----------------------------------------------------------------- |
-| `className` | `string` | -           | Clases CSS adicionales. Usalas para definir ancho, alto y bordes. |
+| Prop        | Tipo                | Por defecto | Descripción                                                       |
+| ----------- | ------------------- | ----------- | ----------------------------------------------------------------- |
+| `variant`   | `'mold' \| 'plain'` | `'mold'`    | Forma del componente                                              |
+| `className` | `string`            | -           | Clases CSS adicionales. Usalas para definir ancho, alto y bordes. |

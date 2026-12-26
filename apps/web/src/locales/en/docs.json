@@ -438,12 +438,16 @@
         {
           "title": "Popover",
           "href": "/docs/elements/ui/popover",
-          "description": "A floating panel with interactive content that opens from a trigger."
+          "description": "A floating panel with interactive content that opens from a trigger.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Progress",
           "href": "/docs/elements/ui/progress",
-          "description": "How much of a task is done, as a bar."
+          "description": "How much of a task is done, as a bar.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Radio",
@@ -465,59 +469,77 @@
           "href": "/docs/elements/ui/scroll-area",
           "description": "A scrollable region with a custom, theme-aware scrollbar.",
           "badge": "updated",
-          "since": "2026-12-11"
+          "since": "2026-12-26"
         },
         {
           "title": "Select",
           "href": "/docs/elements/ui/select",
-          "description": "Pick one option from a list that opens from a field."
+          "description": "Pick one option from a list that opens from a field.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Separator",
           "href": "/docs/elements/ui/separator",
-          "description": "A line between groups of content, with an optional label."
+          "description": "A line between groups of content, with an optional label.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Sheet",
           "href": "/docs/elements/ui/sheet",
-          "description": "A panel pinned to one edge of the screen, for filters, details and forms."
+          "description": "A panel pinned to one edge of the screen, for filters, details and forms.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Sidebar",
           "href": "/docs/elements/ui/sidebar",
-          "description": "App shell navigation that collapses offcanvas or to an icon rail and turns into a sheet on mobile."
+          "description": "App shell navigation that collapses offcanvas or to an icon rail and turns into a sheet on mobile.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Skeleton",
           "href": "/docs/elements/ui/skeleton",
-          "description": "The shape of content that is still loading, so the page doesn't jump."
+          "description": "The shape of content that is still loading, so the page doesn't jump.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Slider",
           "href": "/docs/elements/ui/slider",
-          "description": "Pick a value or a range by dragging. Works with pointer, keyboard and forms."
+          "description": "Pick a value or a range by dragging. Works with pointer, keyboard and forms.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Spinner",
           "href": "/docs/elements/ui/spinner",
-          "description": "Shows that something is loading when its shape is unknown."
+          "description": "Shows that something is loading when its shape is unknown.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Sprite",
           "href": "/docs/elements/ui/sprite",
-          "description": "A pixel character built from swappable parts, that walks, sits and works."
+          "description": "A pixel character built from swappable parts, that walks, sits and works.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Swipe Item",
           "href": "/docs/elements/ui/swipe-item",
-          "badge": "new",
+          "badge": "updated",
           "description": "A row a finger swipes to archive or delete, with the same action on a visible button.",
-          "since": "2026-12-11"
+          "since": "2026-12-26"
         },
         {
           "title": "Switch",
           "href": "/docs/elements/ui/switch",
-          "description": "Turn a setting on or off. The change applies right away."
+          "description": "Turn a setting on or off. The change applies right away.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Table",

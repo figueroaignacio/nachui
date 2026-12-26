@@ -28,7 +28,7 @@ import { ScrollArea } from '@/components/scroll-area';
 
 The root wraps your content in a viewport that scrolls natively with the browser scrollbar hidden, then draws its own thumb on top. Wheel, touch, keyboard and drag all keep working because the viewport is a regular overflowing element. The thumb is dragged with the pointer and the track jumps on click. The viewport takes focus with `Tab`, so the arrow keys scroll it even when nothing inside is focusable. Pass `label` and it becomes a named `region`.
 
-The edge that still has content fades out, and the fade goes away once you reach that end, so a list reads as scrollable even while the bar is hidden. It follows the writing direction and is off with `orientation="both"`. Turn it off with `fade={false}`.
+A roll shows on the edges that still have content, so a list reads as scrollable even while the bar is hidden.
 
 Vertical scrolling. With `type="hover"` (the default) the bar shows while the pointer is over the area or the content is scrolling.
 
@@ -40,6 +40,14 @@ ScrollArea
 ```
 
 The root renders a `Bar` for each direction in `orientation`. Add a `Bar` yourself with `forceMount` when you need one that never hides.
+
+## Shape
+
+A sheet that rolls up at both ends. The more content a side hides, the thicker its roll, and it goes away when you reach that end. With `orientation="horizontal"` the rolls stand on the sides, and with `"both"` they stay at the top and bottom.
+
+The rolls stick out 7px from the box and use the `card` color, so leave that room around it and give the area a `bg-card` surface.
+
+For the previous look, pass `variant="plain"`.
 
 ## Examples
 
@@ -55,19 +63,26 @@ The root renders a `Bar` for each direction in `orientation`. Add a `Bar` yourse
 
 <ComponentPreview component="scroll-area" demo="both" />
 
+### Plain
+
+The edges that still have content fade instead of rolling up, and nothing sticks out of the box. The fade follows the writing direction and is off with `orientation="both"`. Turn it off with `fade={false}`.
+
+<ComponentPreview component="scroll-area" demo="plain" />
+
 ## API reference
 
 ### ScrollArea
 
 | Prop                | Type                                              | Default      | Description                                            |
 | ------------------- | ------------------------------------------------- | ------------ | ------------------------------------------------------ |
+| `variant`           | `'roll' \| 'plain'`                               | `'roll'`     | Shape of the component                                 |
 | `orientation`       | `"vertical"` \| `"horizontal"` \| `"both"`        | `"vertical"` | Which directions scroll                                |
 | `type`              | `"auto"` \| `"always"` \| `"hover"` \| `"scroll"` | `"hover"`    | When the bar is visible. All of them need overflow     |
 | `scrollHideDelay`   | `number`                                          | `600`        | Milliseconds before the bar hides after scrolling      |
 | `viewportRef`       | `React.Ref<HTMLDivElement>`                       | -            | Ref to the scrolling element, for `scrollTo` and alike |
 | `viewportClassName` | `string`                                          | -            | Classes for the viewport                               |
 | `label`             | `string`                                          | -            | Names the viewport and gives it `role="region"`        |
-| `fade`              | `boolean`                                         | `true`       | Fades the edges that have more content                 |
+| `fade`              | `boolean`                                         | `true`       | Fades the edges that have more content, in `plain`     |
 | `className`         | `string`                                          | -            | Classes for the root. Give it a height or a width      |
 
 ### ScrollArea.Bar

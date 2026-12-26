@@ -40,6 +40,12 @@ Slider
 
 The value is always an array, with one number per thumb. Render one `Slider.Thumb` for each value: two values and two thumbs make a range. Thumbs pick up their index from their order, so keep them as direct children of `Slider`. If you wrap one in something else, pass `index` yourself.
 
+## Shape
+
+The track is a wedge, thin at the minimum and thick at the maximum, so its size already tells how much. It turns with `orientation`, `inverted` and the text direction. The root is 36px tall.
+
+For the previous look, pass `variant="plain"`.
+
 ## Examples
 
 ### Range
@@ -53,6 +59,12 @@ Two values give you two thumbs. They never cross, and `minStepsBetweenThumbs` ke
 Set `orientation="vertical"` and give the root a height through `className`. The bottom is the minimum.
 
 <ComponentPreview component="slider" demo="vertical" />
+
+### Plain
+
+A thin, even track with a round thumb. The root is 20px tall.
+
+<ComponentPreview component="slider" demo="plain" />
 
 ## Change and commit
 
@@ -99,6 +111,7 @@ In right to left layouts the horizontal arrows flip, so `ArrowLeft` moves toward
 
 | Prop                    | Type                                       | Default        | Description                                                    |
 | ----------------------- | ------------------------------------------ | -------------- | -------------------------------------------------------------- |
+| `variant`               | `'wedge' \| 'plain'`                       | `'wedge'`      | Shape of the component                                         |
 | `value`                 | `number[]`                                 | -              | Controlled value, one number per thumb                         |
 | `defaultValue`          | `number[]`                                 | `[min]`        | Initial value when uncontrolled                                |
 | `onValueChange`         | `(value: number[]) => void`                | -              | Called on every change, including while dragging               |

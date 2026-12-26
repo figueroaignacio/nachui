@@ -38,6 +38,22 @@ import { Sprite } from '@/components/sprite';
 <Sprite seed="nachui" />
 ```
 
+## Forma
+
+Una figurita troquelada: borde blanco alrededor del dibujo y una inclinación leve que depende de la seed. Se levanta al pasarle por encima. El borde crece con `size`, de 1px a 4px.
+
+`spriteToSvg` siempre devuelve el dibujo solo, sin borde.
+
+Para el aspecto anterior, pasá `variant="plain"`.
+
+## Ejemplos
+
+### Plain
+
+El dibujo solo, derecho y sin borde.
+
+<ComponentPreview component="sprite" demo="plain" />
+
 ## Semillas
 
 Cualquier string arma un sprite, y el mismo string arma siempre el mismo, así
@@ -86,11 +102,12 @@ SVG sueltos también la respetan.
 
 ## Referencia de API
 
-| Prop         | Tipo                                   | Default  | Descripción                                                                                             |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| `seed`       | `string`                               | `nachui` | Cualquier string. El mismo string da el mismo sprite.                                                   |
-| `parts`      | `Partial<SpriteParts>`                 | -        | Pisa la semilla, ranura por ranura.                                                                     |
-| `state`      | `bust \| idle \| walk \| work \| loop` | `idle`   | Qué está haciendo.                                                                                      |
-| `size`       | `number`                               | `48`     | Ancho en píxeles; el alto sale de la grilla.                                                            |
-| `label`      | `string`                               | -        | Convierte al sprite en una imagen con nombre. Sin esto el SVG queda oculto para la tecnología asistiva. |
-| `withStyles` | `boolean`                              | `false`  | Agrega `SPRITE_CSS` a la página. Se agrega una sola vez, sin importar cuántos sprites lo pidan.         |
+| Prop         | Tipo                                   | Default     | Descripción                                                                                             |
+| ------------ | -------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------- |
+| `variant`    | `'sticker' \| 'plain'`                 | `'sticker'` | Forma del componente                                                                                    |
+| `seed`       | `string`                               | `nachui`    | Cualquier string. El mismo string da el mismo sprite.                                                   |
+| `parts`      | `Partial<SpriteParts>`                 | -           | Pisa la semilla, ranura por ranura.                                                                     |
+| `state`      | `bust \| idle \| walk \| work \| loop` | `idle`      | Qué está haciendo.                                                                                      |
+| `size`       | `number`                               | `48`        | Ancho en píxeles; el alto sale de la grilla.                                                            |
+| `label`      | `string`                               | -           | Convierte al sprite en una imagen con nombre. Sin esto el SVG queda oculto para la tecnología asistiva. |
+| `withStyles` | `boolean`                              | `false`     | Agrega `SPRITE_CSS` a la página. Se agrega una sola vez, sin importar cuántos sprites lo pidan.         |

@@ -24,6 +24,12 @@ import { Spinner } from '@/components/spinner';
 <Spinner />
 ```
 
+## Forma
+
+Un cuadrado de papel que se dobla y se desdobla de a un cuarto. Con movimiento reducido se dobla más lento.
+
+Para el aspecto anterior, pasá `shape="plain"`.
+
 ## Ejemplos
 
 ### Tamaños
@@ -38,12 +44,19 @@ Podés cambiar el color del spinner usando la propiedad `variant`.
 
 <ComponentPreview component="spinner" demo="variants" />
 
+### Plain
+
+Un aro abierto que gira.
+
+<ComponentPreview component="spinner" demo="plain" />
+
 ## Referencia de API
 
 ### Spinner
 
 | Prop        | Tipo                                                                                     | Por defecto  | Descripción                                            |
 | ----------- | ---------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------ |
+| `shape`     | `'paper' \| 'plain'`                                                                     | `'paper'`    | Forma del componente                                   |
 | `size`      | `'sm' \| 'md' \| 'lg' \| 'xl'`                                                           | `'md'`       | El tamaño del spinner                                  |
 | `variant`   | `'default' \| 'primary' \| 'muted' \| 'success' \| 'destructive' \| 'warning' \| 'info'` | `'default'`  | Estilo visual                                          |
 | `label`     | `string`                                                                                 | `'Loading…'` | Nombre accesible que anuncian los lectores de pantalla |

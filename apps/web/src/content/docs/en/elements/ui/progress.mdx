@@ -24,11 +24,17 @@ import { Progress } from '@/components/progress';
 <Progress value={33} />
 ```
 
+## Shape
+
+A ruler of 48 ticks that fill up. The last filled tick stands tallest, and drops to the height of the rest once the value reaches `max`. The ticks take the height of the root, 22px by default. With reduced motion the wave of the indeterminate state becomes a slow change of color.
+
+For the previous look, pass `variant="plain"`.
+
 ## Examples
 
 ### Indeterminate
 
-When the progress `value` is missing or undefined, the bar animates infinitely to show an unknown duration process.
+When the progress `value` is missing or undefined, a wave runs through the ticks for as long as it takes.
 
 <ComponentPreview component="progress" demo="indeterminate" />
 
@@ -38,13 +44,20 @@ Combine the component with custom value labels.
 
 <ComponentPreview component="progress" demo="with-value" />
 
+### Plain
+
+A thin bar that fills from the start. Use it where there is no room for the ticks.
+
+<ComponentPreview component="progress" demo="plain" />
+
 ## API reference
 
 ### Progress
 
-| Prop        | Type             | Default | Description                                                                |
-| ----------- | ---------------- | ------- | -------------------------------------------------------------------------- |
-| `value`     | `number \| null` | -       | The progress value (shows indeterminate if null/missing)                   |
-| `max`       | `number`         | `100`   | The maximum value of the progress bar                                      |
-| `label`     | `string`         | -       | Accessible name, read before the value. `aria-label` wins if you pass both |
-| `className` | `string`         | -       | Additional CSS classes                                                     |
+| Prop        | Type                 | Default   | Description                                                                |
+| ----------- | -------------------- | --------- | -------------------------------------------------------------------------- |
+| `variant`   | `'ticks' \| 'plain'` | `'ticks'` | Shape of the component                                                     |
+| `value`     | `number \| null`     | -         | The progress value (shows indeterminate if null/missing)                   |
+| `max`       | `number`             | `100`     | The maximum value of the progress bar                                      |
+| `label`     | `string`             | -         | Accessible name, read before the value. `aria-label` wins if you pass both |
+| `className` | `string`             | -         | Additional CSS classes                                                     |

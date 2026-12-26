@@ -62,6 +62,12 @@ Sheet
 
 Se parecen y son familia, pero responden preguntas distintas. [Drawer](/docs/elements/ui/drawer) es el táctil: una isla flotante con una manija que arrastrás para cerrar, cómodo en un teléfono. Sheet es el de escritorio: un panel lateral fijo sin arrastre, con tamaños en escalones, pensado para un riel de filtros, un formulario de edición o una vista de detalle. Si el contenido es algo que se completa, usá Sheet. Si es algo que se descarta con un gesto, usá Drawer.
 
+## Forma
+
+Una hoja de cuaderno con espiral: agujeros y anillos en el borde que da a la página. Los anillos sobresalen 10px y el contenido les deja 36px de ese lado.
+
+Para el aspecto anterior, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Lados
@@ -73,6 +79,12 @@ Se parecen y son familia, pero responden preguntas distintas. [Drawer](/docs/ele
 `size` es un ancho a izquierda y derecha, y una altura máxima arriba y abajo. `full` cubre la pantalla.
 
 <ComponentPreview component="sheet" demo="sizes" />
+
+### Plain
+
+Un panel liso, sin anillos ni padding extra.
+
+<ComponentPreview component="sheet" demo="plain" />
 
 ## Referencia de API
 
@@ -88,10 +100,11 @@ Se parecen y son familia, pero responden preguntas distintas. [Drawer](/docs/ele
 
 ### Sheet.Content
 
-| Prop         | Type                                     | Default   | Description                              |
-| ------------ | ---------------------------------------- | --------- | ---------------------------------------- |
-| `side`       | `'top' \| 'bottom' \| 'left' \| 'right'` | `'right'` | Borde al que se fija                     |
-| `size`       | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'`    | Ancho a los lados, alto arriba y abajo   |
-| `showClose`  | `boolean`                                | `true`    | Muestra el botón de cerrar de la esquina |
-| `closeLabel` | `string`                                 | `'Close'` | Nombre accesible de ese botón            |
-| `className`  | `string`                                 | -         | Clases CSS adicionales                   |
+| Prop         | Type                                     | Default      | Description                              |
+| ------------ | ---------------------------------------- | ------------ | ---------------------------------------- |
+| `variant`    | `'notebook' \| 'plain'`                  | `'notebook'` | Forma del componente                     |
+| `side`       | `'top' \| 'bottom' \| 'left' \| 'right'` | `'right'`    | Borde al que se fija                     |
+| `size`       | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'`       | Ancho a los lados, alto arriba y abajo   |
+| `showClose`  | `boolean`                                | `true`       | Muestra el botón de cerrar de la esquina |
+| `closeLabel` | `string`                                 | `'Close'`    | Nombre accesible de ese botón            |
+| `className`  | `string`                                 | -            | Clases CSS adicionales                   |
