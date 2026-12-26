@@ -247,7 +247,7 @@ describe('InputOTP', () => {
 
   it('disables the input and marks slots invalid', () => {
     const { container } = render(
-      <InputOTP aria-label="Code" disabled aria-invalid id="otp" length={4} />,
+      <InputOTP variant="plain" aria-label="Code" disabled aria-invalid id="otp" length={4} />,
     );
     const input = screen.getByRole('textbox', { name: 'Code' });
     expect(input).toBeDisabled();
@@ -310,5 +310,31 @@ describe('InputOTP autoFocus', () => {
     const focusProps = { autoFocus: true };
     render(<InputOTP aria-label="Code" {...focusProps} />);
     expect(screen.getByRole('textbox', { name: 'Code' })).toHaveFocus();
+  });
+
+  it('turns each wheel to its character, and has none when plain', () => {
+    const wheels = (container: HTMLElement) =>
+      Array.from(container.querySelectorAll<HTMLElement>('[data-slot="input-otp-wheel"]'));
+    const { container, rerender } = render(
+      <InputOTP aria-label="Code" length={3} defaultValue="04" />,
+    );
+    expect(slotText(container)).toEqual(['0', '4', '']);
+    expect(wheels(container).map((wheel) => wheel.style.transform)).toEqual([
+      'translateY(-36px)',
+      'translateY(-180px)',
+      'translateY(0px)',
+    ]);
+    rerender(<InputOTP variant="plain" aria-label="Code" length={3} defaultValue="04" />);
+    expect(wheels(container)).toHaveLength(0);
+    expect(slotText(container)).toEqual(['0', '4', '']);
+  });
+
+  it('carries the characters the pattern accepts', () => {
+    const { container } = render(
+      <InputOTP aria-label="Code" length={3} pattern="alphanumeric" defaultValue="aZ" />,
+    );
+    const faces = slots(container).map((slot) => slot.querySelectorAll('.grid').length);
+    expect(slotText(container)).toEqual(['a', 'Z', '']);
+    expect(faces).toEqual([38, 38, 38]);
   });
 });
