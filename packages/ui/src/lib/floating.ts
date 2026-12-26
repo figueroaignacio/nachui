@@ -34,6 +34,8 @@ interface MeasuredPosition extends FloatingPosition {
   anchorWidth: number;
   anchorHeight: number;
   anchorHidden: boolean;
+  floatingWidth: number;
+  floatingHeight: number;
 }
 
 export function isAnchorHidden(
@@ -167,6 +169,8 @@ export function useFloating({
         anchorWidth: Math.round(anchor.width),
         anchorHeight: Math.round(anchor.height),
         anchorHidden: isAnchorHidden(anchor, viewport),
+        floatingWidth: floating.offsetWidth,
+        floatingHeight: floating.offsetHeight,
       };
       setPosition((previous) =>
         previous &&
@@ -177,7 +181,9 @@ export function useFloating({
         previous.availableWidth === next.availableWidth &&
         previous.anchorWidth === next.anchorWidth &&
         previous.anchorHeight === next.anchorHeight &&
-        previous.anchorHidden === next.anchorHidden
+        previous.anchorHidden === next.anchorHidden &&
+        previous.floatingWidth === next.floatingWidth &&
+        previous.floatingHeight === next.floatingHeight
           ? previous
           : next,
       );
@@ -223,6 +229,8 @@ export function useFloating({
     side: position?.side ?? side,
     anchorHidden: position?.anchorHidden ?? false,
     anchorWidth: position?.anchorWidth,
+    floatingWidth: position?.floatingWidth ?? 0,
+    floatingHeight: position?.floatingHeight ?? 0,
   };
 }
 

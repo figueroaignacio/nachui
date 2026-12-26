@@ -279,4 +279,27 @@ describe('ContextMenu layering, touch and keyboard', () => {
 
     await expectNoAxeViolations(document.body);
   });
+
+  it('cuts the menu into pieces at each separator, fragments included', () => {
+    const menu = (variant?: 'plain') => (
+      <ContextMenu variant={variant}>
+        <ContextMenu.Trigger>Area</ContextMenu.Trigger>
+        <ContextMenu.Content>
+          <ContextMenu.Item>Copy</ContextMenu.Item>
+          <>
+            <ContextMenu.Separator />
+            <ContextMenu.Item>Delete</ContextMenu.Item>
+          </>
+        </ContextMenu.Content>
+      </ContextMenu>
+    );
+    const { rerender } = render(menu());
+    fireEvent.contextMenu(screen.getByText('Area'), { clientX: 20, clientY: 20 });
+    const pieces = () => document.querySelectorAll('[data-slot="context-menu-piece"]');
+    expect(pieces()).toHaveLength(2);
+    expect(pieces()[1]).toHaveTextContent('Delete');
+    expect(screen.getAllByRole('separator')).toHaveLength(1);
+    rerender(menu('plain'));
+    expect(pieces()).toHaveLength(0);
+  });
 });
