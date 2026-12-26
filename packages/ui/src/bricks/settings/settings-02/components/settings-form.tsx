@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '../../../../components/button';
+import { Button, buttonVariants } from '../../../../components/button';
 import { Card } from '../../../../components/card';
 import { Drawer } from '../../../../components/drawer';
 import { Frame } from '../../../../components/frame';
@@ -50,12 +50,10 @@ export function Settings02() {
                   </Frame.Panel>
 
                   <div className="flex items-center justify-end gap-2">
-                    <Drawer.Close>
-                      <Button variant="secondary">Cancel</Button>
+                    <Drawer.Close className={buttonVariants({ variant: 'secondary' })}>
+                      Cancel
                     </Drawer.Close>
-                    <Drawer.Close>
-                      <Button>Save</Button>
-                    </Drawer.Close>
+                    <Drawer.Close className={buttonVariants()}>Save</Drawer.Close>
                   </div>
                 </div>
               </Drawer.Content>
