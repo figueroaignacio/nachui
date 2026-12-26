@@ -84,11 +84,14 @@ const collapsibleContentVariants = cva('overflow-hidden', {
   },
 });
 
+type CollapsibleShape = 'drawer' | 'plain';
+
 interface CollapsibleContextValue {
   isOpen: boolean;
   setIsOpen: (open: boolean) => void;
   disabled?: boolean;
   variant?: 'default' | 'secondary' | 'card' | 'bordered';
+  shape: CollapsibleShape;
   id: string;
 }
 
@@ -98,6 +101,7 @@ interface CollapsibleProps extends React.ComponentProps<'div'> {
   onOpenChange?: (open: boolean) => void;
   disabled?: boolean;
   variant?: 'default' | 'secondary' | 'card' | 'bordered';
+  shape?: CollapsibleShape;
 }
 
 interface CollapsibleTriggerProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
@@ -112,6 +116,9 @@ interface CollapsibleContentProps extends Omit<HTMLMotionProps<'div'>, 'children
   forceMount?: boolean;
   children?: React.ReactNode;
 }
+
+const drawerFace = (variant: CollapsibleProps['variant']) =>
+  variant === 'secondary' || variant === 'bordered' ? 'bg-secondary' : 'bg-card';
 
 const CollapsibleContext = React.createContext<CollapsibleContextValue | null>(null);
 
@@ -130,6 +137,7 @@ const CollapsibleRoot = ({
   onOpenChange,
   disabled = false,
   variant = 'default',
+  shape = 'drawer',
   children,
   ref,
   ...props
@@ -150,8 +158,8 @@ const CollapsibleRoot = ({
   const id = React.useId();
 
   const contextValue = React.useMemo<CollapsibleContextValue>(
-    () => ({ isOpen, setIsOpen, disabled, variant, id }),
-    [isOpen, setIsOpen, disabled, variant, id],
+    () => ({ isOpen, setIsOpen, disabled, variant, shape, id }),
+    [isOpen, setIsOpen, disabled, variant, shape, id],
   );
 
   return (
@@ -160,11 +168,30 @@ const CollapsibleRoot = ({
         data-slot="collapsible"
         ref={ref}
         data-state={isOpen ? 'open' : 'closed'}
+        data-shape={shape}
         data-disabled={disabled ? '' : undefined}
-        className={cn(collapsibleVariants({ variant }), className)}
+        className={cn(shape === 'plain' && collapsibleVariants({ variant }), className)}
         {...props}
       >
         {children}
+        {shape === 'drawer' && (
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-hidden="true"
+            data-slot="collapsible-handle"
+            disabled={disabled}
+            onClick={() => setIsOpen(!isOpen)}
+            className={cn(
+              'group/handle border-border mx-3 flex h-6 cursor-pointer items-start justify-center rounded-b-lg border border-t-0 pt-px disabled:pointer-events-none disabled:opacity-50',
+              'w-[calc(100%---spacing(6))]',
+              isOpen && 'border-t',
+              drawerFace(variant),
+            )}
+          >
+            <span className="bg-primary h-2 w-12 rounded-b-full transition-[width] duration-200 group-hover/handle:w-15 motion-reduce:transition-none" />
+          </button>
+        )}
       </div>
     </CollapsibleContext>
   );
@@ -183,7 +210,7 @@ const CollapsibleTrigger = ({
   ref,
   ...props
 }: CollapsibleTriggerProps) => {
-  const { isOpen, setIsOpen, disabled, variant, id } = useCollapsibleContext();
+  const { isOpen, setIsOpen, disabled, variant, shape, id } = useCollapsibleContext();
   const shouldReduceMotion = useReducedMotion();
 
   const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
@@ -222,9 +249,16 @@ const CollapsibleTrigger = ({
       data-state={isOpen ? 'open' : 'closed'}
       aria-expanded={isOpen}
       aria-controls={`${id}-content`}
-      whileTap={!disabled && !shouldReduceMotion ? tap : undefined}
+      whileTap={!disabled && !shouldReduceMotion && shape === 'plain' ? tap : undefined}
       transition={springs.snappy}
-      className={cn(collapsibleTriggerVariants({ variant }), className)}
+      className={cn(
+        collapsibleTriggerVariants({ variant }),
+        shape === 'drawer' && [
+          'relative z-1 rounded-lg p-4 shadow-sm hover:opacity-100',
+          drawerFace(variant),
+        ],
+        className,
+      )}
       {...props}
     >
       {showChevron && chevronPosition === 'left' && (
@@ -260,7 +294,7 @@ const CollapsibleContent = ({
   ref,
   ...props
 }: CollapsibleContentProps) => {
-  const { isOpen, variant, id } = useCollapsibleContext();
+  const { isOpen, variant, shape, id } = useCollapsibleContext();
   const shouldReduceMotion = useReducedMotion();
   const [closeSettled, setCloseSettled] = React.useState(!isOpen);
   const state = isOpen ? 'open' : 'closed';
@@ -288,7 +322,12 @@ const CollapsibleContent = ({
             onAnimationComplete?.(definition);
           }}
           style={shouldReduceMotion ? undefined : COLLAPSIBLE_CONTENT_STYLE}
-          className={cn(collapsibleContentVariants({ variant }), className)}
+          className={cn(
+            shape === 'drawer'
+              ? 'bg-muted border-border mx-3 overflow-hidden border-x'
+              : collapsibleContentVariants({ variant }),
+            className,
+          )}
           {...props}
         >
           <motion.div
@@ -296,6 +335,11 @@ const CollapsibleContent = ({
             initial="closed"
             animate={state}
             exit="closed"
+            className={
+              shape === 'drawer'
+                ? 'from-foreground/8 bg-linear-to-b to-transparent bg-size-[100%_12px] bg-no-repeat p-4'
+                : undefined
+            }
           >
             {children}
           </motion.div>
@@ -312,4 +356,9 @@ const Collapsible = Object.assign(CollapsibleRoot, {
 
 export { Collapsible, collapsibleContentVariants, collapsibleTriggerVariants, collapsibleVariants };
 
-export type { CollapsibleContentProps, CollapsibleProps, CollapsibleTriggerProps };
+export type {
+  CollapsibleContentProps,
+  CollapsibleProps,
+  CollapsibleShape,
+  CollapsibleTriggerProps,
+};

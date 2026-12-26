@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import * as React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -161,5 +161,30 @@ describe('Collapsible', () => {
       </Collapsible>,
     );
     await expectNoAxeViolations(container);
+  });
+
+  it('opens from the drawer handle without adding a second button for assistive tech', async () => {
+    const onOpenChange = vi.fn();
+    const { container } = render(
+      <Collapsible onOpenChange={onOpenChange}>
+        <Collapsible.Trigger>Options</Collapsible.Trigger>
+        <Collapsible.Content>Details</Collapsible.Content>
+      </Collapsible>,
+    );
+    const handle = container.querySelector<HTMLElement>('[data-slot="collapsible-handle"]');
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(handle).toHaveAttribute('tabindex', '-1');
+    fireEvent.click(handle!);
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+    expect(await screen.findByText('Details')).toBeInTheDocument();
+  });
+
+  it('has no handle when plain, and a dead one when disabled', () => {
+    const onOpenChange = vi.fn();
+    const { container, rerender } = render(<Collapsible disabled onOpenChange={onOpenChange} />);
+    const handle = () => container.querySelector('[data-slot="collapsible-handle"]');
+    expect(handle()).toBeDisabled();
+    rerender(<Collapsible shape="plain" />);
+    expect(handle()).toBeNull();
   });
 });

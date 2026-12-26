@@ -481,6 +481,7 @@ const SidebarGroup = ({
   if (collapsible && label && !iconOnly) {
     return (
       <Collapsible
+        shape="plain"
         ref={ref}
         open={open}
         defaultOpen={defaultOpen}
