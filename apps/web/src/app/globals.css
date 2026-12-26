@@ -135,13 +135,6 @@ html.dark .site-footer {
   [data-code-figure] {
     margin-block: 1.5rem;
   }
-
-  [data-code-title] {
-    margin-block-end: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--muted-foreground);
-  }
 }
 
 .landing-stage {
@@ -235,6 +228,11 @@ html.dark .site-footer {
   --brand-highlight-foreground: var(--primary-foreground);
 }
 
+@utility panel {
+  background-color: var(--page);
+  box-shadow: var(--elevation-md);
+}
+
 @theme inline {
   --color-page: var(--page);
   --color-island: var(--island);
@@ -260,11 +258,63 @@ html.dark .site-footer {
 }
 
 .site-header {
-  background-image: linear-gradient(var(--page) 45%, transparent);
+  background-image: linear-gradient(var(--page) 78%, transparent);
+}
+
+body:has(.landing-stage) {
+  --site-header-height: 5.25rem;
 }
 
 body:has(.landing-stage) .site-header {
   background-image: none;
+}
+
+body:has(.landing-stage) .site-header-row {
+  padding-inline: 0.75rem;
+}
+
+.landing-veil {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  height: 0;
+  margin-block-start: 1px;
+  margin-inline: -1.25rem;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.landing-veil > div {
+  position: absolute;
+  inset: 0 1px auto;
+  height: 7rem;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background-image: linear-gradient(var(--island) 52%, transparent);
+  mask-image: linear-gradient(#000 60%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+@media (min-width: 48rem) {
+  .landing-veil {
+    margin-inline: -2rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  body:has(.landing-stage) .site-header-row {
+    padding-inline: 0;
+  }
+}
+
+@media (max-height: 36rem) {
+  body:has(.landing-stage) .site-header {
+    position: relative;
+  }
+
+  .landing-veil {
+    display: none;
+  }
 }
 
 @media (min-width: 64rem) {
