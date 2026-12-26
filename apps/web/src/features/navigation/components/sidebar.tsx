@@ -40,7 +40,7 @@ export function Sidebar() {
                 aria-label={toggleLabel}
                 aria-expanded={!collapsed}
                 onClick={toggle}
-                className="bg-island text-muted-foreground hover:text-foreground hover:bg-hover-layer shrink-0"
+                className="text-muted-foreground hover:text-foreground hover:bg-hover-layer shrink-0"
               >
                 <PanelLeftIcon size={18} aria-hidden="true" />
               </Button>

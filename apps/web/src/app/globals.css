@@ -331,8 +331,11 @@ body:has(.landing-stage) .site-header-row {
   }
 
   body:has([data-docs-grid]) [data-docs-grid] {
+    --docs-ground: var(--background);
+    --docs-sheet: var(--surface-muted);
+    --docs-line: color-mix(in oklab, var(--foreground) 14%, var(--background));
     grid-template-columns: 19rem minmax(0, 1fr);
-    gap: 0.625rem;
+    gap: 0;
     padding-block-start: 0.625rem;
   }
 
@@ -340,10 +343,19 @@ body:has(.landing-stage) .site-header-row {
     padding-inline-end: 0;
   }
 
+  [data-docs-sheet] {
+    --background: var(--docs-sheet);
+    --surface-muted: var(--docs-ground);
+    --page: var(--docs-sheet);
+    --island: var(--docs-ground);
+    background-color: var(--docs-sheet);
+  }
+
   .docs-frame {
     box-shadow:
+      0 0 0 1px var(--docs-line),
       var(--elevation-md),
-      0 0 0 0.625rem var(--page);
+      0 0 0 0.625rem var(--docs-ground);
   }
 
   [data-docs-grid] :is(h1, h2, h3, h4)[id] {
@@ -358,20 +370,8 @@ body:has(.landing-stage) .site-header-row {
     padding: 0.875rem 0.75rem 0.75rem;
   }
 
-  body:has([data-docs-grid]) [data-sidebar-rail]::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: var(--radius-lg);
-    background-color: var(--island);
-    box-shadow: var(--elevation-xs);
-  }
-
   body:has([data-docs-grid]) [data-docs-grid] {
-    transition:
-      grid-template-columns 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      gap 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: grid-template-columns 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body:has([data-docs-grid]) [data-docs-grid] > aside {
@@ -383,7 +383,6 @@ body:has(.landing-stage) .site-header-row {
     width: 19rem;
   }
 
-  body:has([data-docs-grid]) [data-sidebar-rail]::before,
   body:has([data-docs-grid]) [data-sidebar-extra] {
     transition:
       opacity 200ms ease-out,
@@ -392,7 +391,6 @@ body:has(.landing-stage) .site-header-row {
 
   [data-docs-sidebar='collapsed'] body:has([data-docs-grid]) [data-docs-grid] {
     grid-template-columns: 0rem minmax(0, 1fr);
-    gap: 0;
   }
 
   [data-docs-sidebar='collapsed'] body:has([data-docs-grid]) [data-sidebar-rail] {
@@ -400,10 +398,10 @@ body:has(.landing-stage) .site-header-row {
   }
 
   [data-docs-sidebar='collapsed'] body:has([data-docs-grid]) [data-sidebar-toggle] {
+    background-color: var(--docs-sheet);
     pointer-events: auto;
   }
 
-  [data-docs-sidebar='collapsed'] body:has([data-docs-grid]) [data-sidebar-rail]::before,
   [data-docs-sidebar='collapsed'] body:has([data-docs-grid]) [data-sidebar-extra] {
     visibility: hidden;
     opacity: 0;

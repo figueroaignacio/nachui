@@ -28,12 +28,12 @@ export const docsRow = cn(
 const ROW_SIZE = { desk: 'h-8 text-sm', touch: 'h-11 text-base' };
 
 const FOLDER_TAB =
-  "relative w-[calc(100%+1.375rem+1px)] rounded-e-none border border-e-0 border-(--tab-line) bg-page ps-[calc(0.75rem-1px)] pe-[calc(2.125rem+1px)] [--tab-curve:transparent_6.75px,var(--tab-line)_7.25px_7.75px,var(--page)_8.25px] [--tab-line:color-mix(in_oklab,var(--foreground)_16%,var(--page))] before:pointer-events-none before:absolute before:end-px before:bottom-full before:size-2 before:bg-[radial-gradient(circle_at_0_0,var(--tab-curve))] before:content-[''] after:pointer-events-none after:absolute after:end-px after:top-full after:size-2 after:bg-[radial-gradient(circle_at_0_100%,var(--tab-curve))] after:content-[''] rtl:before:-scale-x-100 rtl:after:-scale-x-100";
+  "relative w-[calc(100%+0.75rem+1px)] rounded-e-none border border-e-0 border-(--docs-line) bg-(--docs-sheet) ps-[calc(0.75rem-1px)] pe-[calc(1.5rem+1px)] [--tab-curve:transparent_6.75px,var(--docs-line)_7.25px_7.75px,var(--docs-sheet)_8.25px] before:pointer-events-none before:absolute before:end-px before:bottom-full before:size-2 before:bg-[radial-gradient(circle_at_0_0,var(--tab-curve))] before:content-[''] after:pointer-events-none after:absolute after:end-px after:top-full after:size-2 after:bg-[radial-gradient(circle_at_0_100%,var(--tab-curve))] after:content-[''] rtl:before:-scale-x-100 rtl:after:-scale-x-100";
 
 const SHAPE = {
   desk: {
-    nav: '-me-[calc(1.375rem+1px)] -mt-2',
-    gutter: 'pe-[calc(1.375rem+1px)] pt-2',
+    nav: '-me-[calc(0.75rem+1px)] -mt-2',
+    gutter: 'pe-[calc(0.75rem+1px)] pt-2',
     pages: '-mt-1',
     active: FOLDER_TAB,
   },
