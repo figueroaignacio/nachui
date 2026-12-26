@@ -94,7 +94,7 @@ const CodeBlockRoot = ({
         data-language={language}
         data-state={collapsible ? (expanded ? 'expanded' : 'collapsed') : undefined}
         className={cn(
-          'group/code bg-code text-foreground relative w-full min-w-0 overflow-hidden rounded-lg inset-shadow-sm',
+          'group/code bg-code text-foreground relative w-full min-w-0 overflow-hidden rounded-lg shadow-xs',
           className,
         )}
         {...props}

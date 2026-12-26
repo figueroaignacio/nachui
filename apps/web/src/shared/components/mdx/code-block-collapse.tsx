@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@nachui/ui/components/button';
+import { ChevronDownIcon } from '@nachui/ui/icons/chevron-down';
 import { cn } from '@nachui/ui/lib/cn';
 import { useState } from 'react';
 
@@ -15,40 +15,33 @@ export function CodeBlockCollapse({
   collapseLabel,
   children,
 }: CodeBlockCollapseProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   return (
     <>
       <div
         className={cn(
           'transition-[max-height] duration-400 ease-out motion-reduce:transition-none',
-          isExpanded ? 'max-h-128 overflow-y-auto' : 'max-h-52 overflow-y-hidden',
+          expanded ? 'max-h-128 overflow-y-auto' : 'max-h-47 overflow-y-hidden',
         )}
       >
         {children}
       </div>
-      {isExpanded ? (
-        <div className="border-rule flex justify-center border-t py-2">
-          <ExpandButton onClick={() => setIsExpanded(false)}>{collapseLabel}</ExpandButton>
-        </div>
-      ) : (
-        <div className="from-code via-code absolute inset-x-0 bottom-0 flex justify-center bg-linear-to-t to-transparent pt-16 pb-3">
-          <ExpandButton onClick={() => setIsExpanded(true)}>{expandLabel}</ExpandButton>
-        </div>
-      )}
+      <button
+        type="button"
+        aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)}
+        className="border-rule bg-hover/50 text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:ring-ring flex h-9 w-full items-center justify-center gap-1.5 border-t text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset pointer-coarse:h-11"
+      >
+        <ChevronDownIcon
+          size={14}
+          className={cn(
+            'transition-transform motion-reduce:transition-none',
+            expanded && 'rotate-180',
+          )}
+        />
+        {expanded ? collapseLabel : expandLabel}
+      </button>
     </>
-  );
-}
-
-function ExpandButton({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
-  return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={onClick}
-      className="text-muted-foreground hover:text-foreground hover:bg-hover h-7 rounded-sm font-mono"
-    >
-      {children}
-    </Button>
   );
 }

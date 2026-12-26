@@ -27,10 +27,12 @@
     "region": "Tabla, desplazable"
   },
   "codeblockWrapper": {
-    "expand": "Ver todo el código",
+    "expand": "{count, plural, one {Ver # línea} other {Ver las # líneas}}",
     "collapse": "Ver menos",
     "region": "Bloque de código, desplazable",
+    "regionOf": "{title}, código desplazable",
     "copy": "Copiar código",
+    "copyShort": "Copiar",
     "copied": "Copiado",
     "copyCommand": "Copiar comando",
     "copyHint": "Copiar al portapapeles",

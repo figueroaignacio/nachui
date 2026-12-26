@@ -46,23 +46,19 @@ export async function ComponentPreview({
   }
 
   const componentPreview = <DemoComponent />;
+  const title = `${component}-${demo === 'default' ? 'demo' : demo}.tsx`;
 
   return (
     <StagePreview
       demoKey={`${component}/${demo}`}
       demo={componentPreview}
-      code={
-        code ? (
-          <CodeBlock code={code} language="tsx" collapsible className="rounded-none border-0" />
-        ) : null
-      }
-      fullCode={
-        code ? <CodeBlock code={code} language="tsx" className="rounded-none border-0" /> : null
-      }
+      code={code ? <CodeBlock code={code} title={title} collapsible /> : null}
+      fullCode={code ? <CodeBlock code={code} title={title} fill /> : null}
       fallback={
         <ComponentPreviewClient
           componentPreview={componentPreview}
           code={code}
+          title={title}
           description={description}
           className={className}
           align={align}

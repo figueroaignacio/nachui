@@ -1,22 +1,36 @@
-import type { PrismTheme, PrismThemeEntry } from 'prism-react-renderer';
+const COLORS = {
+  comment: 'var(--code-comment)',
+  punctuation: 'var(--code-punctuation)',
+  keyword: 'var(--code-keyword)',
+  string: 'var(--code-string)',
+  function: 'var(--code-function)',
+  number: 'var(--code-number)',
+  tag: 'var(--code-tag)',
+};
 
-export const TOKEN_COLORS: [types: string[], style: PrismThemeEntry][] = [
-  [
-    ['comment', 'prolog', 'doctype', 'cdata'],
-    { color: 'var(--code-comment)', fontStyle: 'italic' },
-  ],
-  [['punctuation', 'operator'], { color: 'var(--code-punctuation)' }],
-  [['keyword', 'builtin', 'important', 'atrule'], { color: 'var(--code-keyword)' }],
-  [['string', 'char', 'attr-value', 'inserted', 'regex'], { color: 'var(--code-string)' }],
-  [['function', 'class-name', 'maybe-class-name'], { color: 'var(--code-function)' }],
-  [
-    ['number', 'boolean', 'constant', 'symbol', 'attr-name', 'property'],
-    { color: 'var(--code-number)' },
-  ],
-  [['tag', 'selector', 'deleted'], { color: 'var(--code-tag)' }],
+type CodeToken = keyof typeof COLORS;
+
+const PRIORITY: [types: string[], token: CodeToken][] = [
+  [['comment', 'prolog', 'doctype', 'cdata'], 'comment'],
+  [['attr-equals'], 'punctuation'],
+  [['attr-value'], 'string'],
+  [['class-name', 'maybe-class-name', 'selector'], 'tag'],
+  [['function', 'attr-name', 'property'], 'function'],
+  [['punctuation', 'operator'], 'punctuation'],
+  [['string', 'char', 'inserted', 'regex'], 'string'],
+  [['keyword', 'builtin', 'important', 'atrule'], 'keyword'],
+  [['number', 'boolean', 'constant', 'symbol', 'deleted'], 'number'],
 ];
 
-export const codeTheme: PrismTheme = {
-  plain: { color: 'var(--code-plain)', backgroundColor: 'transparent' },
-  styles: TOKEN_COLORS.map(([types, style]) => ({ types, style })),
-};
+export function codeToken(types: string[]): CodeToken | undefined {
+  const match = PRIORITY.find(([names]) => names.some((name) => types.includes(name)));
+  return match?.[1] ?? (types.at(-1) === 'tag' ? 'tag' : undefined);
+}
+
+export function codeTokenStyle(types: string[]): React.CSSProperties | undefined {
+  const token = codeToken(types);
+  if (!token) return undefined;
+  return token === 'comment'
+    ? { color: COLORS.comment, fontStyle: 'italic' }
+    : { color: COLORS[token] };
+}

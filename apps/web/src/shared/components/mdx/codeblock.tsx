@@ -1,21 +1,13 @@
 import { ScrollFade } from '@/components/scroll-fade';
 import { fontCode } from '@/lib/font';
-import { Frame } from '@nachui/ui/components/frame';
 import { cn } from '@nachui/ui/lib/cn';
 import { useTranslations } from 'next-intl';
 import { normalizeTokens, Prism } from 'prism-react-renderer';
 import { CodeBlockCollapse } from './code-block-collapse';
 import { CopyButton } from './copy-button';
-import { TOKEN_COLORS } from './code-theme';
+import { codeTokenStyle } from './code-theme';
 
-const TOKEN_STYLES = new Map(
-  TOKEN_COLORS.flatMap(([types, style]) => types.map((type) => [type, style] as const)),
-);
-
-const PLAIN_STYLE: React.CSSProperties = {
-  color: 'var(--code-plain)',
-  backgroundColor: 'transparent',
-};
+const COLLAPSED_LINES = 8;
 
 interface Segment {
   content: string;
@@ -38,12 +30,7 @@ function highlightLines(code: string, language: string): Segment[][] {
   return lines.map((line) => {
     const segments: Segment[] = [];
     for (const token of line) {
-      let style: React.CSSProperties | undefined;
-      for (const type of token.types) {
-        const typeStyle = TOKEN_STYLES.get(type);
-        if (typeStyle) style = { ...style, ...typeStyle };
-      }
-
+      const style = codeTokenStyle(token.types);
       const previous = segments.at(-1);
       if (
         previous &&
@@ -65,7 +52,7 @@ interface CodeBlockProps {
   className?: string;
   showLineNumbers?: boolean;
   collapsible?: boolean;
-  framed?: boolean;
+  fill?: boolean;
   title?: string;
 }
 
@@ -75,33 +62,42 @@ export function CodeBlock({
   className,
   showLineNumbers = true,
   collapsible = false,
-  framed = false,
+  fill = false,
   title,
 }: CodeBlockProps) {
   const t = useTranslations('components.codeblockWrapper');
 
   const codeString = code.trim();
+  const lines = highlightLines(codeString, language);
+  const compact = lines.length === 1 && !title;
 
   const highlighted = (
     <ScrollFade
       tabIndex={0}
       role="region"
-      aria-label={t('region')}
+      aria-label={title ? t('regionOf', { title }) : t('region')}
       fadeStart={!showLineNumbers}
-      className="hide-scrollbar focus-visible:ring-ring overflow-x-auto rounded-md focus-visible:ring-2 focus-visible:outline-none"
+      className="hide-scrollbar focus-visible:ring-ring overflow-x-auto focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
     >
       <pre
-        className={cn('w-fit min-w-full p-4 text-[13px] leading-[1.7]', fontCode.className)}
-        style={PLAIN_STYLE}
+        className={cn(
+          'w-fit min-w-full py-3 text-[13px] leading-[22px] text-(--code-plain)',
+          !showLineNumbers && 'ps-3.5',
+          compact && 'pe-10',
+          fontCode.className,
+        )}
       >
-        {highlightLines(codeString, language).map((line, i) => (
+        {lines.map((line, i) => (
           <div key={i} className="table-row">
             {showLineNumbers && (
-              <span className="bg-code text-muted-foreground sticky left-0 table-cell w-10 pr-4 text-right tabular-nums select-none">
+              <span
+                aria-hidden="true"
+                className="bg-code sticky left-0 table-cell w-11 min-w-11 pr-4 text-right text-(--code-comment) tabular-nums select-none"
+              >
                 {i + 1}
               </span>
             )}
-            <span className="table-cell pr-10">
+            <span className="table-cell pr-5">
               {line.length === 1 && line[0]?.content === '\n' ? (
                 <span className="inline-block">{'\n'}</span>
               ) : (
@@ -122,39 +118,39 @@ export function CodeBlock({
     </ScrollFade>
   );
 
-  const block = (
+  return (
     <div
+      data-code-block
       className={cn(
-        'bg-code relative overflow-hidden',
-        framed ? 'rounded-lg' : cn('rounded-md', className),
+        'bg-code relative min-w-0 overflow-hidden rounded-md shadow-xs',
+        fill && 'flex min-h-0 flex-1 flex-col',
+        className,
       )}
     >
-      {!framed && (
-        <div className="absolute end-2.5 top-2.5 z-20">
-          <CopyButton value={codeString} className="bg-code/80 backdrop-blur-sm" />
+      {compact ? (
+        <div className="bg-code absolute end-1.5 top-1/2 z-10 -translate-y-1/2 rounded-md">
+          <CopyButton value={codeString} />
+        </div>
+      ) : (
+        <div className="border-rule bg-hover/50 flex h-10 shrink-0 items-center justify-between gap-3 border-b ps-3.5 pe-1.5 pointer-coarse:h-11">
+          <span className="text-muted-foreground min-w-0 truncate font-mono text-xs">
+            {title ?? language}
+          </span>
+          <CopyButton value={codeString} label={t('copyShort')} />
         </div>
       )}
-      {collapsible ? (
-        <CodeBlockCollapse expandLabel={t('expand')} collapseLabel={t('collapse')}>
+      {collapsible && lines.length > COLLAPSED_LINES + 2 ? (
+        <CodeBlockCollapse
+          expandLabel={t('expand', { count: lines.length })}
+          collapseLabel={t('collapse')}
+        >
           {highlighted}
         </CodeBlockCollapse>
       ) : (
-        <div className="max-h-128 overflow-y-auto transition-[max-height] duration-400 ease-out motion-reduce:transition-none">
+        <div className={cn('overflow-y-auto', fill ? 'min-h-0 flex-1' : 'max-h-128')}>
           {highlighted}
         </div>
       )}
     </div>
-  );
-
-  if (!framed) return block;
-
-  return (
-    <Frame spacing="sm" className={className}>
-      <Frame.Header className="min-h-0 flex-row items-center justify-between gap-3 py-1 pr-1 pl-3">
-        <span className="text-muted-foreground min-w-0 truncate font-mono text-xs">{title}</span>
-        <CopyButton value={codeString} />
-      </Frame.Header>
-      <Frame.Panel className="bg-code p-0">{block}</Frame.Panel>
-    </Frame>
   );
 }

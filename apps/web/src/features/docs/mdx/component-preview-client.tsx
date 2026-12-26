@@ -6,6 +6,7 @@ import { CodeBlock } from '@/components/mdx/codeblock';
 interface ComponentPreviewClientProps {
   componentPreview: React.ReactNode;
   code: string | null;
+  title: string;
   description?: string;
   className?: string;
   align?: 'center' | 'start' | 'end';
@@ -15,6 +16,7 @@ interface ComponentPreviewClientProps {
 export function ComponentPreviewClient({
   componentPreview,
   code,
+  title,
   description,
   className = '',
   align = 'center',
@@ -31,7 +33,7 @@ export function ComponentPreviewClient({
       <Frame>
         <Frame.Panel
           className={cn(
-            'bg-code flex min-h-72 items-center overflow-visible p-6 *:min-w-0 sm:p-8',
+            'bg-background flex min-h-72 items-center overflow-visible p-6 *:min-w-0 sm:p-8',
             alignmentClasses[align],
           )}
         >
@@ -43,8 +45,8 @@ export function ComponentPreviewClient({
           </Frame.Header>
         )}
         {code ? (
-          <Frame.Panel className="bg-code p-0">
-            <CodeBlock code={code} language="tsx" collapsible className="rounded-none border-0" />
+          <Frame.Panel className="p-0">
+            <CodeBlock code={code} title={title} collapsible className="rounded-none" />
           </Frame.Panel>
         ) : (
           <Frame.Panel className="p-0">
