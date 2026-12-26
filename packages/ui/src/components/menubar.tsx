@@ -323,7 +323,7 @@ function usePanelBox(
             : wanted > last - EDGE_SNAP
               ? last
               : Math.round(wanted);
-      const shift = Math.round(offset - start);
+      const shift = Math.round(barRect.left + offset) - Math.round(rect.left);
       const gap = Math.round(barRect.bottom - rect.bottom);
       setBox((current) =>
         current.shift === shift &&

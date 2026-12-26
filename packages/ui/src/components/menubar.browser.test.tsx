@@ -178,6 +178,7 @@ describe('Menubar in a real browser', () => {
           bar.getBoundingClientRect().width,
           0,
         );
+        await expect.poll(() => menu.contains(document.activeElement)).toBe(true);
         await userEvent.keyboard('{Escape}');
         await expect.poll(() => document.querySelector('[role="menu"]')).toBeNull();
       }

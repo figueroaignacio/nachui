@@ -702,7 +702,7 @@ const SelectContent = ({
         className={cn(
           'bg-popover text-popover-foreground z-500 overflow-y-auto overscroll-contain shadow-md outline-none',
           windowed
-            ? 'rounded-xl p-[5px]'
+            ? '[scrollbar-width:none] rounded-xl p-[5px] [&::-webkit-scrollbar]:hidden'
             : 'max-h-[min(18rem,var(--available-height,18rem))] rounded-md p-1',
           windowed &&
             isOpen &&

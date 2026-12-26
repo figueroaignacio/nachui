@@ -458,7 +458,13 @@ const TabsList = ({
               }
         }
       >
-        {children}
+        {isPile ? (
+          <div role="presentation" data-slot="tabs-row" className="flex w-max min-w-full shrink-0">
+            {children}
+          </div>
+        ) : (
+          children
+        )}
       </motion.div>
     </TabsListContext>
   );

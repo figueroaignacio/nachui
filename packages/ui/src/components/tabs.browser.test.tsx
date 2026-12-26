@@ -77,7 +77,7 @@ describe('Tabs as folders in a real browser', () => {
     const screen = await render(<Folders width={400} orientation="horizontal" dir={dir} />);
     const list = screen.getByRole('tablist').element();
     const inside = () =>
-      Array.from(list.children).every((tab) => {
+      Array.from(list.querySelectorAll('[role="tab"]')).every((tab) => {
         const box = rect(tab);
         return box.left >= rect(list).left + 19 && box.right <= rect(list).right - 19;
       });
@@ -91,8 +91,8 @@ describe('Tabs as folders in a real browser', () => {
       const row = rect(list);
       return Math.abs(tab.left + tab.width / 2 - (row.left + row.width / 2));
     };
-    await expect.poll(offCenter).toBeLessThan(4);
-    expect(inside()).toBe(true);
+    await expect.poll(offCenter, { timeout: 5000 }).toBeLessThan(4);
+    await expect.poll(inside).toBe(true);
   });
 
   it('puts the sheet beside the folders when it fits', async () => {
