@@ -35,6 +35,12 @@ Collapsible
 └── Collapsible.Content
 ```
 
+## Forma
+
+Un cajón. El disparador es el frente y queda quieto, y el contenido sale de abajo. La manija también lo abre y lo cierra con el mouse. El teclado y los lectores de pantalla usan solo el disparador.
+
+Para una línea de texto con una flecha, pasá `shape="plain"`.
+
 ## Ejemplos
 
 ### Secundario
@@ -49,12 +55,19 @@ Collapsible con estilo de tarjeta incluyendo borde, fondo y sombra.
 
 <ComponentPreview component="collapsible" demo="card" />
 
+### Plain
+
+Texto con una flecha, adentro de una tarjeta que ya tenés.
+
+<ComponentPreview component="collapsible" demo="plain" />
+
 ## Referencia de API
 
 ### Collapsible
 
 | Prop           | Tipo                                     | Default     | Descripción                                             |
 | -------------- | ---------------------------------------- | ----------- | ------------------------------------------------------- |
+| `shape`        | `'drawer' \| 'plain'`                    | `'drawer'`  | Cajón con manija, o texto con una flecha                |
 | `defaultOpen`  | `boolean`                                | `false`     | Estado inicial abierto (modo no controlado)             |
 | `open`         | `boolean`                                | -           | Estado abierto controlado                               |
 | `onOpenChange` | `(open: boolean) => void`                | -           | Callback que se ejecuta cuando cambia el estado abierto |

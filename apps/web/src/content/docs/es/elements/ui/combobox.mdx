@@ -52,6 +52,12 @@ Combobox
 
 Los grupos sin elementos que coincidan se ocultan solos, los separadores se ocultan mientras hay una búsqueda y `Combobox.Empty` aparece cuando nada coincide y no hay nada para crear.
 
+## Forma
+
+La lista sale impresa por una ranura del campo, como un ticket, y se acorta a medida que escribís. Cuando no hay lugar abajo, sale para arriba.
+
+Para un panel flotante, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Múltiple
@@ -130,6 +136,12 @@ function AirportSearch() {
 
 Las etiquetas de los elementos elegidos se recuerdan, así que un chip o el input siguen mostrando el texto correcto aunque ese elemento ya no esté en los resultados.
 
+### Plain
+
+Un panel flotante, como Select.
+
+<ComponentPreview component="combobox" demo="plain" />
+
 ## Teclado
 
 El foco nunca sale del input, así que estas teclas funcionan mientras escribís.
@@ -168,6 +180,7 @@ El combobox sigue el patrón combobox de WAI-ARIA con un listbox emergente.
 
 | Prop                 | Tipo                                                      | Por defecto                         | Descripción                                                                                       |
 | -------------------- | --------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `variant`            | `'ticket' \| 'plain'`                                     | `'ticket'`                          | Ticket impreso, o un panel flotante                                                               |
 | `multiple`           | `boolean`                                                 | `false`                             | Permite elegir varios elementos. El valor pasa a ser un `string[]`                                |
 | `value`              | `string \| string[]`                                      | -                                   | Valor controlado. Es un `string[]` cuando hay `multiple`                                          |
 | `defaultValue`       | `string \| string[]`                                      | `''` o `[]`                         | Valor inicial cuando no es controlado                                                             |
@@ -202,10 +215,10 @@ Acepta todos los atributos de `input`, así que `id`, `aria-label`, `aria-invali
 
 ### Combobox.Content
 
-| Prop         | Tipo     | Por defecto | Descripción                          |
-| ------------ | -------- | ----------- | ------------------------------------ |
-| `sideOffset` | `number` | `4`         | Separación entre el campo y la lista |
-| `className`  | `string` | -           | Clases CSS adicionales               |
+| Prop         | Tipo     | Por defecto | Descripción                                          |
+| ------------ | -------- | ----------- | ---------------------------------------------------- |
+| `sideOffset` | `number` | `0`         | Separación entre el campo y la lista, `4` en `plain` |
+| `className`  | `string` | -           | Clases CSS adicionales                               |
 
 ### Combobox.Item
 

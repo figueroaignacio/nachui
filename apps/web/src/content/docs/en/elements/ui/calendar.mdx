@@ -48,6 +48,12 @@ Calendar (data-slot="calendar")
 
 Each day button exposes its state as data attributes: `data-selected`, `data-today`, `data-outside`, `data-disabled`, `data-range-start`, `data-range-end` and `data-range-middle`.
 
+## Shape
+
+A wall calendar bound with rings. Changing the month turns the leaf over, and days are circled when you pick them. With several months, the rings run across all of them. With reduced motion, the month changes without the turn.
+
+It brings its own paper and shadow. Inside a popover, or on a card you already have, pass `variant="plain"`.
+
 ## Examples
 
 ### Range
@@ -61,6 +67,12 @@ With `mode="range"` the first click marks the start and the second one marks the
 Use `min` and `max` for hard limits and `isDateDisabled` for anything else. Disabled days can still receive focus so keyboard users keep their place, but they can't be picked.
 
 <ComponentPreview component="calendar" demo="disabled-dates" />
+
+### Plain
+
+Without paper, for a surface you already have.
+
+<ComponentPreview component="calendar" demo="plain" />
 
 ## Keyboard
 
@@ -92,6 +104,7 @@ Accepts every `div` attribute as well.
 
 | Prop                 | Type                                            | Default            | Description                                                     |
 | -------------------- | ----------------------------------------------- | ------------------ | --------------------------------------------------------------- |
+| `variant`            | `'pad' \| 'plain'`                              | `'pad'`            | Paper with rings, or the bare grid                              |
 | `mode`               | `'single' \| 'range'`                           | `'single'`         | Pick one day or a range                                         |
 | `value`              | `PlainDate \| null` or `{ start, end } \| null` | -                  | Controlled value, its shape follows `mode`                      |
 | `defaultValue`       | `PlainDate \| null` or `{ start, end } \| null` | `null`             | Initial value when uncontrolled                                 |

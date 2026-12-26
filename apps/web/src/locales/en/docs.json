@@ -237,42 +237,58 @@
         {
           "title": "Calendar",
           "href": "/docs/elements/ui/calendar",
-          "description": "A month grid for picking a day or a range, with full keyboard support."
+          "description": "A month grid for picking a day or a range, with full keyboard support.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Callout",
           "href": "/docs/elements/ui/callout",
-          "description": "A note inside the page for tips, warnings and context the reader needs."
+          "description": "A note inside the page for tips, warnings and context the reader needs.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Card",
           "href": "/docs/elements/ui/card",
-          "description": "A surface that groups one subject: header, content and footer."
+          "description": "A surface that groups one subject: header, content and footer.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Checkbox",
           "href": "/docs/elements/ui/checkbox",
-          "description": "Turn one option on or off, or pick several from a list. Has an indeterminate state for groups."
+          "description": "Turn one option on or off, or pick several from a list. Has an indeterminate state for groups.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Collapsible",
           "href": "/docs/elements/ui/collapsible",
-          "description": "One section the reader shows or hides, like details under a summary."
+          "description": "One section the reader shows or hides, like details under a summary.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Combobox",
           "href": "/docs/elements/ui/combobox",
-          "description": "Text input with a filtered list. Single or multiple picks, creatable and async."
+          "description": "Text input with a filtered list. Single or multiple picks, creatable and async.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Command",
           "href": "/docs/elements/ui/command",
-          "description": "A shell command with a copy button."
+          "description": "A shell command with a copy button.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Context Menu",
           "href": "/docs/elements/ui/context-menu",
-          "description": "A right-click menu with actions, shortcuts and keyboard navigation."
+          "description": "A right-click menu with actions, shortcuts and keyboard navigation.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Date Picker",

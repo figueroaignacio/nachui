@@ -24,6 +24,12 @@ import { Checkbox } from '@/components/checkbox';
 <Checkbox id="terms" />
 ```
 
+## Forma
+
+Una tilde a mano que se sale del cuadro. Cuando hay algunas de un grupo, es un garabato. La marca se dibuja al tildar, y aparece de una con movimiento reducido. El cuadro sigue midiendo 16px, así que no se mueve nada alrededor.
+
+Para un cuadrado relleno, pasá `variant="plain"`.
+
 ## Ejemplos
 
 ### Con etiqueta
@@ -38,11 +44,18 @@ Estado en el que el usuario no puede interactuar con él.
 
 <ComponentPreview component="checkbox" demo="disabled" />
 
+### Plain
+
+Un cuadrado relleno con una tilde chica.
+
+<ComponentPreview component="checkbox" demo="plain" />
+
 ## Referencia de API
 
 ### Checkbox
 
 | Prop              | Tipo                         | Por defecto | Descripción                         |
 | ----------------- | ---------------------------- | ----------- | ----------------------------------- |
+| `variant`         | `'pen' \| 'plain'`           | `'pen'`     | Tilde a mano, o un cuadrado relleno |
 | `onCheckedChange` | `(checked: boolean) => void` | -           | Handler cuando el estado cambia     |
 | `disabled`        | `boolean`                    | -           | Evita interacción y reduce opacidad |

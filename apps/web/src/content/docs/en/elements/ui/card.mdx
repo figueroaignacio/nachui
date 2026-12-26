@@ -46,6 +46,12 @@ Card
 └── Card.Footer
 ```
 
+## Shape
+
+A ticket. The footer is the stub: a dashed line marks where it would tear, with a notch at each side. The notches are transparent, so they work on any background. A card without a footer has no stub, and the `ghost` variant never does.
+
+For a footer without the dashed line, pass `shape="plain"`.
+
 ## Examples
 
 ### Secondary
@@ -66,18 +72,25 @@ Cards with reduced padding for dense layouts.
 
 <ComponentPreview component="card" demo="compact" />
 
+### Plain
+
+The footer continues the card, with no dashed line.
+
+<ComponentPreview component="card" demo="plain" />
+
 ## API reference
 
 `Card.Description` takes `children` and `className`.
 
 ### Card
 
-| Prop        | Type                                      | Default     | Description                          |
-| ----------- | ----------------------------------------- | ----------- | ------------------------------------ |
-| `variant`   | `"default"` \| `"secondary"` \| `"ghost"` | `"default"` | Visual variant of the card           |
-| `as`        | `React.ElementType`                       | `'div'`     | Changes the root element of the card |
-| `className` | `string`                                  | -           | Additional CSS classes               |
-| `children`  | `React.ReactNode`                         | -           | Card content                         |
+| Prop        | Type                                      | Default     | Description                           |
+| ----------- | ----------------------------------------- | ----------- | ------------------------------------- |
+| `shape`     | `'ticket' \| 'plain'`                     | `'ticket'`  | Tear-off footer, or a plain rectangle |
+| `variant`   | `"default"` \| `"secondary"` \| `"ghost"` | `"default"` | Visual variant of the card            |
+| `as`        | `React.ElementType`                       | `'div'`     | Changes the root element of the card  |
+| `className` | `string`                                  | -           | Additional CSS classes                |
+| `children`  | `React.ReactNode`                         | -           | Card content                          |
 
 ### Card.Header
 

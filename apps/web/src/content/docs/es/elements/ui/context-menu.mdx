@@ -49,18 +49,33 @@ ContextMenu
     └── ContextMenu.Separator
 ```
 
+## Forma
+
+La esquina del menú señala el lugar exacto del clic, y pasa a otra esquina cerca de un borde de la ventana. Cada `ContextMenu.Separator` corta el menú en otra pieza, así una acción destructiva queda aparte.
+
+Para un solo panel, pasá `variant="plain"`.
+
+## Ejemplos
+
+### Plain
+
+Un solo panel con líneas entre los grupos.
+
+<ComponentPreview component="context-menu" demo="plain" />
+
 ## Referencia de API
 
 `ContextMenu.Label` acepta `children`.
 
 ### ContextMenu
 
-| Prop           | Type                      | Default | Description                                      |
-| -------------- | ------------------------- | ------- | ------------------------------------------------ |
-| `open`         | `boolean`                 | -       | Estado abierto controlado                        |
-| `defaultOpen`  | `boolean`                 | `false` | Estado abierto inicial cuando no está controlado |
-| `onOpenChange` | `(open: boolean) => void` | -       | Callback cuando cambia el estado abierto         |
-| `className`    | `string`                  | -       | Clases CSS adicionales                           |
+| Prop           | Type                      | Default     | Description                                      |
+| -------------- | ------------------------- | ----------- | ------------------------------------------------ |
+| `variant`      | `'pointer' \| 'plain'`    | `'pointer'` | Piezas que señalan el clic, o un solo panel      |
+| `open`         | `boolean`                 | -           | Estado abierto controlado                        |
+| `defaultOpen`  | `boolean`                 | `false`     | Estado abierto inicial cuando no está controlado |
+| `onOpenChange` | `(open: boolean) => void` | -           | Callback cuando cambia el estado abierto         |
+| `className`    | `string`                  | -           | Clases CSS adicionales                           |
 
 ### ContextMenu.Trigger
 

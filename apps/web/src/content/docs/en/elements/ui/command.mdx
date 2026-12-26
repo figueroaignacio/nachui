@@ -24,15 +24,30 @@ import { Command } from '@/components/command';
 <Command command="pnpm dlx nachui add button" />
 ```
 
+## Shape
+
+The prefix sits in an arrow, like the prompt of a shell. When you copy, the line fills with green. The arrow grows with longer prefixes, such as `PS>`.
+
+For a quiet strip, pass `variant="plain"`.
+
+## Examples
+
+### Plain
+
+A quiet strip, for a command inside a paragraph of steps.
+
+<ComponentPreview component="command" demo="plain" />
+
 ## API reference
 
 ### CliCommand
 
-| Prop         | Type                     | Default | Description                                                                                                                                                                                                                                                                      |
-| ------------ | ------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `command`    | `string`                 | -       | The CLI command string to display and copy to clipboard                                                                                                                                                                                                                          |
-| `prefix`     | `string`                 | `"$"`   | Symbol displayed before the command (e.g. `$`, `>`, `%`).                                                                                                                                                                                                                        |
-| `resetDelay` | `number`                 | `2000`  | Milliseconds before the copied state resets back to the copy icon                                                                                                                                                                                                                |
-| `onCopied`   | `() => void`             | -       | Callback fired after the command is successfully copied                                                                                                                                                                                                                          |
-| `labels`     | `Partial<CommandLabels>` | -       | Labels: `copy` names the button (`"Copy command"`), `copyHint` is its tooltip (`"Copy to clipboard"`), `copied` is announced to screen readers and shown as the tooltip after a copy (`"Copied"`) and `failed` is announced when the browser blocks the copy (`"Couldn't copy"`) |
-| `className`  | `string`                 | -       | Additional CSS classes                                                                                                                                                                                                                                                           |
+| Prop         | Type                     | Default    | Description                                                                                                                                                                                                                                                                      |
+| ------------ | ------------------------ | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `variant`    | `'prompt' \| 'plain'`    | `'prompt'` | Prefix in an arrow, or a quiet strip                                                                                                                                                                                                                                             |
+| `command`    | `string`                 | -          | The CLI command string to display and copy to clipboard                                                                                                                                                                                                                          |
+| `prefix`     | `string`                 | `"$"`      | Symbol displayed before the command (e.g. `$`, `>`, `%`).                                                                                                                                                                                                                        |
+| `resetDelay` | `number`                 | `2000`     | Milliseconds before the copied state resets back to the copy icon                                                                                                                                                                                                                |
+| `onCopied`   | `() => void`             | -          | Callback fired after the command is successfully copied                                                                                                                                                                                                                          |
+| `labels`     | `Partial<CommandLabels>` | -          | Labels: `copy` names the button (`"Copy command"`), `copyHint` is its tooltip (`"Copy to clipboard"`), `copied` is announced to screen readers and shown as the tooltip after a copy (`"Copied"`) and `failed` is announced when the browser blocks the copy (`"Couldn't copy"`) |
+| `className`  | `string`                 | -          | Additional CSS classes                                                                                                                                                                                                                                                           |

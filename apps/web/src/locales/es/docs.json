@@ -237,42 +237,58 @@
         {
           "title": "Calendar",
           "href": "/docs/elements/ui/calendar",
-          "description": "Una grilla mensual para elegir un día o un rango, con soporte completo de teclado."
+          "description": "Una grilla mensual para elegir un día o un rango, con soporte completo de teclado.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Callout",
           "href": "/docs/elements/ui/callout",
-          "description": "Una nota dentro de la página para consejos, advertencias y el contexto que el lector necesita."
+          "description": "Una nota dentro de la página para consejos, advertencias y el contexto que el lector necesita.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Card",
           "href": "/docs/elements/ui/card",
-          "description": "Una superficie que agrupa un solo tema: encabezado, contenido y pie."
+          "description": "Una superficie que agrupa un solo tema: encabezado, contenido y pie.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Checkbox",
           "href": "/docs/elements/ui/checkbox",
-          "description": "Prendé o apagá una opción, o elegí varias de una lista. Tiene un estado indeterminado para grupos."
+          "description": "Prendé o apagá una opción, o elegí varias de una lista. Tiene un estado indeterminado para grupos.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Collapsible",
           "href": "/docs/elements/ui/collapsible",
-          "description": "Una sección que el lector muestra u oculta, como los detalles debajo de un resumen."
+          "description": "Una sección que el lector muestra u oculta, como los detalles debajo de un resumen.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Combobox",
           "href": "/docs/elements/ui/combobox",
-          "description": "Campo de texto con lista filtrada. Selección simple o múltiple, creable y asíncrona."
+          "description": "Campo de texto con lista filtrada. Selección simple o múltiple, creable y asíncrona.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Command",
           "href": "/docs/elements/ui/command",
-          "description": "Un comando de terminal con un botón para copiarlo."
+          "description": "Un comando de terminal con un botón para copiarlo.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Context Menu",
           "href": "/docs/elements/ui/context-menu",
-          "description": "Un menú de clic derecho con acciones, atajos y navegación por teclado."
+          "description": "Un menú de clic derecho con acciones, atajos y navegación por teclado.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Date Picker",

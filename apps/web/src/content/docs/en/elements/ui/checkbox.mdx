@@ -24,6 +24,12 @@ import { Checkbox } from '@/components/checkbox';
 <Checkbox id="terms" />
 ```
 
+## Shape
+
+A tick drawn by hand that runs past the box. Some of a group is a squiggle. The mark draws itself when you check it, and appears at once with reduced motion. It keeps the 16px box, so nothing around it moves.
+
+For a filled square, pass `variant="plain"`.
+
 ## Examples
 
 ### With label
@@ -38,11 +44,18 @@ A disabled state stops interactions.
 
 <ComponentPreview component="checkbox" demo="disabled" />
 
+### Plain
+
+A filled square with a small check.
+
+<ComponentPreview component="checkbox" demo="plain" />
+
 ## API reference
 
 ### Checkbox
 
 | Prop              | Type                         | Default | Description                         |
 | ----------------- | ---------------------------- | ------- | ----------------------------------- |
+| `variant`         | `'pen' \| 'plain'`           | `'pen'` | Hand-drawn tick, or a filled square |
 | `onCheckedChange` | `(checked: boolean) => void` | -       | Callback when checked state changes |
 | `disabled`        | `boolean`                    | -       | Disables the checkbox               |

@@ -35,6 +35,12 @@ Callout
 └── Callout.Content
 ```
 
+## Shape
+
+A ribbon bookmark hangs from the top edge. Its color and icon say what kind of note it is, so the text keeps full contrast. The ribbon needs room on the start side, about 60px.
+
+For a tinted box that takes less room, pass `shape="plain"`.
+
 ## Examples
 
 ### Info
@@ -64,15 +70,22 @@ You can override the default icon by providing the `icon` prop to `Callout`.
 </Callout>
 ```
 
+### Plain
+
+A tinted box, for narrow panels and forms.
+
+<ComponentPreview component="callout" demo="plain" />
+
 ## API reference
 
 `Callout.Title` and `Callout.Content` take `children` and `className`.
 
 ### Callout
 
-| Prop        | Type                                                                     | Default     | Description                                      |
-| ----------- | ------------------------------------------------------------------------ | ----------- | ------------------------------------------------ |
-| `variant`   | `"default"` \| `"info"` \| `"warning"` \| `"destructive"` \| `"success"` | `"default"` | Controls the visual treatment and surface colors |
-| `icon`      | `React.ReactNode`                                                        | -           | Optional custom icon                             |
-| `className` | `string`                                                                 | -           | Additional CSS classes                           |
-| `children`  | `React.ReactNode`                                                        | -           | Compose the callout with Title and Content       |
+| Prop        | Type                                                                     | Default      | Description                                      |
+| ----------- | ------------------------------------------------------------------------ | ------------ | ------------------------------------------------ |
+| `shape`     | `'bookmark' \| 'plain'`                                                  | `'bookmark'` | Ribbon bookmark, or a tinted box                 |
+| `variant`   | `"default"` \| `"info"` \| `"warning"` \| `"destructive"` \| `"success"` | `"default"`  | Controls the visual treatment and surface colors |
+| `icon`      | `React.ReactNode`                                                        | -            | Optional custom icon                             |
+| `className` | `string`                                                                 | -            | Additional CSS classes                           |
+| `children`  | `React.ReactNode`                                                        | -            | Compose the callout with Title and Content       |
