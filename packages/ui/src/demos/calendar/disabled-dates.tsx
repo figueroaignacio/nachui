@@ -9,5 +9,5 @@ function isWeekend(date: PlainDate) {
 }
 
 export function DisabledDates() {
-  return <Calendar isDateDisabled={isWeekend} className="bg-card rounded-lg shadow-sm" />;
+  return <Calendar isDateDisabled={isWeekend} />;
 }

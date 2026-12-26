@@ -298,4 +298,15 @@ describe('Calendar', () => {
     const { container } = renderCalendar({ defaultValue: TODAY, min: '2026-11-05' });
     await expectNoAxeViolations(container);
   });
+
+  it('is bound with rings by default, hidden from assistive tech', () => {
+    const { container, unmount } = renderCalendar({ numberOfMonths: 2 });
+    const rings = container.querySelector('[data-slot="calendar-rings"]');
+    expect(rings).toHaveAttribute('aria-hidden', 'true');
+    expect(rings?.children).toHaveLength(18);
+    unmount();
+    const plain = renderCalendar({ variant: 'plain' });
+    expect(plain.container.querySelector('[data-slot="calendar-rings"]')).toBeNull();
+    expect(plain.container.querySelector('[data-slot="calendar-leaf"]')).toBeNull();
+  });
 });

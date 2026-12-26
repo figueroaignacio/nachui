@@ -341,6 +341,7 @@ const DatePicker = (props: DatePickerProps) => {
             <div className="flex flex-col">
               {mode === 'range' ? (
                 <Calendar
+                  variant="plain"
                   {...calendarShared}
                   mode="range"
                   value={value && typeof value !== 'string' ? value : null}
@@ -348,6 +349,7 @@ const DatePicker = (props: DatePickerProps) => {
                 />
               ) : (
                 <Calendar
+                  variant="plain"
                   {...calendarShared}
                   mode="single"
                   value={typeof value === 'string' ? value : null}
