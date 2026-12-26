@@ -238,6 +238,7 @@ export const DEMO_REGISTRY = {
     cards: 'packages/ui/src/demos/attachment/cards.tsx',
     chips: 'packages/ui/src/demos/attachment/chips.tsx',
     default: 'packages/ui/src/demos/attachment/default.tsx',
+    plain: 'packages/ui/src/demos/attachment/plain.tsx',
     uploading: 'packages/ui/src/demos/attachment/uploading.tsx',
   },
   attachments: {
@@ -247,13 +248,16 @@ export const DEMO_REGISTRY = {
   avatar: {
     'avatar-group': 'packages/ui/src/demos/avatar/avatar-group.tsx',
     default: 'packages/ui/src/demos/avatar/default.tsx',
+    plain: 'packages/ui/src/demos/avatar/plain.tsx',
     sizes: 'packages/ui/src/demos/avatar/sizes.tsx',
+    status: 'packages/ui/src/demos/avatar/status.tsx',
     'with-fallback': 'packages/ui/src/demos/avatar/with-fallback.tsx',
   },
   badge: {
     default: 'packages/ui/src/demos/badge/default.tsx',
     destructive: 'packages/ui/src/demos/badge/destructive.tsx',
     outline: 'packages/ui/src/demos/badge/outline.tsx',
+    plain: 'packages/ui/src/demos/badge/plain.tsx',
     secondary: 'packages/ui/src/demos/badge/secondary.tsx',
     'with-icon': 'packages/ui/src/demos/badge/with-icon.tsx',
   },
@@ -262,6 +266,7 @@ export const DEMO_REGISTRY = {
     destructive: 'packages/ui/src/demos/banner/destructive.tsx',
     dismissible: 'packages/ui/src/demos/banner/dismissible.tsx',
     info: 'packages/ui/src/demos/banner/info.tsx',
+    plain: 'packages/ui/src/demos/banner/plain.tsx',
     success: 'packages/ui/src/demos/banner/success.tsx',
     variants: 'packages/ui/src/demos/banner/variants.tsx',
     warning: 'packages/ui/src/demos/banner/warning.tsx',
@@ -270,9 +275,12 @@ export const DEMO_REGISTRY = {
     collapsed: 'packages/ui/src/demos/breadcrumb/collapsed.tsx',
     'custom-separator': 'packages/ui/src/demos/breadcrumb/custom-separator.tsx',
     default: 'packages/ui/src/demos/breadcrumb/default.tsx',
+    folded: 'packages/ui/src/demos/breadcrumb/folded.tsx',
+    plain: 'packages/ui/src/demos/breadcrumb/plain.tsx',
   },
   bubble: {
     default: 'packages/ui/src/demos/bubble/default.tsx',
+    plain: 'packages/ui/src/demos/bubble/plain.tsx',
     variants: 'packages/ui/src/demos/bubble/variants.tsx',
   },
   button: {
@@ -281,6 +289,7 @@ export const DEMO_REGISTRY = {
     ghost: 'packages/ui/src/demos/button/ghost.tsx',
     link: 'packages/ui/src/demos/button/link.tsx',
     outline: 'packages/ui/src/demos/button/outline.tsx',
+    plain: 'packages/ui/src/demos/button/plain.tsx',
     secondary: 'packages/ui/src/demos/button/secondary.tsx',
     sizes: 'packages/ui/src/demos/button/sizes.tsx',
     variants: 'packages/ui/src/demos/button/variants.tsx',
