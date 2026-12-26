@@ -33,15 +33,15 @@ Every logo comes in five colorways: `ink`, `paper`, `two-tone`, `two-tone-revers
 
 ## Color
 
-| Name     | Hex       | OKLCH                    | Role                                  |
-| -------- | --------- | ------------------------ | ------------------------------------- |
-| Ink      | `#191816` | `oklch(20.9% 0.0039 66)` | The mark on light grounds, dark tiles |
-| Night    | `#0a0908` | `oklch(14% 0.003 66)`    | Darkest ground, matches the site      |
-| Graphite | `#5c5751` | `oklch(46% 0.012 73)`    | Secondary text                        |
-| Stone    | `#7f7972` | `oklch(58% 0.0135 73)`   | The piece in the two-tone mark        |
-| Line     | `#dcd6d0` | `oklch(88% 0.011 73)`    | Rules and borders                     |
-| Island   | `#f6f3ec` | `oklch(96.4% 0.009 84)`  | Soft panels                           |
-| Paper    | `#faf8f3` | `oklch(97.9% 0.007 84)`  | The mark on dark grounds              |
+| Name     | Hex       | OKLCH                   | Role                                  |
+| -------- | --------- | ----------------------- | ------------------------------------- |
+| Ink      | `#181818` | `oklch(20.9% 0 0)`      | The mark on light grounds, dark tiles |
+| Night    | `#0a0a0a` | `oklch(14.5% 0 0)`      | Darkest ground, matches the site      |
+| Graphite | `#5c5751` | `oklch(46% 0.012 73)`   | Secondary text                        |
+| Stone    | `#7f7972` | `oklch(58% 0.0135 73)`  | The piece in the two-tone mark        |
+| Line     | `#dcd6d0` | `oklch(88% 0.011 73)`   | Rules and borders                     |
+| Island   | `#f6f3ec` | `oklch(96.4% 0.009 84)` | Soft panels                           |
+| Paper    | `#faf8f3` | `oklch(97.9% 0.007 84)` | The mark on dark grounds              |
 
 These are the neutrals of the `nachui` theme in `packages/ui/tokens/themes/nachui`, so the brand and the product never drift. There is no brand hue. The site, the icons and the share images use the mark in one color, Ink on light and Paper on dark. In the two-tone mark only the piece takes Stone, because the piece is the part that becomes yours.
 

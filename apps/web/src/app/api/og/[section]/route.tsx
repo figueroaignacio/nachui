@@ -44,7 +44,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ sect
       style={{
         width: 1200,
         height: 630,
-        backgroundColor: '#0a0908',
+        backgroundColor: '#0a0a0a',
         display: 'flex',
         flexDirection: 'column',
         padding: '72px 80px',
@@ -61,7 +61,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ sect
             bottom: 0,
             left: ((i + 1) * 1200) / 9,
             width: 1,
-            backgroundColor: '#141211',
+            backgroundColor: '#141414',
           }}
         />
       ))}
@@ -74,7 +74,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ sect
             right: 0,
             top: ((i + 1) * 630) / 5,
             height: 1,
-            backgroundColor: '#141211',
+            backgroundColor: '#141414',
           }}
         />
       ))}
@@ -131,7 +131,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ sect
         {count && (
           <div
             style={{
-              backgroundColor: '#141211',
+              backgroundColor: '#141414',
               border: '1px solid #4c4845',
               borderRadius: 6,
               padding: '4px 12px',
