@@ -29,7 +29,7 @@ import { Accordion } from '@/components/accordion';
 </Accordion>
 ```
 
-El tipo `single` permite que solo un ítem esté abierto a la vez.
+El tipo `single` permite que solo un ítem esté abierto a la vez. `Accordion.Trigger` y `Accordion.Content` toman el `value` de su ítem.
 
 ## Composición
 
@@ -40,7 +40,46 @@ Accordion
     └── Accordion.Content
 ```
 
+## Formas
+
+`variant` cambia la forma. Las partes, el teclado y el resto de las props quedan igual.
+
+| Variante  | Cómo se ve                                                | Cuándo usarla                                      |
+| --------- | --------------------------------------------------------- | -------------------------------------------------- |
+| `bellows` | Papel plegado. El ítem abierto se despliega en una hoja   | Preguntas frecuentes y páginas con pocas secciones |
+| `split`   | Un bloque sólido que se parte donde lo abrís              | Ajustes, o al lado de otras cards                  |
+| `slot`    | Una placa con muescas. Al abrir se ve el contenido debajo | Detalles o logs que querés separar del título      |
+| `plain`   | Líneas y un chevron, sin superficie                       | Lugares densos, o dentro de una Card               |
+
+Cambiá el aspecto desde `className` con estas variables CSS:
+
+| Variable            | La usan                    | Qué define                                                    |
+| ------------------- | -------------------------- | ------------------------------------------------------------- |
+| `--accordion-sheet` | `bellows`, `split`, `slot` | La superficie principal. Por defecto, `--card`                |
+| `--accordion-rest`  | `bellows`, `slot`          | Los pliegues en sombra, o el hueco bajo la placa              |
+| `--accordion-edge`  | `bellows`, `slot`          | La línea que rodea cada parte                                 |
+| `--accordion-fold`  | `bellows`                  | La profundidad del pliegue. Por defecto, `0.875rem`           |
+| `--accordion-gap`   | `split`                    | El espacio alrededor del ítem abierto. Por defecto, `0.75rem` |
+
 ## Ejemplos
+
+### Split
+
+El ítem abierto se separa del bloque y los vecinos cierran sus esquinas.
+
+<ComponentPreview component="accordion" demo="split" />
+
+### Slot
+
+La muesca se une al hueco abierto, así se ve a qué título pertenece.
+
+<ComponentPreview component="accordion" demo="slot" />
+
+### Plain
+
+Sin superficie propia, para lugares que ya tienen una.
+
+<ComponentPreview component="accordion" demo="plain" />
 
 ### Multiple
 
@@ -58,38 +97,34 @@ Podés omitir `defaultValue` para que el acordeón inicie completamente cerrado.
 
 ### Accordion
 
-| Prop           | Tipo                                   | Default     | Descripción                                                                                         |
-| -------------- | -------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------- |
-| `type`         | `"single"` \| `"multiple"`             | `"single"`  | Controla si se puede abrir un solo ítem o varios simultáneamente                                    |
-| `defaultValue` | `string`                               | `undefined` | Ítem inicial abierto                                                                                |
-| `children`     | `React.ReactNode`                      | -           | Deben ser `AccordionItem`                                                                           |
-| `className`    | `string`                               | -           | Clases CSS adicionales                                                                              |
-| `headingLevel` | `1` \| `2` \| `3` \| `4` \| `5` \| `6` | `3`         | Nivel del encabezado que envuelve cada trigger. Elegí el que encaje con la estructura de la página. |
+| Prop            | Tipo                                              | Default     | Descripción                                                                                         |
+| --------------- | ------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------- |
+| `variant`       | `"bellows"` \| `"split"` \| `"slot"` \| `"plain"` | `"bellows"` | La forma de todo el acordeón                                                                        |
+| `type`          | `"single"` \| `"multiple"`                        | `"single"`  | Si se puede abrir un solo ítem o varios a la vez                                                    |
+| `defaultValue`  | `string` \| `string[]`                            | -           | Los ítems que empiezan abiertos                                                                     |
+| `value`         | `string[]`                                        | -           | Los ítems abiertos, cuando los controlás vos                                                        |
+| `onValueChange` | `(value: string[]) => void`                       | -           | Recibe los ítems abiertos después de cada cambio                                                    |
+| `headingLevel`  | `1` \| `2` \| `3` \| `4` \| `5` \| `6`            | `3`         | Nivel del encabezado que envuelve cada trigger. Elegí el que encaje con la estructura de la página. |
+| `className`     | `string`                                          | -           | Clases CSS adicionales                                                                              |
 
 ### Accordion.Item
 
-| Prop        | Tipo              | Default            | Descripción                                          |
-| ----------- | ----------------- | ------------------ | ---------------------------------------------------- |
-| `value`     | `string`          | -                  | ID único del ítem. **Obligatorio.**                  |
-| `children`  | `React.ReactNode` | -                  | Debe incluir `AccordionTrigger` y `AccordionContent` |
-| `isOpen`    | `boolean`         | Controlado interno | Indica si el ítem está abierto                       |
-| `onToggle`  | `() => void`      | Controlado interno | Función para abrir/cerrar                            |
-| `className` | `string`          | -                  | Clases CSS adicionales                               |
+| Prop        | Tipo     | Default | Descripción                         |
+| ----------- | -------- | ------- | ----------------------------------- |
+| `value`     | `string` | -       | ID único del ítem. **Obligatorio.** |
+| `className` | `string` | -       | Clases CSS adicionales              |
 
 ### Accordion.Trigger
 
-| Prop           | Tipo                                   | Default            | Descripción                                          |
-| -------------- | -------------------------------------- | ------------------ | ---------------------------------------------------- |
-| `children`     | `React.ReactNode`                      | -                  | Título o contenido del botón                         |
-| `isOpen`       | `boolean`                              | Controlado interno | Estado abierto/cerrado (rota el ícono)               |
-| `onToggle`     | `() => void`                           | Controlado interno | Acción al hacer click                                |
-| `className`    | `string`                               | -                  | Clases CSS adicionales                               |
-| `headingLevel` | `1` \| `2` \| `3` \| `4` \| `5` \| `6` | El de `Accordion`  | Cambia el nivel de encabezado solo para este trigger |
+| Prop           | Tipo                                   | Default                | Descripción                                          |
+| -------------- | -------------------------------------- | ---------------------- | ---------------------------------------------------- |
+| `value`        | `string`                               | El de `Accordion.Item` | El ítem que abre                                     |
+| `headingLevel` | `1` \| `2` \| `3` \| `4` \| `5` \| `6` | El de `Accordion`      | Cambia el nivel de encabezado solo para este trigger |
+| `className`    | `string`                               | -                      | Clases CSS adicionales                               |
 
 ### Accordion.Content
 
-| Prop        | Tipo              | Default            | Descripción                   |
-| ----------- | ----------------- | ------------------ | ----------------------------- |
-| `children`  | `React.ReactNode` | -                  | Contenido colapsable          |
-| `isOpen`    | `boolean`         | Controlado interno | Controla apertura y animación |
-| `className` | `string`          | -                  | Clases CSS adicionales        |
+| Prop        | Tipo     | Default                | Descripción              |
+| ----------- | -------- | ---------------------- | ------------------------ |
+| `value`     | `string` | El de `Accordion.Item` | El ítem al que pertenece |
+| `className` | `string` | -                      | Clases CSS adicionales   |

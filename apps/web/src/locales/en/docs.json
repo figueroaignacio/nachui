@@ -174,7 +174,9 @@
         {
           "title": "Accordion",
           "href": "/docs/elements/ui/accordion",
-          "description": "Stacked sections the reader opens and closes, for FAQs and long settings."
+          "description": "Stacked sections the reader opens and closes, for FAQs and long settings.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Alert Dialog",

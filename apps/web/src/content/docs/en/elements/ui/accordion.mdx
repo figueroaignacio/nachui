@@ -29,7 +29,7 @@ import { Accordion } from '@/components/accordion';
 </Accordion>
 ```
 
-The `single` type allows only one item to be open at a time.
+The `single` type allows only one item to be open at a time. `Accordion.Trigger` and `Accordion.Content` take the `value` from their item.
 
 ## Composition
 
@@ -40,7 +40,46 @@ Accordion
     └── Accordion.Content
 ```
 
+## Shapes
+
+`variant` changes the shape. The parts, the keyboard and the rest of the props stay the same.
+
+| Variant   | What it looks like                                        | When to use it                                |
+| --------- | --------------------------------------------------------- | --------------------------------------------- |
+| `bellows` | Folded paper. The open item unfolds into a flat sheet     | FAQs and pages with a few sections            |
+| `split`   | A solid block that breaks apart where you open it         | Settings, or next to other cards              |
+| `slot`    | A plate with notches. Opening one shows the content below | Details or logs you want apart from the title |
+| `plain`   | Lines and a chevron, with no surface                      | Dense places, or inside a Card                |
+
+Change the look from `className` with these CSS variables:
+
+| Variable            | Used by                    | What it sets                                          |
+| ------------------- | -------------------------- | ----------------------------------------------------- |
+| `--accordion-sheet` | `bellows`, `split`, `slot` | The main surface. Defaults to `--card`                |
+| `--accordion-rest`  | `bellows`, `slot`          | The shaded folds, or the space under the plate        |
+| `--accordion-edge`  | `bellows`, `slot`          | The line around each part                             |
+| `--accordion-fold`  | `bellows`                  | How deep the folds go. Defaults to `0.875rem`         |
+| `--accordion-gap`   | `split`                    | The space around the open item. Defaults to `0.75rem` |
+
 ## Examples
+
+### Split
+
+The open item separates from the block, and its neighbours close their corners.
+
+<ComponentPreview component="accordion" demo="split" />
+
+### Slot
+
+The notch joins the open space, so you can tell which title it belongs to.
+
+<ComponentPreview component="accordion" demo="slot" />
+
+### Plain
+
+No surface of its own, for places that already have one.
+
+<ComponentPreview component="accordion" demo="plain" />
 
 ### Multiple
 
@@ -58,38 +97,34 @@ You can omit `defaultValue` to have the accordion start completely collapsed.
 
 ### Accordion
 
-| Prop           | Type                                   | Default     | Description                                                                      |
-| -------------- | -------------------------------------- | ----------- | -------------------------------------------------------------------------------- |
-| `type`         | `"single"` \| `"multiple"`             | `"single"`  | Controls whether only one item or multiple items can be open at the same time    |
-| `defaultValue` | `string`                               | `undefined` | The initially opened item                                                        |
-| `children`     | `React.ReactNode`                      | -           | Should be `AccordionItem` components                                             |
-| `className`    | `string`                               | -           | Additional CSS classes                                                           |
-| `headingLevel` | `1` \| `2` \| `3` \| `4` \| `5` \| `6` | `3`         | Heading level that wraps every trigger. Pick the one that fits the page outline. |
+| Prop            | Type                                              | Default     | Description                                                                      |
+| --------------- | ------------------------------------------------- | ----------- | -------------------------------------------------------------------------------- |
+| `variant`       | `"bellows"` \| `"split"` \| `"slot"` \| `"plain"` | `"bellows"` | The shape of the whole accordion                                                 |
+| `type`          | `"single"` \| `"multiple"`                        | `"single"`  | Whether one item or several can be open at the same time                         |
+| `defaultValue`  | `string` \| `string[]`                            | -           | The items that start open                                                        |
+| `value`         | `string[]`                                        | -           | The open items, when you control them                                            |
+| `onValueChange` | `(value: string[]) => void`                       | -           | Called with the open items after each change                                     |
+| `headingLevel`  | `1` \| `2` \| `3` \| `4` \| `5` \| `6`            | `3`         | Heading level that wraps every trigger. Pick the one that fits the page outline. |
+| `className`     | `string`                                          | -           | Additional CSS classes                                                           |
 
 ### Accordion.Item
 
-| Prop        | Type              | Default  | Description                                              |
-| ----------- | ----------------- | -------- | -------------------------------------------------------- |
-| `value`     | `string`          | -        | Unique identifier for the item. **Required.**            |
-| `children`  | `React.ReactNode` | -        | Should include `AccordionTrigger` and `AccordionContent` |
-| `isOpen`    | `boolean`         | Internal | Determines whether the item is open                      |
-| `onToggle`  | `() => void`      | Internal | Function to toggle open/closed state                     |
-| `className` | `string`          | -        | Additional CSS classes                                   |
+| Prop        | Type     | Default | Description                                   |
+| ----------- | -------- | ------- | --------------------------------------------- |
+| `value`     | `string` | -       | Unique identifier for the item. **Required.** |
+| `className` | `string` | -       | Additional CSS classes                        |
 
 ### Accordion.Trigger
 
-| Prop           | Type                                   | Default          | Description                                       |
-| -------------- | -------------------------------------- | ---------------- | ------------------------------------------------- |
-| `children`     | `React.ReactNode`                      | -                | The title or content of the button                |
-| `isOpen`       | `boolean`                              | Internal         | Whether the item is open (controls icon rotation) |
-| `onToggle`     | `() => void`                           | Internal         | Click handler for toggling                        |
-| `className`    | `string`                               | -                | Additional CSS classes                            |
-| `headingLevel` | `1` \| `2` \| `3` \| `4` \| `5` \| `6` | From `Accordion` | Overrides the heading level for this trigger only |
+| Prop           | Type                                   | Default               | Description                                       |
+| -------------- | -------------------------------------- | --------------------- | ------------------------------------------------- |
+| `value`        | `string`                               | From `Accordion.Item` | The item it opens                                 |
+| `headingLevel` | `1` \| `2` \| `3` \| `4` \| `5` \| `6` | From `Accordion`      | Overrides the heading level for this trigger only |
+| `className`    | `string`                               | -                     | Additional CSS classes                            |
 
 ### Accordion.Content
 
-| Prop        | Type              | Default  | Description                        |
-| ----------- | ----------------- | -------- | ---------------------------------- |
-| `children`  | `React.ReactNode` | -        | Collapsible content                |
-| `isOpen`    | `boolean`         | Internal | Controls open state and animations |
-| `className` | `string`          | -        | Additional CSS classes             |
+| Prop        | Type     | Default               | Description            |
+| ----------- | -------- | --------------------- | ---------------------- |
+| `value`     | `string` | From `Accordion.Item` | The item it belongs to |
+| `className` | `string` | -                     | Additional CSS classes |
