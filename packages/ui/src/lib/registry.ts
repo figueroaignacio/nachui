@@ -482,10 +482,12 @@ export const DEMO_REGISTRY = {
   },
   menubar: {
     default: 'packages/ui/src/demos/menubar/default.tsx',
+    plain: 'packages/ui/src/demos/menubar/plain.tsx',
   },
   message: {
     default: 'packages/ui/src/demos/message/default.tsx',
     grouped: 'packages/ui/src/demos/message/grouped.tsx',
+    plain: 'packages/ui/src/demos/message/plain.tsx',
   },
   'model-selector': {
     default: 'packages/ui/src/demos/model-selector/default.tsx',
@@ -494,11 +496,13 @@ export const DEMO_REGISTRY = {
   'navigation-menu': {
     badges: 'packages/ui/src/demos/navigation-menu/badges.tsx',
     default: 'packages/ui/src/demos/navigation-menu/default.tsx',
+    plain: 'packages/ui/src/demos/navigation-menu/plain.tsx',
   },
   'number-field': {
     currency: 'packages/ui/src/demos/number-field/currency.tsx',
     default: 'packages/ui/src/demos/number-field/default.tsx',
     percent: 'packages/ui/src/demos/number-field/percent.tsx',
+    plain: 'packages/ui/src/demos/number-field/plain.tsx',
   },
   pagination: {
     compact: 'packages/ui/src/demos/pagination/compact.tsx',

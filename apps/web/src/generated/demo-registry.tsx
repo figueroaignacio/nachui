@@ -272,10 +272,12 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   menubar: {
     default: () => import('@nachui/ui/demos/menubar/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/menubar/plain').then((m) => m.Plain),
   },
   message: {
     default: () => import('@nachui/ui/demos/message/default').then((m) => m.Default),
     grouped: () => import('@nachui/ui/demos/message/grouped').then((m) => m.Grouped),
+    plain: () => import('@nachui/ui/demos/message/plain').then((m) => m.Plain),
   },
   'model-selector': {
     default: () => import('@nachui/ui/demos/model-selector/default').then((m) => m.Default),
@@ -284,11 +286,13 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   'navigation-menu': {
     badges: () => import('@nachui/ui/demos/navigation-menu/badges').then((m) => m.Badges),
     default: () => import('@nachui/ui/demos/navigation-menu/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/navigation-menu/plain').then((m) => m.Plain),
   },
   'number-field': {
     currency: () => import('@nachui/ui/demos/number-field/currency').then((m) => m.Currency),
     default: () => import('@nachui/ui/demos/number-field/default').then((m) => m.Default),
     percent: () => import('@nachui/ui/demos/number-field/percent').then((m) => m.Percent),
+    plain: () => import('@nachui/ui/demos/number-field/plain').then((m) => m.Plain),
   },
   pagination: {
     compact: () => import('@nachui/ui/demos/pagination/compact').then((m) => m.Compact),
