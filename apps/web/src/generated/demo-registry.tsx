@@ -87,12 +87,14 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   calendar: {
     default: () => import('@nachui/ui/demos/calendar/default').then((m) => m.Default),
     'disabled-dates': () => import('@nachui/ui/demos/calendar/disabled-dates').then((m) => m.DisabledDates),
+    plain: () => import('@nachui/ui/demos/calendar/plain').then((m) => m.Plain),
     range: () => import('@nachui/ui/demos/calendar/range').then((m) => m.Range),
   },
   callout: {
     default: () => import('@nachui/ui/demos/callout/default').then((m) => m.Default),
     destructive: () => import('@nachui/ui/demos/callout/destructive').then((m) => m.Destructive),
     info: () => import('@nachui/ui/demos/callout/info').then((m) => m.Info),
+    plain: () => import('@nachui/ui/demos/callout/plain').then((m) => m.Plain),
     success: () => import('@nachui/ui/demos/callout/success').then((m) => m.Success),
     variants: () => import('@nachui/ui/demos/callout/variants').then((m) => m.Variants),
     warning: () => import('@nachui/ui/demos/callout/warning').then((m) => m.Warning),
@@ -101,6 +103,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     compact: () => import('@nachui/ui/demos/card/compact').then((m) => m.Compact),
     default: () => import('@nachui/ui/demos/card/default').then((m) => m.Default),
     ghost: () => import('@nachui/ui/demos/card/ghost').then((m) => m.Ghost),
+    plain: () => import('@nachui/ui/demos/card/plain').then((m) => m.Plain),
     secondary: () => import('@nachui/ui/demos/card/secondary').then((m) => m.Secondary),
   },
   center: {
@@ -113,6 +116,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   checkbox: {
     default: () => import('@nachui/ui/demos/checkbox/default').then((m) => m.Default),
     disabled: () => import('@nachui/ui/demos/checkbox/disabled').then((m) => m.Disabled),
+    plain: () => import('@nachui/ui/demos/checkbox/plain').then((m) => m.Plain),
     'with-label': () => import('@nachui/ui/demos/checkbox/with-label').then((m) => m.WithLabel),
   },
   checkpoint: {
@@ -125,6 +129,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   collapsible: {
     card: () => import('@nachui/ui/demos/collapsible/card').then((m) => m.Card),
     default: () => import('@nachui/ui/demos/collapsible/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/collapsible/plain').then((m) => m.Plain),
     secondary: () => import('@nachui/ui/demos/collapsible/secondary').then((m) => m.Secondary),
   },
   combobox: {
@@ -132,9 +137,11 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
     creatable: () => import('@nachui/ui/demos/combobox/creatable').then((m) => m.Creatable),
     default: () => import('@nachui/ui/demos/combobox/default').then((m) => m.Default),
     multiple: () => import('@nachui/ui/demos/combobox/multiple').then((m) => m.Multiple),
+    plain: () => import('@nachui/ui/demos/combobox/plain').then((m) => m.Plain),
   },
   command: {
     default: () => import('@nachui/ui/demos/command/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/command/plain').then((m) => m.Plain),
   },
   confirmation: {
     async: () => import('@nachui/ui/demos/confirmation/async').then((m) => m.Async),
@@ -148,6 +155,7 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   'context-menu': {
     default: () => import('@nachui/ui/demos/context-menu/default').then((m) => m.Default),
+    plain: () => import('@nachui/ui/demos/context-menu/plain').then((m) => m.Plain),
   },
   conversation: {
     default: () => import('@nachui/ui/demos/conversation/default').then((m) => m.Default),

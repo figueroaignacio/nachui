@@ -297,12 +297,14 @@ export const DEMO_REGISTRY = {
   calendar: {
     default: 'packages/ui/src/demos/calendar/default.tsx',
     'disabled-dates': 'packages/ui/src/demos/calendar/disabled-dates.tsx',
+    plain: 'packages/ui/src/demos/calendar/plain.tsx',
     range: 'packages/ui/src/demos/calendar/range.tsx',
   },
   callout: {
     default: 'packages/ui/src/demos/callout/default.tsx',
     destructive: 'packages/ui/src/demos/callout/destructive.tsx',
     info: 'packages/ui/src/demos/callout/info.tsx',
+    plain: 'packages/ui/src/demos/callout/plain.tsx',
     success: 'packages/ui/src/demos/callout/success.tsx',
     variants: 'packages/ui/src/demos/callout/variants.tsx',
     warning: 'packages/ui/src/demos/callout/warning.tsx',
@@ -311,6 +313,7 @@ export const DEMO_REGISTRY = {
     compact: 'packages/ui/src/demos/card/compact.tsx',
     default: 'packages/ui/src/demos/card/default.tsx',
     ghost: 'packages/ui/src/demos/card/ghost.tsx',
+    plain: 'packages/ui/src/demos/card/plain.tsx',
     secondary: 'packages/ui/src/demos/card/secondary.tsx',
   },
   center: {
@@ -323,6 +326,7 @@ export const DEMO_REGISTRY = {
   checkbox: {
     default: 'packages/ui/src/demos/checkbox/default.tsx',
     disabled: 'packages/ui/src/demos/checkbox/disabled.tsx',
+    plain: 'packages/ui/src/demos/checkbox/plain.tsx',
     'with-label': 'packages/ui/src/demos/checkbox/with-label.tsx',
   },
   checkpoint: {
@@ -335,6 +339,7 @@ export const DEMO_REGISTRY = {
   collapsible: {
     card: 'packages/ui/src/demos/collapsible/card.tsx',
     default: 'packages/ui/src/demos/collapsible/default.tsx',
+    plain: 'packages/ui/src/demos/collapsible/plain.tsx',
     secondary: 'packages/ui/src/demos/collapsible/secondary.tsx',
   },
   combobox: {
@@ -342,9 +347,11 @@ export const DEMO_REGISTRY = {
     creatable: 'packages/ui/src/demos/combobox/creatable.tsx',
     default: 'packages/ui/src/demos/combobox/default.tsx',
     multiple: 'packages/ui/src/demos/combobox/multiple.tsx',
+    plain: 'packages/ui/src/demos/combobox/plain.tsx',
   },
   command: {
     default: 'packages/ui/src/demos/command/default.tsx',
+    plain: 'packages/ui/src/demos/command/plain.tsx',
   },
   confirmation: {
     async: 'packages/ui/src/demos/confirmation/async.tsx',
@@ -358,6 +365,7 @@ export const DEMO_REGISTRY = {
   },
   'context-menu': {
     default: 'packages/ui/src/demos/context-menu/default.tsx',
+    plain: 'packages/ui/src/demos/context-menu/plain.tsx',
   },
   conversation: {
     default: 'packages/ui/src/demos/conversation/default.tsx',
