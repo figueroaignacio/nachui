@@ -56,8 +56,14 @@ export function PackageManagerTabs({
   const tCode = useTranslations('components.codeblockWrapper');
 
   return (
-    <Tabs value={manager} onValueChange={setManager} className="mt-5 w-full" size="sm">
-      <Tabs.List variant="default">
+    <Tabs
+      variant="segmented"
+      value={manager}
+      onValueChange={setManager}
+      className="mt-5 w-full"
+      size="sm"
+    >
+      <Tabs.List>
         {managers.map((manager) => (
           <Tabs.Trigger key={manager} value={manager} className="flex-row gap-2">
             <div>{PACKAGE_MANAGERS[manager].name}</div>

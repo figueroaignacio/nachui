@@ -43,18 +43,28 @@ export function ComponentInstallTabsClient({
   const tCode = useTranslations('components.codeblockWrapper');
 
   return (
-    <Tabs value={method} onValueChange={setMethod} className="mt-5 w-full" size="sm">
+    <Tabs
+      variant="underline"
+      value={method}
+      onValueChange={setMethod}
+      className="mt-5 w-full"
+      size="sm"
+    >
       <Tabs.List variant="unstyled">
-        <Tabs.Trigger value="cli" variant="underline" disabled={!CLI_ENABLED}>
+        <Tabs.Trigger value="cli" disabled={!CLI_ENABLED}>
           CLI
         </Tabs.Trigger>
-        <Tabs.Trigger value="manual" variant="underline">
-          Manual
-        </Tabs.Trigger>
+        <Tabs.Trigger value="manual">Manual</Tabs.Trigger>
       </Tabs.List>
       <Tabs.Content value="cli" className="mt-4">
-        <Tabs value={manager} onValueChange={setManager} className="w-full" size="sm">
-          <Tabs.List variant="default">
+        <Tabs
+          variant="segmented"
+          value={manager}
+          onValueChange={setManager}
+          className="w-full"
+          size="sm"
+        >
+          <Tabs.List>
             {MANAGERS.map((m) => (
               <Tabs.Trigger key={m} value={m}>
                 {m}

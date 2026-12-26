@@ -16,5 +16,5 @@ type SyncedTabsProps = Omit<
 
 export function SyncedTabs({ values, defaultValue, storageKey, param, ...props }: SyncedTabsProps) {
   const [value, setValue] = useTabState({ values, defaultValue, storageKey, param });
-  return <Tabs {...props} value={value} onValueChange={setValue} />;
+  return <Tabs variant="segmented" {...props} value={value} onValueChange={setValue} />;
 }

@@ -83,6 +83,8 @@ export const motion = new Proxy(
 
 export const AnimatePresence = ({ children }: { children?: React.ReactNode }) => <>{children}</>;
 
+export const animate: (...args: unknown[]) => void = () => {};
+
 export const useReducedMotion = () => false;
 
 type MockMotionValue<T> = { get: () => T; set: (next: T) => void; on: () => () => void };

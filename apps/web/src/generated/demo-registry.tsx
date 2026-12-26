@@ -397,6 +397,10 @@ export const DEMO_COMPONENTS: Record<string, Record<string, DemoLoader>> = {
   },
   tabs: {
     default: () => import('@nachui/ui/demos/tabs/default').then((m) => m.Default),
+    horizontal: () => import('@nachui/ui/demos/tabs/horizontal').then((m) => m.Horizontal),
+    'in-card': () => import('@nachui/ui/demos/tabs/in-card').then((m) => m.InCard),
+    many: () => import('@nachui/ui/demos/tabs/many').then((m) => m.Many),
+    segmented: () => import('@nachui/ui/demos/tabs/segmented').then((m) => m.Segmented),
     vertical: () => import('@nachui/ui/demos/tabs/vertical').then((m) => m.Vertical),
   },
   task: {

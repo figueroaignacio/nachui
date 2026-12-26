@@ -607,6 +607,10 @@ export const DEMO_REGISTRY = {
   },
   tabs: {
     default: 'packages/ui/src/demos/tabs/default.tsx',
+    horizontal: 'packages/ui/src/demos/tabs/horizontal.tsx',
+    'in-card': 'packages/ui/src/demos/tabs/in-card.tsx',
+    many: 'packages/ui/src/demos/tabs/many.tsx',
+    segmented: 'packages/ui/src/demos/tabs/segmented.tsx',
     vertical: 'packages/ui/src/demos/tabs/vertical.tsx',
   },
   task: {

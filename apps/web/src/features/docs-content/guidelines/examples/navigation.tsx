@@ -105,7 +105,7 @@ export function TabsForViews() {
   });
 
   return (
-    <Tabs defaultValue="overview" size="sm" className="w-80 max-w-full">
+    <Tabs defaultValue="overview" orientation="horizontal" size="sm" className="w-80 max-w-full">
       <Tabs.List>
         <Tabs.Trigger value="overview">{t.overview}</Tabs.Trigger>
         <Tabs.Trigger value="logs">{t.logs}</Tabs.Trigger>
@@ -147,7 +147,7 @@ export function TabsForSiteSections() {
   });
 
   return (
-    <Tabs defaultValue="home" size="sm" className="w-80 max-w-full">
+    <Tabs defaultValue="home" orientation="horizontal" size="sm" className="w-80 max-w-full">
       <Tabs.List>
         {t.sections.map((section) => (
           <Tabs.Trigger key={section.value} value={section.value}>

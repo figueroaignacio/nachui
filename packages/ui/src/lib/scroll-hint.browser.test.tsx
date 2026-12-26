@@ -14,7 +14,7 @@ describe('scroll hints', () => {
   it('fades the end of a row of tabs that overflows, then the start once scrolled', async () => {
     await render(
       <div style={{ width: 240 }}>
-        <Tabs defaultValue="Overview">
+        <Tabs defaultValue="Overview" variant="segmented">
           <Tabs.List>
             {SECTIONS.map((section) => (
               <Tabs.Trigger key={section} value={section}>
