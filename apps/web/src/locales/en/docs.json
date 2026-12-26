@@ -405,22 +405,30 @@
         {
           "title": "Menubar",
           "href": "/docs/elements/ui/menubar",
-          "description": "A row of menus like the top of a desktop app, with one tab stop and full keyboard support."
+          "description": "A row of menus like the top of a desktop app, with one tab stop and full keyboard support.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Message",
           "href": "/docs/elements/ui/message",
-          "description": "Conversation row layout with avatar, header, footer and alignment."
+          "description": "Conversation row layout with avatar, header, footer and alignment.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Navigation Menu",
           "href": "/docs/elements/ui/navigation-menu",
-          "description": "A horizontal navigation bar whose links open in panels."
+          "description": "A horizontal navigation bar whose links open in panels.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Number Field",
           "href": "/docs/elements/ui/number-field",
-          "description": "Type or step through a number. Locale aware formatting, limits and form support."
+          "description": "Type or step through a number. Locale aware formatting, limits and form support.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Pagination",

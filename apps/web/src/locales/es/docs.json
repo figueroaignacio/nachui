@@ -405,22 +405,30 @@
         {
           "title": "Menubar",
           "href": "/docs/elements/ui/menubar",
-          "description": "Una fila de menús como la de una app de escritorio, con un solo tab stop y teclado completo."
+          "description": "Una fila de menús como la de una app de escritorio, con un solo tab stop y teclado completo.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Message",
           "href": "/docs/elements/ui/message",
-          "description": "Layout de fila de conversación con avatar, cabecera, pie y alineación."
+          "description": "Layout de fila de conversación con avatar, cabecera, pie y alineación.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Navigation Menu",
           "href": "/docs/elements/ui/navigation-menu",
-          "description": "Una barra de navegación horizontal cuyos enlaces se abren en paneles."
+          "description": "Una barra de navegación horizontal cuyos enlaces se abren en paneles.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Number Field",
           "href": "/docs/elements/ui/number-field",
-          "description": "Escribí un número o movelo de a pasos. Formato según el idioma, límites y soporte para formularios."
+          "description": "Escribí un número o movelo de a pasos. Formato según el idioma, límites y soporte para formularios.",
+          "badge": "updated",
+          "since": "2026-12-26"
         },
         {
           "title": "Pagination",

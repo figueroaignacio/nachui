@@ -57,7 +57,15 @@ Menubar
         └── Menubar.Separator
 ```
 
-Los menús se ven y se comportan como `DropdownMenu`: la misma superficie, los mismos elementos y la misma animación. Con un menú abierto, pasar el puntero por otro trigger lo abre sin hacer click, como en las barras de menú de escritorio.
+Los ítems son los de `DropdownMenu`. Con un menú abierto, pasar el puntero por otro trigger lo abre sin hacer click, como en las barras de menú de escritorio.
+
+## Forma
+
+La barra y el menú son una sola pieza: el panel baja desde la barra, toma su ancho hasta 320px y se queda en su lugar mientras pasás de un menú a otro. Solo cambia el contenido.
+
+Un submenú se despliega ahí mismo, debajo de su ítem, así que en un teléfono nada se abre al costado. Se abre con un clic, no al pasar el mouse, y otro clic lo cierra.
+
+Para un panel flotante por menú, con los submenús al costado, pasá `variant="plain"`.
 
 ## Ejemplos
 
@@ -73,6 +81,12 @@ const [open, setOpen] = React.useState('');
   <Menubar.Menu value="edit">...</Menubar.Menu>
 </Menubar>;
 ```
+
+### Plain
+
+Cada menú flota debajo de su botón y los submenús se abren al costado, al pasar el mouse.
+
+<ComponentPreview component="menubar" demo="plain" />
 
 ## Teclado
 
@@ -108,6 +122,7 @@ Acepta todos los atributos de `div`.
 
 | Prop            | Tipo                      | Por defecto | Descripción                                               |
 | --------------- | ------------------------- | ----------- | --------------------------------------------------------- |
+| `variant`       | `'blind' \| 'plain'`      | `'blind'`   | Una sola pieza con la barra, o un panel flotante por menú |
 | `value`         | `string`                  | -           | Menú abierto controlado. Un string vacío los cierra todos |
 | `defaultValue`  | `string`                  | `''`        | Menú abierto al inicio cuando no es controlado            |
 | `onValueChange` | `(value: string) => void` | -           | Se llama cuando se abre un menú o se cierran todos        |
@@ -132,11 +147,11 @@ Acepta todos los atributos de `button`.
 
 ### Menubar.Content
 
-| Prop         | Tipo                           | Por defecto | Descripción                           |
-| ------------ | ------------------------------ | ----------- | ------------------------------------- |
-| `align`      | `'start' \| 'center' \| 'end'` | `'start'`   | Alineación respecto del trigger       |
-| `sideOffset` | `number`                       | `6`         | Separación entre el trigger y el menú |
-| `className`  | `string`                       | -           | Clases CSS adicionales                |
+| Prop         | Tipo                           | Por defecto | Descripción                                            |
+| ------------ | ------------------------------ | ----------- | ------------------------------------------------------ |
+| `align`      | `'start' \| 'center' \| 'end'` | `'start'`   | Alineación respecto del trigger                        |
+| `sideOffset` | `number`                       | `6`         | Solo en `plain`. Separación entre el trigger y el menú |
+| `className`  | `string`                       | -           | Clases CSS adicionales                                 |
 
 ### Menubar.Item
 
@@ -183,13 +198,13 @@ Acepta todos los atributos de `div`, así que dale un `aria-label` cuando no ten
 
 ### Menubar.Sub, Menubar.SubTrigger, Menubar.SubContent
 
-`Menubar.Sub` envuelve un menú anidado. Se abre al pasar el puntero, con un click y con `ArrowRight`, y solo queda abierto un submenú por nivel.
+`Menubar.Sub` envuelve un menú anidado. Se abre con un click y con `ArrowRight`, y solo queda abierto un submenú por nivel. En `plain` también se abre al pasar el puntero.
 
-| Prop         | Tipo      | Por defecto | Descripción                                                 |
-| ------------ | --------- | ----------- | ----------------------------------------------------------- |
-| `disabled`   | `boolean` | `false`     | Solo `SubTrigger`. Lo salta y mantiene el submenú cerrado   |
-| `sideOffset` | `number`  | `6`         | Solo `SubContent`. Separación entre el submenú y su trigger |
-| `className`  | `string`  | -           | Clases CSS adicionales                                      |
+| Prop         | Tipo      | Por defecto | Descripción                                                             |
+| ------------ | --------- | ----------- | ----------------------------------------------------------------------- |
+| `disabled`   | `boolean` | `false`     | Solo `SubTrigger`. Lo salta y mantiene el submenú cerrado               |
+| `sideOffset` | `number`  | `6`         | Solo `SubContent`, en `plain`. Separación entre el submenú y su trigger |
+| `className`  | `string`  | -           | Clases CSS adicionales                                                  |
 
 ### Menubar.Group, Menubar.Label, Menubar.Separator, Menubar.Shortcut
 

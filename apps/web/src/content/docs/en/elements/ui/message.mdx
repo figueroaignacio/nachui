@@ -51,6 +51,14 @@ Message.Group
         └── Message.Footer
 ```
 
+## Shape
+
+The avatar sits in the bottom corner of the last bubble, which is cut to make room for it. The cut follows the size of the `Avatar`, and the tail of the bubble goes away.
+
+It happens when the content ends in a `Bubble` or a `Bubble.Group`, with or without a footer. Next to anything else, the avatar stays beside the content.
+
+For an avatar next to the bubble, pass `variant="plain"`.
+
 ## Examples
 
 ### Grouped
@@ -59,18 +67,25 @@ Wrap consecutive messages from the same sender in `Message.Group` and stack thei
 
 <ComponentPreview component="message" demo="grouped" />
 
+### Plain
+
+The avatar and the bubble side by side. Pair it with `shape="plain"` on the bubble for a flat look.
+
+<ComponentPreview component="message" demo="plain" />
+
 ## API reference
 
 ### Message
 
-| Prop        | Type               | Default   | Description                                     |
-| ----------- | ------------------ | --------- | ----------------------------------------------- |
-| `align`     | `'start' \| 'end'` | `'start'` | Side of the conversation; `end` mirrors the row |
-| `className` | `string`           | -         | Additional CSS classes                          |
+| Prop        | Type                 | Default   | Description                                     |
+| ----------- | -------------------- | --------- | ----------------------------------------------- |
+| `variant`   | `'inset' \| 'plain'` | `'inset'` | Avatar set into the bubble, or next to it       |
+| `align`     | `'start' \| 'end'`   | `'start'` | Side of the conversation; `end` mirrors the row |
+| `className` | `string`             | -         | Additional CSS classes                          |
 
 ### Message.Avatar
 
-Anchors its child to the bottom of the row. Accepts `className`.
+Sits in the corner of the last bubble, or at the bottom of the row in `plain`. Accepts `className`.
 
 ### Message.Content
 
