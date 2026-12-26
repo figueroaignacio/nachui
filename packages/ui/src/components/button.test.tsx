@@ -145,4 +145,14 @@ describe('Button', () => {
     const button = screen.getByRole('button', { name: 'Delete' });
     expect(button).toHaveClass('bg-destructive');
   });
+
+  it('is a key by default, and flat for ghost, link and plain', () => {
+    const { rerender } = render(<Button>Save</Button>);
+    const button = screen.getByRole('button');
+    expect(button).toHaveClass('translate-y-(--key-press)');
+    rerender(<Button variant="ghost">Save</Button>);
+    expect(button).not.toHaveClass('translate-y-(--key-press)');
+    rerender(<Button shape="plain">Save</Button>);
+    expect(button).not.toHaveClass('translate-y-(--key-press)');
+  });
 });

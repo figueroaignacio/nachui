@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { Button } from './button';
 
@@ -32,4 +32,12 @@ it('pushes both ends apart with justify-between, and spaces an icon passed as a 
     screen.container.querySelector(`[data-${name}]`)!.getBoundingClientRect();
   expect(box('end').left - box('start').right).toBeGreaterThan(100);
   expect(box('text').left - box('icon').right).toBeGreaterThanOrEqual(6);
+});
+
+it('still clicks when the key is pressed at its very top edge', async () => {
+  const onClick = vi.fn();
+  const screen = await render(<Button onClick={onClick}>Save</Button>);
+  const button = screen.getByRole('button');
+  await button.click({ position: { x: 20, y: 0 } });
+  expect(onClick).toHaveBeenCalledTimes(1);
 });

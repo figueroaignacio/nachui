@@ -31,27 +31,58 @@ function LoaderIcon({ size = 24, strokeWidth = 2, ...props }: IconProps) {
 }
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer rounded-md text-sm font-medium outline-none select-none relative overflow-hidden ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-invalid:ring-1 aria-invalid:ring-destructive/50 aria-invalid:ring-2 aria-invalid:ring-destructive transition-colors',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer rounded-md text-sm font-medium outline-none select-none relative ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-invalid:ring-1 aria-invalid:ring-destructive/50 aria-invalid:ring-2 aria-invalid:ring-destructive',
   {
     variants: {
+      shape: {
+        key: '',
+        plain: 'overflow-hidden transition-colors',
+      },
       variant: {
-        default: 'bg-primary text-primary-foreground inset-shadow-xs hover:bg-primary/90',
-        destructive:
-          'bg-destructive text-destructive-foreground inset-shadow-xs hover:bg-destructive/90',
-        outline: 'bg-card hover:bg-hover-layer text-foreground shadow-sm',
-        secondary: 'bg-secondary text-secondary-foreground shadow-xs hover:bg-hover-layer',
+        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+        destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
+        outline: 'bg-card hover:bg-hover-layer text-foreground',
+        secondary: 'bg-secondary text-secondary-foreground hover:bg-hover-layer',
         ghost: 'hover:bg-hover text-foreground',
         link: 'text-foreground underline-offset-4 hover:underline',
       },
       size: {
         default: 'h-9 px-4 py-2',
-        sm: 'h-8 px-3 text-xs',
-        lg: 'h-10 px-6 text-base',
+        sm: 'h-8 px-3 text-xs [--key-depth:2px]',
+        lg: 'h-10 px-6 text-base [--key-depth:4px]',
         icon: 'size-9',
       },
     },
-    compoundVariants: [{ variant: 'link', className: 'h-auto p-0' }],
+    compoundVariants: [
+      { variant: 'link', className: 'h-auto p-0' },
+      {
+        shape: 'key',
+        variant: ['default', 'destructive', 'outline', 'secondary'],
+        className:
+          'translate-y-(--key-press) shadow-[0_0_0_1px_var(--key-side),0_calc(var(--key-depth,3px)-var(--key-press))_0_1px_var(--key-side)] transition-[color,background-color,box-shadow,translate] duration-150 [--key-press:0px] before:absolute before:inset-x-0 before:bottom-full before:h-(--key-press) hover:[--key-press:1px] active:[--key-press:var(--key-depth,3px)] aria-busy:[--key-press:var(--key-depth,3px)] motion-reduce:transition-none',
+      },
+      { shape: 'key', variant: ['ghost', 'link'], className: 'overflow-hidden transition-colors' },
+      {
+        shape: 'key',
+        variant: 'default',
+        className: '[--key-side:color-mix(in_oklab,var(--primary)_55%,var(--background))]',
+      },
+      {
+        shape: 'key',
+        variant: 'destructive',
+        className: '[--key-side:color-mix(in_oklab,var(--destructive)_68%,black)]',
+      },
+      {
+        shape: 'key',
+        variant: ['outline', 'secondary'],
+        className: '[--key-side:color-mix(in_oklab,var(--foreground)_24%,var(--card))]',
+      },
+      { shape: 'plain', variant: ['default', 'destructive'], className: 'inset-shadow-xs' },
+      { shape: 'plain', variant: 'outline', className: 'shadow-sm' },
+      { shape: 'plain', variant: 'secondary', className: 'shadow-xs' },
+    ],
     defaultVariants: {
+      shape: 'key',
       variant: 'default',
       size: 'default',
     },
@@ -90,6 +121,7 @@ interface ButtonProps extends HTMLMotionProps<'button'>, VariantProps<typeof but
 
 const ButtonRoot = ({
   className,
+  shape = 'key',
   variant = 'default',
   size = 'default',
   loading = false,
@@ -106,6 +138,7 @@ const ButtonRoot = ({
 }: ButtonProps) => {
   const isDisabled = disabled || loading;
   const shouldReduceMotion = useReducedMotion();
+  const sinks = shape === 'key' && variant !== 'ghost' && variant !== 'link';
 
   return (
     <motion.button
@@ -122,8 +155,8 @@ const ButtonRoot = ({
         }
         onClick?.(event);
       }}
-      className={cn(buttonVariants({ variant, size }), fullWidth && 'w-full', className)}
-      whileTap={!isDisabled && !shouldReduceMotion ? tap : undefined}
+      className={cn(buttonVariants({ shape, variant, size }), fullWidth && 'w-full', className)}
+      whileTap={!isDisabled && !shouldReduceMotion && !sinks ? tap : undefined}
       transition={springs.snappy}
       style={BUTTON_STYLE}
       {...props}

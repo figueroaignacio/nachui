@@ -472,6 +472,7 @@ const AlertDialogCancel = ({
   ...props
 }: AlertDialogCancelProps) => {
   const { requestClose, pending } = useAlertDialogContext();
+  const isAnswers = React.use(AnswersContext);
   const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const composedRef = useComposedRef<HTMLButtonElement>(
     ref as React.Ref<HTMLButtonElement> | undefined,
@@ -495,6 +496,7 @@ const AlertDialogCancel = ({
       ref={ref}
       variant={variant}
       disabled={isDisabled}
+      shape={isAnswers ? 'plain' : undefined}
       data-slot="alert-dialog-cancel"
       onClick={handleClick}
       {...props}
@@ -518,6 +520,7 @@ const AlertDialogAction = ({
   ...props
 }: AlertDialogActionProps) => {
   const { setOpen, pending, runAction } = useAlertDialogContext();
+  const isAnswers = React.use(AnswersContext);
   const slot = asChild && React.isValidElement<SlotProps>(children) ? children : null;
   const composedRef = useComposedRef<HTMLButtonElement>(
     ref as React.Ref<HTMLButtonElement> | undefined,
@@ -557,6 +560,7 @@ const AlertDialogAction = ({
       variant={variant}
       loading={pending}
       data-pending={pending ? '' : undefined}
+      shape={isAnswers ? 'plain' : undefined}
       data-slot="alert-dialog-action"
       onClick={handleClick}
       {...props}
